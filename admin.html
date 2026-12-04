@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ADMIN</title>
+<style>body{background:#0a0a0a;color:#fff;font-family:Arial;padding:15px}h1,h2{text-align:center;color:#ffaa00}input,textarea{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:none;box-sizing:border-box}button{width:100%;padding:12px;background:#ff0055;color:#fff;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:5px}.box{background:#1a1a1a;padding:15px;border-radius:15px;margin-top:15px}.card{background:#222;padding:10px;margin-top:10px;border-radius:10px;display:flex;gap:10px;align-items:center}.card img{width:50px;height:50px;border-radius:10px;object-fit:cover}#adminPanel{display:none}</style></head>
+<body>
+<div id="loginBox" class="box"><h1>🔒 ADMIN LOGIN</h1><input id="user" placeholder="Username"><input id="pass" type="password" placeholder="Password"><button onclick="login()">LOGIN</button><p id="err" style="color:red;text-align:center"></p></div>
+<div id="adminPanel">
+<h1>👑 ADMIN PANEL</h1><p style="text-align:center">Welcome Muzamil Bhai!</p>
+
+<div class="box"><h2>📝 Top Template - Welcome / About</h2><input id="welcomeInput" placeholder="Welcome Title - jaise Welcome To Marketing Kingdom"><textarea id="aboutInput" placeholder="About Website - yahan website ke bare me likho"></textarea><input id="waInput" placeholder="WhatsApp Number - 923001234567"><button onclick="saveTop()" style="background:#25D366">TOP SAVE KARO</button></div>
+
+<div class="box"><h2>📊 Stats - Members / Deposit / Withdraw</h2><input id="membersInput" placeholder="Total Members - jaise 1,250+"><input id="depositInput" placeholder="Total Deposit - jaise Rs 5,00,000"><input id="withdrawInput" placeholder="Total Withdrawal - jaise Rs 3,20,000"><button onclick="saveStats()" style="background:#25D366">STATS SAVE KARO</button></div>
+
+<div class="box"><h2>📞 Contact Details</h2><input id="cWaInput" placeholder="WhatsApp Display - 0300-0000000"><input id="cEmailInput" placeholder="Email"><input id="cAddrInput" placeholder="Address"><button onclick="saveContact()" style="background:#25D366">CONTACT SAVE KARO</button></div>
+
+<div class="box"><h2>👥 Team Member Add Karo</h2><input id="tName" placeholder="Naam - jaise Muzamil - Founder"><input id="tRole" placeholder="Role - jaise CEO"><input id="tImg" placeholder="Photo Link"><button onclick="addTeam()">TEAM ADD KARO</button><div id="teamList"></div></div>
+
+<div class="box"><h2>🏆 Top Earner Add Karo</h2><input id="eName" placeholder="Naam"><input id="eEarn" placeholder="Earning - Rs 85000"><button onclick="addEarner()">EARNER ADD KARO</button><div id="earnerList"></div></div>
+
+<div class="box"><h2>➕ Product Add Karo</h2><input id="pname" placeholder="Product Naam"><input id="pprice" placeholder="Price"><input id="pimg" placeholder="Image Link"><button onclick="addProduct()">ADD PRODUCT</button><div id="prodList"></div></div>
+
+<div class="box"><h2>❓ FAQ Add Karo</h2><input id="faqQ" placeholder="Sawal"><input id="faqA" placeholder="Jawab"><button onclick="addFaq()">FAQ ADD KARO</button><div id="faqList"></div></div>
+
+<div class="box"><h2>📰 Blog Add Karo</h2><input id="blogT" placeholder="Blog Title"><input id="blogD" placeholder="Blog Description"><button onclick="addBlog()">BLOG ADD KARO</button><div id="blogList"></div></div>
+
+<button onclick="logout()" style="background:#333">LOGOUT</button><p style="text-align:center;margin-top:15px"><a href="index.html" style="color:#ffaa00">← Home Page Dekho</a></p>
+</div>
+<script>
+function login(){if(document.getElementById('user').value==="admin"&&document.getElementById('pass').value==="Muzamil@117"){document.getElementById('loginBox').style.display='none';document.getElementById('adminPanel').style.display='block';sessionStorage.setItem('mk_login','yes');loadAll();}else{document.getElementById('err').innerText='Galat Username ya Password!';}}
+if(sessionStorage.getItem('mk_login')==='yes'){document.getElementById('loginBox').style.display='none';document.getElementById('adminPanel').style.display='block';loadAll();}
+function logout(){sessionStorage.removeItem('mk_login');location.reload();}
+function getS(){return JSON.parse(localStorage.getItem('mk_settings'))||{};}
+function saveS(s){localStorage.setItem('mk_settings',JSON.stringify(s));}
+function saveTop(){let s=getS();s.welcome=document.getElementById('welcomeInput').value||s.welcome;s.about=document.getElementById('aboutInput').value||s.about;s.whatsapp=document.getElementById('waInput').value||s.whatsapp;saveS(s);alert('Top Save Ho Gaya!');}
+function saveStats(){let s=getS();s.members=document.getElementById('membersInput').value||s.members;s.deposit=document.getElementById('depositInput').value||s.deposit;s.withdraw=document.getElementById('withdrawInput').value||s.withdraw;saveS(s);alert('Stats Save Ho Gaye!');}
+function saveContact(){let s=getS();s.contactWa=document.getElementById('cWaInput').value||s.contactWa;s.contactEmail=document.getElementById('cEmailInput').value||s.contactEmail;s.contactAddr=document.getElementById('cAddrInput').value||s.contactAddr;saveS(s);alert('Contact Save Ho Gaya!');}
+function getArr(k){return JSON.parse(localStorage.getItem(k))||[];}
+function setArr(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function addTeam(){let n=document.getElementById('tName').value;let r=document.getElementById('tRole').value;let im=document.getElementById('tImg').value||'https://picsum.photos/200/200?random=99';if(!n)return alert('Naam likho');let a=getArr('mk_team');a.push({name:n,role:r,img:im});setArr('mk_team',a);loadAll();alert('Team Add Ho Gaya');}
+function addEarner(){let n=document.getElementById('eName').value;let e=document.getElementById('eEarn').value;if(!n)return alert('Naam likho');let a=getArr('mk_earners');a.push({name:n,earning:e});setArr('mk_earners',a);loadAll();}
+function addProduct(){let n=document.getElementById('pname').value;let pr=document.getElementById('pprice').value;let im=document.getElementById('pimg').value||'https://picsum.photos/500/400?random=99';if(!n||!pr)return alert('Naam aur Price likho');let a=getArr('mk_products');a.push({name:n,price:pr,img:im});setArr('mk_products',a);loadAll();alert('Product Add Ho Gaya');}
+function addFaq(){let q=document.getElementById('faqQ').value;let a1=document.getElementById('faqA').value;if(!q)return alert('Sawal likho');let a=getArr('mk_faq');a.push({q:q,a:a1});setArr('mk_faq',a);loadAll();}
+function addBlog(){let t=document.getElementById('blogT').value;let d=document.getElementById('blogD').value;if(!t)return alert('Title likho');let a=getArr('mk_blogs');a.push({title:t,desc:d});setArr('mk_blogs',a);loadAll();}
+function delItem(k,i){let a=getArr(k);a.splice(i,1);setArr(k,a);loadAll();}
+function loadAll(){let s=getS();document.getElementById('welcomeInput').value=s.welcome||'';document.getElementById('aboutInput').value=s.about||'';document.getElementById('waInput').value=s.whatsapp||'';document.getElementById('membersInput').value=s.members||'';document.getElementById('depositInput').value=s.deposit||'';document.getElementById('withdrawInput').value=s.withdraw||'';document.getElementById('cWaInput').value=s.contactWa||'';document.getElementById('cEmailInput').value=s.contactEmail||'';document.getElementById('cAddrInput').value=s.contactAddr||'';
+let t=getArr('mk_team');document.getElementById('teamList').innerHTML=t.map((x,i)=>`<div class="card"><img src="${x.img}"><div><b>${x.name}</b><br>${x.role}</div><button style="width:auto;margin-left:auto;background:red" onclick="delItem('mk_team',${i})">X</button></div>`).join('');
+let e=getArr('mk_earners');document.getElementById('earnerList').innerHTML=e.map((x,i)=>`<div class="card"><div><b>${x.name}</b><br>${x.earning}</div><button style="width:auto;margin-left:auto;background:red" onclick="delItem('mk_earners',${i})">X</button></div>`).join('');
+let p=getArr('mk_products');document.getElementById('prodList').innerHTML=p.map((x,i)=>`<div class="card"><img src="${x.img}"><div><b>${x.name}</b><br>${x.price}</div><button style="width:auto;margin-left:auto;background:red" onclick="delItem('mk_products',${i})">X</button></div>`).join('');
+let f=getArr('mk_faq');document.getElementById('faqList').innerHTML=f.map((x,i)=>`<div class="card"><div><b>${x.q}</b><br>${x.a}</div><button style="width:auto;margin-left:auto;background:red" onclick="delItem('mk_faq',${i})">X</button></div>`).join('');
+let b=getArr('mk_blogs');document.getElementById('blogList').innerHTML=b.map((x,i)=>`<div class="card"><div><b>${x.title}</b><br>${x.desc}</div><button style="width:auto;margin-left:auto;background:red" onclick="delItem('mk_blogs',${i})">X</button></div>`).join('');}
+</script></body></html>

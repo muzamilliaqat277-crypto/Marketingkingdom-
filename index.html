@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MARKETING KINGDOM</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#0a0a0a;color:#fff}header{background:linear-gradient(90deg,#ff0055,#ffaa00);padding:20px;text-align:center}header h1{font-size:26px}.top{background:#111;padding:25px;text-align:center}.top h2{color:#ffaa00;font-size:24px}.top p{color:#ccc;margin-top:10px;line-height:1.6}.btn{display:inline-block;background:#25D366;color:#fff;padding:12px 25px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:12px}.sec{padding:20px 15px}.sec h2{text-align:center;color:#ffaa00;margin-bottom:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card{background:#1a1a1a;border-radius:15px;overflow:hidden;padding-bottom:12px;text-align:center}.card img{width:100%;height:150px;object-fit:cover}.card h3{margin:8px;font-size:15px}.card p{color:#ffaa00;font-weight:bold}.card button{background:#ffaa00;border:none;padding:8px 20px;border-radius:20px;font-weight:bold;margin-top:5px}.box{background:#1a1a1a;padding:15px;border-radius:15px;margin-bottom:12px}.box h3{color:#ffaa00;margin-bottom:5px}.box p{color:#ccc;font-size:14px;line-height:1.6}.member{background:#1a1a1a;padding:15px;border-radius:15px;text-align:center}.member img{width:80px;height:80px;border-radius:50%;object-fit:cover}.member h3{margin-top:8px}.member p{color:#ffaa00;font-size:13px}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.stat{background:linear-gradient(135deg,#ff0055,#ffaa00);padding:15px;border-radius:15px;text-align:center}.stat b{font-size:18px;display:block}.stat span{font-size:12px}input,textarea{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:none;box-sizing:border-box}button{cursor:pointer}#orderModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:99;align-items:center;justify-content:center;padding:20px}#orderModal .inner{background:#1a1a1a;padding:20px;border-radius:15px;width:100%;max-width:400px}#orderModal h2{color:#ffaa00;text-align:center}footer{background:#111;text-align:center;padding:20px;color:#888;font-size:13px;line-height:1.7}</style></head>
+<body>
+<header><h1>👑 MARKETING KINGDOM 👑</h1><p>Best Products - Best Earning Platform</p></header>
+<div class="top"><h2 id="welcomeTitle">Welcome To MARKETING KINGDOM</h2><p id="aboutText">Yahan se aap best products khareed sakte hain aur team ke sath earning bhi kar sakte hain. 100% trusted platform.</p><a class="btn" id="topWa" href="https://wa.me/923000000000">WhatsApp Pe Rabta Karo</a></div>
+
+<div class="sec"><h2>👥 Meri Team</h2><div id="teamGrid" class="grid"></div></div>
+
+<div class="sec"><h2>🔥 Hamare Products</h2><div id="products" class="grid"></div></div>
+
+<div class="sec"><h2>🏆 Top Earning Members</h2><div id="earnersGrid" class="grid"></div></div>
+
+<div class="sec"><h2>📊 Live Stats</h2><div class="stats"><div class="stat"><b id="statMembers">1,250+</b><span>Total Members</span></div><div class="stat"><b id="statDeposit">Rs 5,00,000</b><span>Total Deposit</span></div><div class="stat"><b id="statWithdraw">Rs 3,20,000</b><span>Total Withdrawal</span></div></div></div>
+
+<div class="sec"><h2>❓ FAQ - Aksar Puche Jane Wale Sawal</h2><div id="faqBox"></div></div>
+
+<div class="sec"><h2>📰 Blogs</h2><div id="blogBox"></div></div>
+
+<div class="sec"><h2>📞 Contact Us</h2><div class="box"><h3>WhatsApp</h3><p id="contactWa">0300-0000000</p><h3 style="margin-top:12px">Email</h3><p id="contactEmail">support@marketingkingdom.com</p><h3 style="margin-top:12px">Address</h3><p id="contactAddr">Lahore, Pakistan</p><a class="btn" id="contactWaBtn" href="https://wa.me/923000000000">WhatsApp Pe Message Karo</a></div></div>
+
+<footer><b style="color:#fff;font-size:16px">👑 MARKETING KINGDOM 👑</b><br>© 2026 MARKETING KINGDOM - All Rights Reserved</footer>
+
+<div id="orderModal"><div class="inner"><h2>🛒 Order Form</h2><p id="orderProduct" style="text-align:center;color:#ffaa00;margin:8px 0"></p><input id="cName" placeholder="Apna Poora Naam *"><input id="cPhone" placeholder="Contact Number *"><textarea id="cAddr" placeholder="Shipping Address - Poora Address Likhen *"></textarea><button onclick="submitOrder()" style="width:100%;padding:12px;background:#25D366;color:#fff;border:none;border-radius:10px;font-weight:bold">ORDER CONFIRM KARO</button><button onclick="closeOrder()" style="width:100%;padding:12px;background:#333;color:#fff;border:none;border-radius:10px;margin-top:8px">Cancel</button></div></div>
+
+<script>
+let s = JSON.parse(localStorage.getItem('mk_settings')) || {};
+document.getElementById('welcomeTitle').innerText = s.welcome || 'Welcome To MARKETING KINGDOM';
+document.getElementById('aboutText').innerText = s.about || 'Yahan se aap best products khareed sakte hain aur team ke sath earning bhi kar sakte hain. 100% trusted platform.';
+document.getElementById('statMembers').innerText = s.members || '1,250+';
+document.getElementById('statDeposit').innerText = s.deposit || 'Rs 5,00,000';
+document.getElementById('statWithdraw').innerText = s.withdraw || 'Rs 3,20,000';
+document.getElementById('contactWa').innerText = s.contactWa || '0300-0000000';
+document.getElementById('contactEmail').innerText = s.contactEmail || 'support@marketingkingdom.com';
+document.getElementById('contactAddr').innerText = s.contactAddr || 'Lahore, Pakistan';
+let wa = s.whatsapp || '923000000000';
+document.getElementById('topWa').href='https://wa.me/'+wa;
+document.getElementById('contactWaBtn').href='https://wa.me/'+wa;
+
+let team = JSON.parse(localStorage.getItem('mk_team')) || [{name:"Muzamil - Founder",role:"CEO & Founder",img:"https://picsum.photos/200/200?random=10"},{name:"Ali - Manager",role:"Team Manager",img:"https://picsum.photos/200/200?random=11"}];
+document.getElementById('teamGrid').innerHTML = team.map(t=>`<div class="member"><img src="${t.img}"><h3>${t.name}</h3><p>${t.role}</p></div>`).join('');
+
+let earners = JSON.parse(localStorage.getItem('mk_earners')) || [{name:"Ahmed",earning:"Rs 85,000"},{name:"Sara",earning:"Rs 72,000"},{name:"Bilal",earning:"Rs 65,000"},{name:"Ayesha",earning:"Rs 58,000"}];
+document.getElementById('earnersGrid').innerHTML = earners.map((e,i)=>`<div class="member"><h3>🥇 #${i+1} ${e.name}</h3><p>Earning: ${e.earning}</p></div>`).join('');
+
+let faqs = JSON.parse(localStorage.getItem('mk_faq')) || [{q:"Order kaise karein?",a:"Product pe Order Now dabayen, form bharein, WhatsApp pe confirm ho jayega."},{q:"Delivery kitne din me aayegi?",a:"Lahore me 1-2 din, baqi cities me 2-3 din."},{q:"Payment kaise karni hai?",a:"Cash on Delivery available hai. JazzCash / Easypaisa bhi kar sakte hain."}];
+document.getElementById('faqBox').innerHTML = faqs.map(f=>`<div class="box"><h3>${f.q}</h3><p>${f.a}</p></div>`).join('');
+
+let blogs = JSON.parse(localStorage.getItem('mk_blogs')) || [{title:"Online Earning Kaise Shuru Karein?",desc:"Marketing Kingdom se earning shuru karne ka asaan tareeqa janiye."},{title:"Best Products 2026 Me Konsi Hain?",desc:"Is saal sab se zyada bikne wale products ki list."}];
+document.getElementById('blogBox').innerHTML = blogs.map(b=>`<div class="box"><h3>${b.title}</h3><p>${b.desc}</p></div>`).join('');
+
+let products = JSON.parse(localStorage.getItem('mk_products')) || [{name:"Stylish Watch",price:"Rs 1,499",img:"https://picsum.photos/500/400?random=1"},{name:"Wireless Earbuds",price:"Rs 1,999",img:"https://picsum.photos/500/400?random=2"},{name:"Smart Watch",price:"Rs 2,499",img:"https://picsum.photos/500/400?random=3"},{name:"Perfume",price:"Rs 999",img:"https://picsum.photos/500/400?random=4"}];
+let currentProduct='';
+document.getElementById('products').innerHTML = products.map(p=>`<div class="card"><img src="${p.img}"><h3>${p.name}</h3><p>${p.price}</p><button onclick="openOrder('${p.name} - ${p.price}')">Order Now</button></div>`).join('');
+function openOrder(p){currentProduct=p;document.getElementById('orderProduct').innerText=p;document.getElementById('orderModal').style.display='flex';}
+function closeOrder(){document.getElementById('orderModal').style.display='none';}
+function submitOrder(){let n=document.getElementById('cName').value;let ph=document.getElementById('cPhone').value;let ad=document.getElementById('cAddr').value;if(!n||!ph||!ad){alert('Please Naam, Number aur Address poora likhen');return;}let msg=`NEW ORDER - MARKETING KINGDOM%0AProduct: ${currentProduct}%0AName: ${n}%0APhone: ${ph}%0AAddress: ${ad}`;window.open('https://wa.me/'+wa+'?text='+msg);alert('Order WhatsApp pe bhej diya gaya! Shukriya');closeOrder();}
+</script></body></html>
