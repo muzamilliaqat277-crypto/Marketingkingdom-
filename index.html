@@ -1,88 +1,60 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MARKETING KINGDOM</title>
-<link rel="stylesheet" href="style.css">
-</head><body>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MARKETING KINGDOM</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#F6F7FB;color:#0B1D3A}
+.topbar{background:#0B1D3A;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.logo{display:flex;align-items:center;gap:8px;font-weight:bold}
+.logoC{width:38px;height:38px;background:#0B1D3A;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;border:2px solid #FFD700}
+.hero{background:#0B1D3A;color:#fff;padding:28px 15px;text-align:center}
+.hero h1{font-size:27px}
+.hero p{color:#D9E2F0;margin:12px 0}
+.btn{display:inline-block;padding:13px 20px;border-radius:8px;font-weight:bold;text-decoration:none;margin:5px;text-align:center}
+.btnO{background:#FF7A00;color:#fff}
+.btnW{background:#fff;color:#0B1D3A}
+.btnG{background:#25D366;color:#fff}
+.wrap{padding:12px;max-width:900px;margin:auto}
+.card{background:#fff;padding:18px;border-radius:14px;margin:12px 0}
+.card h2{margin-bottom:10px}
+.card p{color:#555;line-height:1.7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:#F6F7FB;padding:14px;border-radius:12px;text-align:center}
+.totals{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:12px 0}
+.totals div{background:#fff;padding:12px;border-radius:12px;text-align:center}
+.totals b{font-size:18px;color:#FF7A00;display:block}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #ddd}
+.ceoBox{text-align:center;border:2px dashed #FF7A00;padding:20px;border-radius:14px;background:#FFF7ED}
+.footer{background:#0B1D3A;color:#fff;padding:20px;text-align:center;line-height:1.8}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.totals{grid-template-columns:1fr 1fr}}
+</style></head><body>
 
-<div class="topbar">
-<div class="logo"><img id="topLogo" src="logo.png"><span>MARKETING KINGDOM</span></div>
-<div style="display:flex;gap:8px;align-items:center">
-<select id="langSel" onchange="setLang(this.value)"><option value="en">English</option><option value="ur">اردو</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option></select>
-<button class="menuBtn" onclick="toggleMenu()">☰</button>
-</div></div>
+<div class="topbar"><div class="logo"><div class="logoC"><span>👑</span><span style="font-size:7px;color:#FFD700;font-weight:bold">MK</span></div><span>MARKETING KINGDOM</span></div><a href="#sec-menu" class="btn btnO" style="padding:8px 14px">☰ MENU</a></div>
 
-<div class="side" id="sideMenu">
-<div style="text-align:center"><img id="menuLogo" src="logo.png" style="width:80px;height:80px;object-fit:contain;display:block;margin:auto"><h3>MARKETING KINGDOM</h3><p style="color:#aaa;font-size:13px">100% Online & Secure</p><button onclick="toggleMenu()" style="background:#FF7A00;color:#fff;text-align:center">✕ Close</button></div>
-<div id="menuGuest">
-<button class="orange" onclick="goPage('register')">📝 Register - Click Karein</button>
-<button class="orange" onclick="goPage('login')">🔑 Login - Click Karein</button>
-<button onclick="scrollToSec('sec-products')">🛍️ Products Detail - Click Karein</button>
-<button onclick="scrollToSec('sec-order')">🛒 Order Without Login</button>
-<button onclick="scrollToSec('sec-about')">ℹ️ About - Neeche Dekhein</button>
-<button onclick="scrollToSec('sec-team')">👥 Team - Neeche Dekhein</button>
-<button onclick="scrollToSec('sec-ceo')">👑 CEO - Neeche Dekhein</button>
-<button onclick="scrollToSec('sec-faq')">❓ FAQ - Neeche Dekhein</button>
-<button onclick="scrollToSec('sec-blogs')">📰 Blogs - Neeche Dekhein</button>
-<button onclick="scrollToSec('sec-contact')">📞 Contact - Neeche Dekhein</button>
-</div>
-<div id="menuUser" class="hide">
-<button onclick="goPage('dashboard')">📊 Dashboard</button>
-<button onclick="goPage('wallet')">💰 My Wallet</button>
-<button onclick="goPage('adWork')">📺 Ad Watching Work</button>
-<button onclick="goPage('myteam')">👥 My Team</button>
-<button onclick="goPage('home')">🏠 Home</button>
-<button onclick="logout()" style="background:#ff4444;color:#fff;text-align:center">Logout</button>
-</div></div>
+<div class="hero"><h1>START YOUR NEW BUSINESS TODAY</h1><p>No Technical Hassle • No Limitations • Stay Focused • 100% Online & Secure</p><a href="#sec-register" class="btn btnO">GET STARTED - Register</a><a href="#sec-about" class="btn btnW">Learn More</a><br><a href="#sec-register" class="btn btnW">📝 Register</a><a href="#sec-login" class="btn btnO">🔑 Login</a></div>
 
-<div id="page-home">
-<div class="hero">
-<h1>START YOUR NEW BUSINESS TODAY</h1>
-<p>No Technical Hassle • No Limitations • Stay Focused • 100% Online & Secure</p>
-<button class="btn btnO" onclick="goPage('register')">GET STARTED - Register</button>
-<button class="btn btnW" onclick="scrollToSec('sec-about')">Learn More</button>
-<div style="margin-top:12px"><button class="btn btnW" onclick="goPage('register')">📝 Register</button><button class="btn btnO" onclick="goPage('login')">🔑 Login</button></div>
-</div>
 <div class="wrap">
-<div class="totals">
-<div><b id="tEarn">Rs 0</b><span>Total Earning</span></div>
-<div><b id="tWd">Rs 0</b><span>Total Withdraw</span></div>
-<div><b id="tTeam">0</b><span>Total Team</span></div>
-<div><b id="tMem">0</b><span>Total Members</span></div>
-</div>
-<div class="grid"><div class="box"><b>⚡ NO TECHNICAL HASSLE</b><p>Easy system</p></div><div class="box"><b>🚀 NO LIMITATIONS</b><p>Jitna kaam utni earning</p></div><div class="box"><b>🎯 STAY FOCUSED</b><p>Daily small tasks</p></div><div class="box"><b>🔒 100% ONLINE & SECURE</b><p>Safe system</p></div></div>
-<div class="card" id="sec-about"><h2>About Us</h2><p id="aboutText">Marketing Kingdom Pakistan ka No.1 online business platform hai. Yahan aap products khareed sakte hain, team bana sakte hain aur ads dekh kar earn kar sakte hain.</p></div>
-<div class="card" id="sec-adDetail"><h2>Ad Watching - Sirf Detail</h2><p><b>Note:</b> Yahan sirf detail hai. Ads yahan se nahi dekhe jayenge. Asli kaam Login ke baad Dashboard me hoga.</p><div class="grid"><div class="box">🎵 TikTok - Points</div><div class="box">📘 Facebook - Points</div><div class="box">📸 Instagram - Points</div><div class="box">▶️ YouTube - Points</div></div></div>
-<div class="card" id="sec-products"><h2>Products - Detail Ke Saath</h2><div id="prods"></div>
-<div style="border:1px dashed #FF7A00;padding:12px;border-radius:10px;margin-top:10px"><b>Apna Product Batana Hai?</b><p>Gallery se photo lagayein</p><input type="file" accept="image/*" onchange="prevProd(event)"><img id="pPrev" style="width:100%;display:none;border-radius:10px;margin-top:8px"><input id="myProdName" placeholder="Product Naam"><input id="myProdDetail" placeholder="Product Detail"><button class="btn btnO" style="width:100%" onclick="submitProd()">Product Bhejo</button></div></div>
-<div class="card" id="sec-order"><h2>Order - Baghair Login Ke</h2><p>Customer baghair login ke apni detail de kar khareed sakta hai.</p><div id="ordProds"></div><input id="oName" placeholder="Full Name"><input id="oPhone" placeholder="Phone Number"><input id="oAddr" placeholder="Full Address"><select id="oSize"><option>M</option><option>L</option><option>XL</option><option>XXL</option></select><button class="btn btnG" style="width:100%" onclick="doOrder()">Order Karo - WhatsApp Par Bhejo</button></div>
-<div class="card" id="sec-team"><h2>Our Team</h2><div id="teamList"></div></div>
-<div class="card" id="sec-ceo"><h2>CEO - Muhammad Muzamil Liaqat</h2><div class="ceoBox"><div id="ceoPlace" style="width:110px;height:110px;border-radius:50%;background:#0B1D3A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;margin:auto">M</div><img id="ceoImg" src="" style="width:110px;height:110px;border-radius:50%;object-fit:cover;display:none"><h3 style="margin-top:10px">Muhammad Muzamil Liaqat - CEO MARKETING KINGDOM</h3><p style="color:#555">Assalam-o-Alaikum! Main Muhammad Muzamil Liaqat, CEO Marketing Kingdom.</p><button class="btn btnG" onclick="wa('Assalam-o-Alaikum Muhammad Muzamil Liaqat Sahab! CEO MARKETING KINGDOM')">CEO WhatsApp - +923108526104</button></div></div>
-<div class="card" id="sec-faq"><h2>FAQ - Aksar Puche Jane Wale Sawal</h2><p style="font-size:13px;color:#888">Ye FAQ Admin Panel se aap khud likhenge, ye click wala button nahi hai, sirf parhne ke liye hai.</p><div id="faqList"></div></div>
-<div class="card" id="sec-blogs"><h2>Blogs</h2><p style="font-size:13px;color:#888">Ye Blogs Admin Panel se aap khud likhenge.</p><div id="blogList"></div></div>
-<div class="card" id="sec-contact"><h2>Contact - Last Par</h2><p><b>MARKETING KINGDOM</b><br>CEO: Muhammad Muzamil Liaqat<br>Lahore, Pakistan<br>Timing: Subah 9 - Raat 11<br>WhatsApp: +923108526104</p><input id="mName" placeholder="Naam"><input id="mMsg" placeholder="Message"><button class="btn btnG" style="width:100%" onclick="sendM()">Message Bhejo - WhatsApp</button></div>
+<div class="totals"><div><b>Rs 125000</b><span>Total Earning</span></div><div><b>Rs 85000</b><span>Total Withdraw</span></div><div><b>128</b><span>Total Team</span></div><div><b>1250</b><span>Total Members</span></div></div>
+
+<div class="card" id="sec-menu"><h2>☰ MENU - Sab Button Yahan Hain</h2><p>Is me koi JavaScript nahi hai, sirf Link hai, isliye har jagah chalega.</p><a href="#sec-register" class="btn btnO" style="width:100%">📝 Register - Click Karein</a><a href="#sec-login" class="btn btnO" style="width:100%">🔑 Login - Click Karein</a><a href="#sec-products" class="btn btnW" style="width:100%">🛍️ Products Detail - Click Karein</a><a href="#sec-order" class="btn btnW" style="width:100%">🛒 Order Without Login</a><a href="#sec-about" class="btn btnW" style="width:100%">ℹ️ About - Neeche Dekhein</a><a href="#sec-team" class="btn btnW" style="width:100%">👥 Team - Neeche Dekhein</a><a href="#sec-ceo" class="btn btnW" style="width:100%">👑 CEO - Neeche Dekhein</a><a href="#sec-faq" class="btn btnW" style="width:100%">❓ FAQ - Neeche Dekhein</a><a href="#sec-contact" class="btn btnW" style="width:100%">📞 Contact - Neeche Dekhein</a></div>
+
+<div class="card" id="sec-about"><h2>About Us</h2><p>Marketing Kingdom Pakistan ka No.1 online business platform hai. Yahan aap products khareed sakte hain, team bana sakte hain aur ads dekh kar earn kar sakte hain.</p></div>
+
+<div class="card" id="sec-products"><h2>Products - Detail Ke Saath</h2><div class="grid"><div class="box"><b>👕 T-Shirt</b><p>Premium Cotton</p><b style="color:#FF7A00">Rs 1499</b><br><a href="#sec-order" class="btn btnO">Order Now</a></div><div class="box"><b>🧥 Hoodie</b><p>Warm Hoodie</p><b style="color:#FF7A00">Rs 2999</b><br><a href="#sec-order" class="btn btnO">Order Now</a></div><div class="box"><b>👖 Trouser</b><p>Comfort</p><b style="color:#FF7A00">Rs 1899</b><br><a href="#sec-order" class="btn btnO">Order Now</a></div><div class="box"><b>🧢 Cap</b><p>Stylish Cap</p><b style="color:#FF7A00">Rs 899</b><br><a href="#sec-order" class="btn btnO">Order Now</a></div></div></div>
+
+<div class="card" id="sec-order"><h2>Order - Baghair Login Ke</h2><p>Naam aur Address likh kar WhatsApp par bhejein.</p><input placeholder="Full Name"><input placeholder="Phone Number"><input placeholder="Full Address"><select><option>M</option><option>L</option><option>XL</option><option>XXL</option></select><a href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum%20Mujhe%20Order%20Karna%20Hai" class="btn btnG" style="width:100%">Order Karo - WhatsApp Par Bhejo</a></div>
+
+<div class="card" id="sec-team"><h2>Our Team</h2><div class="grid"><div class="box"><b>Muhammad Muzamil Liaqat - CEO</b></div><div class="box"><b>Sara - Marketing</b></div><div class="box"><b>Usman - Sales</b></div><div class="box"><b>Fatima - Support</b></div></div></div>
+
+<div class="card" id="sec-ceo"><h2>CEO - Muhammad Muzamil Liaqat</h2><div class="ceoBox"><div style="width:110px;height:110px;border-radius:50%;background:#0B1D3A;color:#fff;display:flex;align-items:center;justify-content:center;margin:auto;border:3px solid #FFD700;flex-direction:column"><span style="font-size:30px">👑</span><span style="font-size:12px;color:#FFD700">MK</span></div><h3 style="margin-top:10px">Muhammad Muzamil Liaqat - CEO MARKETING KINGDOM</h3><p>Assalam-o-Alaikum! Main Muhammad Muzamil Liaqat, CEO Marketing Kingdom.</p><a href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum%20CEO%20Sahab" class="btn btnG">CEO WhatsApp - +923108526104</a></div></div>
+
+<div class="card" id="sec-faq"><h2>FAQ</h2><p><b>❓ Paisa kaise milega?</b><br>Ads dekh kar, products bech kar aur team bana kar.</p><br><p><b>❓ Order kaise karein?</b><br>Baghair login ke Order wale hisse me naam aur address likhein.</p><br><p><b>❓ Withdraw kab milega?</b><br>Withdraw request ke baad 24 ghante me.</p></div>
+
+<div class="card" id="sec-register"><h2>Register - Full Detail</h2><input placeholder="Poora Naam *"><input placeholder="Contact Number - 03xx-xxxxxxx *"><input placeholder="Father Name *"><label>Date of Birth *</label><input type="date"><input placeholder="CNIC - 35202-1234567-1 *"><input placeholder="Region"><select><option>State / Province Select Karein *</option><option>Punjab</option><option>Sindh</option><option>Khyber Pakhtunkhwa</option><option>Balochistan</option><option>Gilgit Baltistan</option><option>Azad Kashmir</option><option>Islamabad</option></select><input placeholder="City - Misal: Lahore *"><input placeholder="Country" value="Pakistan"><input type="password" placeholder="Password *"><a href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum%20Mujhe%20Register%20Karna%20Hai" class="btn btnO" style="width:100%">Register Karo - WhatsApp Par Bhejo</a><a href="#sec-menu" class="btn btnW" style="width:100%">Back Menu</a></div>
+
+<div class="card" id="sec-login"><h2>Login</h2><input placeholder="Mobile"><input type="password" placeholder="Password"><a href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum%20Mujhe%20Login%20Karna%20Hai" class="btn btnO" style="width:100%">Login Karo - WhatsApp Par</a><a href="#sec-menu" class="btn btnW" style="width:100%">Back Menu</a></div>
+
+<div class="card" id="sec-contact"><h2>Contact - Last Par</h2><p><b>MARKETING KINGDOM</b><br>CEO: Muhammad Muzamil Liaqat<br>Lahore, Pakistan<br>Timing: Subah 9 - Raat 11<br>WhatsApp: +923108526104</p><input placeholder="Naam"><input placeholder="Message"><a href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum" class="btn btnG" style="width:100%">Message Bhejo - WhatsApp</a></div>
+
 </div>
 <div class="footer"><b>MARKETING KINGDOM</b><br>Owner / CEO: Muhammad Muzamil Liaqat<br>Since 2026 | Lahore, Pakistan | WhatsApp: +923108526104<br>© 2026 MARKETING KINGDOM - All Rights Reserved</div>
-</div>
-
-<div id="page-register" class="hide"><div class="wrap"><div class="card"><h2>Register - Full Detail</h2>
-<input id="rName" placeholder="Poora Naam *">
-<input id="rMob" placeholder="Contact Number - 03xx-xxxxxxx *">
-<input id="rFather" placeholder="Father Name *">
-<label style="font-size:13px;color:#555">Date of Birth *</label>
-<input id="rDob" type="date">
-<input id="rCnic" placeholder="CNIC - 35202-1234567-1 *">
-<input id="rRegion" placeholder="Region - Misal: Punjab / Sindh / KPK / Balochistan">
-<select id="rState"><option value="">State / Province Select Karein *</option><option>Punjab</option><option>Sindh</option><option>Khyber Pakhtunkhwa</option><option>Balochistan</option><option>Gilgit Baltistan</option><option>Azad Kashmir</option><option>Islamabad</option></select>
-<input id="rCity" placeholder="City - Misal: Lahore *">
-<input id="rCountry" placeholder="Country" value="Pakistan">
-<input id="rPass" type="password" placeholder="Password *">
-<button class="btn btnO" style="width:100%" onclick="reg()">Register Karo - Full Detail Ke Saath</button>
-<button class="btn btnW" style="width:100%" onclick="goPage('home')">Back Home</button>
-</div></div></div>
-<div id="page-login" class="hide"><div class="wrap"><div class="card"><h2>Login - Kaam Karta Hai</h2><input id="lMob" placeholder="Mobile"><input id="lPass" type="password" placeholder="Password"><button class="btn btnO" style="width:100%" onclick="log()">Login Karo</button><button class="btn btnW" style="width:100%" onclick="goPage('home')">Back Home</button></div></div></div>
-<div id="page-dashboard" class="hide"><div class="wrap"><div class="card"><h2>Dashboard - Login Ke Baad</h2><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><img src="logo.png" style="width:55px;height:55px;object-fit:contain"><b>MARKETING KINGDOM</b></div><p>Welcome <b id="dName">User</b></p><p id="dDetail" style="color:#555;font-size:13px"></p><p>Wallet: Rs <b id="dWal">0</b></p><button class="btn btnO" onclick="goPage('wallet')">Wallet</button><button class="btn btnO" onclick="goPage('adWork')">Ad Watching Work</button><button class="btn btnO" onclick="goPage('myteam')">My Team</button><button class="btn btnW" onclick="goPage('home')">Home</button></div></div></div>
-<div id="page-wallet" class="hide"><div class="wrap"><div class="card"><h2>My Wallet</h2><p>Wallet: Rs <b id="w1">0</b></p><button class="btn btnO" onclick="goPage('dashboard')">Back Dashboard</button></div></div></div>
-<div id="page-adWork" class="hide"><div class="wrap"><div class="card"><h2>Ad Watching - Kaam Yahan Hoga</h2><p>Points: <b id="pts">0</b></p><button class="btn btnO" style="width:100%;margin:5px 0" onclick="claim()">🎵 TikTok - Claim 10 Points</button><button class="btn btnO" style="width:100%;margin:5px 0" onclick="claim()">📘 Facebook - Claim 10 Points</button><button class="btn btnO" style="width:100%;margin:5px 0" onclick="claim()">📸 Instagram - Claim 10 Points</button><button class="btn btnO" style="width:100%;margin:5px 0" onclick="claim()">▶️ YouTube - Claim 10 Points</button><button class="btn btnW" style="width:100%" onclick="goPage('dashboard')">Back Dashboard</button></div></div></div>
-<div id="page-myteam" class="hide"><div class="wrap"><div class="card"><h2>My Team</h2><div id="teamList2"></div><button class="btn btnW" style="width:100%" onclick="goPage('dashboard')">Back Dashboard</button></div></div></div>
-
-<script src="app.js"></script>
 </body></html>
