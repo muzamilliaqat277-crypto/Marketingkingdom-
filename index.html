@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARKETING KINGDOM</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { background:#0f0f0f; color:#fff; padding:15px; }
+h1 { text-align:center; color:#f5c518; padding:20px 0; font-size:28px; }
+p { text-align:center; color:#aaa; margin-bottom:15px; }
+button { background:#f5c518; border:none; padding:13px; border-radius:8px; font-weight:bold; width:100%; margin:6px 0; cursor:pointer; font-size:16px; color:#000; }
+button:active { background:#fff; }
+.card { background:#1c1c1c; padding:18px; border-radius:12px; margin:12px 0; border:1px solid #333; }
+.card h3 { margin-bottom:10px; color:#f5c518; }
+.card p { text-align:left; color:#ccc; margin:5px 0; }
+input { width:100%; padding:13px; margin:8px 0; border-radius:8px; border:1px solid #444; background:#222; color:#fff; font-size:15px; outline:none; }
+input:focus { border-color:#f5c518; }
+.nav { display:flex; gap:8px; }
+.nav button { flex:1; }
+.price { color:#25D366; font-weight:bold; font-size:18px; margin:8px 0; }
+</style>
+</head>
+<body>
+
+<h1>MARKETING KINGDOM</h1>
+<p>Premium Clothing - Pakistan No.1 Brand</p>
+
+<div class="nav">
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('join')">Join Us</button>
+<button onclick="showPage('login')">Login</button>
+</div>
+
+<!-- HOME PAGE -->
+<div id="home">
+  <div class="card">
+    <h3>👕 T-Shirt</h3>
+    <p>Premium Quality Cotton T-Shirt</p>
+    <div class="price">Rs 1499</div>
+    <button onclick="orderNow('T-Shirt')">Order Now</button>
+  </div>
+
+  <div class="card">
+    <h3>🧥 Hoodie</h3>
+    <p>Warm & Stylish Hoodie</p>
+    <div class="price">Rs 2999</div>
+    <button onclick="orderNow('Hoodie')">Order Now</button>
+  </div>
+
+  <div class="card">
+    <h3>👖 Trouser</h3>
+    <p>Comfortable Daily Wear Trouser</p>
+    <div class="price">Rs 1899</div>
+    <button onclick="orderNow('Trouser')">Order Now</button>
+  </div>
+
+  <div class="card">
+    <h3>🧢 Cap</h3>
+    <p>Stylish Cap - MARKETING KINGDOM</p>
+    <div class="price">Rs 899</div>
+    <button onclick="orderNow('Cap')">Order Now</button>
+  </div>
+</div>
+
+<!-- JOIN US PAGE -->
+<div id="join" style="display:none;">
+  <div class="card">
+    <h3>Join Us - Register</h3>
+    <p>Apna Account Banao</p>
+    <input id="regName" type="text" placeholder="Poora Naam">
+    <input id="regMobile" type="tel" placeholder="Mobile Number - 03xx-xxxxxxx">
+    <input id="regPass" type="password" placeholder="Password Banao">
+    <button onclick="doRegister()">Register Karo</button>
+    <p style="margin-top:10px;">Pehle se account hai? <b onclick="showPage('login')" style="color:#f5c518; cursor:pointer;">Login Karo</b></p>
+  </div>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="login" style="display:none;">
+  <div class="card">
+    <h3>Login</h3>
+    <p>Apne Account Me Login Karo</p>
+    <input id="loginMobile" type="tel" placeholder="Mobile Number">
+    <input id="loginPass" type="password" placeholder="Password">
+    <button onclick="doLogin()">Login Karo</button>
+    <p style="margin-top:10px;">Naya ho? <b onclick="showPage('join')" style="color:#f5c518; cursor:pointer;">Join Us</b></p>
+  </div>
+</div>
+
+<script>
+function showPage(page) {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('join').style.display = 'none';
+  document.getElementById('login').style.display = 'none';
+  document.getElementById(page).style.display = 'block';
+  if(page === 'join') {
+    alert('JOIN US KHUL GAYA!');
+  }
+}
+
+function orderNow(product) {
+  var msg = 'Assalam-o-Alaikum MARKETING KINGDOM! Mujhe ' + product + ' chahiye. Please details batayen.';
+  window.open('https://wa.me/923108536104?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function doRegister() {
+  var name = document.getElementById('regName').value;
+  var mobile = document.getElementById('regMobile').value;
+  var pass = document.getElementById('regPass').value;
+  if(name === '' || mobile === '' || pass === '') {
+    alert('Please saari fields bharo!');
+    return;
+  }
+  alert('Mubarak Ho ' + name + '! Register Ho Gaya. Ab Login Karo.');
+  showPage('login');
+}
+
+function doLogin() {
+  var mobile = document.getElementById('loginMobile').value;
+  var pass = document.getElementById('loginPass').value;
+  if(mobile === '' || pass === '') {
+    alert('Mobile aur Password likho!');
+    return;
+  }
+  alert('Login Ho Gaya! Welcome to MARKETING KINGDOM');
+  showPage('home');
+}
+</script>
+
+</body>
+</html>
