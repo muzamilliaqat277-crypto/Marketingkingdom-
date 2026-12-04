@@ -1,58 +1,119 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MARKETING KINGDOM</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#0a0a0a;color:#fff}header{background:linear-gradient(90deg,#ff0055,#ffaa00);padding:20px;text-align:center}header h1{font-size:26px}.top{background:#111;padding:25px;text-align:center}.top h2{color:#ffaa00;font-size:24px}.top p{color:#ccc;margin-top:10px;line-height:1.6}.btn{display:inline-block;background:#25D366;color:#fff;padding:12px 25px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:12px}.sec{padding:20px 15px}.sec h2{text-align:center;color:#ffaa00;margin-bottom:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card{background:#1a1a1a;border-radius:15px;overflow:hidden;padding-bottom:12px;text-align:center}.card img{width:100%;height:150px;object-fit:cover}.card h3{margin:8px;font-size:15px}.card p{color:#ffaa00;font-weight:bold}.card button{background:#ffaa00;border:none;padding:8px 20px;border-radius:20px;font-weight:bold;margin-top:5px}.box{background:#1a1a1a;padding:15px;border-radius:15px;margin-bottom:12px}.box h3{color:#ffaa00;margin-bottom:5px}.box p{color:#ccc;font-size:14px;line-height:1.6}.member{background:#1a1a1a;padding:15px;border-radius:15px;text-align:center}.member img{width:80px;height:80px;border-radius:50%;object-fit:cover}.member h3{margin-top:8px}.member p{color:#ffaa00;font-size:13px}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.stat{background:linear-gradient(135deg,#ff0055,#ffaa00);padding:15px;border-radius:15px;text-align:center}.stat b{font-size:18px;display:block}.stat span{font-size:12px}input,textarea{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:none;box-sizing:border-box}button{cursor:pointer}#orderModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:99;align-items:center;justify-content:center;padding:20px}#orderModal .inner{background:#1a1a1a;padding:20px;border-radius:15px;width:100%;max-width:400px}#orderModal h2{color:#ffaa00;text-align:center}footer{background:#111;text-align:center;padding:20px;color:#888;font-size:13px;line-height:1.7}</style></head>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketing Kingdom - Earn & Shop</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#0f172a;color:#fff;padding-bottom:30px}
+header{background:#1e293b;padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99}
+.logo{font-weight:900;font-size:22px;color:#facc15}
+button{background:#facc15;color:#000;border:0;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer;margin:3px}
+.card{background:#1e293b;padding:16px;border-radius:14px;margin:12px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0}
+.hidden{display:none}.flex{display:flex;gap:10px;align-items:center}
+img.dp{width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #facc15}
+img.ceo-pic{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #facc15}
+img.team-pic{width:70px;height:70px;border-radius:50%;object-fit:cover;border:2px solid #38bdf8}
+.prod{border:1px solid #facc15;padding:12px;border-radius:12px;margin:10px 0;background:#0f172a}
+.prod img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+.price{color:#facc15;font-size:22px;font-weight:900}
+nav{display:flex;gap:6px;overflow:auto;padding:8px 12px;background:#020617}
+nav button{background:#334155;color:#fff;padding:8px 12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#0f172a;border:1px solid #facc15;border-radius:12px;padding:12px;text-align:center}
+.stat b{font-size:20px;color:#facc15;display:block}
+label{font-size:13px;color:#facc15;font-weight:700}
+.order-box{border:3px solid #22c55e;background:#052e16;padding:16px;border-radius:14px;margin:12px}
+.plan-box{border:2px solid #facc15;padding:12px;border-radius:12px;margin:10px 0;background:#0f172a}
+.ceo-box{border:3px solid #facc15;background:linear-gradient(135deg,#1e293b,#422006);padding:16px;border-radius:14px;margin:12px;text-align:center}
+.team-card{border:1px solid #38bdf8;padding:12px;border-radius:12px;margin:10px 0;background:#0f172a;text-align:center}
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+</head>
 <body>
-<header><h1>👑 MARKETING KINGDOM 👑</h1><p>Best Products - Best Earning Platform</p></header>
-<div class="top"><h2 id="welcomeTitle">Welcome To MARKETING KINGDOM</h2><p id="aboutText">Yahan se aap best products khareed sakte hain aur team ke sath earning bhi kar sakte hain. 100% trusted platform.</p><a class="btn" id="topWa" href="https://wa.me/923000000000">WhatsApp Pe Rabta Karo</a></div>
+<header><div class="logo">👑 MARKETING KINGDOM</div><div><button onclick="show('login')">Login</button> <button onclick="show('register')">Join Now</button></div></header>
+<nav><button onclick="show('home')">🏠 Home</button><button onclick="show('home');document.getElementById('ceoSec').scrollIntoView()">👑 CEO</button><button onclick="show('home');document.getElementById('teamSec').scrollIntoView()">👥 Team</button><button onclick="show('home');document.getElementById('productsSec').scrollIntoView()">🛍️ Products</button><button onclick="show('home');document.getElementById('publicOrderSec').scrollIntoView()">📦 Order Karo</button><button onclick="show('watch')">🎬 Watch Ads</button></nav>
 
-<div class="sec"><h2>👥 Meri Team</h2><div id="teamGrid" class="grid"></div></div>
+<div id="home">
+<div class="card" style="border:2px solid #facc15;text-align:center"><h1>Roz Ads Dekho, Roz Paisa Kamao 💰</h1><p>YouTube, Facebook, Instagram, TikTok - Har Ad Pe Paisa + MLM Binary Income + Shopping</p><button onclick="show('register')">Abhi Join Karo - Sirf Number Se</button> <button onclick="show('watch')">🎬 Ads Dekhna Shuru Karo</button></div>
 
-<div class="sec"><h2>🔥 Hamare Products</h2><div id="products" class="grid"></div></div>
+<div class="card"><h2>🎬 Ads Ki Poori Details</h2>
+<p><b>Ads Kahan Se Aayenge?</b> YouTube, Facebook, Instagram, TikTok ke ads hum tumhe dikhayenge.</p>
+<div class="plan-box"><b>🟢 Starter:</b> Roz 10 Ads | 1 Ad = Rs.10 | Roz Rs.100 | Mahina Rs.3,000</div>
+<div class="plan-box"><b>🔵 Pro:</b> Roz 15 Ads | 1 Ad = Rs.20 | Roz Rs.300 | Mahina Rs.9,000</div>
+<div class="plan-box"><b>👑 King:</b> Roz 20 Ads | 1 Ad = Rs.30 | Roz Rs.600 | Mahina Rs.18,000</div>
+<p><b>Ads Kaise Dekhne Hain?</b><br>1. Login Karo<br>2. Watch Ads Pe Click Karo<br>3. Ad Ko 30 Second Dekho<br>4. Paisa Wallet Me Aa Jayega</p><button onclick="show('watch')">🎬 Abhi Ads Dekho</button></div>
 
-<div class="sec"><h2>🏆 Top Earning Members</h2><div id="earnersGrid" class="grid"></div></div>
+<div class="card"><h2>💎 Hamara Plan - Compensation Plan</h2>
+<div class="plan-box"><h3>📦 Starter - Rs.1,000</h3><p>Roz 10 Ads | Direct Income 10% | Binary Pair Rs.100 | Daily Rs.100</p><button onclick="show('deposit')">Starter Lo</button></div>
+<div class="plan-box"><h3>📦 Pro - Rs.5,000</h3><p>Roz 15 Ads | Direct Income 20% | Binary Pair Rs.200 | Daily Rs.300</p><button onclick="show('deposit')">Pro Lo</button></div>
+<div class="plan-box"><h3>📦 King - Rs.10,000</h3><p>Roz 20 Ads | Direct Income 30% | Binary Pair Rs.300 | Level 10 Tak | Daily Rs.600</p><button onclick="show('deposit')">King Lo</button></div>
+<p><b>Extra Income:</b> Direct Referral 20% | Binary Pair Income | Team Commission | Level Income | Monthly Bonus</p></div>
 
-<div class="sec"><h2>📊 Live Stats</h2><div class="stats"><div class="stat"><b id="statMembers">1,250+</b><span>Total Members</span></div><div class="stat"><b id="statDeposit">Rs 5,00,000</b><span>Total Deposit</span></div><div class="stat"><b id="statWithdraw">Rs 3,20,000</b><span>Total Withdrawal</span></div></div></div>
+<div class="ceo-box" id="ceoSec"><h2>👑 Meet Our CEO & Founder</h2><img class="ceo-pic" id="ceoPic" src="https://via.placeholder.com/150?text=CEO"><h2 style="color:#facc15" id="ceoName">Muzamil - Founder & CEO</h2><p style="color:#fde68a">Marketing Kingdom</p><p id="ceoMsg">Assalam-o-Alaikum! Mera maqsad hai Pakistan ke har naujawan ko ghar beth kar halal earning ka moka dena. Roz Ads dekho, Team banao, aur roz paisa kamao. Hum 100% real payment dete hain - JazzCash / Easypaisa pe.</p><p>📱 CEO WhatsApp: <b>03108526104</b><br>📧 Email: marketingkingdom@gmail.com<br>📍 Lahore, Pakistan</p><a href="https://wa.me/923108526104" target="_blank"><button>👑 CEO Se Direct Baat Karo</button></a> <button onclick="show('register')">CEO Ki Team Me Join Karo</button></div>
 
-<div class="sec"><h2>❓ FAQ - Aksar Puche Jane Wale Sawal</h2><div id="faqBox"></div></div>
+<div class="card" id="teamSec"><h2>👥 Hamari Team - Leaders</h2><p>Ye hamari top team hai jo roz earning kar rahi hai.</p><div class="team-grid">
+<div class="team-card"><img class="team-pic" src="https://via.placeholder.com/100?text=Ali"><h3>Ali Raza</h3><p>🏆 Senior Leader</p><p>Team: 250+ | Earning: Rs.50,000</p><p>📱 0300-1234567</p></div>
+<div class="team-card"><img class="team-pic" src="https://via.placeholder.com/100?text=Ahmed"><h3>Ahmed Khan</h3><p>🥇 Diamond Leader</p><p>Team: 180+ | Earning: Rs.35,000</p><p>📱 0301-7654321</p></div>
+<div class="team-card"><img class="team-pic" src="https://via.placeholder.com/100?text=Sara"><h3>Sara Malik</h3><p>🥈 Gold Leader</p><p>Team: 120+ | Earning: Rs.28,000</p><p>📱 0321-9876543</p></div>
+<div class="team-card"><img class="team-pic" src="https://via.placeholder.com/100?text=Usman"><h3>Usman Ghani</h3><p>🥉 Silver Leader</p><p>Team: 90+ | Earning: Rs.20,000</p><p>📱 0333-1122334</p></div>
+</div><div id="liveTeamList"></div><button onclick="show('register')">Team Me Join Karo - Abhi</button></div>
 
-<div class="sec"><h2>📰 Blogs</h2><div id="blogBox"></div></div>
+<div class="card"><h2>📊 Website Live Stats</h2><div class="stats"><div class="stat"><b id="totalMembers">1250</b><span>👥 Total Members</span></div><div class="stat"><b id="totalDepositHome">Rs. 500,000</b><span>💰 Total Deposit</span></div><div class="stat"><b id="totalWithdrawHome">Rs. 300,000</b><span>💸 Total Withdrawal</span></div><div class="stat"><b id="totalEarningHome">Rs. 800,000</b><span>🏆 Total Earning</span></div></div></div>
 
-<div class="sec"><h2>📞 Contact Us</h2><div class="box"><h3>WhatsApp</h3><p id="contactWa">0300-0000000</p><h3 style="margin-top:12px">Email</h3><p id="contactEmail">support@marketingkingdom.com</p><h3 style="margin-top:12px">Address</h3><p id="contactAddr">Lahore, Pakistan</p><a class="btn" id="contactWaBtn" href="https://wa.me/923000000000">WhatsApp Pe Message Karo</a></div></div>
+<div class="card" id="productsSec"><h2>🛍️ Hamari Products</h2><p>Kisi bhi Product pe <b>Order Karo</b> dabao, Form khul jayega. Login ki zaroorat nahi.</p><div id="productsList"></div></div>
 
-<footer><b style="color:#fff;font-size:16px">👑 MARKETING KINGDOM 👑</b><br>© 2026 MARKETING KINGDOM - All Rights Reserved</footer>
+<div class="order-box" id="publicOrderSec">
+<h2>📦 Order Karo - Bina Login Ke - 2 Tareeqe Se</h2>
+<h3 style="color:#facc15">Tareeqa 1: Hamari Product Select Karo</h3>
+<label>Product Select Karo *</label><select id="oProductSelect" onchange="updateOrderPrice()"><option value="">-- Product Select Karo --</option></select><p id="oProductPrice" style="color:#facc15;font-weight:900"></p>
+<label>Quantity *</label><input id="oQty" type="number" value="1" min="1" onchange="updateOrderPrice()">
+<h3 style="color:#38bdf8;margin-top:15px">Tareeqa 2: Gallery Se Product Ki Photo Bhejo</h3>
+<p style="font-size:13px">Agar hamari list me wo product nahi hai jo tumhe chahiye, to uski photo Gallery se bhejo. Facebook / TikTok ka screenshot bhi chalega.</p>
+<label>📸 Gallery Se Product Ki Photo Select Karo:</label>
+<input type="file" id="oPic" accept="image/*" onchange="previewOrderPic(event)">
+<img id="oPicPreview" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;display:none">
+<p style="font-size:12px;color:#bbf7d0">👆 Click karo -> Gallery khulegi -> Photo select karo -> Yahan dikh jayegi</p>
+<label>Is Photo Wali Product Ka Naam Kya Hai?</label><input id="oCustomProduct" placeholder="Example: Black Hoodie, Nike Shoes...">
+<label>Poora Naam *</label><input id="oName" placeholder="Muhammad Ali">
+<label>Contact Number / WhatsApp *</label><input id="oPhone" placeholder="03XXXXXXXXX - Isi pe call aayegi">
+<label>Shipping Address - Poora Pata *</label><textarea id="oAddress" placeholder="Makan No, Gali, Mohalla, Area, City..."></textarea>
+<label>City *</label><input id="oCity" placeholder="Lahore / Karachi / Islamabad">
+<label>Payment Method *</label><select id="oPayment"><option>Cash on Delivery - Ghar Pe Paisa Dena Hai</option><option>JazzCash - 03108526104</option><option>Easypaisa - 03108526104</option><option>Bank Transfer</option></select>
+<label>Message / Note</label><textarea id="oNote" placeholder="Size, Color, Kitne chahiye..."></textarea>
+<h3 id="oTotal" style="color:#facc15">Total: Rs. 0</h3>
+<button onclick="placeOrder()" style="background:#22c55e;color:#fff;font-size:18px;width:100%;padding:14px">✅ ORDER CONFIRM KARO</button><p id="oMsg"></p>
+<p style="font-size:12px">Order ke baad hum tumhe <b>03108526104</b> se call / WhatsApp karenge confirm karne ke liye.</p>
+</div>
 
-<div id="orderModal"><div class="inner"><h2>🛒 Order Form</h2><p id="orderProduct" style="text-align:center;color:#ffaa00;margin:8px 0"></p><input id="cName" placeholder="Apna Poora Naam *"><input id="cPhone" placeholder="Contact Number *"><textarea id="cAddr" placeholder="Shipping Address - Poora Address Likhen *"></textarea><button onclick="submitOrder()" style="width:100%;padding:12px;background:#25D366;color:#fff;border:none;border-radius:10px;font-weight:bold">ORDER CONFIRM KARO</button><button onclick="closeOrder()" style="width:100%;padding:12px;background:#333;color:#fff;border:none;border-radius:10px;margin-top:8px">Cancel</button></div></div>
+<div class="card" id="contactSec"><h2>📞 Contact Us</h2><p>📱 WhatsApp: 03108526104 | 📞 Call: 03108526104 | 📧 marketingkingdom@gmail.com | 📍 Lahore, Pakistan</p><input id="cName" placeholder="Apna Naam"><input id="cPhone" placeholder="Apna Number"><textarea id="cMsg" placeholder="Apna Message"></textarea><button onclick="sendContact()">Message Bhejo</button><p id="cMsgRes"></p><a href="https://wa.me/923108526104" target="_blank"><button>WhatsApp Pe Baat Karo 💬</button></a></div>
+</div>
+
+<div id="register" class="card hidden"><h2>Register - Sirf Number Se</h2><input id="rName" placeholder="Apna Naam"><input id="rPhone" placeholder="03XXXXXXXXX"><input id="rPass" type="password" placeholder="Password Banao"><input id="rRef" placeholder="Referral Code"><select id="rSide"><option value="left">Left Team</option><option value="right">Right Team</option></select><label>👤 Apni DP Gallery Se Lagao:</label><input type="file" id="rDP" accept="image/*" onchange="previewDP(event)"><img id="dpPreview" style="width:80px;height:80px;border-radius:50%;object-fit:cover;display:none"><button onclick="doRegister()">Register Karo</button><p id="rMsg"></p><button onclick="show('home')">Back</button></div>
+<div id="login" class="card hidden"><h2>Login</h2><input id="lPhone" placeholder="Mobile Number"><input id="lPass" type="password" placeholder="Password"><button onclick="doLogin()">Login</button><p id="lMsg"></p><button onclick="show('home')">Back</button></div>
+<div id="dashboard" class="card hidden"><div class="flex"><img id="uDP" class="dp" src="https://via.placeholder.com/60"><div><b id="uName"></b><br><span id="uPhone"></span><br><span id="uStatus"></span></div></div><h3>📊 Mera Dashboard</h3><div class="stats"><div class="stat"><b id="uWallet">Rs. 0</b><span>💰 My Wallet</span></div><div class="stat"><b id="uDeposit">Rs. 0</b><span>💰 My Total Deposit</span></div><div class="stat"><b id="uWithdraw">Rs. 0</b><span>💸 My Total Withdrawal</span></div><div class="stat"><b id="uEarning">Rs. 0</b><span>🏆 My Total Earning</span></div><div class="stat"><b id="uTeamTotal">0</b><span>👥 My Total Team</span></div><div class="stat"><b><span id="uLeft">0</span> / <span id="uRight">0</span></b><span>Left / Right</span></div><div class="stat"><b id="uDirect">0</b><span>Direct</span></div><div class="stat"><b id="uRank">Starter</b><span>Rank</span></div></div><br><h4>🔗 Mere 2 Referral Links</h4><label>Left Link:</label><input id="linkLeft" readonly><button onclick="copyLink('linkLeft')">Copy</button><label>Right Link:</label><input id="linkRight" readonly><button onclick="copyLink('linkRight')">Copy</button><p><label>DP Change Karo - Gallery Se:</label><input type="file" id="newDP" accept="image/*"><button onclick="changeDP()">DP Change Karo</button></p><div><button onclick="show('watch')">🎬 Ads</button><button onclick="show('team')">👥 Team</button><button onclick="show('wallet')">💳 Wallet</button><button onclick="show('deposit')">💰 Deposit</button><button onclick="show('withdraw')">💸 Withdraw</button></div><button onclick="logout()">Logout</button></div>
+<div id="deposit" class="card hidden"><h2>💰 Deposit Karo</h2><p>JazzCash / Easypaisa: <b>03108526104</b></p><select id="dMethod"><option>JazzCash</option><option>Easypaisa</option><option>Bank Transfer</option></select><input id="dAmount" type="number" placeholder="Amount"><input id="dTrx" placeholder="Transaction ID"><button onclick="doDeposit()">Deposit Request Bhejo</button><p id="dMsg"></p><button onclick="show('dashboard')">Back</button></div>
+<div id="withdraw" class="card hidden"><h2>💸 Withdraw Karo</h2><p>Wallet: <b id="wWallet">Rs. 0</b></p><input id="wAmount" type="number" placeholder="Amount"><select id="wMethod"><option>JazzCash</option><option>Easypaisa</option></select><input id="wNumber" placeholder="Number"><button onclick="doWithdraw()">Withdraw Request Bhejo</button><p id="wMsg"></p><button onclick="show('dashboard')">Back</button></div>
+<div id="watch" class="card hidden"><h2>🎬 Watch Ads</h2><div id="adsList"></div><p id="adMsg"></p><button onclick="show('home')">Back</button></div>
+<div id="team" class="card hidden"><h2>👥 My Full Team</h2><div class="stats"><div class="stat"><b id="teamTotal2">0</b><span>Total Team</span></div><div class="stat"><b id="teamLeft2">0</b><span>Left</span></div><div class="stat"><b id="teamRight2">0</b><span>Right</span></div><div class="stat"><b id="teamDirect2">0</b><span>Direct</span></div></div><br><div id="teamList"></div><button onclick="show('dashboard')">Back</button></div>
+<div id="wallet" class="card hidden"><h2>💳 Wallet History</h2><div id="walletList"></div><button onclick="show('dashboard')">Back</button></div>
 
 <script>
-let s = JSON.parse(localStorage.getItem('mk_settings')) || {};
-document.getElementById('welcomeTitle').innerText = s.welcome || 'Welcome To MARKETING KINGDOM';
-document.getElementById('aboutText').innerText = s.about || 'Yahan se aap best products khareed sakte hain aur team ke sath earning bhi kar sakte hain. 100% trusted platform.';
-document.getElementById('statMembers').innerText = s.members || '1,250+';
-document.getElementById('statDeposit').innerText = s.deposit || 'Rs 5,00,000';
-document.getElementById('statWithdraw').innerText = s.withdraw || 'Rs 3,20,000';
-document.getElementById('contactWa').innerText = s.contactWa || '0300-0000000';
-document.getElementById('contactEmail').innerText = s.contactEmail || 'support@marketingkingdom.com';
-document.getElementById('contactAddr').innerText = s.contactAddr || 'Lahore, Pakistan';
-let wa = s.whatsapp || '923000000000';
-document.getElementById('topWa').href='https://wa.me/'+wa;
-document.getElementById('contactWaBtn').href='https://wa.me/'+wa;
-
-let team = JSON.parse(localStorage.getItem('mk_team')) || [{name:"Muzamil - Founder",role:"CEO & Founder",img:"https://picsum.photos/200/200?random=10"},{name:"Ali - Manager",role:"Team Manager",img:"https://picsum.photos/200/200?random=11"}];
-document.getElementById('teamGrid').innerHTML = team.map(t=>`<div class="member"><img src="${t.img}"><h3>${t.name}</h3><p>${t.role}</p></div>`).join('');
-
-let earners = JSON.parse(localStorage.getItem('mk_earners')) || [{name:"Ahmed",earning:"Rs 85,000"},{name:"Sara",earning:"Rs 72,000"},{name:"Bilal",earning:"Rs 65,000"},{name:"Ayesha",earning:"Rs 58,000"}];
-document.getElementById('earnersGrid').innerHTML = earners.map((e,i)=>`<div class="member"><h3>🥇 #${i+1} ${e.name}</h3><p>Earning: ${e.earning}</p></div>`).join('');
-
-let faqs = JSON.parse(localStorage.getItem('mk_faq')) || [{q:"Order kaise karein?",a:"Product pe Order Now dabayen, form bharein, WhatsApp pe confirm ho jayega."},{q:"Delivery kitne din me aayegi?",a:"Lahore me 1-2 din, baqi cities me 2-3 din."},{q:"Payment kaise karni hai?",a:"Cash on Delivery available hai. JazzCash / Easypaisa bhi kar sakte hain."}];
-document.getElementById('faqBox').innerHTML = faqs.map(f=>`<div class="box"><h3>${f.q}</h3><p>${f.a}</p></div>`).join('');
-
-let blogs = JSON.parse(localStorage.getItem('mk_blogs')) || [{title:"Online Earning Kaise Shuru Karein?",desc:"Marketing Kingdom se earning shuru karne ka asaan tareeqa janiye."},{title:"Best Products 2026 Me Konsi Hain?",desc:"Is saal sab se zyada bikne wale products ki list."}];
-document.getElementById('blogBox').innerHTML = blogs.map(b=>`<div class="box"><h3>${b.title}</h3><p>${b.desc}</p></div>`).join('');
-
-let products = JSON.parse(localStorage.getItem('mk_products')) || [{name:"Stylish Watch",price:"Rs 1,499",img:"https://picsum.photos/500/400?random=1"},{name:"Wireless Earbuds",price:"Rs 1,999",img:"https://picsum.photos/500/400?random=2"},{name:"Smart Watch",price:"Rs 2,499",img:"https://picsum.photos/500/400?random=3"},{name:"Perfume",price:"Rs 999",img:"https://picsum.photos/500/400?random=4"}];
-let currentProduct='';
-document.getElementById('products').innerHTML = products.map(p=>`<div class="card"><img src="${p.img}"><h3>${p.name}</h3><p>${p.price}</p><button onclick="openOrder('${p.name} - ${p.price}')">Order Now</button></div>`).join('');
-function openOrder(p){currentProduct=p;document.getElementById('orderProduct').innerText=p;document.getElementById('orderModal').style.display='flex';}
-function closeOrder(){document.getElementById('orderModal').style.display='none';}
-function submitOrder(){let n=document.getElementById('cName').value;let ph=document.getElementById('cPhone').value;let ad=document.getElementById('cAddr').value;if(!n||!ph||!ad){alert('Please Naam, Number aur Address poora likhen');return;}let msg=`NEW ORDER - MARKETING KINGDOM%0AProduct: ${currentProduct}%0AName: ${n}%0APhone: ${ph}%0AAddress: ${ad}`;window.open('https://wa.me/'+wa+'?text='+msg);alert('Order WhatsApp pe bhej diya gaya! Shukriya');closeOrder();}
-</script></body></html>
+let DB=JSON.parse(localStorage.getItem('MK_DB')||'{}');
+if(!DB.users) DB.users=[]; if(!DB.products) DB.products=[{name:'Marketing Kingdom T-Shirt',price:1500,img:'https://via.placeholder.com/300x200?text=T-Shirt',desc:'Premium Quality - Black'},{name:'King Hoodie',price:3500,img:'https://via.placeholder.com/300x200?text=Hoodie',desc:'Warm & Stylish'},{name:'Earning Course + E-Book',price:999,img:'https://via.placeholder.com/300x200?text=Course',desc:'Full MLM Training'}];
+if(!DB.orders) DB.orders=[]; if(!DB.ads) DB.ads=[{title:'YouTube Ad',reward:10,url:'https://youtube.com'},{title:'Facebook Ad',reward:10,url:'https://facebook.com'},{title:'TikTok Ad',reward:20,url:'https://tiktok.com'}];
+let cur=null, dpData='', orderPicData='';
+function save(){localStorage.setItem('MK_DB',JSON.stringify(DB));}
+function show(id){['home','register','login','dashboard','deposit','withdraw','watch','team','wallet'].forEach(x=>{let e=document.getElementById(x); if(e) e.classList.add('hidden');}); document.getElementById(id).classList.remove('hidden'); window.scrollTo(0,0); if(id=='watch') renderAds(); if(id=='team') renderTeam(); if(id=='wallet') renderWallet();}
+function previewDP(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=ev=>{dpData=ev.target.result; let img=document.getElementById('dpPreview'); img.src=dpData; img.style.display='block';}; r.readAsDataURL(f);}
+function previewOrderPic(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=ev=>{orderPicData=ev.target.result; let img=document.getElementById('oPicPreview'); img.src=orderPicData; img.style.display='block';}; r.readAsDataURL(f);}
+function changeDP(){let f=document.getElementById('newDP').files[0]; if(!f) return alert('Pehle Gallery se photo select karo'); let r=new FileReader(); r.onload=ev=>{document.getElementById('uDP').src=ev.target.result; if(cur){cur.dp=ev.target.result; save();} alert('DP Change Ho Gayi!');}; r.readAsDataURL(f);}
+function doRegister(){let n=document.getElementById('rName').value,p=document.getElementById('rPhone').value,pw=document.getElementById('rPass').value; if(!n||!p||!pw) return document.getElementById('rMsg').innerText='Sab bharo!'; if(DB.users.find(u=>u.phone==p)) return document.getElementById('rMsg').innerText='Ye number pehle se hai, Login karo'; let u={name:n,phone:p,pass:pw,wallet:0,deposit:0,withdraw:0,earning:0,team:[],dp:dpData||'https://via.placeholder.com/60',side:document.getElementById('rSide').value,ref:document.getElementById('rRef').value}; DB.users.push(u); save(); document.getElementById('rMsg').innerText='Ho Gaya! Ab Login karo';}
+function doLogin(){let p=document.getElementById('lPhone').value,pw=document.getElementById('lPass').value; let u=DB.users.find(x=>x.phone==p&&x.pass==pw); if(!u) return document.getElementById('lMsg').innerText='Galat Number / Password'; cur=u; document.getElementById('uName').innerText=u.name; document.getElementById('uPhone').innerText=u.phone; document.getElementById('uDP').src=u.dp; document.getElementById('uWallet').innerText='Rs. '+u.wallet; document.getElementById('linkLeft').value=location.href.split('?')[0]+'?ref='+p+'&side=left'; document.getElementById('linkRight').value=location.href.split('?')[0]+'?ref='+p+'&side=right'; show('dashboard');}
+function logout(){cur=null; show('home');}
+function copyLink(id){let e=document.getElementById(id); e.select(); document.execCommand('copy'); alert('Link Copy Ho Gaya!');}
+function renderProducts(){let box=document.getElementById('productsList'); box.innerHTML=DB.products.map((p,i)=>`<div class="prod"><img src="${p.img}"><h3>${p.name}</h3><p>${p.desc}</p><b class="price">Rs. ${p.price}</b><br><br><button onclick="selectProductForOrder(${i})">🛒 Is Product Ka Order Karo</button></div>`).join(''); let sel=document.getElementById('oProductSelect'); sel.innerHTML='<option value="">-- Product Select Karo --</option>'+DB.products.map((p,i)=>`<option value="${i}">${p.name} - Rs.${p.price}</option>`).join('');}
+function selectProductForOrder(i){document.getElementById('oProductSelect').value=i; updateOrderPrice(); document.getElementById('publicOrderSec').scrollIntoView({behavior:'smooth'}); alert('Product Select Ho Gaya! Ab Neeche Apni Details Bharo');}
+function updateOrderPrice(){let sel=document.getElementById('oProductSelect'); if(!sel||sel.value=='') return; let p=DB.products[+sel.value]; let qty=+document.getElementById('oQty').value||1; document.getElementById('oProductPrice').innerText=p.name+' - Rs.'+p.price+' x '+qty; document.getElementById('oTotal').innerText='Total: Rs. '+(p.price*qty);}
+function placeOrder(){let sel=document.getElementById('oProductSelect'); let custom=document.getElementById('oCustomProduct').value; let pName=sel.value!='' ? DB.products[+sel.value].name : (custom||'Gallery Wali Product'); let pPrice=sel.value!='' ? DB.products[+sel.value].price : 0; let qty=+document.getElementById('oQty').value||1; let name=document.getElementById('oName').value, phone=document.getElementById('oPhone').value, addr=document.getElementById('oAddress').value, city=document.getElementById('oCity').value, pay=document.getElementById('oPayment').value, note=document.getElementById('oNote').value; if(!name||!phone||!addr||!city) return document.getElementById('oMsg').innerText='Naam, Number, Address aur City Zaroori Hai!'; if(sel.value=='' && !orderPicData) return document.getElementById('oMsg').innerText='Ya to Product Select Karo, Ya Gallery Se Photo Bhejo!'; DB.orders.push({product:pName,price:pPrice,qty,total:pPrice*qty,name,phone,address:addr,city,payment:pay,note,pic:orderPicData,custom:custom,date:new Date().toLocaleString(),status:'New Order'}); save(); document.getElementById
