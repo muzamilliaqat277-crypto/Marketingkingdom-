@@ -102,7 +102,6 @@ function closeMenu(){document.getElementById('sideMenu').classList.remove('open'
 function goTo(id){closeMenu();document.getElementById(id).scrollIntoView({behavior:'smooth'});}
 function sendOTP(){var phone=document.getElementById('rPhone').value;if(phone.length<10){alert('Pehle Sahi Mobile Number Likhein - 03xx-xxxxxxx');return;}generatedOTP=Math.floor(100000+Math.random()*900000).toString();document.getElementById('otpBox').style.display='block';alert('DEMO Code: '+generatedOTP+' - Ye code '+phone+' par bheja gaya (Demo Mode)');document.getElementById('otpMsg').innerText='Code bhej diya gaya hai '+phone+' par';}
 function verifyOTP(){var entered=document.getElementById('otpInput').value;if(entered===generatedOTP && generatedOTP!==""){isVerified=true;document.getElementById('otpMsg').innerText='✅ Number Verify Ho Gaya!';document.getElementById('verifyStatus').innerText='✅ Number Verified - Ab Register Kar Sakte Hain';document.getElementById('verifyStatus').style.color='green';var btn=document.getElementById('registerBtn');btn.disabled=false;btn.style.opacity='1';alert('Mubarak Ho! Number Verify Ho Gaya.');}else{alert('Code Ghalat Hai. Dobara Try Karein.');}}
-// ===== Referral ?ref=10 wala - Number nahi, Joining Number =====
 function getRefFromLink(){
   try{
     var params = new URLSearchParams(window.location.search);
@@ -121,16 +120,13 @@ function doRegister(e){
   e.preventDefault(); if(!isVerified){alert('Pehle Number Verify Karein!');return;}
   var n=document.getElementById('rName').value; var p=document.getElementById('rPhone').value; var pw=document.getElementById('rPass').value;
   var referrerNum = (document.getElementById('regReferral')?.value||'').trim() || localStorage.getItem('mk_referrerNum')||'';
-  // Apna Number lo - Counter se - 1,2,3,10...
   db.ref("totalUsersCounter").transaction(function(cur){ return (cur||0)+1; }, function(err, committed, snap){
     if(!committed){ alert('Dobara Try Karo'); return; }
     var myNum = snap.val();
     localStorage.setItem('mk_name',n); localStorage.setItem('mk_phone',p); localStorage.setItem('mk_pass',pw); localStorage.setItem('mk_verified','yes');
     localStorage.setItem('mk_myRefNum', myNum);
-    // Mera Number -> Mera Phone ka Map - Sirf Firebase me
     db.ref("referralNumbers/"+myNum).set({phone:p, name:n, time:Date.now()});
     if(referrerNum && referrerNum != String(myNum)){
-      // Referrer ka Number se uska Phone dhoondo
       db.ref("referralNumbers/"+referrerNum).once("value", function(s){
         var owner=s.val();
         var referrerPhone = owner ? owner.phone : referrerNum;
