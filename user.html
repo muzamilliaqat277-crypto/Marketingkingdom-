@@ -194,5 +194,43 @@ document.getElementById('dashName').innerText=uname;document.getElementById('men
     db.ref("orders").push({ name: name, phone: phone, package: pkg });
     alert("Order bhej diya gaya!");
   }
+</script><script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script>
+var firebaseConfig = { databaseURL: "https://marketingkingdom-default-rtdb.firebaseio.com" };
+firebase.initializeApp(firebaseConfig);
+var db = firebase.database();
+
+// ORDER BUTTON
+document.getElementById("confirmOrderBtn").onclick = function(){
+  var name = document.getElementById("oName").value;
+  var phone = document.getElementById("oPhone").value;
+  var email = document.getElementById("oEmail").value;
+  var cnic = document.getElementById("oCnic").value;
+  var address = document.getElementById("oAddress").value;
+  var city = document.getElementById("oCity").value;
+  var prod = document.getElementById("orderName").innerText;
+  var price = document.getElementById("orderPrice").innerText;
+
+  if(name=="" || phone==""){ alert("Naam aur Number likho!"); return; }
+
+  db.ref("orders").push({ name:name, phone:phone, email:email, cnic:cnic, address:address, city:city, product:prod, price:price, time: new Date().toLocaleString() });
+  alert("✅ Order Bhej Diya Gaya!");
+  document.getElementById("orderModal").style.display="none";
+};
+
+// DEPOSIT BUTTON
+document.getElementById("depBtn").onclick = function(){
+  var amt = document.getElementById("depAmt").value;
+  db.ref("deposits").push({ amount: amt, time: new Date().toLocaleString() });
+  alert("✅ Deposit Request Bhej Di!");
+};
+
+// WITHDRAW BUTTON
+document.getElementById("wdBtn").onclick = function(){
+  var amt = document.getElementById("wdAmt").value;
+  db.ref("withdraws").push({ amount: amt, time: new Date().toLocaleString() });
+  alert("✅ Withdraw Request Bhej Di!");
+};
 </script>
 </body></html>
