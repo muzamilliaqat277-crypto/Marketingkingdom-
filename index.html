@@ -30,6 +30,7 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px s
 .overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:none;z-index:150}
 .overlay.show{display:block}
 .otpBox{display:none;background:#FFF7ED;border:1px dashed #FF7A00;padding:12px;border-radius:10px;margin:8px 0}
+.refBox{display:none;background:#DCFCE7;border:1px solid #25D366;padding:14px;border-radius:12px;margin:10px 0}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.totals{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <div class="topbar"><div class="logo"><div class="logoC"><span>👑</span><span style="font-size:7px;color:#FFD700;font-weight:bold">MK</span></div><span>MARKETING KINGDOM</span></div><button onclick="openMenu()" class="btn btnO" style="padding:8px 14px">☰ MENU</button></div>
@@ -57,6 +58,7 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px s
 <div class="card" id="sec-ceo"><h2 id="ceoTitle">CEO - Muhammad Muzamil Liaqat</h2><div class="ceoBox"><div style="width:110px;height:110px;border-radius:50%;background:#0B1D3A;color:#fff;display:flex;align-items:center;justify-content:center;margin:auto;border:3px solid #FFD700;flex-direction:column"><span style="font-size:30px">👑</span><span style="font-size:12px;color:#FFD700">MK</span></div><h3 style="margin-top:10px" id="ceoName">Muhammad Muzamil Liaqat - CEO MARKETING KINGDOM</h3><p id="ceoMsg">Assalam-o-Alaikum! Main Muhammad Muzamil Liaqat, CEO Marketing Kingdom.</p><a id="ceoWaBtn" href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum%20CEO%20Sahab" class="btn btnG">CEO WhatsApp - +923108526104</a></div></div>
 <div class="card" id="sec-faq"><h2>FAQ</h2><p><b>❓ Paisa kaise milega?</b><br>Ads dekh kar, products bech kar aur team bana kar.</p><br><p><b>❓ Order kaise karein?</b><br>Baghair login ke Order wale hisse me naam aur address likhein.</p><br><p><b>❓ Withdraw kab milega?</b><br>Withdraw request ke baad 24 ghante me.</p></div>
 <div class="card" id="sec-register"><h2>Register - Number Verify Ke Saath</h2>
+<div id="refBox" class="refBox"><b>🎁 Aapko Invite Kiya Gaya Hai!</b><br><span id="refByText">Aap kisi ki Team me join ho rahe ho.</span><br><small>Register karte hi aap uski Team me jud jayenge, usko Commission milega.</small></div>
 <form onsubmit="doRegister(event)">
 <input id="rName" placeholder="Poora Naam *" required>
 <input id="rPhone" placeholder="Mobile Number - 03xx-xxxxxxx *" required>
@@ -66,6 +68,8 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px s
 <select><option>State / Province Select Karein *</option><option>Punjab</option><option>Sindh</option><option>Khyber Pakhtunkhwa</option><option>Balochistan</option><option>Gilgit Baltistan</option><option>Azad Kashmir</option><option>Islamabad</option></select>
 <input placeholder="City - Misal: Lahore *">
 <input placeholder="Country" value="Pakistan">
+<label>🔗 Referral Code - Agar kisi ne Invite kiya hai (Link se aao to Auto aa jayega)</label>
+<input id="regReferral" placeholder="Referral Code - Misal: 03108526104 - Khali bhi chor sakte ho">
 <input id="rPass" type="password" placeholder="Password *" required>
 <button type="button" onclick="sendOTP()" class="btn btnG" style="width:100%">📲 Code Bhejo - Number Par Code Aaye Ga</button>
 <div id="otpBox" class="otpBox">
@@ -86,22 +90,55 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px s
 <div class="card" id="sec-contact"><h2>Contact - Last Par</h2><p><b>MARKETING KINGDOM</b><br>CEO: <span id="contactCeoName">Muhammad Muzamil Liaqat</span><br>Lahore, Pakistan<br>Timing: <span id="contactTiming">Subah 9 - Raat 11</span><br>WhatsApp: <span id="contactWaText">+923108526104</span></p><input placeholder="Naam"><input placeholder="Message"><a id="contactWaBtn" href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum" class="btn btnG" style="width:100%">Message Bhejo - WhatsApp</a></div>
 </div>
 <div class="footer"><b>MARKETING KINGDOM</b><br>Owner / CEO: <span id="footerCeoName">Muhammad Muzamil Liaqat</span><br>Since 2026 | Lahore, Pakistan | WhatsApp: <span id="footerWaText">+923108526104</span><br>© 2026 MARKETING KINGDOM - All Rights Reserved</div>
-<script>
-let generatedOTP=""; let isVerified=false;
-function openMenu(){document.getElementById('sideMenu').classList.add('open');document.getElementById('overlay').classList.add('show');}
-function closeMenu(){document.getElementById('sideMenu').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
-function goTo(id){closeMenu();document.getElementById(id).scrollIntoView({behavior:'smooth'});}
-function sendOTP(){var phone=document.getElementById('rPhone').value;if(phone.length<10){alert('Pehle Sahi Mobile Number Likhein - 03xx-xxxxxxx');return;}generatedOTP=Math.floor(100000+Math.random()*900000).toString();document.getElementById('otpBox').style.display='block';alert('DEMO Code: '+generatedOTP+' - Ye code '+phone+' par bheja gaya (Demo Mode)');document.getElementById('otpMsg').innerText='Code bhej diya gaya hai '+phone+' par';}
-function verifyOTP(){var entered=document.getElementById('otpInput').value;if(entered===generatedOTP && generatedOTP!==""){isVerified=true;document.getElementById('otpMsg').innerText='✅ Number Verify Ho Gaya!';document.getElementById('verifyStatus').innerText='✅ Number Verified - Ab Register Kar Sakte Hain';document.getElementById('verifyStatus').style.color='green';var btn=document.getElementById('registerBtn');btn.disabled=false;btn.style.opacity='1';alert('Mubarak Ho! Number Verify Ho Gaya.');}else{alert('Code Ghalat Hai. Dobara Try Karein.');}}
-function doRegister(e){e.preventDefault();if(!isVerified){alert('Pehle Number Verify Karein!');return;}var n=document.getElementById('rName').value;var p=document.getElementById('rPhone').value;var pw=document.getElementById('rPass').value;localStorage.setItem('mk_name',n);localStorage.setItem('mk_phone',p);localStorage.setItem('mk_pass',pw);localStorage.setItem('mk_verified','yes');alert('Mubarak Ho '+n+'! Aapka Verified Account Ban Gaya.');window.location.href='user.html';}
-function doLogin(e){e.preventDefault();var p=document.getElementById('lPhone').value;var pw=document.getElementById('lPass').value;var savedPhone=localStorage.getItem('mk_phone');var savedPass=localStorage.getItem('mk_pass');if(savedPhone && p!==savedPhone){alert('Ye Number Register Nahi Hai. Pehle Register Karein.');return;}if(savedPass && pw!==savedPass){alert('Password Ghalat Hai.');return;}alert('Welcome Back! Dashboard Khul Raha Hai.');window.location.href='user.html';}
-</script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <script>
 var firebaseConfig = { databaseURL: "https://marketingkingdom-default-rtdb.firebaseio.com" };
 if(!firebase.apps.length){ firebase.initializeApp(firebaseConfig); }
 var db = firebase.database();
+let generatedOTP=""; let isVerified=false;
+function openMenu(){document.getElementById('sideMenu').classList.add('open');document.getElementById('overlay').classList.add('show');}
+function closeMenu(){document.getElementById('sideMenu').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+function goTo(id){closeMenu();document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function sendOTP(){var phone=document.getElementById('rPhone').value;if(phone.length<10){alert('Pehle Sahi Mobile Number Likhein - 03xx-xxxxxxx');return;}generatedOTP=Math.floor(100000+Math.random()*900000).toString();document.getElementById('otpBox').style.display='block';alert('DEMO Code: '+generatedOTP+' - Ye code '+phone+' par bheja gaya (Demo Mode)');document.getElementById('otpMsg').innerText='Code bhej diya gaya hai '+phone+' par';}
+function verifyOTP(){var entered=document.getElementById('otpInput').value;if(entered===generatedOTP && generatedOTP!==""){isVerified=true;document.getElementById('otpMsg').innerText='✅ Number Verify Ho Gaya!';document.getElementById('verifyStatus').innerText='✅ Number Verified - Ab Register Kar Sakte Hain';document.getElementById('verifyStatus').style.color='green';var btn=document.getElementById('registerBtn');btn.disabled=false;btn.style.opacity='1';alert('Mubarak Ho! Number Verify Ho Gaya.');}else{alert('Code Ghalat Hai. Dobara Try Karein.');}}
+// ===== REFERRAL FIX - Link se Landing khulegi, Referral Auto aayega =====
+function getRefFromLink(){
+  try{
+    var params = new URLSearchParams(window.location.search);
+    var ref = params.get('ref') || params.get('referral') || '';
+    if(ref){
+      ref = decodeURIComponent(ref).trim();
+      localStorage.setItem('mk_referrer', ref);
+      var box=document.getElementById('refBox'); if(box) box.style.display='block';
+      var txt=document.getElementById('refByText'); if(txt) txt.innerText='Aapko Invite kiya: '+ref+' - Aap uski Team me join ho rahe ho.';
+      var inp=document.getElementById('regReferral'); if(inp) inp.value=ref;
+      // Auto Register wale hisse pe le jao taake User ko dikhe
+      setTimeout(function(){ var el=document.getElementById('sec-register'); if(el) el.scrollIntoView({behavior:'smooth'}); }, 800);
+    }
+  }catch(e){}
+}
+document.addEventListener('DOMContentLoaded', getRefFromLink);
+function doRegister(e){e.preventDefault();if(!isVerified){alert('Pehle Number Verify Karein!');return;}var n=document.getElementById('rName').value;var p=document.getElementById('rPhone').value;var pw=document.getElementById('rPass').value;
+  var referrer = (document.getElementById('regReferral')?.value||'').trim() || localStorage.getItem('mk_referrer')||'';
+  localStorage.setItem('mk_name',n);localStorage.setItem('mk_phone',p);localStorage.setItem('mk_pass',pw);localStorage.setItem('mk_verified','yes');
+  // ===== Team me jodo - SIRF Referrer + Admin ko jayega, sab Users ko nahi =====
+  if(referrer && referrer!==p){
+    localStorage.setItem('mk_referrer', referrer);
+    // 1. Referrer ki Team me add
+    db.ref("teams/"+referrer).push({name:n, phone:p, plan:'Free', referrer:referrer, time:Date.now()});
+    // 2. Referrer ko SIRF uski apni Notification - userNotifs_Referrer me
+    db.ref("userNotifs_"+referrer).push({title:'👥 New Team Member', msg: n+' ('+p+') aapki Team me join hua. Referral Link se aaya.', type:'team', time:Date.now()});
+    // 3. Admin ko Notification - Global notifications me (Sirf Admin dekhega)
+    db.ref("notifications").push({title:'👥 New Team Member', msg: n+' ('+p+') ne '+referrer+' ke Referral se Register kiya.', name:n, phone:p, type:'team', time:Date.now()});
+    alert('Mubarak Ho '+n+'! Aapka Verified Account Ban Gaya. Aap '+referrer+' ki Team me jud gaye ho.');
+  } else {
+    db.ref("notifications").push({title:'🆕 New User Register', msg: n+' ('+p+') ne Register kiya. Koi Referral nahi.', name:n, phone:p, type:'register', time:Date.now()});
+    alert('Mubarak Ho '+n+'! Aapka Verified Account Ban Gaya.');
+  }
+  window.location.href='user.html';
+}
+function doLogin(e){e.preventDefault();var p=document.getElementById('lPhone').value;var pw=document.getElementById('lPass').value;var savedPhone=localStorage.getItem('mk_phone');var savedPass=localStorage.getItem('mk_pass');if(savedPhone && p!==savedPhone){alert('Ye Number Register Nahi Hai. Pehle Register Karein.');return;}if(savedPass && pw!==savedPass){alert('Password Ghalat Hai.');return;}localStorage.setItem('mk_name',localStorage.getItem('mk_name')||'User');localStorage.setItem('mk_phone',p);alert('Welcome Back! Dashboard Khul Raha Hai.');window.location.href='user.html';}
 function setText(id, txt){ var e=document.getElementById(id); if(e && txt!==undefined && txt!==""){ e.innerText=txt; } }
 db.ref("landing").on("value", function(snap){
   var s = snap.val();
