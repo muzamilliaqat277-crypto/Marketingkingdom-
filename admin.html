@@ -50,7 +50,8 @@ label{font-weight:bold;font-size:13px;display:block;margin-top:10px}
 <label style="text-align:left">Password</label>
 <input id="adminPass" type="password" placeholder="Password likhein">
 <p id="loginError" style="color:red;font-weight:bold;display:none;margin-top:10px"></p>
-<button type="button" class="btn btnB" id="adminLoginBtn" style="margin-top:15px">🔐 Login Karo</button>
+<!-- FIX: onclick direct lagaya hai taake button kabhi Dead na ho -->
+<button type="button" class="btn btnB" id="adminLoginBtn" onclick="doAdminLogin()" style="margin-top:15px">🔐 Login Karo</button>
 <p style="margin-top:10px;color:#888;font-size:12px">Number: 03108526104 | Password: Muzamil@117</p>
 </div>
 </div>
@@ -117,7 +118,7 @@ label{font-weight:bold;font-size:13px;display:block;margin-top:10px}
 <input id="notifTitle" placeholder="Misal: Deposit Approve Ho Gaya">
 <label>Message</label>
 <textarea id="notifMsg" rows="2" placeholder="Misal: Aapka Rs 1000 Deposit Approve ho gaya hai."></textarea>
-<button type="button" class="btn btnG" id="sendOneNotifBtn" style="margin-top:10px">✅ Sirf Is User Ko Bhejo</button>
+<button type="button" class="btn btnG" onclick="sendOneNotifClick()" style="margin-top:10px">✅ Sirf Is User Ko Bhejo</button>
 <p style="font-size:12px;color:#888;margin-top:6px">Note: Ye sirf usi number wale User ko jayega, baqi sab ko nahi.</p>
 </div>
 <div class="whiteBox"><h3>📩 Users Se Aayi Notifications</h3><button type="button" class="btn btnR" onclick="clearAdminNotifs()">🗑️ Sab Admin Notifications Clear Karo</button><div id="notifList" style="margin-top:10px"><p style="text-align:center;color:#888">Loading...</p></div></div>
@@ -125,7 +126,6 @@ label{font-weight:bold;font-size:13px;display:block;margin-top:10px}
 
 <div class="page" id="page-settings">
 <h2>⚙️ Settings - Admin Control</h2>
-
 <div class="whiteBox"><h3>💰 Deposit Settings - Sirf Easypaisa + Bank</h3>
 <p style="font-size:12px;color:#888">JazzCash hata diya gaya hai. Ab sirf ye 2 Methods User ko nazar aayenge.</p>
 <div class="payCard">
@@ -142,18 +142,16 @@ label{font-weight:bold;font-size:13px;display:block;margin-top:10px}
 <label>Minimum Deposit (Rs)</label><input id="setMinDep" type="number" value="100">
 <label>Maximum Deposit (Rs)</label><input id="setMaxDep" type="number" value="50000">
 <label>Minimum Withdraw (Rs)</label><input id="setMinWd" type="number" value="500">
-<button type="button" class="btn btnG" id="saveDepositBtn" style="margin-top:10px">💾 Deposit Settings Save Karo</button>
+<button type="button" class="btn btnG" onclick="saveDepositSettings()" style="margin-top:10px">💾 Deposit Settings Save Karo</button>
 <p id="depSaveMsg" style="color:green;font-weight:bold;text-align:center;margin-top:8px"></p>
 </div>
-
 <div class="whiteBox"><h3>🎬 Ads + Bonus Settings</h3>
 <label>Per Ad Rate (Rs)</label><input id="setPerAd" type="number" value="10">
 <label>Daily Ads Count</label><input id="setAdsCount" type="number" value="10">
 <label>Referral Bonus (Rs)</label><input id="setRefer" type="number" value="100">
 <label>Welcome Bonus (Rs)</label><input id="setWelcome" type="number" value="50">
-<button type="button" class="btn btnB" id="saveUserSettingsBtn" style="margin-top:10px">💾 Ye Settings Save Karo</button>
+<button type="button" class="btn btnB" onclick="saveUserSettings()" style="margin-top:10px">💾 Ye Settings Save Karo</button>
 </div>
-
 <div class="whiteBox"><h3>📦 Plans Settings</h3>
 <label>Free Plan - Price / Daily / L1% / L2%</label>
 <div style="display:flex;gap:6px"><input id="pFreePrice" type="number" value="0"><input id="pFreeDaily" type="number" value="0"><input id="pFreeC1" type="number" value="2"><input id="pFreeC2" type="number" value="1"></div>
@@ -165,9 +163,8 @@ label{font-weight:bold;font-size:13px;display:block;margin-top:10px}
 <div style="display:flex;gap:6px"><input id="pPremPrice" type="number" value="5000"><input id="pPremDaily" type="number" value="300"><input id="pPremC1" type="number" value="10"><input id="pPremC2" type="number" value="5"></div>
 <label>VIP Plan</label>
 <div style="display:flex;gap:6px"><input id="pVipPrice" type="number" value="10000"><input id="pVipDaily" type="number" value="700"><input id="pVipC1" type="number" value="15"><input id="pVipC2" type="number" value="7"></div>
-<button type="button" class="btn btnO" id="savePlansBtn" style="margin-top:10px">💾 Plans Save Karo</button>
+<button type="button" class="btn btnO" onclick="savePlans()" style="margin-top:10px">💾 Plans Save Karo</button>
 </div>
-
 </div>
 </div>
 
@@ -180,7 +177,6 @@ var allUsers = {}, allDeposits = {}, allWithdraws = {}, allOrders = {}, adminNot
 var firebaseConfig = { databaseURL: "https://marketingkingdom-default-rtdb.firebaseio.com" };
 try { if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); } } catch(e){ console.log("Firebase off", e); }
 var db = null; try { db = firebase.database(); } catch(e){}
-
 function openMenu(){ document.getElementById('drawer').classList.add('open'); document.getElementById('overlay').style.display='block'; }
 function closeMenu(){ document.getElementById('drawer').classList.remove('open'); document.getElementById('overlay').style.display='none'; }
 function showPage(id){
@@ -198,19 +194,29 @@ function doAdminLogin(){
   var ph = document.getElementById('adminPhone').value.trim();
   var pw = document.getElementById('adminPass').value;
   var err = document.getElementById('loginError');
-  if(ph !== ADMIN_PHONE){ if(err){ err.style.display='block'; err.innerText='❌ Number ghalat hai. Sahi Number: 03108526104'; } return; }
-  if(pw !== ADMIN_PASS){ if(err){ err.style.display='block'; err.innerText='❌ Password ghalat hai. Sahi Password: Muzamil@117 (M bara hai)'; } return; }
-  localStorage.setItem('mk_admin','yes');
+  if(ph !== ADMIN_PHONE){ if(err){ err.style.display='block'; err.innerText='❌ Number ghalat hai. Sahi Number: 03108526104'; } alert('Number ghalat hai!'); return; }
+  if(pw !== ADMIN_PASS){ if(err){ err.style.display='block'; err.innerText='❌ Password ghalat hai. Sahi Password: Muzamil@117 (M bara hai)'; } alert('Password ghalat hai! Sahi likhein: Muzamil@117'); return; }
+  if(err) err.style.display='none';
+  try{ localStorage.setItem('mk_admin','yes'); }catch(e){}
   document.getElementById('loginPage').style.display='none';
   document.getElementById('adminPanel').style.display='block';
   showPage('dashboard');
   alert('Welcome Admin 👑');
 }
-// FIX: Notification sirf ek User ko - userNotifs_+phone me. Global me kabhi nahi.
 function sendToOneUser(phone, title, msg){
   if(!db || !phone) return;
   var clean = phone.replace(/\s/g,'');
   db.ref('userNotifs_'+clean).push({ title:title, msg:msg, time:Date.now(), read:false, to:clean });
+}
+function sendOneNotifClick(){
+  var ph=document.getElementById('notifPhone').value.trim();
+  var ti=document.getElementById('notifTitle').value.trim();
+  var ms=document.getElementById('notifMsg').value.trim();
+  if(!ph){ alert('Pehle User ka Number likhein'); return; }
+  if(!ti || !ms){ alert('Title aur Message likhein'); return; }
+  sendToOneUser(ph, ti, ms);
+  alert('✅ Sirf is User ko bhej diya: '+ph+'\nBaqi sab ko nahi jayega.');
+  document.getElementById('notifTitle').value=''; document.getElementById('notifMsg').value='';
 }
 function markAdminNotifsRead(){
   if(!db) return;
@@ -287,7 +293,6 @@ function approveDeposit(key){
   var d=allDeposits[key]; if(!d) return;
   db.ref('depositRequests/'+key).update({status:'Approved'});
   db.ref('users/'+d.phone+'/balance').transaction(function(cur){ return (cur||0)+Number(d.amount||0); });
-  // FIX: Sirf isi User ko Notification
   sendToOneUser(d.phone, 'Deposit Approve Ho Gaya ✅', 'Mubarak! Aapka Rs '+d.amount+' Deposit Approve ho gaya hai. Balance me Add kar diya gaya hai.');
   alert('Deposit Approve + Balance Add + Sirf isi User ko Notification gaya!');
 }
@@ -320,4 +325,93 @@ function approveWithdraw(key){
   sendToOneUser(w.phone, 'Withdraw Approve Ho Gaya ✅', 'Mubarak! Aapka Rs '+w.amount+' Withdraw Approve ho gaya hai. 2-4 Ghante me paisa mil jayega.');
   alert('Withdraw Approve + Sirf isi User ko Notification gaya!');
 }
-f
+function rejectWithdraw(key){
+  if(!db) return;
+  var w=allWithdraws[key]; if(!w) return;
+  db.ref('withdrawRequests/'+key).update({status:'Rejected'});
+  db.ref('users/'+w.phone+'/balance').transaction(function(cur){ return (cur||0)+Number(w.amount||0); });
+  sendToOneUser(w.phone, 'Withdraw Reject ❌', 'Aapka Rs '+w.amount+' Withdraw Reject ho gaya hai. Balance wapis kar diya gaya hai.');
+  alert('Reject + Balance wapis!');
+}
+function renderOrders(){
+  var box=document.getElementById('ordersList'); if(!box) return;
+  var keys=Object.keys(allOrders);
+  setTxt('totalOrders', keys.length);
+  if(keys.length===0){ box.innerHTML='<p style="text-align:center;color:#888">Koi Order nahi.</p>'; return; }
+  var html='';
+  keys.slice().reverse().forEach(function(k){
+    var o=allOrders[k];
+    html+='<div class="whiteBox"><b>'+(o.product||'')+' - '+(o.price||'')+'</b><p>'+(o.name||'')+' | '+(o.phone||'')+' | '+(o.address||'')+'</p><p>Status: <b>'+(o.status||'Pending')+'</b></p>';
+    if(o.status==='Pending'){ html+='<div style="display:flex;gap:8px"><button type="button" class="btn btnG" onclick="approveOrder(\''+k+'\')">✅ Approve</button><button type="button" class="btn btnR" onclick="rejectOrder(\''+k+'\')">❌ Reject</button></div>'; }
+    html+='</div>';
+  });
+  box.innerHTML=html;
+}
+function approveOrder(key){
+  if(!db) return;
+  var o=allOrders[key]; if(!o) return;
+  db.ref('orders/'+key).update({status:'Approved'});
+  if(o.phone) sendToOneUser(o.phone, 'Order Approve Ho Gaya ✅', 'Aapka Order '+ (o.product||'') +' Approve ho gaya hai. Jald deliver ho jayega.');
+  alert('Order Approve!');
+}
+function rejectOrder(key){
+  if(!db) return;
+  db.ref('orders/'+key).update({status:'Rejected'});
+  alert('Order Reject!');
+}
+function saveDepositSettings(){
+  if(!db) return;
+  db.ref('depositSettings').set({
+    easy: document.getElementById('setEasy').value.trim(),
+    easyTitle: document.getElementById('setEasyTitle').value.trim(),
+    bankName: document.getElementById('setBankName').value.trim(),
+    bankTitle: document.getElementById('setBankTitle').value.trim(),
+    bankAcc: document.getElementById('setBankAcc').value.trim(),
+    minDeposit: Number(document.getElementById('setMinDep').value||100),
+    maxDeposit: Number(document.getElementById('setMaxDep').value||50000),
+    minWd: Number(document.getElementById('setMinWd').value||500)
+  }).then(function(){ var m=document.getElementById('depSaveMsg'); if(m) m.innerText='✅ Save ho gaya! Ab User ko sirf Easypaisa + Bank nazar aayega.'; });
+}
+function saveUserSettings(){
+  if(!db) return;
+  db.ref('userSettings').set({ perAd: Number(document.getElementById('setPerAd').value||10), adsCount: Number(document.getElementById('setAdsCount').value||10), refer: Number(document.getElementById('setRefer').value||100), welcome: Number(document.getElementById('setWelcome').value||50) }).then(function(){ alert('✅ Settings Save ho gayi!'); });
+}
+function savePlans(){
+  if(!db) return;
+  db.ref('plans').set({
+    free:{name:'Free',price:Number(document.getElementById('pFreePrice').value||0),daily:Number(document.getElementById('pFreeDaily').value||0),c1:Number(document.getElementById('pFreeC1').value||2),c2:Number(document.getElementById('pFreeC2').value||1)},
+    basic:{name:'Basic',price:Number(document.getElementById('pBasicPrice').value||1000),daily:Number(document.getElementById('pBasicDaily').value||50),c1:Number(document.getElementById('pBasicC1').value||5),c2:Number(document.getElementById('pBasicC2').value||2)},
+    standard:{name:'Standard',price:Number(document.getElementById('pStdPrice').value||3000),daily:Number(document.getElementById('pStdDaily').value||150),c1:Number(document.getElementById('pStdC1').value||7),c2:Number(document.getElementById('pStdC2').value||3)},
+    premium:{name:'Premium',price:Number(document.getElementById('pPremPrice').value||5000),daily:Number(document.getElementById('pPremDaily').value||300),c1:Number(document.getElementById('pPremC1').value||10),c2:Number(document.getElementById('pPremC2').value||5)},
+    vip:{name:'VIP',price:Number(document.getElementById('pVipPrice').value||10000),daily:Number(document.getElementById('pVipDaily').value||700),c1:Number(document.getElementById('pVipC1').value||15),c2:Number(document.getElementById('pVipC2').value||7)}
+  }).then(function(){ alert('✅ Plans Save ho gaye!'); });
+}
+document.addEventListener('DOMContentLoaded', function(){
+  var passInput=document.getElementById('adminPass');
+  if(passInput){ passInput.addEventListener('keydown', function(e){ if(e.key==='Enter'){ doAdminLogin(); } }); }
+  if(localStorage.getItem('mk_admin')==='yes'){
+    document.getElementById('loginPage').style.display='none';
+    document.getElementById('adminPanel').style.display='block';
+  }
+  if(db){
+    db.ref('users').on('value', function(s){ allUsers=s.val()||{}; renderUsers(); });
+    db.ref('depositRequests').on('value', function(s){ allDeposits=s.val()||{}; renderDeposits(); });
+    db.ref('withdrawRequests').on('value', function(s){ allWithdraws=s.val()||{}; renderWithdraws(); });
+    db.ref('orders').on('value', function(s){ allOrders=s.val()||{}; renderOrders(); });
+    db.ref('notifications').on('value', function(s){ var d=s.val()||{}; adminNotifs=[]; for(var k in d){ var n=d[k]; n._key=k; adminNotifs.push(n); } adminNotifs.sort(function(a,b){ return (b.time||0)-(a.time||0); }); renderAdminNotifs(); });
+    db.ref('depositSettings').on('value', function(s){
+      var v=s.val()||{}; if(!Object.keys(v).length) return;
+      if(v.easy) document.getElementById('setEasy').value=v.easy;
+      if(v.easyTitle) document.getElementById('setEasyTitle').value=v.easyTitle;
+      if(v.bankName) document.getElementById('setBankName').value=v.bankName;
+      if(v.bankTitle) document.getElementById('setBankTitle').value=v.bankTitle;
+      if(v.bankAcc) document.getElementById('setBankAcc').value=v.bankAcc;
+      if(v.minDeposit) document.getElementById('setMinDep').value=v.minDeposit;
+      if(v.maxDeposit) document.getElementById('setMaxDep').value=v.maxDeposit;
+      if(v.minWd) document.getElementById('setMinWd').value=v.minWd;
+    });
+  }
+});
+</script>
+</body>
+</html>

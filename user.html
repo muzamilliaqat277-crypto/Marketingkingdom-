@@ -55,7 +55,8 @@ label{font-weight:bold;font-size:13px;display:block;margin-top:10px}
 <input id="regPhone" type="tel" placeholder="03001234567">
 <label style="text-align:left">Referral Code (Optional)</label>
 <input id="regRef" placeholder="Jis ne Invite kiya uska Number">
-<button type="button" class="btn btnG" id="loginBtn" style="margin-top:15px">🚀 Login / Register Karo</button>
+<!-- FIX: onclick direct lagaya hai taake button kabhi Dead na ho -->
+<button type="button" class="btn btnG" id="loginBtn" onclick="doLogin()" style="margin-top:15px">🚀 Login / Register Karo</button>
 <p style="margin-top:10px;font-size:12px">Login karte hi aapko Welcome Bonus milega!</p>
 </div>
 </div>
@@ -102,7 +103,7 @@ label{font-weight:bold;font-size:13px;display:block;margin-top:10px}
 
 <div class="page" id="page-ads">
 <h2>🎬 Ads Dekho - Paisa Kamao</h2>
-<div class="whiteBox"><p>Aaj ke Ads: <b id="adsDone">0</b> / <b id="adsTotal">10</b></p><p>Aaj ki Earning: <b id="adsEarn">Rs 0</b></p><div style="background:#eee;height:12px;border-radius:10px;margin-top:10px"><div id="adsBar" style="background:#25D366;height:12px;border-radius:10px;width:0%"></div></div><button type="button" class="btn btnG" id="watchAdBtn" style="margin-top:12px">▶️ Ad Dekho - Rs <span id="adRate">10</span> Kamao</button><p id="adMsg" style="text-align:center;margin-top:8px;color:#888;font-size:13px"></p></div>
+<div class="whiteBox"><p>Aaj ke Ads: <b id="adsDone">0</b> / <b id="adsTotal">10</b></p><p>Aaj ki Earning: <b id="adsEarn">Rs 0</b></p><div style="background:#eee;height:12px;border-radius:10px;margin-top:10px"><div id="adsBar" style="background:#25D366;height:12px;border-radius:10px;width:0%"></div></div><button type="button" class="btn btnG" onclick="watchAd()" style="margin-top:12px">▶️ Ad Dekho - Rs <span id="adRate">10</span> Kamao</button><p id="adMsg" style="text-align:center;margin-top:8px;color:#888;font-size:13px"></p></div>
 <div class="whiteBox"><h3>📺 Ad Video</h3><div id="adBox" style="background:#000;color:#fff;padding:30px;text-align:center;border-radius:10px"><p id="adTimer">Ad Dekhne ke liye ooper wala Button dabao</p></div></div>
 </div>
 
@@ -116,7 +117,6 @@ label{font-weight:bold;font-size:13px;display:block;margin-top:10px}
 <p style="color:#888;font-size:13px">Sirf 2 Methods hain - <b>Easypaisa + Bank Transfer</b></p>
 <div class="whiteBox">
 <h3>1️⃣ Payment Method Chuno</h3>
-<!-- EASYPAISA ONLY + BANK - JazzCash hata diya -->
 <div class="payOpt sel" id="optEasy" onclick="selectPay('easy')"><div><b>🟢 Easypaisa</b><br><small id="easyNumText">03108526104</small></div><span>✅</span></div>
 <div class="payDetail show" id="detailEasy">
 <b>Easypaisa Details:</b><br>
@@ -138,7 +138,7 @@ Account: <b id="bankAcc2">1360316410388</b><br>
 <input id="depAmount" type="number" placeholder="Misal: 1000">
 <label>Transaction ID / Trx ID</label>
 <input id="depTrx" placeholder="Easypaisa / Bank se mila Trx ID likhein">
-<button type="button" class="btn btnG" id="sendDepositBtn" style="margin-top:12px">✅ Deposit Request Bhejo</button>
+<button type="button" class="btn btnG" onclick="sendDeposit()" style="margin-top:12px">✅ Deposit Request Bhejo</button>
 <p style="font-size:12px;color:#888;margin-top:6px">Deposit Admin ke Approve karne ke baad Balance me Add ho jayega. Approval ki Notification sirf aapko aayegi.</p>
 </div>
 <div class="whiteBox"><h3>📜 Mere Deposit Requests</h3><div id="myDeposits"><p style="color:#888">Abhi koi Deposit nahi.</p></div></div>
@@ -154,7 +154,7 @@ Account: <b id="bankAcc2">1360316410388</b><br>
 <select id="wdMethod"><option value="Easypaisa">Easypaisa</option><option value="Bank">Bank Transfer</option></select>
 <label>Apna Number / Account Number</label>
 <input id="wdNumber" placeholder="Jis par paisa chahiye">
-<button type="button" class="btn btnG" id="sendWithdrawBtn" style="margin-top:12px">✅ Withdraw Request Bhejo</button>
+<button type="button" class="btn btnG" onclick="sendWithdraw()" style="margin-top:12px">✅ Withdraw Request Bhejo</button>
 </div>
 <div class="whiteBox"><h3>📜 Mere Withdraw Requests</h3><div id="myWithdraws"><p style="color:#888">Abhi koi Withdraw nahi.</p></div></div>
 </div>
@@ -167,7 +167,7 @@ Account: <b id="bankAcc2">1360316410388</b><br>
 
 <div class="page" id="page-orders">
 <h2>🛒 Shop - Order Karo</h2>
-<div class="whiteBox"><label>Product Chuno</label><select id="ordProduct"><option value="Power Bank - Rs 2500">Power Bank - Rs 2500</option><option value="Earbuds - Rs 1800">Earbuds - Rs 1800</option><option value="Smart Watch - Rs 4500">Smart Watch - Rs 4500</option></select><label>Apna Poora Address</label><textarea id="ordAddress" rows="2" placeholder="Ghar ka poora Address"></textarea><button type="button" class="btn btnG" id="sendOrderBtn" style="margin-top:10px">✅ Order Karo</button></div>
+<div class="whiteBox"><label>Product Chuno</label><select id="ordProduct"><option value="Power Bank - Rs 2500">Power Bank - Rs 2500</option><option value="Earbuds - Rs 1800">Earbuds - Rs 1800</option><option value="Smart Watch - Rs 4500">Smart Watch - Rs 4500</option></select><label>Apna Poora Address</label><textarea id="ordAddress" rows="2" placeholder="Ghar ka poora Address"></textarea><button type="button" class="btn btnG" onclick="sendOrder()" style="margin-top:10px">✅ Order Karo</button></div>
 <div class="whiteBox"><h3>📜 Mere Orders</h3><div id="myOrders"><p style="color:#888">Abhi koi Order nahi.</p></div></div>
 </div>
 
@@ -193,11 +193,9 @@ function showPage(id){ var pages=document.querySelectorAll('.page'); for(var i=0
 function setTxt(id,txt){ var e=document.getElementById(id); if(e) e.innerText=txt; }
 function myPhone(){ return myPhoneNum; }
 function copyText(txt,msg){ if(navigator.clipboard) navigator.clipboard.writeText(txt); else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); } alert(msg||'Copy ho gaya!'); }
-function userLogout(){ localStorage.removeItem('mk_user'); location.reload(); }
-// FIX: User ki Notification sirf userNotifs_+uske number se aayegi. Global 'notifications' kabhi nahi padhenge.
+function userLogout(){ try{ localStorage.removeItem('mk_user'); }catch(e){} location.reload(); }
 function pushNotifToAdmin(title,msg){
   if(!db) return;
-  // Ye Admin ke liye hai - User ko nahi jayega. Admin ke Dashboard me dikhega.
   db.ref('notifications').push({ title:title, msg:msg, name:myName, phone:myPhoneNum, time:Date.now(), read:false });
 }
 function renderNotifs(){
@@ -219,7 +217,7 @@ function clearMyNotifs(){
   myNotifs=[]; renderNotifs(); alert('Clear ho gayi ✅');
 }
 function selectPay(type){
-  if(type==='jazz') type='easy'; // JazzCash hata diya - agar kahin se Jazz aaye to Easypaisa par le jao
+  if(type==='jazz') type='easy';
   selectedPay=type;
   document.getElementById('optEasy').classList.toggle('sel', type==='easy');
   document.getElementById('optBank').classList.toggle('sel', type==='bank');
@@ -230,7 +228,6 @@ function selectPay(type){
 function applyDepositSettings(){
   setTxt('easyNumText', depositSettings.easy); setTxt('easyNum2', depositSettings.easy); setTxt('easyTitle2', depositSettings.easyTitle);
   setTxt('bankNameText', depositSettings.bankName); setTxt('bankName2', depositSettings.bankName); setTxt('bankTitle2', depositSettings.bankTitle); setTxt('bankAcc2', depositSettings.bankAcc);
-  var btn=document.getElementById('sendDepositBtn'); if(btn) btn.innerText='✅ Deposit Request Bhejo';
   selectPay(selectedPay);
 }
 function doLogin(){
@@ -240,7 +237,7 @@ function doLogin(){
   if(!p || p.length<11){ alert('Sahi Mobile Number likhein - 03001234567'); return; }
   myName=n; myPhoneNum=p;
   var ref=document.getElementById('regRef').value.trim();
-  localStorage.setItem('mk_user', JSON.stringify({name:n, phone:p}));
+  try{ localStorage.setItem('mk_user', JSON.stringify({name:n, phone:p})); }catch(e){}
   document.getElementById('loginPage').style.display='none';
   document.getElementById('userPanel').style.display='block';
   setTxt('welcomeText','Welcome, '+n+' 👋'); setTxt('drawerName','👤 '+n); setTxt('drawerPhone',p); setTxt('myRefCode',p);
@@ -249,7 +246,6 @@ function doLogin(){
       if(!s.exists()){
         db.ref('users/'+p).set({name:n, phone:p, balance:userSettings.welcome||50, plan:'Free', refBy:ref||'', joined:Date.now()});
         if(ref) db.ref('users/'+ref+'/balance').transaction(function(cur){ return (cur||0)+(userSettings.refer||100); });
-        // Welcome Notification sirf is User ko
         db.ref('userNotifs_'+p).push({title:'Welcome to Marketing Kingdom 👑', msg:'Welcome '+n+'! Aapko Rs '+(userSettings.welcome||50)+' Welcome Bonus mil gaya hai.', time:Date.now(), read:false});
         pushNotifToAdmin('New User Join', n+' ('+p+') ne Join kiya');
       }
@@ -257,13 +253,86 @@ function doLogin(){
     startListening();
   }
   showPage('dashboard');
+  alert('Welcome '+n+' 👑');
 }
 function startListening(){
   if(!db || !myPhone()) return;
   db.ref('users/'+myPhone()).on('value', function(s){ myData=s.val()||{}; setTxt('myBalance','Rs '+(myData.balance||0)); setTxt('wdBalance','Rs '+(myData.balance||0)); setTxt('myPlan', myData.plan||'Free'); });
-  // FIX: Sirf apni Notifications - userNotifs_+mera number
   db.ref('userNotifs_'+myPhone()).on('value', function(s){ var d=s.val()||{}; myNotifs=[]; for(var k in d){ var n=d[k]; n._key=k; myNotifs.push(n); } myNotifs.sort(function(a,b){ return (b.time||0)-(a.time||0); }); renderNotifs(); });
   db.ref('depositRequests').on('value', function(s){ var d=s.val()||{}; myDeps={}; for(var k in d){ if(d[k].phone===myPhone()) myDeps[k]=d[k]; } renderMyDeps(); });
   db.ref('withdrawRequests').on('value', function(s){ var d=s.val()||{}; myWds={}; for(var k in d){ if(d[k].phone===myPhone()) myWds[k]=d[k]; } renderMyWds(); });
   db.ref('orders').on('value', function(s){ var d=s.val()||{}; myOrds={}; for(var k in d){ if(d[k].phone===myPhone()) myOrds[k]=d[k]; } renderMyOrders(); });
-  db.ref('users').on('value', function(s){ var d=s.val()||{}; var count=0; for(var k in
+  db.ref('users').on('value', function(s){ var d=s.val()||{}; var count=0; for(var k in d){ if(d[k].refBy===myPhone()) count++; } setTxt('myRefs', count); var html=''; for(var k2 in d){ if(d[k2].refBy===myPhone()) html+='<p>👤 '+(d[k2].name||'')+' - '+k2+'</p>'; } if(html) document.getElementById('myRefList').innerHTML=html; });
+  db.ref('depositSettings').on('value', function(s){ var v=s.val()||{}; if(Object.keys(v).length){ depositSettings={easy:v.easy||depositSettings.easy, easyTitle:v.easyTitle||depositSettings.easyTitle, bankName:v.bankName||depositSettings.bankName, bankTitle:v.bankTitle||depositSettings.bankTitle, bankAcc:v.bankAcc||depositSettings.bankAcc, minDeposit:v.minDeposit||100, maxDeposit:v.maxDeposit||50000, minWd:v.minWd||500}; applyDepositSettings(); } });
+  db.ref('userSettings').on('value', function(s){ var v=s.val()||{}; if(Object.keys(v).length){ userSettings={perAd:v.perAd||10, adsCount:v.adsCount||10, refer:v.refer||100, welcome:v.welcome||50}; setTxt('adsTotal', userSettings.adsCount); setTxt('adRate', userSettings.perAd); setTxt('refBonusText', userSettings.refer); } });
+  db.ref('plans').on('value', function(s){ var v=s.val()||{}; if(Object.keys(v).length){ plansData=v; renderPlans(); } });
+}
+function renderMyDeps(){ var box=document.getElementById('myDeposits'); var keys=Object.keys(myDeps); if(!keys.length){ box.innerHTML='<p style="color:#888">Abhi koi Deposit nahi.</p>'; return; } box.innerHTML=keys.slice().reverse().map(function(k){ var d=myDeps[k]; return '<div class="whiteBox">Rs '+d.amount+' - '+d.method+' | '+d.status+'<br><small>Trx: '+d.trx+'</small></div>'; }).join(''); }
+function renderMyWds(){ var box=document.getElementById('myWithdraws'); var keys=Object.keys(myWds); if(!keys.length){ box.innerHTML='<p style="color:#888">Abhi koi Withdraw nahi.</p>'; return; } box.innerHTML=keys.slice().reverse().map(function(k){ var w=myWds[k]; return '<div class="whiteBox">Rs '+w.amount+' - '+w.method+' | '+w.status+'</div>'; }).join(''); }
+function renderMyOrders(){ var box=document.getElementById('myOrders'); var keys=Object.keys(myOrds); if(!keys.length){ box.innerHTML='<p style="color:#888">Abhi koi Order nahi.</p>'; return; } box.innerHTML=keys.slice().reverse().map(function(k){ var o=myOrds[k]; return '<div class="whiteBox">'+o.product+' | '+o.status+'</div>'; }).join(''); }
+function renderPlans(){
+  var box=document.getElementById('plansList'); if(!box) return;
+  var order=['free','basic','standard','premium','vip'];
+  var html='';
+  order.forEach(function(key){
+    var p=plansData[key]; if(!p) return;
+    var isVip=(key==='vip'||key==='premium');
+    html+='<div class="planCard '+(isVip?'vip':'')+'"><h3>'+p.name+' Plan</h3><p style="font-size:24px;font-weight:bold">Rs '+p.price+'</p><p>Daily: Rs '+p.daily+' | Level 1: '+p.c1+'% | Level 2: '+p.c2+'%</p><button type="button" class="btn btnG" style="margin-top:10px" onclick="buyPlan(\''+key+'\','+p.price+')">🛒 Buy '+p.name+'</button></div>';
+  });
+  box.innerHTML=html||'<p>Plans loading...</p>';
+}
+function buyPlan(key,price){
+  if(!db) return;
+  if((myData.balance||0) < price){ alert('Balance kam hai! Pehle Deposit karo.'); showPage('deposit'); return; }
+  if(!confirm(key+' Plan Rs '+price+' me Buy karna hai?')) return;
+  db.ref('users/'+myPhone()+'/balance').transaction(function(cur){ return (cur||0)-price; });
+  db.ref('users/'+myPhone()+'/plan').set(key.charAt(0).toUpperCase()+key.slice(1));
+  pushNotifToAdmin('New Plan Buy', myName+' ne '+key+' Plan Buy kiya - Rs '+price);
+  alert('Plan Buy ho gaya! ✅');
+}
+function watchAd(){
+  var done=parseInt((document.getElementById('adsDone').innerText||'0')); if(done>=userSettings.adsCount){ alert('Aaj ke Ads khatam! Kal phir aana.'); return; }
+  var t=5; var timer=document.getElementById('adTimer'); var msg=document.getElementById('adMsg');
+  msg.innerText='Ad chal raha hai...';
+  var iv=setInterval(function(){ t--; if(timer) timer.innerText='Ad chal raha hai... '+t+' sec'; if(t<=0){ clearInterval(iv); var newDone=done+1; setTxt('adsDone', newDone); setTxt('adsEarn','Rs '+(newDone*userSettings.perAd)); document.getElementById('adsBar').style.width=((newDone/userSettings.adsCount)*100)+'%'; if(db) db.ref('users/'+myPhone()+'/balance').transaction(function(cur){ return (cur||0)+userSettings.perAd; }); if(timer) timer.innerText='Ad khatam! Rs '+userSettings.perAd+' mil gaya ✅'; msg.innerText='Mubarak! Balance Add ho gaya.'; } },1000);
+}
+function sendDeposit(){
+  var amt=Number(document.getElementById('depAmount').value); var trx=document.getElementById('depTrx').value.trim();
+  if(!amt || amt < depositSettings.minDeposit){ alert('Minimum Deposit Rs '+depositSettings.minDeposit+' hai'); return; }
+  if(amt > depositSettings.maxDeposit){ alert('Maximum Deposit Rs '+depositSettings.maxDeposit+' hai'); return; }
+  if(!trx){ alert('Trx ID likhein'); return; }
+  var method=selectedPay==='easy'?'Easypaisa':depositSettings.bankName;
+  if(!db) return;
+  db.ref('depositRequests').push({name:myName, phone:myPhone(), amount:amt, trx:trx, method:method, status:'Pending', time:Date.now()});
+  pushNotifToAdmin('New Deposit', myName+' ne Rs '+amt+' Deposit bheja - '+method);
+  alert('Deposit Request bhej di ✅ Admin ke Approve karne ke baad Balance aayega.');
+  document.getElementById('depAmount').value=''; document.getElementById('depTrx').value='';
+}
+function sendWithdraw(){
+  var amt=Number(document.getElementById('wdAmount').value); var num=document.getElementById('wdNumber').value.trim(); var meth=document.getElementById('wdMethod').value;
+  if(!amt || amt < depositSettings.minWd){ alert('Minimum Withdraw Rs '+depositSettings.minWd+' hai'); return; }
+  if(amt > (myData.balance||0)){ alert('Balance kam hai!'); return; }
+  if(!num){ alert('Number likhein'); return; }
+  if(!db) return;
+  db.ref('withdrawRequests').push({name:myName, phone:myPhone(), amount:amt, method:meth, number:num, status:'Pending', time:Date.now()});
+  db.ref('users/'+myPhone()+'/balance').transaction(function(cur){ return (cur||0)-amt; });
+  pushNotifToAdmin('New Withdraw', myName+' ne Rs '+amt+' Withdraw manga - '+meth);
+  alert('Withdraw Request bhej di ✅');
+  document.getElementById('wdAmount').value=''; document.getElementById('wdNumber').value='';
+}
+function sendOrder(){
+  var prod=document.getElementById('ordProduct').value; var addr=document.getElementById('ordAddress').value.trim();
+  if(!addr){ alert('Address likhein'); return; }
+  if(!db) return;
+  db.ref('orders').push({name:myName, phone:myPhone(), product:prod, address:addr, status:'Pending', time:Date.now()});
+  pushNotifToAdmin('New Order', myName+' ne Order kiya - '+prod);
+  alert('Order ho gaya ✅ Admin jald Contact karega.');
+}
+document.addEventListener('DOMContentLoaded', function(){
+  var saved=null; try{ saved=localStorage.getItem('mk_user'); }catch(e){}
+  if(saved){ try{ var u=JSON.parse(saved); document.getElementById('regName').value=u.name; document.getElementById('regPhone').value=u.phone; myName=u.name; myPhoneNum=u.phone; document.getElementById('loginPage').style.display='none'; document.getElementById('userPanel').style.display='block'; setTxt('welcomeText','Welcome, '+u.name+' 👋'); setTxt('drawerName','👤 '+u.name); setTxt('drawerPhone',u.phone); setTxt('myRefCode',u.phone); startListening(); }catch(e){} }
+  applyDepositSettings();
+});
+</script>
+</body>
+</html>
