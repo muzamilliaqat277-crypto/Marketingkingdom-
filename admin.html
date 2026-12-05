@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ADMIN - MARKETING KINGDOM</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#F6F7FB;color:#0B1D3A}
+.topbar{background:#B91C1C;color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.menuBtn{background:#FF7A00;color:#fff;border:none;padding:10px 15px;border-radius:8px;font-weight:bold;cursor:pointer}
+.page{padding:15px;display:none}.page.active{display:block}
+.btn{padding:10px 14px;border-radius:8px;font-weight:bold;border:none;cursor:pointer;display:block;width:100%;text-align:center}
+.btnO{background:#FF7A00;color:#fff}.btnG{background:#25D366;color:#fff}.btnB{background:#0B1D3A;color:#fff}.btnR{background:#EF4444;color:#fff}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:15px}
+.cardBox{padding:16px;border-radius:14px;color:#fff;text-align:center}.cardBox b{font-size:20px;display:block}
+.purple{background:#8B5CF6}.orange{background:#FB923C}.blue{background:#2563EB}.green{background:#25D366}.red{background:#EF4444}
+.whiteBox{background:#fff;padding:16px;border-radius:14px;margin-top:14px}.whiteBox p{color:#555;line-height:1.8;font-size:14px}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;border:1px solid #ddd}
+label{font-size:13px;font-weight:bold}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{border:1px solid #eee;padding:8px;text-align:left}th{background:#0B1D3A;color:#fff}
+.overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:200}
+.drawer{position:fixed;top:0;left:-320px;width:300px;height:100%;background:#fff;z-index:201;transition:0.3s;overflow-y:auto}.drawer.open{left:0}
+.drawerHeader{background:#B91C1C;color:#fff;padding:20px;text-align:center}
+.menuItem{padding:14px 20px;border-bottom:1px solid #eee;cursor:pointer;font-weight:bold;display:flex;justify-content:space-between}.menuItem.active{background:#FEF2F2;color:#B91C1C}
+.smallBtn{padding:6px 10px;border:none;border-radius:6px;font-weight:bold;color:#fff;cursor:pointer;margin:2px}
+</style></head><body>
+  <div id="adminLogin" style="position:fixed;top:0;left:0;right:0;bottom:0;background:#0B1D3A;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
+<div style="background:#fff;padding:25px;border-radius:16px;width:100%;max-width:380px;text-align:center">
+<h2 style="color:#B91C1C">🔐 ADMIN LOGIN</h2>
+<p style="color:#666;margin:10px 0">MARKETING KINGDOM - Sirf Admin</p>
+<input id="adminNum" placeholder="Admin Number - 03108526104" style="width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #ddd">
+<input id="adminPass" type="password" placeholder="Password" style="width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #ddd">
+<button type="button" onclick="checkAdmin()" style="width:100%;padding:13px;background:#B91C1C;color:#fff;border:none;border-radius:8px;font-weight:bold;font-size:16px;margin-top:10px">🔓 Login Karo</button>
+<p id="adminErr" style="color:red;font-weight:bold;margin-top:10px"></p>
+<p style="color:#999;font-size:12px;margin-top:10px">CEO: Muhammad Muzamil Liaqat</p>
+</div>
+</div>
+<script>
+function checkAdmin(){
+var n=document.getElementById('adminNum').value;
+var p=document.getElementById('adminPass').value;
+if(n==="03108526104" && p==="Muzamil@117"){
+document.getElementById('adminLogin').style.display='none';
+alert('✅ Welcome Boss! Admin Panel Khul Gaya');
+}else{
+document.getElementById('adminErr').innerText='❌ Galat Number ya Password! Dobara Try Karo';
+}
+}
+</script>
+<div class="topbar"><button type="button" class="menuBtn" id="menuBtn">☰ Menu</button><b>🔐 ADMIN PANEL</b><button type="button" class="menuBtn" onclick="alert('Admin: Muhammad Muzamil Liaqat')" style="background:#fff;color:#B91C1C">👤 Admin</button></div>
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+<div class="drawerHeader"><h2>👑 MARKETING KINGDOM</h2><p>Admin Panel</p><p>CEO: Muhammad Muzamil Liaqat</p><button type="button" id="closeBtn" style="background:#FF7A00;color:#fff;border:none;padding:8px 16px;border-radius:20px;font-weight:bold;margin-top:10px">✖️ Band Karo</button></div>
+<div class="menuItem active" data-page="dash">📊 Dashboard <small>›</small></div>
+<div class="menuItem" data-page="users">👥 Users Control <small>›</small></div>
+<div class="menuItem" data-page="deposit">💰 Deposit Requests <small>›</small></div>
+<div class="menuItem" data-page="withdraw">🏧 Withdraw Requests <small>›</small></div>
+<div class="menuItem" data-page="orders">🛒 Orders <small>›</small></div>
+<div class="menuItem" data-page="products">🛍️ Products Control <small>›</small></div>
+<div class="menuItem" data-page="social">📱 Social Links Control <small>›</small></div>
+<div class="menuItem" data-page="settings">⚙️ Settings - Earning / Plans <small>›</small></div>
+<div class="menuItem" data-page="support">🛟 Support Messages <small>›</small></div>
+<div class="menuItem" onclick="window.location.href='user.html'" style="color:#2563EB">👤 User Page Dekho <small>›</small></div>
+</div>
+
+<div class="page active" id="page-dash">
+<h2>Admin Dashboard 👋</h2><p style="color:#666">Sab kuch yahan se Control karo.</p>
+<div class="cards"><div class="cardBox purple"><span>Total Users</span><b id="totalUsers">128</b></div><div class="cardBox orange"><span>Pending Deposit</span><b>Rs 15,000</b></div><div class="cardBox blue"><span>Pending Withdraw</span><b>Rs 8,500</b></div></div>
+<div class="cards"><div class="cardBox green"><span>Today Orders</span><b>12</b></div><div class="cardBox red"><span>Support Msgs</span><b>5</b></div><div class="cardBox purple"><span>Total Earning</span><b>Rs 95,000</b></div></div>
+<div class="whiteBox"><h3>🚀 Quick Actions</h3><button type="button" class="btn btnO" data-page="deposit">💰 Deposit Approve Karo</button><button type="button" class="btn btnG" data-page="withdraw" style="margin-top:8px">🏧 Withdraw Approve Karo</button><button type="button" class="btn btnB" data-page="orders" style="margin-top:8px">🛒 Orders Dekho</button></div>
+</div>
+
+<div class="page" id="page-users">
+<h2>👥 Users Control</h2>
+<div class="whiteBox"><input placeholder="🔍 User Search - Naam / Number"><table><tr><th>Name</th><th>Phone</th><th>Balance</th><th>Action</th></tr><tr><td>Ahmed Khan</td><td>03001234567</td><td>Rs 1250</td><td><button class="smallBtn" style="background:#25D366" onclick="alert('✅ User ko Rs 500 Bonus De Diya!')">+ Bonus</button><button class="smallBtn" style="background:#EF4444" onclick="alert('⛔ User Block Kar Diya!')">Block</button></td></tr><tr><td>Ali Raza</td><td>03119876543</td><td>Rs 800</td><td><button class="smallBtn" style="background:#25D366" onclick="alert('✅ Bonus De Diya!')">+ Bonus</button><button class="smallBtn" style="background:#EF4444" onclick="alert('⛔ Block!')">Block</button></td></tr><tr><td>Sara Khan</td><td>03211223344</td><td>Rs 2500</td><td><button class="smallBtn" style="background:#25D366" onclick="alert('✅ Bonus De Diya!')">+ Bonus</button><button class="smallBtn" style="background:#EF4444" onclick="alert('⛔ Block!')">Block</button></td></tr></table></div>
+</div>
+
+<div class="page" id="page-deposit">
+<h2>💰 Deposit Requests</h2>
+<div class="whiteBox"><table><tr><th>User</th><th>Amount</th><th>Method</th><th>Screenshot</th><th>Action</th></tr><tr><td>Ahmed</td><td>Rs 1000</td><td>Easypaisa</td><td><button class="smallBtn" style="background:#2563EB" onclick="alert('Screenshot Dekh Rahe Ho')">👁️ Dekho</button></td><td><button class="smallBtn" style="background:#25D366" onclick="alert('✅ Deposit Approve Ho Gaya! User ko Balance Mil Gaya')">✅ Approve</button><button class="smallBtn" style="background:#EF4444" onclick="alert('❌ Deposit Reject Kar Diya!')">❌ Reject</button></td></tr><tr><td>Ali</td><td>Rs 5000</td><td>JazzCash</td><td><button class="smallBtn" style="background:#2563EB" onclick="alert('Screenshot Dekh Rahe Ho')">👁️ Dekho</button></td><td><button class="smallBtn" style="background:#25D366" onclick="alert('✅ Approve!')">✅ Approve</button><button class="smallBtn" style="background:#EF4444" onclick="alert('❌ Reject!')">❌ Reject</button></td></tr></table></div>
+</div>
+
+<div class="page" id="page-withdraw">
+<h2>🏧 Withdraw Requests</h2>
+<div class="whiteBox"><table><tr><th>User</th><th>Amount</th><th>Number</th><th>Action</th></tr><tr><td>Ahmed</td><td>Rs 1000</td><td>03001234567</td><td><button class="smallBtn" style="background:#25D366" onclick="alert('✅ Withdraw Bhej Diya! Easypaisa Kar Diya')">✅ Bhej Diya</button><button class="smallBtn" style="background:#EF4444" onclick="alert('❌ Reject!')">❌ Reject</button></td></tr><tr><td>Sara</td><td>Rs 2000</td><td>03211223344</td><td><button class="smallBtn" style="background:#25D366" onclick="alert('✅ Bhej Diya!')">✅ Bhej Diya</button><button class="smallBtn" style="background:#EF4444" onclick="alert('❌ Reject!')">❌ Reject</button></td></tr></table></div>
+</div>
+<div class="page" id="page-orders">
+<h2>🛒 Orders Control</h2>
+<div class="whiteBox"><table><tr><th>Order</th><th>Customer</th><th>Address</th><th>Price</th><th>Action</th></tr><tr><td>Digital Marketing Course</td><td>Ahmed - 03001234567</td><td>Lahore, Gulshan Ravi</td><td>Rs 2500</td><td><button class="smallBtn" style="background:#25D366" onclick="alert('✅ Order Confirm Kar Diya!')">✅ Confirm</button><button class="smallBtn" style="background:#2563EB" onclick="alert('📦 Order Shipped Kar Diya!')">📦 Ship</button></td></tr><tr><td>Canva Pro</td><td>Ali - 03119876543</td><td>Karachi</td><td>Rs 999</td><td><button class="smallBtn" style="background:#25D366" onclick="alert('✅ Confirm!')">✅ Confirm</button><button class="smallBtn" style="background:#2563EB" onclick="alert('📦 Shipped!')">📦 Ship</button></td></tr></table></div>
+<div class="whiteBox"><h3>📦 User ne Apni Product Bheji Hai?</h3><p>Ahmed ne T-Shirt bheji hai - Wholesale Rs 800 / Retail Rs 1200</p><button type="button" class="btn btnG" onclick="alert('✅ Product Approve Kar Ke Shop Me Laga Di!')">✅ Approve - Shop Me Lagao</button><button type="button" class="btn btnR" style="margin-top:8px" onclick="alert('❌ Product Reject Kar Di!')">❌ Reject</button></div>
+</div>
+
+<div class="page" id="page-products">
+<h2>🛍️ Products Control</h2>
+<div class="whiteBox"><h3>➕ Nayi Product Add Karo</h3><input id="newProdName" placeholder="Product Ka Naam - Misal: SEO Course"><input id="newProdRetail" type="number" placeholder="Retail Price - Misal: 3000"><input id="newProdWhole" type="number" placeholder="Wholesale Price - Misal: 2000"><input id="newProdProfit" type="number" placeholder="Profit / Commission - Misal: 1000"><label>Product Ki Pic - Gallery se</label><input type="file" accept="image/*" onchange="alert('✅ Pic Lag Gayi!')"><button type="button" class="btn btnG" onclick="alert('✅ Product Shop Me Add Ho Gayi! User ko Nazar Aayegi')">✅ Product Add Karo - Shop Me Lagao</button></div>
+<div class="whiteBox"><h3>📋 Mojooda Products - Price Change Karo</h3><table><tr><th>Product</th><th>Retail</th><th>Wholesale</th><th>Profit</th><th>Action</th></tr><tr><td>Digital Marketing Course</td><td>Rs 2500</td><td>Rs 2000</td><td>Rs 500</td><td><button class="smallBtn" style="background:#2563EB" onclick="alert('Price Change Karne Ke Liye Upar Wali Form Me Nayi Price Likho')">✏️ Edit</button><button class="smallBtn" style="background:#EF4444" onclick="alert('❌ Product Delete Kar Di!')">🗑️ Delete</button></td></tr><tr><td>Canva Pro</td><td>Rs 999</td><td>Rs 799</td><td>Rs 200</td><td><button class="smallBtn" style="background:#2563EB" onclick="alert('Edit Karo')">✏️ Edit</button><button class="smallBtn" style="background:#EF4444" onclick="alert('❌ Delete!')">🗑️ Delete</button></td></tr></table></div>
+</div>
+
+<div class="page" id="page-social">
+<h2>📱 Social Links Control</h2>
+<div class="whiteBox"><p>Yahan Link badlo ge to User wale Ads Page pe wohi naya Link jayega.</p><label>📘 Facebook Page Link</label><input value="facebook.com/marketingkingdom"><label>🎵 TikTok Link</label><input value="tiktok.com/@marketingkingdom"><label>📸 Instagram Link</label><input value="instagram.com/marketingkingdom"><label>▶️ YouTube Link</label><input value="youtube.com/@marketingkingdom"><label>📱 WhatsApp Number</label><input value="03108526104"><button type="button" class="btn btnG" onclick="alert('✅ Social Links Save Ho Gaye! User ko Naye Links Nazar Aayenge')">💾 Save Karo</button></div>
+<div class="whiteBox"><h3>✅ Social Follow Check Karo</h3><p>Ahmed ne Facebook Follow kiya - Link: facebook.com/ahmed123</p><button type="button" class="btn btnG" onclick="alert('✅ Check Ho Gaya! Ahmed ko Rs 20 De Diye')">✅ Check Ho Gaya - Rs 20 Do</button><button type="button" class="btn btnR" style="margin-top:8px" onclick="alert('❌ Fake Follow - Reject!')">❌ Fake Hai - Reject</button></div>
+</div>
+
+<div class="page" id="page-settings">
+<h2>⚙️ Settings - Earning / Plans Control</h2>
+<div class="whiteBox"><h3>📺 Ads Earning</h3><label>Per Ad Earning (Rs)</label><input value="10"><label>Rozana Kitne Ads?</label><input value="10"><label>Facebook Follow Earning</label><input value="20"><label>TikTok Follow Earning</label><input value="20"><label>Instagram Follow Earning</label><input value="20"><label>YouTube Subscribe Earning</label><input value="30"><button type="button" class="btn btnG" onclick="alert('✅ Ads Earning Save Ho Gayi!')">💾 Save Karo</button></div>
+<div class="whiteBox"><h3>📦 Plans Earning</h3><label>Free Plan - Price / Daily</label><input value="0 / 50"><label>Basic Plan - Price / Daily</label><input value="1000 / 100"><label>Standard Plan - Price / Daily</label><input value="2500 / 250"><label>Premium Plan - Price / Daily</label><input value="5000 / 500"><label>VIP Plan - Price / Daily</label><input value="10000 / 1200"><button type="button" class="btn btnG" onclick="alert('✅ Plans Save Ho Gaye!')">💾 Save Karo</button></div>
+<div class="whiteBox"><h3>💰 Payment Numbers</h3><label>Easypaisa Number</label><input value="03108526104"><label>JazzCash Number</label><input value="03108526104"><label>UBL Bank Account</label><input value="1360316410388"><label>Minimum Withdraw</label><input value="500"><button type="button" class="btn btnG" onclick="alert('✅ Payment Numbers Save Ho Gaye!')">💾 Save Karo</button></div>
+</div>
+
+<div class="page" id="page-support">
+<h2>🛟 Support Messages</h2>
+<div class="whiteBox"><h3>Ahmed Khan - 03001234567</h3><p>"Sir Mera Withdraw Nahi Aaya"</p><button type="button" class="btn btnG" onclick="window.open('https://wa.me/923001234567?text=Assalam-o-Alaikum, Apka Withdraw Bhej Diya Hai','_blank')">💬 WhatsApp Par Jawab Do</button></div>
+<div class="whiteBox"><h3>Sara Khan - 03211223344</h3><p>"Sir Deposit Approve Kar Dein"</p><button type="button" class="btn btnG" onclick="window.open('https://wa.me/923211223344?text=Assalam-o-Alaikum, Apka Deposit Approve Kar Diya Hai','_blank')">💬 WhatsApp Par Jawab Do</button></div>
+</div>
+
+<script>
+function openMenu(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').style.display='block';}
+function closeMenu(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').style.display='none';}
+function showPage(id){var pages=document.querySelectorAll('.page');for(var i=0;i<pages.length;i++){pages[i].classList.remove('active');}var target=document.getElementById('page-'+id);if(target){target.classList.add('active');}var items=document.querySelectorAll('.menuItem');for(var j=0;j<items.length;j++){items[j].classList.remove('active');if(items[j].getAttribute('data-page')===id){items[j].classList.add('active');}}closeMenu();window.scrollTo(0,0);}
+document.addEventListener('DOMContentLoaded',function(){
+document.getElementById('menuBtn').addEventListener('click',openMenu);
+document.getElementById('closeBtn').addEventListener('click',closeMenu);
+document.getElementById('overlay').addEventListener('click',closeMenu);
+var all=document.querySelectorAll('[data-page]');for(var k=0;k<all.length;k++){all[k].addEventListener('click',function(){showPage(this.getAttribute('data-page'));});}
+});
+</script>
+</body></html>
