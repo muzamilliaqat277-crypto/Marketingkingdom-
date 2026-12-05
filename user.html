@@ -178,5 +178,21 @@ var uphone='03001234567';try{uphone=localStorage.getItem('mk_phone')||'030012345
 var code=uphone.replace(/[^0-9]/g,'').slice(-6)||'123456';
 document.getElementById('dashName').innerText=uname;document.getElementById('menuUserName').innerText=uname;document.getElementById('profName').innerText=uname;document.getElementById('pName').value=uname;document.getElementById('pPhone').value=uphone;document.getElementById('refLink').value='https://marketingkingdom.com/join?ref=MK'+code;document.getElementById('sName').value=uname;document.getElementById('sPhone').value=uphone;
 });
+</script><script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script>
+  var firebaseConfig = {
+    databaseURL: "https://marketingkingdom-default-rtdb.firebaseio.com"
+  };
+  firebase.initializeApp(firebaseConfig);
+  var db = firebase.database();
+
+  function sendOrder(){
+    var name = document.getElementById("name").value;
+    var phone = document.getElementById("phone").value;
+    var pkg = document.getElementById("package").value;
+    db.ref("orders").push({ name: name, phone: phone, package: pkg });
+    alert("Order bhej diya gaya!");
+  }
 </script>
 </body></html>

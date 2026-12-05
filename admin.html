@@ -122,5 +122,22 @@ document.getElementById('closeBtn').addEventListener('click',closeMenu);
 document.getElementById('overlay').addEventListener('click',closeMenu);
 var all=document.querySelectorAll('[data-page]');for(var k=0;k<all.length;k++){all[k].addEventListener('click',function(){showPage(this.getAttribute('data-page'));});}
 });
+</script><script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script>
+  var firebaseConfig = {
+    databaseURL: "https://marketingkingdom-default-rtdb.firebaseio.com"
+  };
+  firebase.initializeApp(firebaseConfig);
+  var db = firebase.database();
+
+  db.ref("orders").on("value", function(snapshot){
+    var data = snapshot.val();
+    var box = document.getElementById("ordersBox");
+    box.innerHTML = "";
+    for(var key in data){
+      box.innerHTML += "<p>" + data[key].name + " - " + data[key].phone + " - " + data[key].package + "</p>";
+    }
+  });
 </script>
 </body></html>
