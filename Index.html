@@ -173,4 +173,90 @@ db.ref("landing").on("value", function(snap){
   if(s.contactWa){ var c=document.getElementById("contactWaBtn"); if(c){ c.href="https://api.whatsapp.com/send?phone="+s.contactWa+"&text=Assalam-o-Alaikum"; } setText("contactWaText", "+"+s.contactWa); setText("footerWaText", "+"+s.contactWa); var o=document.getElementById("orderWaBtn"); if(o){ o.href="https://api.whatsapp.com/send?phone="+s.contactWa+"&text=Assalam-o-Alaikum%20Mujhe%20Order%20Karna%20Hai"; } }
 });
 </script>
+</body></html>Liaqat</span><br>Lahore, Pakistan<br>Timing: <span id="contactTiming">Subah 9 - Raat 11</span><br>WhatsApp: <span id="contactWaText">+923108526104</span></p><input placeholder="Naam"><input placeholder="Message"><a id="contactWaBtn" href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum" class="btn btnG" style="width:100%">Message Bhejo - WhatsApp</a></div>
+</div>
+<div class="footer"><b>MARKETING KINGDOM</b><br>Owner / CEO: <span id="footerCeoName">Muhammad Muzamil Liaqat</span><br>Since 2026 | Lahore, Pakistan | WhatsApp: <span id="footerWaText">+923108526104</span><br>© 2026 MARKETING KINGDOM - All Rights Reserved</div>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script>
+var firebaseConfig = { databaseURL: "https://marketingkingdom-default-rtdb.firebaseio.com" };
+if(!firebase.apps.length){ firebase.initializeApp(firebaseConfig); }
+var db = firebase.database();
+let generatedOTP=""; let isVerified=false;
+function openMenu(){document.getElementById('sideMenu').classList.add('open');document.getElementById('overlay').classList.add('show');}
+function closeMenu(){document.getElementById('sideMenu').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+function goTo(id){closeMenu();document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function sendOTP(){var phone=document.getElementById('rPhone').value;if(phone.length<10){alert('Pehle Sahi Mobile Number Likhein - 03xx-xxxxxxx');return;}generatedOTP=Math.floor(100000+Math.random()*900000).toString();document.getElementById('otpBox').style.display='block';alert('DEMO Code: '+generatedOTP+' - Ye code '+phone+' par bheja gaya (Demo Mode)');document.getElementById('otpMsg').innerText='Code bhej diya gaya hai '+phone+' par';}
+function verifyOTP(){var entered=document.getElementById('otpInput').value;if(entered===generatedOTP && generatedOTP!==""){isVerified=true;document.getElementById('otpMsg').innerText='✅ Number Verify Ho Gaya!';document.getElementById('verifyStatus').innerText='✅ Number Verified - Ab Register Kar Sakte Hain';document.getElementById('verifyStatus').style.color='green';var btn=document.getElementById('registerBtn');btn.disabled=false;btn.style.opacity='1';alert('Mubarak Ho! Number Verify Ho Gaya.');}else{alert('Code Ghalat Hai. Dobara Try Karein.');}}
+function getRefFromLink(){
+  try{
+    var params = new URLSearchParams(window.location.search);
+    var ref = params.get('ref') || '';
+    if(ref){
+      ref = decodeURIComponent(ref).trim();
+      localStorage.setItem('mk_referrerNum', ref);
+      var box=document.getElementById('refBox'); if(box) box.style.display='block';
+      var inp=document.getElementById('regReferral'); if(inp) inp.value=ref;
+      setTimeout(function(){ var el=document.getElementById('sec-register'); if(el) el.scrollIntoView({behavior:'smooth'}); }, 800);
+    }
+  }catch(e){}
+}
+document.addEventListener('DOMContentLoaded', getRefFromLink);
+function doRegister(e){
+  e.preventDefault(); if(!isVerified){alert('Pehle Number Verify Karein!');return;}
+  var n=document.getElementById('rName').value; var p=document.getElementById('rPhone').value; var pw=document.getElementById('rPass').value;
+  var referrerNum = (document.getElementById('regReferral')?.value||'').trim() || localStorage.getItem('mk_referrerNum')||'';
+  db.ref("totalUsersCounter").transaction(function(cur){ return (cur||0)+1; }, function(err, committed, snap){
+    if(!committed){ alert('Dobara Try Karo'); return; }
+    var myNum = snap.val();
+    localStorage.setItem('mk_name',n); localStorage.setItem('mk_phone',p); localStorage.setItem('mk_pass',pw); localStorage.setItem('mk_verified','yes');
+    localStorage.setItem('mk_myRefNum', myNum);
+    db.ref("referralNumbers/"+myNum).set({phone:p, name:n, time:Date.now()});
+    if(referrerNum && referrerNum != String(myNum)){
+      db.ref("referralNumbers/"+referrerNum).once("value", function(s){
+        var owner=s.val();
+        var referrerPhone = owner ? owner.phone : referrerNum;
+        db.ref("teams/"+referrerPhone).push({name:n, phone:p, plan:'Free', refNum:referrerNum, time:Date.now()});
+        db.ref("userNotifs_"+referrerPhone).push({title:'👥 New Team Member', msg: n+' tumhari Team me join hua.', type:'team', time:Date.now()});
+        db.ref("notifications").push({title:'👥 New Team Member', msg: n+' ('+p+') ne Ref '+referrerNum+' se Register kiya. New User Number: '+myNum, name:n, phone:p, type:'team', time:Date.now()});
+        alert('Mubarak Ho '+n+'! Tumhara Referral Number hai: '+myNum);
+        window.location.href='user.html';
+      });
+    } else {
+      db.ref("notifications").push({title:'🆕 New User', msg: n+' ('+p+') ne Register kiya. User Number: '+myNum, name:n, phone:p, type:'register', time:Date.now()});
+      alert('Mubarak Ho '+n+'! Tumhara Referral Number hai: '+myNum);
+      window.location.href='user.html';
+    }
+  });
+}
+function doLogin(e){e.preventDefault();var p=document.getElementById('lPhone').value;var pw=document.getElementById('lPass').value;var savedPhone=localStorage.getItem('mk_phone');var savedPass=localStorage.getItem('mk_pass');if(savedPhone && p!==savedPhone){alert('Ye Number Register Nahi Hai. Pehle Register Karein.');return;}if(savedPass && pw!==savedPass){alert('Password Ghalat Hai.');return;}localStorage.setItem('mk_name',localStorage.getItem('mk_name')||'User');localStorage.setItem('mk_phone',p);alert('Welcome Back! Dashboard Khul Raha Hai.');window.location.href='user.html';}
+function setText(id, txt){ var e=document.getElementById(id); if(e && txt!==undefined && txt!==""){ e.innerText=txt; } }
+db.ref("landing").on("value", function(snap){
+  var s = snap.val();
+  if(!s) return;
+  if(s.bg){ var h=document.getElementById('heroSection'); if(h){ h.style.backgroundImage="url("+s.bg+")"; h.style.backgroundSize="cover"; h.style.backgroundPosition="center"; } }
+  if(s.ceoDp){ var c=document.getElementById('ceoDpImg'); if(c) c.src=s.ceoDp; }
+  if(s.earn) setText("showEarn", "Rs " + s.earn);
+  if(s.wd) setText("showWd", "Rs " + s.wd);
+  if(s.team) setText("showTeam", s.team);
+  if(s.members) setText("showMembers", s.members);
+  if(s.heroTitle) setText("heroTitle", s.heroTitle);
+  if(s.heroSub) setText("heroSub", s.heroSub);
+  if(s.heroBtn1) setText("heroBtn1", s.heroBtn1);
+  if(s.about) setText("aboutText", s.about);
+  if(s.p1Name) setText("p1Name", s.p1Name);
+  if(s.p1Price) setText("p1Price", "Rs " + s.p1Price);
+  if(s.p2Name) setText("p2Name", s.p2Name);
+  if(s.p2Price) setText("p2Price", "Rs " + s.p2Price);
+  if(s.p3Name) setText("p3Name", s.p3Name);
+  if(s.p3Price) setText("p3Price", "Rs " + s.p3Price);
+  if(s.p4Name) setText("p4Name", s.p4Name);
+  if(s.p4Price) setText("p4Price", "Rs " + s.p4Price);
+  if(s.ceoName){ setText("ceoName", s.ceoName); setText("ceoTitle", "CEO - " + s.ceoName); setText("contactCeoName", s.ceoName); setText("footerCeoName", s.ceoName); }
+  if(s.ceoMsg) setText("ceoMsg", s.ceoMsg);
+  if(s.timing) setText("contactTiming", s.timing);
+  if(s.ceoWa){ var b=document.getElementById("ceoWaBtn"); if(b){ b.href="https://api.whatsapp.com/send?phone="+s.ceoWa+"&text=Assalam-o-Alaikum%20CEO%20Sahab"; b.innerText="CEO WhatsApp - +"+s.ceoWa; } }
+  if(s.contactWa){ var c=document.getElementById("contactWaBtn"); if(c){ c.href="https://api.whatsapp.com/send?phone="+s.contactWa+"&text=Assalam-o-Alaikum"; } setText("contactWaText", "+"+s.contactWa); setText("footerWaText", "+"+s.contactWa); var o=document.getElementById("orderWaBtn"); if(o){ o.href="https://api.whatsapp.com/send?phone="+s.contactWa+"&text=Assalam-o-Alaikum%20Mujhe%20Order%20Karna%20Hai"; } }
+});
+</script>
 </body></html>
