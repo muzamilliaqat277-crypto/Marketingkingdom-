@@ -156,5 +156,24 @@ db.ref("orders").on("value", function(snap){
     box.innerHTML += "<div style='background:#fff;padding:12px;border-radius:10px;margin:8px 0'><b>"+d[k].name+"</b> - "+d[k].phone+"<br>Product: "+d[k].product+" | "+d[k].price+"<br>Address: "+d[k].address+" , "+d[k].city+"</div>";
   }
 });
-</script>
-</body></html>
+</script><!-- NAYA - DELETE MAT KARNA -->
+<div style="background:#fff;padding:14px;border-radius:12px;margin-top:10px">
+<h3>🎯 Landing Page Control</h3>
+<input id="landEarn" placeholder="Total Earning - Misal: 125000">
+<input id="landWd" placeholder="Total Withdraw - Misal: 85000">
+<button onclick="saveLanding()" style="background:#0B1D3A;color:#fff;padding:10px;border:none;border-radius:8px;width:100%;font-weight:bold">💾 Save Landing</button>
+</div>
+
+<div style="background:#fff;padding:14px;border-radius:12px;margin-top:10px">
+<h3>👤 User Page Control</h3>
+<input id="userNotice" placeholder="User Page ka Notice">
+<button onclick="saveUserPage()" style="background:#FF7A00;color:#fff;padding:10px;border:none;border-radius:8px;width:100%;font-weight:bold">💾 Save User Page</button>
+</div>
+</body></html>function saveLanding(){
+  db.ref("landing").set({ earn: document.getElementById("landEarn").value, wd: document.getElementById("landWd").value });
+  alert("Landing Save Ho Gaya!");
+}
+function saveUserPage(){
+  db.ref("userSettings").set({ notice: document.getElementById("userNotice").value });
+  alert("User Page Save Ho Gaya!");
+}

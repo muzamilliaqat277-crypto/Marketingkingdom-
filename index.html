@@ -111,5 +111,20 @@ function sendOTP(){var phone=document.getElementById('rPhone').value;if(phone.le
 function verifyOTP(){var entered=document.getElementById('otpInput').value;if(entered===generatedOTP && generatedOTP!==""){isVerified=true;document.getElementById('otpMsg').innerText='✅ Number Verify Ho Gaya!';document.getElementById('verifyStatus').innerText='✅ Number Verified - Ab Register Kar Sakte Hain';document.getElementById('verifyStatus').style.color='green';var btn=document.getElementById('registerBtn');btn.disabled=false;btn.style.opacity='1';alert('Mubarak Ho! Number Verify Ho Gaya.');}else{alert('Code Ghalat Hai. Dobara Try Karein.');}}
 function doRegister(e){e.preventDefault();if(!isVerified){alert('Pehle Number Verify Karein!');return;}var n=document.getElementById('rName').value;var p=document.getElementById('rPhone').value;var pw=document.getElementById('rPass').value;localStorage.setItem('mk_name',n);localStorage.setItem('mk_phone',p);localStorage.setItem('mk_pass',pw);localStorage.setItem('mk_verified','yes');alert('Mubarak Ho '+n+'! Aapka Verified Account Ban Gaya.');window.location.href='user.html';}
 function doLogin(e){e.preventDefault();var p=document.getElementById('lPhone').value;var pw=document.getElementById('lPass').value;var savedPhone=localStorage.getItem('mk_phone');var savedPass=localStorage.getItem('mk_pass');if(savedPhone && p!==savedPhone){alert('Ye Number Register Nahi Hai. Pehle Register Karein.');return;}if(savedPass && pw!==savedPass){alert('Password Ghalat Hai.');return;}alert('Welcome Back! Dashboard Khul Raha Hai.');window.location.href='user.html';}
+</script><!-- NAYA - LANDING CONTROL - DELETE MAT KARNA -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script>
+var firebaseConfig = { databaseURL: "https://marketingkingdom-default-rtdb.firebaseio.com" };
+if(!firebase.apps.length){ firebase.initializeApp(firebaseConfig); }
+var db = firebase.database();
+
+db.ref("landing").on("value", function(snap){
+  var s = snap.val();
+  if(!s) return;
+  // Poore page me jahan 125000 likha hai wahan naya Number aa jayega
+  document.body.innerHTML = document.body.innerHTML.replace("125000", s.earn || "125000");
+  document.body.innerHTML = document.body.innerHTML.replace("85000", s.wd || "85000");
+});
 </script>
 </body></html>
