@@ -28,15 +28,16 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{b
 .userRow{display:flex;gap:12px;background:#F6F7FB;padding:12px;border-radius:10px;margin:8px 0;align-items:flex-start}
 .dpModal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.8);z-index:500;align-items:center;justify-content:center;padding:15px}.dpModalBox{background:#fff;padding:16px;border-radius:16px;max-width:400px;width:100%;text-align:center}
 .doneBox{background:#DCFCE7;padding:12px;border-radius:10px;margin:8px 0}.pendBox{background:#F6F7FB;padding:12px;border-radius:10px;margin:8px 0}
+.payCard{border:2px solid #eee;padding:12px;border-radius:12px;margin:8px 0}
 </style></head><body>
 <div id="adminLogin" style="position:fixed;top:0;left:0;right:0;bottom:0;background:#0B1D3A;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
 <div style="background:#fff;padding:25px;border-radius:16px;width:100%;max-width:380px;text-align:center">
 <h2 style="color:#B91C1C">🔐 ADMIN LOGIN</h2><p style="color:#666;margin:10px 0">MARKETING KINGDOM</p>
-<input id="adminNum" placeholder="Admin Number - 03108526104"><input id="adminPass" type="password" placeholder="Password">
+<input id="adminNum" placeholder="Admin Number - 03108526104" value="03108526104"><input id="adminPass" type="password" placeholder="Password">
 <button type="button" onclick="checkAdmin()" style="width:100%;padding:13px;background:#B91C1C;color:#fff;border:none;border-radius:8px;font-weight:bold;font-size:16px;margin-top:10px">🔓 Login Karo</button>
 <p id="adminErr" style="color:red;font-weight:bold;margin-top:10px"></p><p style="color:#999;font-size:12px;margin-top:10px">CEO: Muhammad Muzamil Liaqat</p>
 </div></div>
-<div class="topbar"><button type="button" class="menuBtn" id="menuBtn">☰ Menu</button><b>🔐 ADMIN PANEL</b><div style="display:flex;gap:8px;align-items:center"><button type="button" class="bellBtn" id="adminBellBtn">🔔<span class="bellCount" id="adminBellCount">0</span></button><button type="button" class="menuBtn" onclick="alert('Admin: Muhammad Muzamil Liaqat')" style="background:#fff;color:#B91C1C">👤 Admin</button></div></div>
+<div class="topbar"><button type="button" class="menuBtn" id="menuBtn">☰ Menu</button><b>🔐 ADMIN PANEL</b><div style="display:flex;gap:8px;align-items:center"><button type="button" class="bellBtn" id="adminBellBtn">🔔<span class="bellCount" id="adminBellCount">0</span></button><button type="button" class="menuBtn" onclick="adminLogout()" style="background:#fff;color:#B91C1C">🚪 Logout</button></div></div>
 <div class="notifPanel" id="adminNotifPanel"><div style="padding:14px;display:flex;justify-content:space-between"><b>🔔 Notifications</b><button onclick="document.getElementById('adminNotifPanel').style.display='none'" style="background:#eee;border:none;padding:6px 10px;border-radius:20px;font-weight:bold">Band</button></div><div id="adminNotifList" style="padding:0 14px 14px"></div></div>
 <div class="dpModal" id="dpModal"><div class="dpModalBox"><h3 id="dpModalName">User DP</h3><img id="dpModalImg" style="width:100%;height:220px;object-fit:cover;border-radius:12px;margin:10px 0"><p style="font-size:13px;color:#666">Cover:</p><img id="dpModalCover" style="width:100%;height:90px;object-fit:cover;border-radius:10px"><button class="btn btnR" style="margin-top:10px" onclick="deleteUserDP()">🗑️ Is User ki DP Delete Karo</button><button class="btn btnB" style="margin-top:8px" onclick="closeDPModal()">❌ Band Karo</button></div></div>
 <div class="overlay" id="overlay"></div>
@@ -52,7 +53,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{b
 <div class="menuItem" data-page="products">🛍️ Products Control <small>›</small></div>
 <div class="menuItem" data-page="seller">📸 Seller Products <small>›</small></div>
 <div class="menuItem" data-page="social">📱 Social Links Control <small>›</small></div>
-<div class="menuItem" data-page="settings">⚙️ Settings - Earning / Plans <small>›</small></div>
+<div class="menuItem" data-page="settings">⚙️ Settings - Earning / Plans / Deposit <small>›</small></div>
 <div class="menuItem" data-page="referral">🔗 Referral Commission <small>›</small></div>
 <div class="menuItem" data-page="support">🛟 Support Messages <small>›</small></div>
 <div class="menuItem" data-page="landing">🎯 Landing Page Control <small>›</small></div>
@@ -77,9 +78,23 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{b
 <div class="page" id="page-seller"><h2>📸 Seller Products</h2><div class="whiteBox"><div id="sellerBox">Koi Seller Product nahi...</div></div></div>
 <div class="page" id="page-social"><h2>📱 Social Links Control</h2><div class="whiteBox"><label>📘 Facebook</label><input id="socFb" value="facebook.com/marketingkingdom"><label>🎵 TikTok</label><input id="socTik" value="tiktok.com/@marketingkingdom"><label>📸 Instagram</label><input id="socInsta" value="instagram.com/marketingkingdom"><label>▶️ YouTube</label><input id="socYt" value="youtube.com/@marketingkingdom"><label>📱 WhatsApp</label><input id="socWa" value="03108526104"><button type="button" class="btn btnG" onclick="saveSocial()">💾 Save Karo</button></div>
 <div class="whiteBox"><h3>📺 Ads Watching</h3><label>Ads TikTok Link</label><input id="adsTikLink" placeholder="https://www.tiktok.com/@marketingkingdom"><label>Ads Video Link</label><input id="adsVideoLink" placeholder="https://... video link"><button type="button" class="btn btnG" onclick="saveAdsLinks()">💾 Save Ads Links</button></div></div>
-<div class="page" id="page-settings"><h2>⚙️ Settings - Earning / Plans Control</h2><div class="whiteBox"><h3>📺 Ads Earning</h3><label>Per Ad Earning (Rs)</label><input id="setPerAd" value="10"><label>Rozana Kitne Ads?</label><input id="setAdsCount" value="10"><button type="button" class="btn btnG" onclick="saveSettings()">💾 Save Karo</button></div>
+<div class="page" id="page-settings"><h2>⚙️ Settings - Earning / Plans / Deposit Control</h2>
+<div class="whiteBox"><h3>📺 Ads Earning</h3><label>Per Ad Earning (Rs)</label><input id="setPerAd" value="10"><label>Rozana Kitne Ads?</label><input id="setAdsCount" value="10"><button type="button" class="btn btnG" onclick="saveSettings()">💾 Save Karo</button></div>
+<div class="whiteBox" style="border:2px solid #FF7A00"><h3>💰 DEPOSIT SETTINGS - FULL CONTROL</h3><p style="font-size:13px;color:#666">Yahan se jo likhoge wahi User ke Deposit Page par nazar aayega.</p>
+<label>🟢 Easypaisa Number</label><input id="depEasy" value="03108526104" placeholder="03108526104">
+<label>🟢 Easypaisa Account Title</label><input id="depEasyTitle" value="Muhammad Muzamil Liaqat" placeholder="Account Title">
+<label>🔵 JazzCash Number</label><input id="depJazz" value="03108526104" placeholder="03108526104">
+<label>🔵 JazzCash Account Title</label><input id="depJazzTitle" value="Muhammad Muzamil Liaqat" placeholder="Account Title">
+<label>🏦 Bank Name</label><input id="depBankName" value="UBL Bank" placeholder="UBL / Meezan / HBL">
+<label>🏦 Bank Account Title</label><input id="depBankTitle" value="Muhammad Muzamil Liaqat" placeholder="Account Title">
+<label>🏦 Bank Account Number</label><input id="depBankAcc" value="1360316410388" placeholder="Account Number">
+<label>⬇️ Minimum Deposit (Rs)</label><input id="depMin" type="number" value="100" placeholder="100">
+<label>⬆️ Maximum Deposit (Rs)</label><input id="depMax" type="number" value="50000" placeholder="50000">
+<label>🏧 Minimum Withdraw (Rs)</label><input id="setMinWd" value="500">
+<button type="button" class="btn btnO" onclick="saveDepositSettings()">💾 SAVE DEPOSIT SETTINGS</button><p id="depSaveMsg" style="color:green;font-weight:bold;margin-top:8px"></p>
+</div>
 <div class="whiteBox"><h3>📦 PLANS - FULL CONTROL</h3><p style="font-size:13px;color:#666">Yahan se jo Change karoge wahi User ko nazar aayega.</p><div id="plansControlBox">Loading Plans...</div><button type="button" class="btn btnG" onclick="savePlans()" style="margin-top:10px">💾 SAVE PLANS</button><p id="plansSaveMsg" style="color:green;font-weight:bold;margin-top:8px"></p></div>
-<div class="whiteBox"><h3>💰 Payment Numbers</h3><label>Easypaisa Number</label><input id="setEasy" value="03108526104"><label>JazzCash Number</label><input id="setJazz" value="03108526104"><label>Minimum Withdraw</label><input id="setMinWd" value="500"><button type="button" class="btn btnG" onclick="saveSettings()">💾 Save Karo</button></div></div>
+<div class="whiteBox"><h3>💰 Payment Numbers (Purana)</h3><label>Easypaisa Number</label><input id="setEasy" value="03108526104"><label>JazzCash Number</label><input id="setJazz" value="03108526104"><button type="button" class="btn btnG" onclick="saveSettings()">💾 Save Karo</button></div></div>
 <div class="page" id="page-referral"><h2>🔗 Referral Commission</h2><div class="whiteBox"><label>Free - Level 1 %</label><input id="refFree1" value="2"><label>Free - Level 2 %</label><input id="refFree2" value="1"><label>Basic - Level 1 %</label><input id="refBasic1" value="5"><label>Basic - Level 2 %</label><input id="refBasic2" value="2"><label>Standard - Level 1 %</label><input id="refStd1" value="7"><label>Standard - Level 2 %</label><input id="refStd2" value="3"><label>Premium - Level 1 %</label><input id="refPrem1" value="10"><label>Premium - Level 2 %</label><input id="refPrem2" value="5"><label>VIP - Level 1 %</label><input id="refVip1" value="15"><label>VIP - Level 2 %</label><input id="refVip2" value="7"><label>Referral Bonus (Rs)</label><input id="refBonus" value="100"><button type="button" class="btn btnG" onclick="saveReferral()">💾 Save Referral Commission</button><p id="refSaveMsg" style="color:green;font-weight:bold;margin-top:8px"></p></div><div class="whiteBox"><h3>📊 Referral Numbers</h3><div id="refNumbersBox">Loading...</div></div></div>
 <div class="page" id="page-support"><h2>🛟 Support Messages</h2><div class="whiteBox"><div id="supportBox">Loading...</div></div></div>
 <div class="page" id="page-landing"><h2>🎯 Landing Page - FULL Control</h2>
@@ -94,16 +109,4 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{b
 <div class="page" id="page-userpage"><h2>👤 User Page - FULL Control</h2>
 <div class="whiteBox"><h3>📢 Dashboard Notice</h3><label>Notice</label><textarea id="userNotice" rows="2" placeholder="Aaj ka Notice"></textarea></div>
 <div class="whiteBox"><h3>💰 Earning Control</h3><label>Per Ad Rate (Rs)</label><input id="userPerAd" placeholder="Misal: 10"><label>Rozana Kitne Ads</label><input id="userAdsCount" placeholder="Misal: 10"><label>Minimum Withdraw (Rs)</label><input id="userMinWd" placeholder="Misal: 500"><label>Referral Bonus (Rs)</label><input id="userRefer" placeholder="Misal: 100"><label>Welcome Bonus</label><input id="userWelcome" placeholder="Misal: 50"></div>
-<div class="whiteBox"><h3>📦 Plans - Price / Daily Earning</h3><label>Free Plan</label><input id="userPlanFree" placeholder="0 / 50"><label>Basic Plan</label><input id="userPlanBasic" placeholder="1000 / 100"><label>Standard Plan</label><input id="userPlanStd" placeholder="2500 / 250"><label>Premium Plan</label><input id="userPlanPrem" placeholder="5000 / 500"><label>VIP Plan</label><input id="userPlanVip" placeholder="10000 / 1200"></div>
-<button type="button" class="btn btnG" onclick="saveUserPage()">💾 SAVE - Poora User Page Update Karo</button></div>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-<script>
-var firebaseConfig={databaseURL:"https://marketingkingdom-default-rtdb.firebaseio.com"};
-if(!firebase.apps.length){firebase.initializeApp(firebaseConfig);}
-var db=firebase.database();
-var allNotifs={}, allUsers={}, allTeams={}, allRefNums={}, deposits={}, withdraws={}, orders={}, sellerProds={}, dps={}, userSocial={}, allPlans={};
-var curDPPhone=""; var isSavingPlan=false;
-function checkAdmin(){var n=document.getElementById('adminNum').value;var p=document.getElementById('adminPass').value;if(n==="03108526104" && p==="Muzamil@117"){document.getElementById('adminLogin').style.display='none';alert('✅ Welcome Boss!');}else{document.getElementById('adminErr').innerText='❌ Galat Number ya Password!';}}
-function openMenu(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').style.display='block';}
-function closeMenu(){document.getElementById('drawer').classList.remove('open');document.
+<div class="whiteBox"><h3>📦 Plans - Price / Daily Earning</h3><label>Free Plan</label><input id="userPlanFree" placeholder="0 / 50"><label>Basic Plan</label><input id="us
