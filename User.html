@@ -143,4 +143,67 @@ function setTxt(id,txt){var e=document.getElementById(id);if(e && txt!==undefine
 function myName(){return localStorage.getItem('mk_name')||'User';}
 function myPhone(){return localStorage.getItem('mk_phone')||'';}
 function pushNotifToAdmin(title,msg,type){ db.ref("notifications").push({title:title,msg:msg,type:type||'info',name:myName(),phone:myPhone(),time:Date.now()}); }
+function renderNotifs(){ var list=document.getElementById('notifList'); var dash=document.getElementById('dashNotifs'); var bell=document.getElementById('bellCp><div id="myDeposits" style="margin-top:10px"></div></div>
+</div>
+<div class="page" id="page-withdraw">
+<h2>🏧 Withdraw</h2>
+<div class="whiteBox"><p>Balance: <b id="wdBal">Rs 0</b> | Minimum: <span id="minWdText">Rs 500</span></p><input id="wdAmt" type="number" placeholder="Amount - Misal: 1000"><select><option>Easypaisa</option><option>JazzCash</option><option>Bank</option></select><input id="wdNumber" placeholder="Easypaisa / JazzCash Number"><button type="button" class="btn btnO" id="wdBtn">✅ Withdraw Request Bhejo</button><p id="wdMsg" style="color:green;font-weight:bold;text-align:center;margin-top:8px"></p><div id="myWithdraws" style="margin-top:10px"></div></div>
+</div>
+<div class="page" id="page-plans">
+<h2>📦 Plans / Scheme</h2>
+<div id="plansGrid" class="grid"></div>
+<div class="whiteBox"><h3>🎁 Referral Bonus</h3><p>Har Referral pe: <b id="referBonusText">Rs 100</b> | Welcome Bonus: <b id="welcomeBonusText">Rs 50</b></p><p>Mera Plan: <b id="myPlanText">Free</b></p></div>
+</div>
+<div class="page" id="page-referral">
+<h2>🔗 Referral</h2>
+<div class="whiteBox" style="background:#0B1D3A;color:#fff"><h3 style="color:#fff">Mera Referral Link</h3><p style="color:#ddd;font-size:13px">Ye Link bhejo, jo join karega wo tumhari Team me aa jayega.</p><input id="refLink" readonly><p style="color:#FFD700;font-weight:bold" id="myRefNumText">Tumhara Referral Number: ...</p><button type="button" class="btn btnG" id="copyBtn">📋 Link Copy Karo</button><button type="button" class="btn btnO" id="shareBtn" style="margin-top:8px">📱 WhatsApp Share</button></div>
+<div class="whiteBox"><h3>Commission</h3><p id="commissionText">Loading...</p><p>Referral Bonus: <b id="referBonusText2">Rs 100</b></p></div>
+</div>
+<div class="page" id="page-team">
+<h2>👥 My Team</h2>
+<div class="cards"><div class="cardBox purple"><span>Total Team</span><b id="teamTotal">0</b></div><div class="cardBox orange"><span>Level 1</span><b id="teamL1">0</b></div><div class="cardBox blue"><span>Team Commission</span><b id="teamComm">Rs 0</b></div></div>
+<div class="whiteBox"><div id="teamBox"><p>Abhi koi Team Member nahi hai. Referral Link bhejo, jo join karega wo yahan dikhega.</p></div></div>
+</div>
+<div class="page" id="page-products">
+<h2>🛍️ Products - Buy & Resell Karke Kamao</h2>
+<div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn btnB" id="buyModeBtn" style="flex:1">🛒 Buy For Me</button><button type="button" class="btn btnO" id="resellModeBtn" style="flex:1">💰 Resell Karke Kamao</button></div>
+<p id="prodModeText" style="text-align:center;color:#666;margin-top:8px">Buy Mode: Apne liye lo</p>
+<div class="whiteBox"><h3>🔍 Product Select Karo</h3><label>Product Select Karo</label><select id="prodSelect" onchange="updateProdInfo()"></select><p id="prodInfo" style="font-weight:bold;color:#0B1D3A">Koi Product nahi...</p><button type="button" class="btn btnO" onclick="openOrderFromSelect()">🛒 Order Karo - Selected Product</button></div>
+<div class="grid" id="productsGrid"></div>
+<div class="whiteBox"><h3>📸 Apni Product Bechni Hai? Gallery se Pic Lagao</h3><input id="myProdName" placeholder="Product Ka Naam"><input id="myProdWhole" type="number" placeholder="Wholesale Price - Misal: 800"><input id="myProdRetail" type="number" placeholder="Retail Price - Misal: 1200"><label>Product Ki Pics - Gallery se Select Karo (5 tak)</label><input type="file" accept="image/*" multiple onchange="showMyProdPics(event)"><div id="myProdPreview" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div><p id="myProdProfit" style="font-weight:bold;color:green"></p><button type="button" class="btn btnG" id="sendMyProdBtn">✅ Product Send Karo</button></div>
+</div>
+<div class="page" id="page-profile">
+<h2>👤 My Profile</h2>
+<div class="whiteBox" style="padding:0;overflow:hidden">
+<div class="cover"><img id="coverImg" src="https://via.placeholder.com/800x200/0B1D3A/FFD700?text=MARKETING+KINGDOM"><button type="button" onclick="document.getElementById('coverInput').click()" style="position:absolute;bottom:10px;right:10px;background:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold">📸 Cover Change</button><input type="file" id="coverInput" accept="image/*" style="display:none"></div>
+<div class="dpWrap"><img id="dpImg" src="https://via.placeholder.com/150/0B1D3A/FFFFFF?text=👤"><br><button type="button" onclick="document.getElementById('dpInput').click()" style="background:#0B1D3A;color:#fff;border:none;padding:7px 14px;border-radius:20px;font-weight:bold;margin-top:8px">📸 DP Change</button><input type="file" id="dpInput" accept="image/*" style="display:none"><p id="dpStatus" style="font-size:12px;color:green;font-weight:bold"></p><h2 id="profName">User Name</h2><p style="color:#888">Verified ✅</p><p style="font-size:12px;color:#888">DP Save hogi, Refresh pe nahi badlegi.</p></div><div style="padding:15px"></div>
+</div>
+<div class="whiteBox"><h3>Basic Info</h3><label>Full Name</label><input id="pName" readonly><label>Mobile</label><input id="pPhone" readonly><label>Email</label><input value="user@gmail.com" readonly><label>CNIC</label><input value="35202-1234567-1" readonly><label>Country</label><input value="Pakistan 🇵🇰" readonly></div>
+<div class="whiteBox" style="border:2px solid #25D366"><h3>📱 Social - Apne Links Lagao</h3><input id="myWa" placeholder="WhatsApp 03001234567"><input id="myFb" placeholder="Facebook Link - facebook.com/..."><input id="myInsta" placeholder="Instagram @yourname"><input id="myTik" placeholder="TikTok @yourname"><input id="myYt" placeholder="YouTube Channel Link"><button type="button" class="btn btnG" id="saveMySocialBtn">💾 Save Karo</button></div>
+</div>
+<div class="page" id="page-support">
+<h2>🛟 Support</h2>
+<div class="whiteBox" style="background:#0B1D3A;color:#fff;text-align:center"><h2 style="color:#fff">Muhammad Muzamil Liaqat</h2><p style="color:#ddd">👑 CEO & Founder</p><p style="color:#fff">📱 WhatsApp: <b style="color:#25D366">03108526104</b></p></div>
+<div class="whiteBox"><button type="button" class="btn btnG" id="waBtn">💬 WhatsApp Par Message</button><a href="tel:03108526104" class="btn btnB" style="margin-top:8px">📞 Call Karo</a></div>
+<div class="whiteBox"><h3>✉️ Message Bhejo</h3><input id="sName" placeholder="Apna Naam"><input id="sPhone" placeholder="Apna Number"><textarea id="sMsg" rows="3" placeholder="Apna Issue likhain..."></textarea><button type="button" class="btn btnG" id="supportBtn">📤 Message Bhejo</button></div>
+<div class="whiteBox"><h3>❓ FAQ</h3><div class="faq"><b>Withdraw kab mile ga?</b><p>2-4 Ghante me Easypaisa / JazzCash par.</p></div><div class="faq"><b>Deposit kaise karna hai?</b><p>Easypaisa 03108526104 par bhejein, Screenshot lagayein.</p></div></div>
+</div>
+<div class="modal" id="orderModal"><div class="modalBox"><h2>🛒 Order - <span id="orderName"></span></h2><p>Price: <b id="orderPrice"></b> | Commission: <b id="orderCommission" style="color:green"></b></p><label>Full Name *</label><input id="oName" placeholder="Pura Naam"><label>Contact Number *</label><input id="oPhone" placeholder="03001234567"><label>Email *</label><input id="oEmail" placeholder="example@gmail.com"><label>CNIC *</label><input id="oCnic" placeholder="35202-1234567-1"><label>Shipping Address *</label><textarea id="oAddress" rows="2" placeholder="Mukammal Shipping Address"></textarea><label>City *</label><select id="oCity"><option>Lahore</option><option>Karachi</option><option>Islamabad</option><option>Rawalpindi</option><option>Other</option></select><label>Payment Method *</label><select><option>Cash on Delivery - COD</option><option>Easypaisa - 03108526104</option><option>JazzCash</option><option>UBL Bank - 1360316410388</option></select><label>Payment Screenshot</label><input type="file" accept="image/*"><button type="button" class="btn btnG" id="confirmOrderBtn" style="margin-top:10px">✅ Order Confirm Karo</button><button type="button" class="btn btnB" id="closeOrderBtn" style="margin-top:8px;background:#eee;color:#0B1D3A">❌ Band Karo</button></div></div>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script>
+var bal=0,adsCount=0,todayEarn=0;
+var perAdRate=10, maxAds=10, minWdVal=500, myNotifs=[];
+var myTeam=[], refSettings={free1:2,free2:1,basic1:5,basic2:2,std1:7,std2:3,prem1:10,prem2:5,vip1:15,vip2:7,bonus:100};
+var adsLinks={tiktok:'https://www.tiktok.com/@marketingkingdom',video:''};
+var firebaseConfig={databaseURL:"https://marketingkingdom-default-rtdb.firebaseio.com"};
+if(!firebase.apps.length){firebase.initializeApp(firebaseConfig);}
+var db=firebase.database();
+function openMenu(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').style.display='block';}
+function closeMenu(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').style.display='none';}
+function showPage(id){var pages=document.querySelectorAll('.page');for(var i=0;i<pages.length;i++){pages[i].classList.remove('active');}var target=document.getElementById('page-'+id);if(target){target.classList.add('active');}var items=document.querySelectorAll('.menuItem');for(var j=0;j<items.length;j++){items[j].classList.remove('active');if(items[j].getAttribute('data-page')===id){items[j].classList.add('active');}}closeMenu();window.scrollTo(0,0);}
+function setTxt(id,txt){var e=document.getElementById(id);if(e && txt!==undefined && txt!==""){e.innerText=txt;}}
+function myName(){return localStorage.getItem('mk_name')||'User';}
+function myPhone(){return localStorage.getItem('mk_phone')||'';}
+function pushNotifToAdmin(title,msg,type){ db.ref("notifications").push({title:title,msg:msg,type:type||'info',name:myName(),phone:myPhone(),time:Date.now()}); }
 function renderNotifs(){ var list=document.getElementById('notifList'); var dash=document.getElementById('dashNotifs'); var bell=document.getElementById('bellC
