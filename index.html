@@ -3,9 +3,10 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#F6F7FB;color:#0B1D3A}
-.topbar{background:#0B1D3A;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.topbar{background:#0B1D3A;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;gap:10px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:bold}
-.logoC{width:38px;height:38px;background:#0B1D3A;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;border:2px solid #FFD700}
+.logoC{width:38px;height:38px;background:#0B1D3A;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;border:2px solid #FFD700;overflow:hidden}
+.logoC img{width:100%;height:100%;object-fit:cover}
 .hero{background:#0B1D3A;color:#fff;padding:28px 15px;text-align:center;background-size:cover;background-position:center}
 .hero h1{font-size:27px}
 .hero p{color:#D9E2F0;margin:12px 0}
@@ -31,9 +32,10 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px s
 .overlay.show{display:block}
 .otpBox{display:none;background:#FFF7ED;border:1px dashed #FF7A00;padding:12px;border-radius:10px;margin:8px 0}
 .refBox{display:none;background:#DCFCE7;border:1px solid #25D366;padding:14px;border-radius:12px;margin:10px 0}
+.prodImg{width:100%;height:120px;object-fit:cover;border-radius:10px}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.totals{grid-template-columns:1fr 1fr}}
 </style></head><body>
-<div class="topbar"><div class="logo"><div class="logoC"><span>👑</span><span style="font-size:7px;color:#FFD700;font-weight:bold">MK</span></div><span>MARKETING KINGDOM</span></div><button onclick="openMenu()" class="btn btnO" style="padding:8px 14px">☰ MENU</button></div>
+<div class="topbar"><div class="logo"><div class="logoC" id="topLogoBox"><span id="topLogoEmoji">👑</span><span style="font-size:7px;color:#FFD700;font-weight:bold">MK</span><img id="topLogoImg" src="" style="display:none;width:100%;height:100%;object-fit:cover"></div><span id="topAppName">MARKETING KINGDOM</span></div><button onclick="openMenu()" class="btn btnO" style="padding:8px 14px">☰ MENU</button></div>
 <div class="overlay" id="overlay" onclick="closeMenu()"></div>
 <div class="sideMenu" id="sideMenu">
 <button onclick="closeMenu()" class="btn btnO" style="width:100%;padding:8px">✕ Band Karein</button>
@@ -47,13 +49,14 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px s
 <button onclick="goTo('sec-ceo')" class="btn btnW" style="width:100%">👑 CEO</button>
 <button onclick="goTo('sec-faq')" class="btn btnW" style="width:100%">❓ FAQ</button>
 <button onclick="goTo('sec-contact')" class="btn btnW" style="width:100%">📞 Contact</button>
+<div id="sideSocial" style="margin-top:15px;text-align:center"></div>
 </div>
-<div class="hero" id="heroSection"><h1 id="heroTitle">START YOUR NEW BUSINESS TODAY</h1><p id="heroSub">No Technical Hassle • No Limitations • Stay Focused • 100% Online & Secure</p><button onclick="goTo('sec-register')" class="btn btnO" id="heroBtn1">GET STARTED - Register</button><button onclick="goTo('sec-about')" class="btn btnW">Learn More</button><br><button onclick="goTo('sec-register')" class="btn btnW">📝 Register</button><button onclick="goTo('sec-login')" class="btn btnO">🔑 Login</button></div>
+<div class="hero" id="heroSection"><img id="heroLogo" src="" style="width:90px;height:90px;object-fit:contain;display:none;margin:0 auto 10px;background:#fff;border-radius:50%;padding:5px"><h1 id="heroTitle">START YOUR NEW BUSINESS TODAY</h1><p id="heroSub">No Technical Hassle • No Limitations • Stay Focused • 100% Online & Secure</p><button onclick="goTo('sec-register')" class="btn btnO" id="heroBtn1">GET STARTED - Register</button><button onclick="goTo('sec-about')" class="btn btnW">Learn More</button><br><button onclick="goTo('sec-register')" class="btn btnW">📝 Register</button><button onclick="goTo('sec-login')" class="btn btnO">🔑 Login</button><div id="heroSocial" style="margin-top:12px"></div></div>
 <div class="wrap">
 <div class="totals"><div><b id="showEarn">Rs 125000</b><span>Total Earning</span></div><div><b id="showWd">Rs 85000</b><span>Total Withdraw</span></div><div><b id="showTeam">128</b><span>Total Team</span></div><div><b id="showMembers">1250</b><span>Total Members</span></div></div>
 <div class="card" id="sec-about"><h2>About Us</h2><p id="aboutText">Marketing Kingdom Pakistan ka No.1 online business platform hai. Yahan aap products khareed sakte hain, team bana sakte hain aur ads dekh kar earn kar sakte hain.</p></div>
-<div class="card" id="sec-products"><h2>Products - Detail Ke Saath</h2><div class="grid"><div class="box"><b id="p1Name">👕 T-Shirt</b><p>Premium Cotton</p><b style="color:#FF7A00" id="p1Price">Rs 1499</b><br><button onclick="goTo('sec-order')" class="btn btnO">Order Now</button></div><div class="box"><b id="p2Name">🧥 Hoodie</b><p>Warm Hoodie</p><b style="color:#FF7A00" id="p2Price">Rs 2999</b><br><button onclick="goTo('sec-order')" class="btn btnO">Order Now</button></div><div class="box"><b id="p3Name">👖 Trouser</b><p>Comfort</p><b style="color:#FF7A00" id="p3Price">Rs 1899</b><br><button onclick="goTo('sec-order')" class="btn btnO">Order Now</button></div><div class="box"><b id="p4Name">🧢 Cap</b><p>Stylish Cap</p><b style="color:#FF7A00" id="p4Price">Rs 899</b><br><button onclick="goTo('sec-order')" class="btn btnO">Order Now</button></div></div></div>
-<div class="card" id="sec-order"><h2>Order - Baghair Login Ke</h2><p>Naam aur Address likh kar WhatsApp par bhejein.</p><input placeholder="Full Name"><input placeholder="Phone Number - 03xx-xxxxxxx"><input placeholder="Full Address"><select><option>M</option><option>L</option><option>XL</option><option>XXL</option></select><a id="orderWaBtn" href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum%20Mujhe%20Order%20Karna%20Hai" class="btn btnG" style="width:100%">Order Karo - WhatsApp Par Bhejo</a></div>
+<div class="card" id="sec-products"><h2>Products - Detail Ke Saath</h2><p style="font-size:12px;color:#888">Admin ne jo Products add kiye, wohi yahan aayenge.</p><div class="grid" id="landingProducts"><div class="box"><b id="p1Name">👕 T-Shirt</b><p>Premium Cotton</p><b style="color:#FF7A00" id="p1Price">Rs 1499</b><br><button onclick="goTo('sec-order')" class="btn btnO">Order Now</button></div><div class="box"><b id="p2Name">🧥 Hoodie</b><p>Warm Hoodie</p><b style="color:#FF7A00" id="p2Price">Rs 2999</b><br><button onclick="goTo('sec-order')" class="btn btnO">Order Now</button></div><div class="box"><b id="p3Name">👖 Trouser</b><p>Comfort</p><b style="color:#FF7A00" id="p3Price">Rs 1899</b><br><button onclick="goTo('sec-order')" class="btn btnO">Order Now</button></div><div class="box"><b id="p4Name">🧢 Cap</b><p>Stylish Cap</p><b style="color:#FF7A00" id="p4Price">Rs 899</b><br><button onclick="goTo('sec-order')" class="btn btnO">Order Now</button></div></div></div>
+<div class="card" id="sec-order"><h2>Order - Baghair Login Ke</h2><p>Naam aur Address likh kar WhatsApp par bhejein.</p><input id="ordName" placeholder="Full Name"><input id="ordPhone" placeholder="Phone Number - 03xx-xxxxxxx"><input id="ordAddr" placeholder="Full Address"><select id="ordSize"><option>M</option><option>L</option><option>XL</option><option>XXL</option></select><a id="orderWaBtn" href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum%20Mujhe%20Order%20Karna%20Hai" class="btn btnG" style="width:100%">Order Karo - WhatsApp Par Bhejo</a></div>
 <div class="card" id="sec-team"><h2>Our Team</h2><div class="grid"><div class="box"><b>Muhammad Muzamil Liaqat - CEO</b></div><div class="box"><b>Sara - Marketing</b></div><div class="box"><b>Usman - Sales</b></div><div class="box"><b>Fatima - Support</b></div></div></div>
 <div class="card" id="sec-ceo"><h2 id="ceoTitle">CEO - Muhammad Muzamil Liaqat</h2><div class="ceoBox"><img id="ceoDpImg" src="https://via.placeholder.com/150/0B1D3A/FFD700?text=MK" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #FFD700;display:block;margin:auto"><h3 style="margin-top:10px" id="ceoName">Muhammad Muzamil Liaqat - CEO MARKETING KINGDOM</h3><p id="ceoMsg">Assalam-o-Alaikum! Main Muhammad Muzamil Liaqat, CEO Marketing Kingdom.</p><a id="ceoWaBtn" href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum%20CEO%20Sahab" class="btn btnG">CEO WhatsApp - +923108526104</a></div></div>
 <div class="card" id="sec-faq"><h2>FAQ</h2><p><b>❓ Paisa kaise milega?</b><br>Ads dekh kar, products bech kar aur team bana kar.</p><br><p><b>❓ Order kaise karein?</b><br>Baghair login ke Order wale hisse me naam aur address likhein.</p><br><p><b>❓ Withdraw kab milega?</b><br>Withdraw request ke baad 24 ghante me.</p></div>
@@ -87,9 +90,9 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px s
 <input id="lPass" type="password" placeholder="Password" required>
 <button type="submit" class="btn btnO" style="width:100%">Login Karo - Dashboard Kholo</button>
 </form></div>
-<div class="card" id="sec-contact"><h2>Contact - Last Par</h2><p><b>MARKETING KINGDOM</b><br>CEO: <span id="contactCeoName">Muhammad Muzamil Liaqat</span><br>Lahore, Pakistan<br>Timing: <span id="contactTiming">Subah 9 - Raat 11</span><br>WhatsApp: <span id="contactWaText">+923108526104</span></p><input placeholder="Naam"><input placeholder="Message"><a id="contactWaBtn" href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum" class="btn btnG" style="width:100%">Message Bhejo - WhatsApp</a></div>
+<div class="card" id="sec-contact"><h2>Contact - Last Par</h2><p><b id="contactAppName">MARKETING KINGDOM</b><br>CEO: <span id="contactCeoName">Muhammad Muzamil Liaqat</span><br>Lahore, Pakistan<br>Timing: <span id="contactTiming">Subah 9 - Raat 11</span><br>WhatsApp: <span id="contactWaText">+923108526104</span></p><input placeholder="Naam"><input placeholder="Message"><a id="contactWaBtn" href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum" class="btn btnG" style="width:100%">Message Bhejo - WhatsApp</a></div>
 </div>
-<div class="footer"><b>MARKETING KINGDOM</b><br>Owner / CEO: <span id="footerCeoName">Muhammad Muzamil Liaqat</span><br>Since 2026 | Lahore, Pakistan | WhatsApp: <span id="footerWaText">+923108526104</span><br>© 2026 MARKETING KINGDOM - All Rights Reserved</div>
+<div class="footer"><img id="footerLogo" src="" style="width:60px;height:60px;object-fit:contain;display:none;margin:0 auto;background:#fff;border-radius:50%;padding:3px"><br><b id="footerAppName">MARKETING KINGDOM</b><br>Owner / CEO: <span id="footerCeoName">Muhammad Muzamil Liaqat</span><br>Since 2026 | Lahore, Pakistan | WhatsApp: <span id="footerWaText">+923108526104</span><br><span id="footerSocial"></span><br>© 2026 <span id="footerCopyName">MARKETING KINGDOM</span> - All Rights Reserved</div>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <script>
@@ -102,52 +105,46 @@ function closeMenu(){document.getElementById('sideMenu').classList.remove('open'
 function goTo(id){closeMenu();document.getElementById(id).scrollIntoView({behavior:'smooth'});}
 function sendOTP(){var phone=document.getElementById('rPhone').value;if(phone.length<10){alert('Pehle Sahi Mobile Number Likhein - 03xx-xxxxxxx');return;}generatedOTP=Math.floor(100000+Math.random()*900000).toString();document.getElementById('otpBox').style.display='block';alert('DEMO Code: '+generatedOTP+' - Ye code '+phone+' par bheja gaya (Demo Mode)');document.getElementById('otpMsg').innerText='Code bhej diya gaya hai '+phone+' par';}
 function verifyOTP(){var entered=document.getElementById('otpInput').value;if(entered===generatedOTP && generatedOTP!==""){isVerified=true;document.getElementById('otpMsg').innerText='✅ Number Verify Ho Gaya!';document.getElementById('verifyStatus').innerText='✅ Number Verified - Ab Register Kar Sakte Hain';document.getElementById('verifyStatus').style.color='green';var btn=document.getElementById('registerBtn');btn.disabled=false;btn.style.opacity='1';alert('Mubarak Ho! Number Verify Ho Gaya.');}else{alert('Code Ghalat Hai. Dobara Try Karein.');}}
-function getRefFromLink(){
-  try{
-    var params = new URLSearchParams(window.location.search);
-    var ref = params.get('ref') || '';
-    if(ref){
-      ref = decodeURIComponent(ref).trim();
-      localStorage.setItem('mk_referrerNum', ref);
-      var box=document.getElementById('refBox'); if(box) box.style.display='block';
-      var inp=document.getElementById('regReferral'); if(inp) inp.value=ref;
-      setTimeout(function(){ var el=document.getElementById('sec-register'); if(el) el.scrollIntoView({behavior:'smooth'}); }, 800);
-    }
-  }catch(e){}
-}
+function getRefFromLink(){ try{ var params = new URLSearchParams(window.location.search); var ref = params.get('ref') || ''; if(ref){ ref = decodeURIComponent(ref).trim(); localStorage.setItem('mk_referrerNum', ref); var box=document.getElementById('refBox'); if(box) box.style.display='block'; var inp=document.getElementById('regReferral'); if(inp) inp.value=ref; setTimeout(function(){ var el=document.getElementById('sec-register'); if(el) el.scrollIntoView({behavior:'smooth'}); }, 800); } }catch(e){} }
 document.addEventListener('DOMContentLoaded', getRefFromLink);
-function doRegister(e){
-  e.preventDefault(); if(!isVerified){alert('Pehle Number Verify Karein!');return;}
-  var n=document.getElementById('rName').value; var p=document.getElementById('rPhone').value; var pw=document.getElementById('rPass').value;
-  var referrerNum = (document.getElementById('regReferral')?.value||'').trim() || localStorage.getItem('mk_referrerNum')||'';
-  db.ref("totalUsersCounter").transaction(function(cur){ return (cur||0)+1; }, function(err, committed, snap){
-    if(!committed){ alert('Dobara Try Karo'); return; }
-    var myNum = snap.val();
-    localStorage.setItem('mk_name',n); localStorage.setItem('mk_phone',p); localStorage.setItem('mk_pass',pw); localStorage.setItem('mk_verified','yes');
-    localStorage.setItem('mk_myRefNum', myNum);
-    db.ref("referralNumbers/"+myNum).set({phone:p, name:n, time:Date.now()});
-    if(referrerNum && referrerNum != String(myNum)){
-      db.ref("referralNumbers/"+referrerNum).once("value", function(s){
-        var owner=s.val();
-        var referrerPhone = owner ? owner.phone : referrerNum;
-        db.ref("teams/"+referrerPhone).push({name:n, phone:p, plan:'Free', refNum:referrerNum, time:Date.now()});
-        db.ref("userNotifs_"+referrerPhone).push({title:'👥 New Team Member', msg: n+' tumhari Team me join hua.', type:'team', time:Date.now()});
-        db.ref("notifications").push({title:'👥 New Team Member', msg: n+' ('+p+') ne Ref '+referrerNum+' se Register kiya. New User Number: '+myNum, name:n, phone:p, type:'team', time:Date.now()});
-        alert('Mubarak Ho '+n+'! Tumhara Referral Number hai: '+myNum);
-        window.location.href='user.html';
-      });
-    } else {
-      db.ref("notifications").push({title:'🆕 New User', msg: n+' ('+p+') ne Register kiya. User Number: '+myNum, name:n, phone:p, type:'register', time:Date.now()});
-      alert('Mubarak Ho '+n+'! Tumhara Referral Number hai: '+myNum);
-      window.location.href='user.html';
-    }
-  });
-}
+function doRegister(e){ e.preventDefault(); if(!isVerified){alert('Pehle Number Verify Karein!');return;} var n=document.getElementById('rName').value; var p=document.getElementById('rPhone').value; var pw=document.getElementById('rPass').value; var referrerNum = (document.getElementById('regReferral')?.value||'').trim() || localStorage.getItem('mk_referrerNum')||''; db.ref("totalUsersCounter").transaction(function(cur){ return (cur||0)+1; }, function(err, committed, snap){ if(!committed){ alert('Dobara Try Karo'); return; } var myNum = snap.val(); localStorage.setItem('mk_name',n); localStorage.setItem('mk_phone',p); localStorage.setItem('mk_pass',pw); localStorage.setItem('mk_verified','yes'); localStorage.setItem('mk_myRefNum', myNum); db.ref("referralNumbers/"+myNum).set({phone:p, name:n, time:Date.now()}); if(referrerNum && referrerNum != String(myNum)){ db.ref("referralNumbers/"+referrerNum).once("value", function(s){ var owner=s.val(); var referrerPhone = owner ? owner.phone : referrerNum; db.ref("teams/"+referrerPhone).push({name:n, phone:p, plan:'Free', refNum:referrerNum, time:Date.now()}); db.ref("userNotifs_"+referrerPhone).push({title:'👥 New Team Member', msg: n+' tumhari Team me join hua.', type:'team', time:Date.now()}); db.ref("notifications").push({title:'👥 New Team Member', msg: n+' ('+p+') ne Ref '+referrerNum+' se Register kiya. New User Number: '+myNum, name:n, phone:p, type:'team', time:Date.now()}); alert('Mubarak Ho '+n+'! Tumhara Referral Number hai: '+myNum); window.location.href='user.html'; }); } else { db.ref("notifications").push({title:'🆕 New User', msg: n+' ('+p+') ne Register kiya. User Number: '+myNum, name:n, phone:p, type:'register', time:Date.now()}); alert('Mubarak Ho '+n+'! Tumhara Referral Number hai: '+myNum); window.location.href='user.html'; } }); }
 function doLogin(e){e.preventDefault();var p=document.getElementById('lPhone').value;var pw=document.getElementById('lPass').value;var savedPhone=localStorage.getItem('mk_phone');var savedPass=localStorage.getItem('mk_pass');if(savedPhone && p!==savedPhone){alert('Ye Number Register Nahi Hai. Pehle Register Karein.');return;}if(savedPass && pw!==savedPass){alert('Password Ghalat Hai.');return;}localStorage.setItem('mk_name',localStorage.getItem('mk_name')||'User');localStorage.setItem('mk_phone',p);alert('Welcome Back! Dashboard Khul Raha Hai.');window.location.href='user.html';}
 function setText(id, txt){ var e=document.getElementById(id); if(e && txt!==undefined && txt!==""){ e.innerText=txt; } }
+// LOGO + NAAM + SOCIAL - Admin se control, Landing par auto change
+db.ref("appSettings").on("value", function(snap){
+  var v = snap.val() || {};
+  if(v.appName){
+    setText("topAppName", v.appName);
+    setText("contactAppName", v.appName);
+    setText("footerAppName", v.appName);
+    setText("footerCopyName", v.appName);
+    document.title = v.appName;
+  }
+  if(v.logo){
+    var topImg=document.getElementById("topLogoImg"); if(topImg){ topImg.src=v.logo; topImg.style.display='block'; var em=document.getElementById("topLogoEmoji"); if(em) em.style.display='none'; }
+    var heroImg=document.getElementById("heroLogo"); if(heroImg){ heroImg.src=v.logo; heroImg.style.display='block'; }
+    var footImg=document.getElementById("footerLogo"); if(footImg){ footImg.src=v.logo; footImg.style.display='block'; }
+  }
+  var socialHtml='';
+  if(v.facebook) socialHtml+='<a href="'+v.facebook+'" target="_blank" class="btn btnW" style="padding:8px 12px">Facebook</a> ';
+  if(v.instagram) socialHtml+='<a href="'+v.instagram+'" target="_blank" class="btn btnW" style="padding:8px 12px">Instagram</a> ';
+  if(v.tiktok) socialHtml+='<a href="'+v.tiktok+'" target="_blank" class="btn btnW" style="padding:8px 12px">TikTok</a> ';
+  if(v.youtube) socialHtml+='<a href="'+v.youtube+'" target="_blank" class="btn btnO" style="padding:8px 12px">YouTube</a>';
+  if(socialHtml){
+    var h=document.getElementById("heroSocial"); if(h) h.innerHTML=socialHtml;
+    var s=document.getElementById("sideSocial"); if(s) s.innerHTML='<b>Follow Us</b><br>'+socialHtml;
+    var f=document.getElementById("footerSocial"); if(f) f.innerHTML='<br>'+socialHtml;
+  }
+});
+// PRODUCTS - Admin wale products Landing par
+db.ref("products").on("value", function(snap){
+  var d=snap.val()||{}; var keys=Object.keys(d);
+  if(!keys.length) return;
+  var box=document.getElementById("landingProducts"); if(!box) return;
+  box.innerHTML=keys.map(function(k){ var p=d[k]; return '<div class="box">'+(p.img?'<img src="'+p.img+'" class="prodImg">':'')+'<br><b>'+p.name+'</b><p>'+(p.detail||'')+'</p><b style="color:#FF7A00">Rs '+p.price+'</b><br><button onclick="goTo(\'sec-order\')" class="btn btnO">Order Now</button></div>'; }).join('');
+});
 db.ref("landing").on("value", function(snap){
-  var s = snap.val();
-  if(!s) return;
+  var s = snap.val(); if(!s) return;
   if(s.bg){ var h=document.getElementById('heroSection'); if(h){ h.style.backgroundImage="url("+s.bg+")"; h.style.backgroundSize="cover"; h.style.backgroundPosition="center"; } }
   if(s.ceoDp){ var c=document.getElementById('ceoDpImg'); if(c) c.src=s.ceoDp; }
   if(s.earn) setText("showEarn", "Rs " + s.earn);
