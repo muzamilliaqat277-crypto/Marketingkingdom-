@@ -1,25 +1,94 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Panel</title>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>User Dashboard - Marketing Kingdom</title>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-<style>body{font-family:sans-serif;background:#0f172a;color:#fff;padding:20px} .card{background:#1e293b;padding:15px;border-radius:12px;margin-bottom:15px} button{padding:8px 12px;margin:3px;border:none;border-radius:6px;cursor:pointer;background:#22c55e}</style>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:sans-serif;background:#0f172a;color:#fff;display:flex}
+.sidebar{width:220px;background:#111827;min-height:100vh;padding:20px;position:fixed;left:0;top:0}
+.sidebar h2{color:#22c55e} .sidebar div{padding:12px;border-radius:8px;cursor:pointer;margin:6px 0;background:#1f2937}
+.sidebar div.active,.sidebar div:hover{background:#22c55e;color:#000}
+.main{margin-left:220px;padding:20px;width:100%}
+.card{background:#1e293b;padding:15px;border-radius:12px;margin-bottom:12px}
+button{padding:11px 16px;border:none;border-radius:8px;background:#22c55e;font-weight:bold;cursor:pointer;margin:3px}
+input,select{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:none}
+.top{display:flex;gap:12px;flex-wrap:wrap} .top .card{flex:1;min-width:130px;text-align:center}
+@media(max-width:700px){.sidebar{width:100%;position:relative;min-height:auto;display:flex;overflow-x:auto;gap:6px}.sidebar div{white-space:nowrap}.main{margin-left:0} body{display:block}}
+</style>
 </head><body>
-<h2>👑 Admin Panel</h2>
-<h3>All Orders</h3><div id="orders"></div>
-<h3>All Users</h3><div id="users"></div>
-<br><button onclick="logout()" style="background:#ef4444">LOGOUT</button>
+<div class="sidebar">
+<h2>👑 Kingdom</h2>
+<div>👋 <span id="sideName">User</span></div>
+<div class="active" onclick="show('dash',this)">📊 Dashboard</div>
+<div onclick="show('order',this)">🛒 New Order</div>
+<div onclick="show('deposit',this)">💰 Deposit</div>
+<div onclick="show('myorders',this)">📦 My Orders</div>
+<div onclick="show('plans',this)">📋 Plans</div>
+<div onclick="show('settings',this)">⚙️ Settings</div>
+<div onclick="logout()" style="background:#ef4444;color:#fff">🚪 Logout</div>
+</div>
+<div class="main">
+<div id="dash">
+<h2>Welcome, <span id="uname">User</span></h2>
+<div class="top"><div class="card"><h3>Rs <span id="bal">0</span></h3><p>My Balance</p></div><div class="card"><h3 id="totalOrd">0</h3><p>Total Orders</p></div></div>
+<div class="card"><h3>🔥 Aaj Ki Offer</h3><p>Instagram Followers 1k - Sirf Rs 500 Me</p><button onclick="show('order',document.querySelectorAll('.sidebar div')[2])">Order Karo</button></div>
+<h3>Recent Orders</h3><div id="recent"></div>
+</div>
+<div id="order" style="display:none">
+<h2>New Order</h2><div class="card">
+<select id="service"><option>Instagram Followers - Rs 500 / 1k</option><option>Instagram Likes - Rs 200 / 1k</option><option>TikTok Followers - Rs 600 / 1k</option><option>TikTok Likes - Rs 250 / 1k</option><option>YouTube Subscribers - Rs 800 / 1k</option></select>
+<input id="link" placeholder="Apni Profile / Post Ka Link Yahan Likho">
+<input id="qty" type="number" placeholder="Quantity - Jaise 1000">
+<button style="width:100%" onclick="placeOrder()">ORDER KARO</button>
+<p id="oMsg" style="color:#fbbf24"></p>
+</div></div>
+<div id="deposit" style="display:none">
+<h2>Deposit - Balance Add Karo</h2>
+<div class="card"><p><b>JazzCash / Easypaisa:</b> 03108526104</p><p>1. Upar Wale Number Par Paise Bhejo</p><p>2. Neeche Amount Likho Aur Receipt Ki Pic Lagao</p></div>
+<div class="card">
+<select id="dMethod"><option>JazzCash</option><option>Easypaisa</option></select>
+<input id="dAmount" type="number" placeholder="Amount - Jaise 500">
+<p>Receipt Ki Pic Yahan Se Lagao - Link Nahi Lagana:</p>
+<input type="file" id="dPic" accept="image/*" style="background:#fff;color:#000">
+<br><img id="preview" style="width:100%;max-width:250px;border-radius:10px;display:none">
+<button style="width:100%" onclick="sendDeposit()">DEPOSIT REQUEST BHEJO</button>
+<p id="dMsg" style="color:#fbbf24"></p>
+</div></div>
+<div id="myorders" style="display:none"><h2>My Orders</h2><div id="ordersList"></div></div>
+<div id="plans" style="display:none"><h2>Plans</h2><div class="card">Instagram Followers 1k - Rs 500 <button onclick="show('order',document.querySelectorAll('.sidebar div')[2])">Order</button></div><div class="card">TikTok Followers 1k - Rs 600 <button onclick="show('order',document.querySelectorAll('.sidebar div')[2])">Order</button></div><div class="card">YouTube Subscribers 1k - Rs 800 <button onclick="show('order',document.querySelectorAll('.sidebar div')[2])">Order</button></div></div>
+<div id="settings" style="display:none"><h2>Settings</h2><div class="card"><p>Name: <span id="sName"></span></p><p>Phone: <span id="sPhone"></span></p><p>Password Change Karne Ke Liye Admin Se Rabta Karo</p></div></div>
+</div>
 <script>
 var firebaseConfig={apiKey:"AIzaSyBkFCtE49Q5KbVD4azQfihhvnk-1wiaCfI",authDomain:"marketingkingdom.firebaseapp.com",databaseURL:"https://marketingkingdom-default-rtdb.firebaseio.com",projectId:"marketingkingdom",storageBucket:"marketingkingdom.firebasestorage.app",messagingSenderId:"863267180920",appId:"1:863267180920:web:b5ac363ab287b51eb7b88d"};
 firebase.initializeApp(firebaseConfig);
 var db=firebase.database();
-if(localStorage.getItem('isAdmin')!='yes') window.location.href='index.html';
-db.ref('orders').on('value',s=>{
- var h=''; s.forEach(c=>{var o=c.val(); h+='<div class="card">'+o.phone+'<br>'+o.service+'<br>'+o.link+'<br>Qty: '+o.qty+'<br>Status: <b>'+o.status+'</b><br><button onclick="setStatus(\''+c.key+'\',\'Approved\')">Approve</button><button onclick="setStatus(\''+c.key+'\',\'Completed\')">Complete</button></div>';}); document.getElementById('orders').innerHTML=h||'Koi order nahi';
+var phone=localStorage.getItem('userPhone');
+if(!phone) window.location.href='index.html';
+var uname=localStorage.getItem('userName')||phone;
+document.getElementById('uname').innerText=uname;
+document.getElementById('sideName').innerText=uname;
+document.getElementById('sName').innerText=uname;
+document.getElementById('sPhone').innerText=phone;
+var picData='';
+document.getElementById('dPic').addEventListener('change',function(e){
+ var f=e.target.files[0]; if(!f) return;
+ var r=new FileReader(); r.onload=function(ev){picData=ev.target.result; var img=document.getElementById('preview'); img.src=picData; img.style.display='block';}; r.readAsDataURL(f);
 });
-db.ref('users').on('value',s=>{
- var h=''; s.forEach(c=>{var u=c.val(); h+='<div class="card">'+u.name+' - '+u.phone+' - Balance: Rs '+(u.balance||0)+'<br><button onclick="addBal(\''+c.key+'\')">+500 Add</button></div>';}); document.getElementById('users').innerHTML=h||'Koi user nahi';
+function show(id,el){['dash','order','deposit','myorders','plans','settings'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.sidebar div').forEach(d=>d.classList.remove('active'));if(el) el.classList.add('active');}
+function placeOrder(){
+ var s=document.getElementById('service').value, l=document.getElementById('link').value, q=document.getElementById('qty').value;
+ if(!l||!q){document.getElementById('oMsg').innerText='Link Aur Quantity Likho';return;}
+ db.ref('orders').push({phone:phone,service:s,link:l,qty:q,status:'Pending',time:Date.now()}).then(()=>{document.getElementById('oMsg').innerText='Order Place Ho Gaya! Admin Approve Karega';});
+}
+function sendDeposit(){
+ var amt=document.getElementById('dAmount').value, m=document.getElementById('dMethod').value;
+ if(!amt){document.getElementById('dMsg').innerText='Amount Likho';return;}
+ if(!picData){document.getElementById('dMsg').innerText='Receipt Ki Pic Lagao';return;}
+ db.ref('deposits').push({phone:phone,amount:amt,method:m,pic:picData,status:'Pending',time:Date.now()}).then(()=>{document.getElementById('dMsg').innerText='Deposit Request Bhej Di Gayi! Admin Approve Karega';});
+}
+db.ref('users/'+phone).on('value',s=>{if(s.val()) document.getElementById('bal').innerText=s.val().balance||0;});
+db.ref('orders').orderByChild('phone').equalTo(phone).on('value',s=>{
+ var h='',c=0; s.forEach(o=>{c++;var v=o.val();h+='<div class="card">'+v.service+'<br>'+v.link+'<br>Qty: '+v.qty+' - <b>'+v.status+'</b></div>';});
+ document.getElementById('ordersList').innerHTML=h||'Koi order nahi'; document.getElementById('recent').innerHTML=h||'Koi order nahi'; document.getElementById('totalOrd').innerText=c;
 });
-function setStatus(k,st){db.ref('orders/'+k).update({status:st});}
-function addBal(k){db.ref('users/'+k).once('value').then(s=>{var b=(s.val().balance||0)+500; db.ref('users/'+k).update({balance:b});});}
 function logout(){localStorage.clear();window.location.href='index.html';}
 </script></body></html>

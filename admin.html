@@ -1,156 +1,80 @@
 <!DOCTYPE html>
-<html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MARKETING KINGDOM - Admin</title>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Panel - Marketing Kingdom</title>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>
-*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#F2F4F8;color:#111}
-.top{background:#0B1D3A;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:9}
-.top b{font-size:18px}.top b span{color:#FF7A00}
-.wrap{padding:14px;max-width:1100px;margin:auto}
-.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px #0001}
-.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
-.kpi{padding:16px;border-radius:14px;color:#fff}
-.kpi b{font-size:22px;display:block}.kpi span{font-size:12px;opacity:.9}
-input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:14px}
-.btn{padding:11px 14px;border:0;border-radius:10px;font-weight:700;cursor:pointer}
-.btnO{background:#FF7A00;color:#fff}.btnG{background:#25D366;color:#fff}.btnB{background:#0B1D3A;color:#fff}.btnR{background:#FF3B30;color:#fff}.btnW{background:#fff;border:1px solid #ddd}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1}
-.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:6px}.tabs button{white-space:nowrap}
-.item{border:1px solid #eee;border-radius:12px;padding:12px;margin:8px 0;display:flex;gap:10px;align-items:center}
-.item img{width:60px;height:60px;object-fit:cover;border-radius:10px}
-.circle{width:130px;height:130px;border-radius:50%;margin:10px auto;display:flex;align-items:center;justify-content:center}
-.circleIn{width:95px;height:95px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column}
-.badge{padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700;color:#fff}
-@media(max-width:700px){.grid4{grid-template-columns:1fr 1fr}}
+*{box-sizing:border-box} body{margin:0;font-family:sans-serif;background:#0f172a;color:#fff}
+.loginWrap{display:flex;justify-content:center;padding:40px 15px}
+.loginBox{background:#1e293b;padding:25px;border-radius:15px;width:100%;max-width:360px;text-align:center}
+input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:none}
+button{padding:10px 16px;border:none;border-radius:8px;background:#22c55e;font-weight:bold;cursor:pointer;margin:3px}
+.sidebar{width:220px;background:#111827;min-height:100vh;padding:20px;position:fixed;left:0;top:0}
+.sidebar h2{color:#22c55e} .sidebar div{padding:12px;border-radius:8px;cursor:pointer;margin:6px 0;background:#1f2937}
+.sidebar div.active,.sidebar div:hover{background:#22c55e;color:#000}
+.main{margin-left:220px;padding:20px}
+.card{background:#1e293b;padding:15px;border-radius:12px;margin-bottom:12px}
+.top{display:flex;gap:12px;flex-wrap:wrap} .top .card{flex:1;min-width:130px;text-align:center}
+@media(max-width:700px){.sidebar{width:100%;position:relative;min-height:auto;display:flex;overflow-x:auto;gap:6px}.sidebar div{white-space:nowrap}.main{margin-left:0}}
 </style>
-<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
 </head><body>
-<div class="top"><b>MARKETING <span>KINGDOM</span> - ADMIN</b><button class="btn btnW" onclick="location.href='index.html'">Logout</button></div>
-<div class="wrap">
 
-<!-- DASHBOARD -->
-<div class="grid4">
-<div class="kpi" style="background:linear-gradient(135deg,#7C5CFF,#B07CFF)"><span>Total Earning</span><b id="kEarn">Rs 0</b><span id="kEarnSub">Aaj: Rs 0</span></div>
-<div class="kpi" style="background:linear-gradient(135deg,#FF6B9D,#FFA3B8)"><span>Total Withdraw</span><b id="kWith">Rs 0</b><span>Pending: <span id="kWithP">0</span></span></div>
-<div class="kpi" style="background:linear-gradient(135deg,#FF9A3D,#FFC65C)"><span>Total Team / Users</span><b id="kUsers">0</b><span>Active Plans: <span id="kActive">0</span></span></div>
-<div class="kpi" style="background:linear-gradient(135deg,#2B8CFF,#5AB0FF)"><span>Total Orders</span><b id="kOrders">0</b><span>Pending: <span id="kOrdP">0</span></span></div>
+<div id="loginSec" class="loginWrap">
+<div class="loginBox">
+<h2>👑 Admin Login</h2>
+<input id="aPhone" placeholder="Admin Number">
+<input id="aPass" type="password" placeholder="Admin Password">
+<button style="width:100%" onclick="adminLogin()">LOGIN</button>
+<p id="aMsg" style="color:#fbbf24"></p>
+</div>
 </div>
 
-<div class="card" style="text-align:center"><h3 style="margin:0">Deposit Progress - 100 me se kitne aaye</h3>
-<div class="circle" id="progCircle"><div class="circleIn"><b id="progPct" style="font-size:22px">0%</b><span style="font-size:11px;color:#888">Complete</span></div></div>
-<p><span style="color:#25D366">🟢 <span id="progGreen">0</span> Deposit aa gaya</span> | <span style="color:#FF3B30">🔴 <span id="progRed">0</span> Baqi hai</span></p></div>
-
-<div class="tabs card" style="padding:10px">
-<button class="btn btnB" onclick="showTab('plans')">📦 Plans Control</button>
-<button class="btn btnB" onclick="showTab('products')">🛒 Products</button>
-<button class="btn btnB" onclick="showTab('orders')">🧾 Orders</button>
-<button class="btn btnB" onclick="showTab('users')">👥 Users</button>
-<button class="btn btnB" onclick="showTab('withdraw')">💰 Withdraw</button>
-<button class="btn btnB" onclick="showTab('settings')">⚙️ Sab Control - Settings</button>
+<div id="adminSec" style="display:none">
+<div class="sidebar">
+<h2>👑 Admin</h2>
+<div class="active" onclick="show('dash',this)">📊 Dashboard</div>
+<div onclick="show('users',this)">👥 Users</div>
+<div onclick="show('orders',this)">🛒 Orders</div>
+<div onclick="show('deposit',this)">💰 Deposit Requests</div>
+<div onclick="show('plans',this)">📦 Plans</div>
+<div onclick="show('settings',this)">⚙️ Settings</div>
+<div onclick="logout()" style="background:#ef4444;color:#fff">🚪 Logout</div>
+</div>
+<div class="main">
+<div id="dash">
+<h2>Dashboard</h2>
+<div class="top"><div class="card"><h3 id="tUsers">0</h3><p>Total Users</p></div><div class="card"><h3 id="tOrders">0</h3><p>Total Orders</p></div><div class="card"><h3 id="tPending">0</h3><p>Pending Orders</p></div></div>
+<h3>Latest Orders</h3><div id="dashOrders"></div>
+</div>
+<div id="users" style="display:none"><h2>All Users</h2><div id="usersList"></div></div>
+<div id="orders" style="display:none"><h2>All Orders</h2><div id="ordersList"></div></div>
+<div id="deposit" style="display:none"><h2>Deposit Requests</h2><div id="depositList"></div></div>
+<div id="plans" style="display:none"><h2>Plans</h2><div class="card">Instagram Followers - 1k - Rs 500</div><div class="card">TikTok Followers - 1k - Rs 600</div><div class="card">YouTube Subscribers - 1k - Rs 800</div></div>
+<div id="settings" style="display:none"><h2>Settings</h2><div class="card"><p>Admin Login Hidden Hai - Page Par Number / Password Kahin Show Nahi Hoga.</p></div></div>
+</div>
 </div>
 
-<!-- SETTINGS - SAB CONTROL -->
-<div id="tab-settings" class="card"><h3>⚙️ Sab Kuch Tumhare Control Me</h3>
-<p style="font-size:12px;color:#888">Yahan se badlo ge to User wale par foran badal jayega. Coding kholne ki zaroorat nahi.</p>
-<input id="setSiteName" placeholder="Website Naam - MARKETING KINGDOM">
-<input id="setLogo" placeholder="Logo Tasveer ka Link">
-<input id="setWhatsapp" placeholder="WhatsApp Number - 0325...">
-<input id="setMinWithdraw" type="number" placeholder="Minimum Withdraw - Misal: 500">
-<input id="setWithdrawFee" type="number" placeholder="Withdraw Fee % - Misal: 5">
-<input id="setMinDeposit" type="number" placeholder="Minimum Deposit - Misal: 500">
-<input id="setRefComm" type="number" placeholder="Referral Commission % - Misal: 10">
-<input id="setResellComm" type="number" placeholder="Resell Extra Commission % - Misal: 5">
-<input id="setWelcome" placeholder="Welcome Message">
-<button class="btn btnO" onclick="saveSettings()" style="width:100%">💾 Settings Save Karo</button>
-<p id="setMsg" style="color:green;font-weight:700"></p></div>
-
-<!-- PLANS -->
-<div id="tab-plans" class="card"><h3>📦 Plans Control - Free + Paid Sab</h3>
-<input id="planName" placeholder="Plan Naam - FREE / BASIC / STARTER / PRO">
-<input id="planPrice" type="number" placeholder="Price - Free ke liye 0 likho">
-<input id="planAds" type="number" placeholder="Roz ke Ads - Misal: 2 / 5 / 10">
-<input id="planDaily" type="number" placeholder="Roz ki Earning - Misal: 10 / 50 / 120">
-<input id="planRef" type="number" placeholder="Referral Commission % - Misal: 5 / 10 / 15">
-<input id="planDays" type="number" placeholder="Duration Din - Misal: 7 / 30 / 60">
-<input id="planDetail" placeholder="Detail - Is plan me kya milega?">
-<div class="row"><button class="btn btnO" onclick="addPlan()">➕ Plan Add Karo</button><button class="btn btnW" onclick="loadPlans()">🔄 Refresh</button></div>
-<div id="planList"></div>
-<p style="font-size:12px;color:#888">Note: Free Plan ek dafa hi milega, dobara nahi. Ek user ka ek time me ek hi plan Active rahega, naya Active karne par purana khud Deactivate ho jayega.</p></div>
-
-<!-- PRODUCTS -->
-<div id="tab-products" class="card" style="display:none"><h3>🛒 Products - Price + Resell</h3>
-<input id="prodName" placeholder="Product Naam">
-<input id="prodPrice" type="number" placeholder="Khud Order Price - Misal: 1499 - Khali choro ge to Rs 0 aayega, is liye lazmi likho">
-<input id="prodResell" type="number" placeholder="Resell Price - Misal: 1899">
-<input id="prodImg" placeholder="Product Tasveer ka Link">
-<input id="prodDetail" placeholder="Detail">
-<button class="btn btnO" onclick="addProduct()" style="width:100%">➕ Product Add Karo</button>
-<div id="prodList"></div></div>
-
-<!-- ORDERS -->
-<div id="tab-orders" class="card" style="display:none"><h3>🧾 Orders - Pending / Approved / Rejected</h3><div id="orderList"></div></div>
-
-<!-- USERS -->
-<div id="tab-users" class="card" style="display:none"><h3>👥 Users - Number sirf yahan dikhega</h3><div id="userList"></div></div>
-
-<!-- WITHDRAW -->
-<div id="tab-withdraw" class="card" style="display:none"><h3>💰 Withdraw Requests</h3><div id="withList"></div></div>
-
-</div>
 <script>
-// === FIREBASE - APNI WALI CONFIG YAHAN DALO ===
-var firebaseConfig={apiKey:"APNI",authDomain:"APNI",databaseURL:"APNI",projectId:"APNI",storageBucket:"APNI",messagingSenderId:"APNI",appId:"APNI"};
-firebase.initializeApp(firebaseConfig); var db=firebase.database();
-function showTab(n){['plans','products','orders','users','withdraw','settings'].forEach(function(t){document.getElementById('tab-'+t).style.display=(t===n?'block':'none')});}
-function saveSettings(){
-  var o={siteName:document.getElementById('setSiteName').value,logo:document.getElementById('setLogo').value,whatsapp:document.getElementById('setWhatsapp').value,minWithdraw:parseInt(document.getElementById('setMinWithdraw').value||500),withdrawFee:parseInt(document.getElementById('setWithdrawFee').value||0),minDeposit:parseInt(document.getElementById('setMinDeposit').value||500),refComm:parseInt(document.getElementById('setRefComm').value||10),resellComm:parseInt(document.getElementById('setResellComm').value||5),welcome:document.getElementById('setWelcome').value};
-  db.ref('settings').set(o); document.getElementById('setMsg').innerText='✅ Save ho gaya! User wale par foran badal jayega.';
+var firebaseConfig={apiKey:"AIzaSyBkFCtE49Q5KbVD4azQfihhvnk-1wiaCfI",authDomain:"marketingkingdom.firebaseapp.com",databaseURL:"https://marketingkingdom-default-rtdb.firebaseio.com",projectId:"marketingkingdom",storageBucket:"marketingkingdom.firebasestorage.app",messagingSenderId:"863267180920",appId:"1:863267180920:web:b5ac363ab287b51eb7b88d"};
+firebase.initializeApp(firebaseConfig);
+var db=firebase.database();
+var ADMIN_PHONE="03108526104";
+var ADMIN_PASS="Muzamil@117";
+if(localStorage.getItem('isAdmin')=='yes'){openAdmin();}
+function adminLogin(){
+ var p=document.getElementById('aPhone').value.trim();
+ var pw=document.getElementById('aPass').value;
+ if(p==ADMIN_PHONE && pw==ADMIN_PASS){localStorage.setItem('isAdmin','yes');openAdmin();}
+ else{document.getElementById('aMsg').innerText='Number ya Password Galat Hai';}
 }
-function addPlan(){
-  var n=document.getElementById('planName').value.trim(),p=parseInt(document.getElementById('planPrice').value||0),ads=parseInt(document.getElementById('planAds').value||0),d=parseInt(document.getElementById('planDaily').value||0),r=parseInt(document.getElementById('planRef').value||0),days=parseInt(document.getElementById('planDays').value||0),det=document.getElementById('planDetail').value.trim();
-  if(!n){alert('Plan Naam likho');return;} if(p<0){alert('Price sahi likho');return;}
-  // Free Plan check - Price 0 hai to Free hai
-  db.ref('plans').push({name:n,price:p,ads:ads,dailyEarning:d,refComm:r,days:days,detail:det,isFree:(p===0),time:Date.now(),active:true});
-  alert('Plan Add ho gaya ✅ '+(p===0?'FREE PLAN':'Rs '+p)); loadPlans();
+function openAdmin(){document.getElementById('loginSec').style.display='none';document.getElementById('adminSec').style.display='block';loadData();}
+function show(id,el){['dash','users','orders','deposit','plans','settings'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.sidebar div').forEach(d=>d.classList.remove('active'));el.classList.add('active');}
+function setStatus(k,st){db.ref('orders/'+k).update({status:st});}
+function addBal(k){db.ref('users/'+k).once('value').then(s=>{var b=(s.val().balance||0)+500;db.ref('users/'+k).update({balance:b});});}
+function approveDep(k,phone,amt){db.ref('deposits/'+k).update({status:'Approved'});db.ref('users/'+phone).once('value').then(s=>{var b=(s.val().balance||0)+parseInt(amt||0);db.ref('users/'+phone).update({balance:b});});}
+function loadData(){
+db.ref('users').on('value',s=>{var h='',c=0;s.forEach(u=>{c++;var v=u.val();h+='<div class="card">'+v.name+' - '+v.phone+'<br>Balance: Rs '+(v.balance||0)+'<br><button onclick="addBal(\''+u.key+'\')">+ Rs 500 Add</button></div>';});document.getElementById('usersList').innerHTML=h||'Koi user nahi';document.getElementById('tUsers').innerText=c;});
+db.ref('orders').on('value',s=>{var h='',d='',c=0,p=0;s.forEach(o=>{c++;var v=o.val();if(v.status=='Pending')p++;var row='<div class="card">'+v.phone+'<br>'+v.service+'<br>'+v.link+'<br>Qty: '+v.qty+' - <b>'+v.status+'</b><br><button onclick="setStatus(\''+o.key+'\',\'Approved\')">Approve</button><button onclick="setStatus(\''+o.key+'\',\'Completed\')">Complete</button></div>';h+=row;d+=row;});document.getElementById('ordersList').innerHTML=h||'Koi order nahi';document.getElementById('dashOrders').innerHTML=d||'Koi order nahi';document.getElementById('tOrders').innerText=c;document.getElementById('tPending').innerText=p;});
+db.ref('deposits').on('value',s=>{var h='';s.forEach(d=>{var v=d.val();h+='<div class="card">'+v.phone+' - Rs '+v.amount+' - '+v.method+'<br>Status: <b>'+(v.status||'Pending')+'</b><br>'+(v.pic?'<img src="'+v.pic+'" style="width:100%;max-width:250px;border-radius:10px">':'')+'<br><button onclick="approveDep(\''+d.key+'\',\''+v.phone+'\',\''+v.amount+'\')">Approve & Add Balance</button></div>';});document.getElementById('depositList').innerHTML=h||'Koi deposit request nahi';});
 }
-function loadPlans(){
-  db.ref('plans').once('value',function(s){var h='';s.forEach(function(c){var v=c.val();
-    h+='<div class="item"><div style="flex:1"><b>'+v.name+(v.isFree?' 🆓 FREE':'')+'</b><br><span style="font-size:12px">Rs '+v.price+' | '+v.ads+' Ads Roz | Rs '+v.dailyEarning+' Roz | '+v.refComm+'% Referral | '+v.days+' Din<br>'+(v.detail||'')+'</span></div><button class="btn btnR" onclick="db.ref(\'plans/'+c.key+'\').remove();loadPlans()">Delete</button></div>';});
-    document.getElementById('planList').innerHTML=h||'Koi Plan nahi hai';});
-}
-function addProduct(){
-  var n=document.getElementById('prodName').value.trim(),p=parseInt(document.getElementById('prodPrice').value||0),r=parseInt(document.getElementById('prodResell').value||0),img=document.getElementById('prodImg').value.trim(),det=document.getElementById('prodDetail').value.trim();
-  if(!n||!p){alert('Naam aur Price lazmi hai, warna Rs 0 aayega');return;} if(!r) r=p;
-  db.ref('products').push({name:n,price:p,resellPrice:r,commission:(r-p),img:img,detail:det,time:Date.now()});
-  alert('Product Add ✅ Commission Rs '+(r-p)); loadProducts();
-}
-function loadProducts(){
-  db.ref('products').once('value',function(s){var h='';s.forEach(function(c){var v=c.val();
-    h+='<div class="item"><img src="'+(v.img||'https://via.placeholder.com/60')+'"><div style="flex:1"><b>'+v.name+'</b><br><span style="font-size:12px">Khud: Rs '+v.price+' | Resell: Rs '+v.resellPrice+' | Commission: Rs '+v.commission+'</span></div><button class="btn btnR" onclick="db.ref(\'products/'+c.key+'\').remove();loadProducts()">Delete</button></div>';});
-    document.getElementById('prodList').innerHTML=h||'Koi Product nahi';});
-}
-function loadOrders(){
-  db.ref('orders').once('value',function(s){var h='',cnt=0,pend=0;s.forEach(function(c){var v=c.val();cnt++;if(v.status=='Pending')pend++;
-    h+='<div class="item"><div style="flex:1"><b>'+(v.product||'')+'</b> - '+v.status+'<br><span style="font-size:12px">'+(v.name||'')+' | '+(v.address||'')+' | Detail: '+(v.detail||'--')+'</span></div><button class="btn btnG" onclick="db.ref(\'orders/'+c.key+'\').update({status:\'Approved\'});loadOrders()">Approve</button><button class="btn btnR" onclick="db.ref(\'orders/'+c.key+'\').update({status:\'Rejected\'});loadOrders()">Reject</button></div>';});
-    document.getElementById('orderList').innerHTML=h||'Koi Order nahi';document.getElementById('kOrders').innerText=cnt;document.getElementById('kOrdP').innerText=pend;});
-}
-function loadUsers(){
-  db.ref('users').once('value',function(s){var h='',cnt=0;s.forEach(function(c){var v=c.val();cnt++;
-    h+='<div class="item"><div style="flex:1"><b>'+(v.name||c.key)+'</b><br><span style="font-size:12px">Phone: '+c.key+' | Balance: Rs '+(v.balance||0)+' | Rank: '+(v.rank||'Bronze')+' | Plan: '+(v.activePlan||'Koi nahi')+'</span></div><button class="btn btnR" onclick="if(confirm(\'Block karna hai?\'))db.ref(\'users/'+c.key+'\').update({blocked:true})">Block</button></div>';});
-    document.getElementById('userList').innerHTML=h||'Koi User nahi';document.getElementById('kUsers').innerText=cnt;});
-}
-function loadWithdraw(){
-  db.ref('withdraws').once('value',function(s){var h='';s.forEach(function(c){var v=c.val();
-    h+='<div class="item"><div style="flex:1"><b>Rs '+v.amount+'</b> - '+v.status+'<br><span style="font-size:12px">'+(v.name||'')+' | '+(v.method||'')+' | '+(v.account||'')+'</span></div><button class="btn btnG" onclick="db.ref(\'withdraws/'+c.key+'\').update({status:\'Approved\'})">Approve</button></div>';});
-    document.getElementById('withList').innerHTML=h||'Koi Withdraw nahi';});
-}
-function loadDash(){
-  // Progress - 100 me se kitne deposit
-  db.ref('deposits').once('value',function(s){var total=0,dep=0;s.forEach(function(c){total++;if(c.val().status=='Approved')dep++;});
-    var pct=total?Math.round(dep/total*100):0;document.getElementById('progPct').innerText=pct+'%';
-    document.getElementById('progCircle').style.background='conic-gradient(#25D366 0% '+pct+'%, #FF3B30 '+pct+'% 100%)';
-    document.getElementById('progGreen').innerText=dep;document.getElementById('progRed').innerText=(total-dep);});
-  loadPlans();loadProducts();loadOrders();loadUsers();loadWithdraw();
-}
-loadDash();
+function logout(){localStorage.clear();location.reload();}
 </script></body></html>
