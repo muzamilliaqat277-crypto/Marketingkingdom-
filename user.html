@@ -1,3 +1,19 @@
+window.addEventListener('DOMContentLoaded', function(){
+  var p = localStorage.getItem('mk_phone');
+  var n = localStorage.getItem('mk_name') || 'User';
+  if(p){
+    myName = n; myPhoneNum = p;
+    document.getElementById('userPanel').style.display = 'block';
+    setTxt('welcomeText','Welcome, '+n+' 👋');
+    setTxt('drawerName','👤 '+n);
+    setTxt('drawerPhone',p);
+    setTxt('myRefCode', getRefLink());
+    if(db){ startListening(); loadTotals(); }
+    showPage('dashboard');
+  } else {
+    window.location.href = 'index.html';
+  }
+});
 <!DOCTYPE html>
 <html lang="ur">
 <head>
