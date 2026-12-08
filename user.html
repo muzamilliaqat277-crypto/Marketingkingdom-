@@ -1,189 +1,72 @@
-<!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Marketing Kingdom</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#F2F4F8}
-.top{background:#0B1D3A;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center}
-.top b{color:#FFC107}
-.profile{width:42px;height:42px;border-radius:50%;border:2px solid #FF7A00;object-fit:cover}
-.banner{background:#0B1D3A;text-align:center;padding:20px;color:#FFC107}
-.banner h1{font-size:26px;letter-spacing:1px}
-.banner p{color:#fff;font-size:12px;letter-spacing:3px}
-.card{background:#fff;margin:12px;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001}
-.notice{background:#FF7A00;color:#fff}
-.balance{background:#0B1D3A;color:#fff}
-.balance h2{font-size:28px;margin:6px 0}
-.small{display:flex;gap:8px;margin-top:12px}
-.small div{flex:1;background:#ffffff22;padding:10px;border-radius:10px;text-align:center}
-.small span{font-size:11px;opacity:.8}
-.btn{background:#FF7A00;color:#fff;border:0;padding:10px 16px;border-radius:10px;width:100%;font-weight:bold}
-.menu{position:fixed;left:0;top:0;bottom:0;width:250px;background:#0B1D3A;color:#fff;padding:20px;display:none;z-index:99}
-.menu a{display:block;color:#fff;text-decoration:none;padding:12px;border-radius:10px}
-.menu a.active{background:#FF7A00}
-</style></head>
-<body>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#F2F4F8;padding-bottom:70px}
+.top{background:#0B1D3A;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center}.top b{color:#FFC107}
+.pro{width:40px;height:40px;border-radius:50%;border:2px solid #FF7A00;object-fit:cover;background:#fff;cursor:pointer}
+.ban{background:#0B1D3A;text-align:center;color:#FFC107;padding:16px}.ban p{color:#fff;font-size:11px;letter-spacing:3px}
+.card{background:#fff;margin:10px;border-radius:12px;padding:14px}.nt{background:#FF7A00;color:#fff}.bal{background:#0B1D3A;color:#fff}.bal h2{font-size:26px}
+.btn{background:#FF7A00;color:#fff;border:0;padding:11px;width:100%;border-radius:10px;font-weight:bold;cursor:pointer}
+.btn2{background:#0B1D3A;color:#fff;border:0;padding:11px;width:100%;border-radius:10px;font-weight:bold;cursor:pointer}
+input,select{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:10px}
+.menu{position:fixed;left:0;top:0;bottom:0;width:250px;background:#0B1D3A;color:#fff;padding:18px;display:none;z-index:99}.menu a{display:block;color:#fff;text-decoration:none;padding:11px;border-radius:8px;cursor:pointer}.menu a.on{background:#FF7A00}
+#adminBox{display:none}.bot{position:fixed;bottom:0;left:0;right:0;background:#0B1D3A;display:flex;justify-content:space-around;padding:12px;color:#fff}
+</style></head><body>
 
-<div class="top">
-<button onclick="document.getElementById('m').style.display='block'" style="background:none;border:0;color:#fff;font-size:22px">☰</button>
-<b>MARKETING KINGDOM</b>
-<img class="profile" src="user.jpg" onclick="changePhoto()">
+<div class="top"><button onclick="showMenu()" style="background:none;border:0;color:#fff;font-size:22px">☰</button><b>MARKETING KINGDOM</b><img id="p1" class="pro" src="https://i.pravatar.cc/100?img=12" onclick="pickPhoto()"></div>
+
+<div id="m" class="menu"><b>👑 MARKETING KINGDOM</b><br><br>
+<a class="on">Dashboard</a><a>Plans</a><a>Products</a><a>Ads</a><a>My Team</a><a>Deposit</a><a>Withdraw</a><a>Orders</a><a>Profile</a>
+<a onclick="showAdmin()" style="background:#FF7A00;margin-top:10px">⚙️ Admin Control</a>
+<br><button class="btn" onclick="hideMenu()">Close ✕</button></div>
+
+<div class="ban"><div style="font-size:30px">👑</div><h1 id="siteName">MARKETING KINGDOM</h1><p>GROW • ENGAGE • SUCCEED</p></div>
+
+<!-- USER VIEW -->
+<div id="userBox">
+<div class="card"><h3>Welcome, Muzamil 👋</h3><button class="btn" style="background:#fff;border:1px solid #FF7A00;color:#FF7A00;margin-top:8px" onclick="pickPhoto()">Change Profile Photo 📷</button><input type="file" id="fileIn" accept="image/*" style="display:none" onchange="photoDone(this)"></div>
+<div class="card nt"><b>📢 Notice</b><p id="showNotice">New referral bonus is now live!</p></div>
+<div class="card bal"><span>Total Balance</span><h2 id="showBal">12,450 USDT</h2><p style="font-size:13px">Today: <b id="showToday">+320 USDT</b> • Deposit: <b id="showDep">5,000 USDT</b> • Withdraw: <b>1,200 USDT</b></p></div>
+<div class="card"><h3>👥 My Team - <span id="showTeam">28</span> Members</h3><p>👤 Ali Khan - Active</p><p>👤 Sarah - Active</p></div>
+<div class="card"><h3>🔗 Referral Link</h3><div style="display:flex;gap:6px"><input id="ref" value="https://mkingdom.app/ref/muzamil2024" readonly style="flex:1"><button onclick="copyRef()" style="background:#FF7A00;color:#fff;border:0;padding:10px;border-radius:8px">Copy</button></div></div>
+<div class="card"><h3>💼 Plans</h3><p><b id="showPlan">Pro Plan - 500 USDT</b> • Daily 30 USDT</p><button class="btn" onclick="alert('Plan Buy Request ✅')">Buy Plan</button></div>
+<div class="card"><h3>🛍️ Products</h3><p><b id="showProd">Social Booster - 120 USDT</b></p><button class="btn" onclick="alert('Product Buy Request ✅')">Buy Product</button></div>
+<div class="card"><h3>📣 Ads</h3><p>Earn 2 USDT per Ad</p><button class="btn" onclick="watchAd(this)">Watch Ad ▶</button></div>
+<div class="card"><h3>💰 Deposit</h3><select><option>Easypaisa</option><option>JazzCash</option><option>UBL</option></select><input placeholder="Amount"><button class="btn" onclick="alert('Deposit Request ✅ Admin Approve Karega')">Send Deposit</button><p style="font-size:12px;margin-top:6px" id="showPay">Easypaisa: 0300-1234567 | UBL: PK12UNIL0109</p></div>
+<div class="card"><h3>🏧 Withdraw</h3><input placeholder="Amount"><button class="btn2" onclick="alert('Withdraw Request ✅')">Send Withdraw</button></div>
 </div>
 
-<div id="m" class="menu">
-<b>👑 MARKETING KINGDOM</b><br><br>
-<a class="active" href="#">Dashboard</a>
-<a href="#">Plans</a><a href="#">Products</a><a href="#">Ads</a>
-<a href="#">My Team</a><a href="#">Deposit</a><a href="#">Withdraw</a>
-<a href="#">Orders</a><a href="#">Profile</a><a href="#">Logout</a>
-<br><button class="btn" onclick="document.getElementById('m').style.display='none'">Close ✕</button>
+<!-- ADMIN CONTROL - SARA CONTROL TUMHARE PAAS -->
+<div id="adminBox">
+<div class="card" style="background:#0B1D3A;color:#fff"><h3>⚙️ ADMIN CONTROL - Sab Kuch Yahan Se</h3><p style="font-size:12px">Yahan likhoge - User ko wahi dikhega - Save dabao</p></div>
+<div class="card"><h3>📢 Notice Badlo</h3><input id="inNotice" placeholder="Naya Notice likho"><button class="btn" onclick="saveAll()">Save Notice</button></div>
+<div class="card"><h3>💰 Balance / Team Badlo</h3><input id="inBal" placeholder="Total Balance - Jaise 15000"><input id="inToday" placeholder="Today Earning - Jaise +500"><input id="inDep" placeholder="Total Deposit"><input id="inTeam" placeholder="Team Members - Jaise 35"><button class="btn" onclick="saveAll()">Save Balance + Team</button></div>
+<div class="card"><h3>💼 Plan / Product Badlo</h3><input id="inPlan" placeholder="Plan - Jaise Elite 1500 USDT"><input id="inProd" placeholder="Product - Jaise Ad Kit 250 USDT"><button class="btn" onclick="saveAll()">Save Plan + Product</button></div>
+<div class="card"><h3>💳 Payment Number Badlo</h3><input id="inPay" placeholder="Easypaisa / JazzCash / UBL Number"><button class="btn" onclick="saveAll()">Save Number</button></div>
+<div class="card"><h3>📣 Ads Control</h3><select id="inAd"><option>Ads ON</option><option>Ads OFF</option></select><button class="btn" onclick="alert('Ads Update Ho Gaye ✅')">Save Ads</button></div>
+<button class="btn2" onclick="backUser()">← Wapas User View Par Jao</button>
 </div>
 
-<div class="banner"><div style="font-size:36px">👑</div><h1>MARKETING KINGDOM</h1><p>GROW • ENGAGE • SUCCEED</p></div>
-
-<div class="card"><h3>Welcome, Muzamil 👋</h3><p>Good to see you again</p>
-<button onclick="changePhoto()" style="margin-top:10px;background:#fff;border:1px solid #FF7A00;color:#FF7A00;padding:8px 12px;border-radius:8px">Change Profile Photo 📷</button></div>
-
-<div class="card notice"><b>📢 Notice Board</b><p id="noticeText">New referral bonus is now live!</p></div>
-
-<div class="card balance"><span>Total Balance (USDT)</span><h2>12,450.80 USDT</h2>
-<div class="small">
-<div><span>Total Today Earning</span><br><b>+320.50 USDT</b></div>
-<div><span>Total Deposit</span><br><b>5,000.00 USDT</b></div>
-<div><span>Total Withdraw</span><br><b>1,200.00 USDT</b></div>
-</div></div>
+<div class="bot"><span>🏠 Home</span><span>👥 Team</span><span onclick="showAdmin()">⚙️ Admin</span><span>👤 Profile</span></div>
 
 <script>
-function changePhoto(){
-let url=prompt("Apni Profile Photo ka Link ya Gallery se Select karo:");
-if(url){document.querySelector('.profile').src=url; alert("Profile Photo Change Ho Gayi ✅");}
+function showMenu(){document.getElementById('m').style.display='block'}
+function hideMenu(){document.getElementById('m').style.display='none'}
+function showAdmin(){hideMenu();document.getElementById('userBox').style.display='none';document.getElementById('adminBox').style.display='block';window.scrollTo(0,0)}
+function backUser(){document.getElementById('adminBox').style.display='none';document.getElementById('userBox').style.display='block'}
+function pickPhoto(){document.getElementById('fileIn').click()}
+function photoDone(i){if(i.files[0]){let r=new FileReader();r.onload=e=>{document.getElementById('p1').src=e.target.result;localStorage.setItem('ph',e.target.result);alert('Photo Change ✅')};r.readAsDataURL(i.files[0])}}
+function copyRef(){let v=document.getElementById('ref').value;navigator.clipboard.writeText(v).then(()=>alert('Link Copy ✅\n'+v))}
+function watchAd(b){b.innerText='Done ✅';b.disabled=true;alert('Ad Watched ✅ 2 USDT Add')}
+function saveAll(){
+let n=document.getElementById('inNotice').value;if(n)document.getElementById('showNotice').innerText=n;
+let b=document.getElementById('inBal').value;if(b)document.getElementById('showBal').innerText=b+' USDT';
+let t=document.getElementById('inToday').value;if(t)document.getElementById('showToday').innerText=t;
+let d=document.getElementById('inDep').value;if(d)document.getElementById('showDep').innerText=d+' USDT';
+let tm=document.getElementById('inTeam').value;if(tm)document.getElementById('showTeam').innerText=tm;
+let pl=document.getElementById('inPlan').value;if(pl)document.getElementById('showPlan').innerText=pl;
+let pr=document.getElementById('inProd').value;if(pr)document.getElementById('showProd').innerText=pr;
+let py=document.getElementById('inPay').value;if(py)document.getElementById('showPay').innerText=py;
+alert('Save Ho Gaya ✅ Ab User ko Nayi Cheez Dikhegi');backUser();
 }
-</script><!-- USER PART 2 - Isko PART 1 ke neeche paste karo, </body> se pehle -->
-
-<div class="card">
-<h3>👥 My Team</h3>
-<p>Active Members: <b>28</b> • Total Team Earning: <b>840 USDT</b></p>
-<div style="margin-top:10px">
-<div style="display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee"><span>👤 Ali Khan</span><b style="color:#0B9D58">Active</b></div>
-<div style="display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee"><span>👤 Sarah Ahmed</span><b style="color:#0B9D58">Active</b></div>
-<div style="display:flex;justify-content:space-between;padding:10px"><span>👤 Ahmed Raza</span><b style="color:#FF7A00">New</b></div>
-</div>
-<button class="btn" style="background:#0B1D3A;margin-top:10px">View Full Team →</button>
-</div>
-
-<div class="card">
-<h3>🔗 Referral Link</h3>
-<p style="font-size:12px;color:#666">Is Link ko bahar se bhi Copy kar sakte ho - WhatsApp / Facebook par Share karo</p>
-<div style="display:flex;gap:8px;margin-top:10px">
-<input id="refLink" value="https://mkingdom.app/ref/muzamil2024" readonly style="flex:1;padding:11px;border:1px solid #ddd;border-radius:10px">
-<button onclick="copyLink()" style="background:#FF7A00;color:#fff;border:0;padding:11px 16px;border-radius:10px;font-weight:bold">Copy</button>
-</div>
-<button onclick="copyLink()" style="margin-top:8px;width:100%;background:#25D366;color:#fff;border:0;padding:11px;border-radius:10px;font-weight:bold">Share on WhatsApp ↗</button>
-</div>
-
-<div class="card">
-<h3>💼 Plans - Admin se Aayenge</h3>
-<div style="border:1px solid #FF7A00;border-radius:12px;padding:14px;margin-top:10px">
-<b>Starter Plan</b> <span style="float:right;color:#FF7A00">Active ✅</span><br>
-Price: <b>100 USDT</b> • Daily: <b>5 USDT</b> • Total: <b>150 USDT</b>
-<br><button class="btn" style="margin-top:10px;background:#0B1D3A">Already Bought</button>
-</div>
-<div style="border:1px solid #eee;border-radius:12px;padding:14px;margin-top:10px">
-<b>Pro Plan</b><br>
-Price: <b>500 USDT</b> • Daily: <b>30 USDT</b> • Total: <b>900 USDT</b>
-<br><button class="btn" style="margin-top:10px">Buy Now</button>
-</div>
-<div style="border:1px solid #eee;border-radius:12px;padding:14px;margin-top:10px">
-<b>Elite Plan</b><br>
-Price: <b>1500 USDT</b> • Daily: <b>100 USDT</b> • Total: <b>3000 USDT</b>
-<br><button class="btn" style="margin-top:10px">Buy Now</button>
-</div>
-</div>
-
-<div class="card">
-<h3>🛍️ Products - Admin se Aayenge</h3>
-<div style="display:flex;gap:10px;margin-top:10px">
-<div style="flex:1;border:1px solid #eee;border-radius:12px;padding:12px;text-align:center">📦<br><b>Social Booster</b><br>120 USDT<br><button class="btn" style="margin-top:8px;padding:8px">Buy</button></div>
-<div style="flex:1;border:1px solid #eee;border-radius:12px;padding:12px;text-align:center">📣<br><b>Ad Campaign Kit</b><br>250 USDT<br><button class="btn" style="margin-top:8px;padding:8px">Buy</button></div>
-</div>
-<button style="width:100%;margin-top:10px;background:#fff;border:1px solid #0B1D3A;color:#0B1D3A;padding:10px;border-radius:10px">See More Products →</button>
-</div>
-
-<script>
-function copyLink(){
-let l=document.getElementById('refLink');
-l.select(); document.execCommand('copy');
-alert("Referral Link Copy Ho Gaya ✅\n"+l.value);
-}
-</script><!-- USER PART 3 - Isko PART 2 ke neeche paste karo, </body> se pehle -->
-
-<div class="card">
-<h3>📣 Ads - Watch & Earn</h3>
-<p style="font-size:12px;color:#666">Ad dekho - Earning Balance me add hogi</p>
-<div style="border:1px solid #eee;border-radius:12px;padding:14px;margin-top:10px;display:flex;justify-content:space-between;align-items:center">
-<div><b>Watch Ad 1</b><br><span style="color:#0B9D58">Earn: 2 USDT</span></div>
-<button onclick="alert('Ad Watched ✅ 2 USDT Add Ho Gaye')" style="background:#FF7A00;color:#fff;border:0;padding:10px 16px;border-radius:10px;font-weight:bold">Watch ▶</button>
-</div>
-<div style="border:1px solid #eee;border-radius:12px;padding:14px;margin-top:10px;display:flex;justify-content:space-between;align-items:center">
-<div><b>Follow Ad 2</b><br><span style="color:#0B9D58">Earn: 5 USDT</span></div>
-<button onclick="alert('Follow Done ✅ 5 USDT Add Ho Gaye')" style="background:#FF7A00;color:#fff;border:0;padding:10px 16px;border-radius:10px;font-weight:bold">Follow +</button>
-</div>
-<p style="margin-top:8px;font-size:12px">Today: <b>2 / 5 Ads Done</b></p>
-</div>
-
-<div class="card">
-<h3>💰 Deposit - Admin Number se Aayega</h3>
-<select id="depMethod" style="width:100%;padding:11px;border:1px solid #ddd;border-radius:10px">
-<option>Easypaisa</option><option>JazzCash</option><option>UBL - United Bank Limited</option>
-</select>
-<input placeholder="Amount USDT">
-<input placeholder="Sender Number / Account - Jahan se bheja">
-<input placeholder="Transaction ID / Screenshot Link">
-<button class="btn" onclick="alert('Deposit Request Send Ho Gaya ✅ Admin Approve Karega')">Deposit Request Send Karo</button>
-<div style="margin-top:10px;background:#FFF3E0;padding:10px;border-radius:10px;font-size:12px">
-<b>Admin ka Number yahan aayega:</b><br>
-Easypaisa: 0300-1234567<br>
-JazzCash: 0300-1234567<br>
-UBL: PK12UNIL0109000123456789
-</div>
-</div>
-
-<div class="card">
-<h3>🏧 Withdraw</h3>
-<input placeholder="Amount USDT - Min 10 USDT">
-<select style="width:100%;padding:11px;border:1px solid #ddd;border-radius:10px">
-<option>Easypaisa</option><option>JazzCash</option><option>UBL - United Bank Limited</option>
-</select>
-<input placeholder="Apna Account Number">
-<button class="btn" style="background:#0B1D3A" onclick="alert('Withdraw Request Send Ho Gaya ✅ Admin Approve Karega')">Withdraw Request Karo</button>
-<p style="font-size:12px;margin-top:8px;color:#666">Rule: Withdraw ke liye pehle 1 Deposit zaroori hai.</p>
-</div>
-
-<div class="card">
-<h3>📦 Orders</h3>
-<div style="display:flex;gap:8px">
-<button class="btn" style="flex:1">Buy Order</button>
-<button class="btn" style="flex:1;background:#0B1D3A">Resell Order</button>
-</div>
-<table style="width:100%;margin-top:10px;font-size:13px"><tr><th>Order</th><th>Price</th><th>Status</th></tr>
-<tr><td>Pro Plan</td><td>500</td><td style="color:#0B9D58">Approved</td></tr>
-<tr><td>Social Booster</td><td>120</td><td style="color:#FF7A00">Pending</td></tr></table>
-</div>
-
-<div class="card">
-<h3>👤 Profile</h3>
-<div style="text-align:center">
-<img class="profile" src="user.jpg" style="width:80px;height:80px"><br><br>
-<b>Muzamil</b><br><span style="color:#666">muzamil@example.com</span><br><br>
-<button onclick="changePhoto()" style="background:#FF7A00;color:#fff;border:0;padding:10px 18px;border-radius:10px;font-weight:bold">Change Profile Photo 📷</button><br><br>
-<input placeholder="New Password" type="password">
-<button class="btn" style="background:#0B1D3A" onclick="alert('Password Change Ho Gaya ✅')">Password Change Karo</button><br><br>
-<button style="width:100%;background:#fff;border:1px solid red;color:red;padding:11px;border-radius:10px;font-weight:bold" onclick="alert('Logout Ho Gaye')">Logout</button>
-</div>
-</div>
-
-<div style="position:fixed;bottom:0;left:0;right:0;background:#0B1D3A;display:flex;justify-content:space-around;padding:12px;color:#fff;font-size:13px;z-index:50">
-<span style="color:#FFC107">🏠 Home</span><span>👥 Team</span><span>💰 Deposit</span><span>🏧 Withdraw</span><span>👤 Profile</span>
-</div>
-<div style="height:60px"></div>
-</body></html>
+let s=localStorage.getItem('ph');if(s)document.getElementById('p1').src=s;
+</script></body></html>
