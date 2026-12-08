@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ur">
+< lang="ur">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -73,8 +73,7 @@ label{font-weight:bold;font-size:13px;display:block;margin-top:10px}
 <div class="whiteBox"><h3>🎬 Ads + Bonus Settings</h3><label>Per Ad Rate</label><input id="setPerAd" type="number" value="10"><label>Daily Ads Count</label><input id="setAdsCount" type="number" value="10"><label>Referral Bonus</label><input id="setRefer" type="number" value="100"><label>Welcome Bonus</label><input id="setWelcome" type="number" value="50"><button type="button" class="btn btnB" onclick="saveUserSettings()" style="margin-top:10px">💾 Save Karo</button></div>
 </div>
 </div>
-<a class="floatWa" href="https://api.whatsapp.com/send?phone=923108526104" target="_blank">💬</a>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<a class="floatWa" href="https://api.whatsapp.com/send?phone=923108526104" target="_blank">💬</a><script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <script>
 var db=null, CURR="USDT", RATE=300, prodImgData="", planImgData="", payImgData="", logoImgData="", adVideoData="", referOn=false;
@@ -87,34 +86,92 @@ function previewProdImg(e){ var r=new FileReader(); r.onload=function(x){ prodIm
 function previewPlanImg(e){ var r=new FileReader(); r.onload=function(x){ planImgData=x.target.result; var im=document.getElementById('newPlanImgPreview'); im.src=planImgData; im.style.display='block'; }; r.readAsDataURL(e.target.files[0]); }
 function previewPayImg(e){ var r=new FileReader(); r.onload=function(x){ payImgData=x.target.result; var im=document.getElementById('payImgPreview'); im.src=payImgData; im.style.display='block'; }; r.readAsDataURL(e.target.files[0]); }
 function previewLogoFile(e){ var r=new FileReader(); r.onload=function(x){ logoImgData=x.target.result; var im=document.getElementById('logoFilePreview'); im.src=logoImgData; im.style.display='block'; }; r.readAsDataURL(e.target.files[0]); }
-function previewAdVideo(e){ var r=new FileReader(); r.onload=function(x){ adVideoData=x.target.result; document.getElementById('adVideoMsg').innerText='Video Ready Hai ✅'; }; r.readAsDataURL(e.target.files[0]); }
-function renderUsers(){ if(!db) return; var q=(document.getElementById('userSearch').value||'').toLowerCase(); db.ref('users').once('value').then(function(s){ var u=s.val()||{}; var list=''; Object.keys(u).forEach(function(k){ var x=u[k]||{}; if(q && (x.name||'').toLowerCase().indexOf(q)===-1 && k.indexOf(q)===-1) return; var st=x.status||'Active'; list+='<div class="planCardAdmin"><b>'+(x.name||'User')+'</b> - '+k+'<br>Status: <b>'+st+'</b> | Plan: '+(x.plan||'Free')+'<br>Balance: <b>'+(x.balance||0)+' '+CURR+'</b> (≈ Rs '+(Number(x.balance||0)*RATE)+')<br>Earning: '+(x.totalEarning||0)+' | Referral: '+(x.referrals||0)+'<br><button class="btn btnG smallBtn" onclick="addBalance(\''+k+'\')">+ Balance</button><button class="btn btnO smallBtn" onclick="cutBalance(\''+k+'\')">- Balance</button><button class="btn btnB smallBtn" onclick="toggleBlock(\''+k+'\',\''+st+'\')">'+(st==='Blocked'?'Unblock':'Block')+'</button><button class="btn btnG smallBtn" onclick="setActive(\''+k+'\')">Active Karo</button></div>'; }); document.getElementById('usersList').innerHTML=list||'<p style="color:#888">Koi user nahi.</p>'; }); }
-function addBalance(k){ var a=prompt('Kitna Balance Add Karna Hai? '+CURR); if(!a) return; db.ref('users/'+k+'/balance').transaction(function(c){ return (Number(c)||0)+Number(a); }); setTimeout(renderUsers,800); }
-function cutBalance(k){ var a=prompt('Kitna Balance Kam Karna Hai?'); if(!a) return; db.ref('users/'+k+'/balance').transaction(function(c){ return (Number(c)||0)-Number(a); }); setTimeout(renderUsers,800); }
-function toggleBlock(k,st){ var ns=(st==='Blocked')?'Active':'Blocked'; db.ref('users/'+k).update({status:ns}); alert(k+' - '+ns); setTimeout(renderUsers,600); }
-function setActive(k){ db.ref('users/'+k).update({status:'Active'}); alert('Active Ho Gaya ✅'); setTimeout(renderUsers,600); }
-function addNewPlan(){ if(!db) return alert('Firebase connect nahi'); var n=document.getElementById('newPlanName').value.trim(); if(!n) return alert('Plan naam likho'); db.ref('plans').push({name:n,price:Number(document.getElementById('newPlanPrice').value||0),refComm:Number(document.getElementById('newPlanRefComm').value||0),adComm:Number(document.getElementById('newPlanAdComm').value||0),daily:Number(document.getElementById('newPlanDaily').value||0),dailyAds:Number(document.getElementById('newPlanDailyAds').value||0),weekly:Number(document.getElementById('newPlanWeekly').value||0),duration:Number(document.getElementById('newPlanDuration').value||30),img:document.getElementById('newPlanImgLink').value||planImgData}); alert('Plan Add Ho Gaya ✅'); planImgData=''; loadAdminData(); }
-function deletePlan(k){ if(confirm('Delete karna hai?')) db.ref('plans/'+k).remove(); setTimeout(loadAdminData,500); }
-function addProduct(){ if(!db) return; db.ref('products').push({name:document.getElementById('prodName').value,price:Number(document.getElementById('prodPrice').value||0),resellComm:Number(document.getElementById('prodResellComm').value||0),detail:document.getElementById('prodDetail').value,img:document.getElementById('prodImg').value||prodImgData}); alert('Product Add Ho Gaya ✅'); prodImgData=''; }
-function addAd(){ if(!db) return; db.ref('ads').push({title:document.getElementById('adTitle').value,platform:document.getElementById('adPlatform').value,link:document.getElementById('adLink').value,video:adVideoData,follow:document.getElementById('adFollowLink').value,seconds:Number(document.getElementById('adSeconds').value||15),reward:Number(document.getElementById('adReward').value||10)}); alert('Ad Add Ho Gayi ✅'); adVideoData=''; }
-function addPaymentMethod(){ if(!db) return alert('Firebase connect nahi'); var n=document.getElementById('payName').value.trim(); if(!n) return alert('Method naam likho'); db.ref('payMethods').push({name:n,currency:document.getElementById('payCurrency').value||CURR,account:document.getElementById('payAccount').value,title:document.getElementById('payTitle').value,img:document.getElementById('payImg').value||payImgData}); alert('Deposit Account Add Ho Gaya ✅'); payImgData=''; loadAdminData(); }
-function deletePayMethod(k){ if(confirm('Delete karna hai?')) db.ref('payMethods/'+k).remove(); setTimeout(loadAdminData,500); }
-function approveDeposit(k){ db.ref('deposits/'+k).once('value').then(function(s){ var x=s.val(); if(!x) return; db.ref('deposits/'+k).update({status:'approved'}); if(x.phone) db.ref('users/'+x.phone+'/balance').transaction(function(c){ return (Number(c)||0)+Number(x.amount||0); }); }); loadAdminData(); }
-function rejectDeposit(k){ db.ref('deposits/'+k).update({status:'rejected'}); loadAdminData(); }
-function approveWithdraw(k){ db.ref('withdraws/'+k).update({status:'approved'}); loadAdminData(); }
-function rejectWithdraw(k){ db.ref('withdraws/'+k).once('value').then(function(s){ var x=s.val(); if(x && x.phone) db.ref('users/'+x.phone+'/balance').transaction(function(c){ return (Number(c)||0)+Number(x.amount||0); }); db.ref('withdraws/'+k).update({status:'rejected'}); }); loadAdminData(); }
-function sendOneNotifClick(){ if(!db) return; var ph=document.getElementById('notifPhone').value.trim(); if(!ph) return alert('Number likho'); db.ref('notifs').push({phone:ph,title:document.getElementById('notifTitle').value,msg:document.getElementById('notifMsg').value,time:Date.now()}); alert('Bhej Di ✅'); }
-function clearAdminNotifs(){ document.getElementById('notifList').innerHTML=''; }
-function saveCurrencySettings(){ CURR=document.getElementById('setCurrencyName').value||'USDT'; RATE=Number(document.getElementById('setCurrencyRate').value||300); var txt=document.getElementById('setRateText').value||('1 '+CURR+' = '+RATE+' PKR'); if(db) db.ref('appSettings').update({currencyName:CURR,currencyRate:RATE,rateText:txt}); document.getElementById('currSaveMsg').innerText='Save Ho Gaya ✅ '+txt; renderUsers(); }
-function saveLandingSettings(){ if(db) db.ref('appSettings').update({heroTitle:document.getElementById('setHeroTitle').value,heroSub:document.getElementById('setHeroSub').value,aboutText:document.getElementById('setAbout').value,ceoName:document.getElementById('setCeoName').value,ceoMsg:document.getElementById('setCeoMsg').value,whatsapp:document.getElementById('setWhatsapp').value,timing:document.getElementById('setTiming').value}); document.getElementById('landingSaveMsg').innerText='Home Page Save Ho Gaya ✅'; }
-function saveThemeSettings(){ if(db) db.ref('appSettings').update({themeColor:document.getElementById('setThemeColor').value,themeBg:document.getElementById('setThemeBg').value,bgImage:document.getElementById('setBgImage').value}); alert('Theme Save Ho Gaya ✅'); }
-function saveLogoSettings(){ if(db) db.ref('appSettings').update({appName:document.getElementById('setAppName').value,logo:document.getElementById('setLogo').value||logoImgData,youtube:document.getElementById('setYoutube').value,facebook:document.getElementById('setFacebook').value,instagram:document.getElementById('setInstagram').value,tiktok:document.getElementById('setTiktok').value}); document.getElementById('logoSaveMsg').innerText='Save Ho Gaya ✅'; }
-function saveDepositSettings(){ if(db) db.ref('appSettings').update({easyNumber:document.getElementById('setEasy').value,easyTitle:document.getElementById('setEasyTitle').value,bankName:document.getElementById('setBankName').value,bankTitle:document.getElementById('setBankTitle').value,bankAcc:document.getElementById('setBankAcc').value,minDeposit:Number(document.getElementById('setMinDep').value),maxDeposit:Number(document.getElementById('setMaxDep').value),minWithdraw:Number(document.getElementById('setMinWd').value)}); document.getElementById('depSaveMsg').innerText='Save Ho Gaya ✅'; }
-function saveWithdrawRules(){ if(db) db.ref('appSettings').update({referRequired:referOn,minReferrals:Number(document.getElementById('setMinReferrals').value||0),minAds:Number(document.getElementById('setMinAds').value||0)}); document.getElementById('wdRuleMsg').innerText='Rules Save Ho Gaye ✅'; }
-function saveUserSettings(){ if(db) db.ref('appSettings').update({perAd:Number(document.getElementById('setPerAd').value||10),adsCount:Number(document.getElementById('setAdsCount').value||10),refBonus:Number(document.getElementById('setRefer').value||100),welcome:Number(document.getElementById('setWelcome').value||50)}); alert('Save Ho Gaya ✅'); }
-function toggleReferRequired(){ referOn=!referOn; var b=document.getElementById('referSwitchBtn'); b.innerText=referOn?'ON Hai':'OFF Hai'; b.className=referOn?'btn btnG switchBtn':'btn btnR switchBtn'; }
-function loadAdminData(){ if(!db) return; renderUsers(); db.ref('users').once('value').then(function(s){ var u=s.val()||{}; var keys=Object.keys(u); document.getElementById('totalUsers').innerText=keys.length; document.getElementById('totalUsersCircle').innerText=keys.length; var amt=0,earn=0; keys.forEach(function(k){ amt+=Number(u[k].balance||0); earn+=Number(u[k].totalEarning||0); }); document.getElementById('totalAmountCircle').innerText=amt+' '+CURR; document.getElementById('totalEarningCircle').innerText=earn+' '+CURR; }); db.ref('deposits').once('value').then(function(s){ var d=s.val()||{}; var list='',pend=0,total=0; Object.keys(d).forEach(function(k){ var x=d[k]; if(x.status==='pending'||x.status==='Pending') pend++; if(x.status==='approved') total+=Number(x.amount||0); list+='<div class="planCardAdmin"><b>'+(x.phone||'')+'</b> - '+x.amount+' '+CURR+' - '+x.status+'<br><button class="btn btnG smallBtn" onclick="approveDeposit(\''+k+'\')">Approve</button><button class="btn btnR smallBtn" onclick="rejectDeposit(\''+k+'\')">Reject</button></div>'; }); document.getElementById('depositList').innerHTML=list||'<p style="color:#888">Koi Deposit nahi.</p>'; document.getElementById('totalDeposits').innerText=pend; document.getElementById('totalDepositCircle').innerText=total+' '+CURR; }); db.ref('withdraws').once('value').then(function(s){ var d=s.val()||{}; var list='',pend=0,total=0; Object.keys(d).forEach(function(k){ var x=d[k]; if(x.status==='pending'||x.status==='Pending') pend++; if(x.status==='approved') total+=Number(x.amount||0); list+='<div class="planCardAdmin"><b>'+(x.phone||'')+'</b> - '+x.amount+' '+CURR+' - '+x.status+'<br><button class="btn btnG smallBtn" onclick="approveWithdraw(\''+k+'\')">Approve</button><button class="btn btnR smallBtn" onclick="rejectWithdraw(\''+k+'\')">Reject</button></div>'; }); document.getElementById('withdrawList').innerHTML=list||'<p style="color:#888">Koi Withdraw nahi.</p>'; document.getElementById('totalWithdraws').innerText=pend; document.getElementById('totalWithdrawCircle').innerText=total+' '+CURR; }); db.ref('plans').once('value').then(function(s){ var d=s.val()||{}; var list=''; Object.keys(d).forEach(function(k){ var x=d[k]; list+='<div class="planCardAdmin"><b>'+x.name+'</b> - '+(x.price||0)+' '+CURR+'<br><button class="btn btnR smallBtn" onclick="deletePlan(\''+k+'\')">Delete</button></div>'; }); document.getElementById('plansListAdmin').innerHTML=list||'<p style="color:#888">Koi Plan nahi.</p>'; }); db.ref('payMethods').once('value').then(function(s){ var d=s.val()||{}; var list=''; Object.keys(d).forEach(function(k){ var x=d[k]; list+='<div class="planCardAdmin"><b>'+x.name+'</b> - '+(x.currency||'')+' - '+(x.account||'')+'<br>'+(x.title||'')+'<br><button class="btn btnR smallBtn" onclick="deletePayMethod(\''+k+'\')">Delete</button></div>'; }); document.getElementById('payMethodsList').innerHTML=list||'<p style="color:#888">Abhi koi Method nahi.</p>'; }); }
+function previewAdVideo(e){ var f=e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(x){ adVideoData=x.target.result; document.getElementById('adVideoMsg').innerText='Video lag gayi: '+f.name; }; r.readAsDataURL(f); }
+function loadAdminData(){ renderUsers(); loadLists(); }
+function renderUsers(){
+  if(!db) return;
+  db.ref("users").once("value").then(function(snap){
+    var data=snap.val()||{}; var box=document.getElementById('usersList'); var search=(document.getElementById('userSearch')?document.getElementById('userSearch').value.toLowerCase():'');
+    if(!box) return; var html=''; var count=0;
+    Object.keys(data).forEach(function(phone){
+      var u=data[phone]||{}; var name=u.name||'User';
+      if(search && name.toLowerCase().indexOf(search)<0 && phone.indexOf(search)<0) return; count++;
+      var status=u.status||'active'; var isBanned=(status==='banned'||status==='ban'); var plan=u.plan||'Free'; var bal=u.balance||0;
+      html+='<div style="border:1px solid #eee;border-radius:12px;padding:12px;margin-top:10px;background:#fff">';
+      html+='<b>'+name+'</b> - '+phone+'<br><span>Status: <b style="color:'+(isBanned?'red':'green')+'">'+(isBanned?'BANNED':'ACTIVE')+'</b> | Plan: <b>'+plan+'</b> | Balance: <b>'+bal+' USDT</b></span><br><br>';
+      html+='<label>Plan Change Karo</label><select id="plan_'+phone+'"><option>Free plan</option><option>Basic plan</option><option>Standard plan</option><option>Premium plan</option></select>';
+      html+='<button class="btn btnO smallBtn" onclick="changeUserPlan(\''+phone+'\')">📦 Plan Active Karo</button><br>';
+      if(isBanned){ html+='<button class="btn btnG smallBtn" onclick="unbanUser(\''+phone+'\')">✅ Unban Karo</button>'; } else { html+='<button class="btn btnR smallBtn" onclick="banUser(\''+phone+'\')">🚫 Ban Karo</button>'; }
+      html+='<button class="btn btnB smallBtn" onclick="deleteUser(\''+phone+'\')">🗑️ Delete User</button></div>';
+    });
+    if(count===0) html='<p style="color:#888">Abhi koi user nahi.</p>';
+    box.innerHTML=html;
+    var tu=document.getElementById('totalUsers'); if(tu) tu.innerText=Object.keys(data).length;
+    var tc=document.getElementById('totalUsersCircle'); if(tc) tc.innerText=Object.keys(data).length;
+  });
+}
+function banUser(phone){ if(!confirm('Ban karna hai?')) return; db.ref("users/"+phone+"/status").set("banned").then(function(){ renderUsers(); }); }
+function unbanUser(phone){ db.ref("users/"+phone+"/status").set("active").then(function(){ renderUsers(); }); }
+function changeUserPlan(phone){ var p=document.getElementById('plan_'+phone).value; db.ref("users/"+phone+"/plan").set(p).then(function(){ alert('Plan '+p+' Active ho gaya'); renderUsers(); }); }
+function deleteUser(phone){ if(!confirm('Delete karna hai?')) return; db.ref("users/"+phone).remove().then(function(){ renderUsers(); }); }
+function addNewPlan(){
+  var name=document.getElementById('newPlanName').value.trim(); if(!name){ alert('Plan ka naam likho'); return; }
+  var img=document.getElementById('newPlanImgLink').value.trim()||planImgData||'';
+  db.ref("plans").push({name:name,price:Number(document.getElementById('newPlanPrice').value||0),refComm:Number(document.getElementById('newPlanRefComm').value||0),adComm:Number(document.getElementById('newPlanAdComm').value||0),daily:Number(document.getElementById('newPlanDaily').value||0),dailyAds:Number(document.getElementById('newPlanDailyAds').value||0),weekly:Number(document.getElementById('newPlanWeekly').value||0),duration:document.getElementById('newPlanDuration').value||'',img:img,detail:name+' Plan - Daily Earning '+document.getElementById('newPlanDaily').value});
+  alert('Plan Add ho gaya!');
+}
+function addProduct(){
+  var name=document.getElementById('prodName').value.trim(); if(!name){ alert('Product ka naam likho'); return; }
+  var img=document.getElementById('prodImg').value.trim()||prodImgData||'';
+  db.ref("products").push({name:name,price:Number(document.getElementById('prodPrice').value||0),resellCommission:Number(document.getElementById('prodResellComm').value||0),detail:document.getElementById('prodDetail').value||'',img:img});
+  alert('Product Add ho gaya!');
+}
+function addAd(){
+  var title=document.getElementById('adTitle').value.trim(); if(!title){ alert('Ad ka Title likho'); return; }
+  db.ref("ads").push({title:title,platform:document.getElementById('adPlatform').value,link:document.getElementById('adLink').value||'',video:adVideoData||'',followLink:document.getElementById('adFollowLink').value||'',duration:Number(document.getElementById('adSeconds').value||15),earn:Number(document.getElementById('adReward').value||10)});
+  alert('Ad Add ho gaya!');
+}
+function addPaymentMethod(){
+  var name=document.getElementById('payName').value.trim(); if(!name){ alert('Method ka naam likho'); return; }
+  var img=document.getElementById('payImg').value.trim()||payImgData||'';
+  db.ref("paymentMethods").push({name:name,currency:document.getElementById('payCurrency').value||'PKR',account:document.getElementById('payAccount').value||'',title:document.getElementById('payTitle').value||'',img:img});
+  alert('Method Add ho gaya!');
+}
+function toggleReferRequired(){ referOn=!referOn; var b=document.getElementById('referSwitchBtn'); b.innerText=referOn?'ON Hai':'OFF Hai'; b.className='btn switchBtn '+(referOn?'btnG':'btnR'); }
+function saveWithdrawRules(){
+  if(!db) return;
+  db.ref("withdrawSettings").set({referRequired:referOn,minReferrals:Number(document.getElementById('setMinReferrals').value||0),minAds:Number(document.getElementById('setMinAds').value||0)}).then(function(){ document.getElementById('wdRuleMsg').innerText='Rules Save ho gaye!'; });
+}
+function sendOneNotifClick(){
+  var phone=document.getElementById('notifPhone').value.trim(); var title=document.getElementById('notifTitle').value.trim(); var msg=document.getElementById('notifMsg').value.trim();
+  if(!phone||!title){ alert('Number aur Title likho'); return; }
+  db.ref("userNotifs_"+phone).push({title:title,msg:msg,time:Date.now(),read:false});
+  alert('Notification bhej di!');
+}
+function clearAdminNotifs(){ if(!confirm('Sab Clear kar dein?')) return; db.ref("notifications").remove(); document.getElementById('notifList').innerHTML=''; }
+function saveCurrencySettings(){ if(!db) return; db.ref("appSettings").update({currencyName:document.getElementById('setCurrencyName').value,currencyRate:Number(document.getElementById('setCurrencyRate').value||300),rateText:document.getElementById('setRateText').value}).then(function(){ document.getElementById('currSaveMsg').innerText='Currency Save ho gayi!'; }); }
+function saveLandingSettings(){ if(!db) return; db.ref("appSettings").update({heroTitle:document.getElementById('setHeroTitle').value,heroSub:document.getElementById('setHeroSub').value,about:document.getElementById('setAbout').value,ceoName:document.getElementById('setCeoName').value,ceoMsg:document.getElementById('setCeoMsg').value,whatsapp:document.getElementById('setWhatsapp').value,timing:document.getElementById('setTiming').value}).then(function(){ document.getElementById('landingSaveMsg').innerText='Home Page Save ho gaya!'; }); }
+function saveThemeSettings(){ if(!db) return; db.ref("appSettings").update({themeColor:document.getElementById('setThemeColor').value,themeBg:document.getElementById('setThemeBg').value,bgImage:document.getElementById('setBgImage').value}).then(function(){ alert('Theme Save ho gaya!'); }); }
+function saveLogoSettings(){ if(!db) return; db.ref("appSettings").update({appName:document.getElementById('setAppName').value,logo:document.getElementById('setLogo').value||logoImgData||'',youtube:document.getElementById('setYoutube').value,facebook:document.getElementById('setFacebook').value,instagram:document.getElementById('setInstagram').value,tiktok:document.getElementById('setTiktok').value}).then(function(){ document.getElementById('logoSaveMsg').innerText='Logo Save ho gaya!'; }); }
+function saveDepositSettings(){ if(!db) return; db.ref("appSettings").update({easy:document.getElementById('setEasy').value,easyTitle:document.getElementById('setEasyTitle').value,bankName:document.getElementById('setBankName').value,bankTitle:document.getElementById('setBankTitle').value,bankAcc:document.getElementById('setBankAcc').value,minDeposit:Number(document.getElementById('setMinDep').value||0),maxDeposit:Number(document.getElementById('setMaxDep').value||0),minWithdraw:Number(document.getElementById('setMinWd').value||0)}).then(function(){ document.getElementById('depSaveMsg').innerText='Save ho gaya!'; }); }
+function saveUserSettings(){ if(!db) return; db.ref("appSettings").update({perAd:Number(document.getElementById('setPerAd').value||10),adsCount:Number(document.getElementById('setAdsCount').value||10),refBonus:Number(document.getElementById('setRefer').value||100),welcome:Number(document.getElementById('setWelcome').value||50)}).then(function(){ alert('Save ho gaya!'); }); }
+function loadLists(){
+  if(!db) return;
+  db.ref("deposits").on("value",function(s){ var h=''; s.forEach(function(ch){ var v=ch.val()||{}; h+='<p>'+(v.name||'')+' - '+(v.phone||'')+' - '+(v.amount||0)+' - '+(v.status||'Pending')+' <button class="btn btnG smallBtn" onclick="approveDeposit(\''+ch.key+'\',\''+(v.phone||'')+'\','+(v.amount||0)+')">Approve</button></p>'; }); document.getElementById('depositList').innerHTML=h||'<p>Abhi koi Deposit nahi.</p>'; });
+  db.ref("withdraws").on("value",function(s){ var h=''; s.forEach(function(ch){ var v=ch.val()||{}; h+='<p>'+(v.name||'')+' - '+(v.phone||'')+' - '+(v.amount||0)+' - '+(v.status||'Pending')+' <button class="btn btnG smallBtn" onclick="approveWithdraw(\''+ch.key+'\')">Approve</button></p>'; }); document.getElementById('withdrawList').innerHTML=h||'<p>Abhi koi Withdraw nahi.</p>'; });
+  db.ref("orders").on("value",function(s){ var h=''; s.forEach(function(ch){ var v=ch.val()||{}; h+='<p>'+(v.name||'')+' - '+(v.product||'')+' - '+(v.type||'')+'</p>'; }); document.getElementById('ordersList').innerHTML=h||'<p>Abhi koi Order nahi.</p>'; var tc=document.getElementById('totalOrdersCircle'); if(tc) tc.innerText=s.numChildren(); var to2=document.getElementById('totalOrders'); if(to2) to2.innerText=s.numChildren(); });
+  db.ref("plans").on("value",function(s){ var h=''; s.forEach(function(ch){ var v=ch.val()||{}; h+='<div class="planCardAdmin"><b>'+(v.name||'')+'</b> - Rs '+(v.price||0)+' <button class="btn btnR smallBtn" onclick="deletePlan(\''+ch.key+'\')">Delete</button></div>'; }); document.getElementById('plansListAdmin').innerHTML=h||'<p>Abhi koi Plan nahi.</p>'; });
+  db.ref("products").on("value",function(s){ var h=''; s.forEach(function(ch){ var v=ch.val()||{}; h+='<p>'+(v.name||'')+' - Rs '+(v.price||0)+' <button class="btn btnR smallBtn" onclick="deleteProduct(\''+ch.key+'\')">Delete</button></p>'; }); document.getElementById('productsListAdmin').innerHTML=h||'<p>Abhi koi Product nahi.</p>'; });
+  db.ref("ads").on("value",function(s){ var h=''; s.forEach(function(ch){ var v=ch.val()||{}; h+='<p>'+(v.title||'')+' - '+(v.earn||0)+' <button class="btn btnR smallBtn" onclick="deleteAd(\''+ch.key+'\')">Delete</button></p>'; }); document.getElementById('adsListAdmin').innerHTML=h||'<p>Abhi koi Ad nahi.</p>'; });
+  db.ref("paymentMethods").on("value",function(s){ var h=''; s.forEach(function(ch){ var v=ch.val()||{}; h+='<p>'+(v.name||'')+' - '+(v.account||'')+' <button class="btn btnR smallBtn" onclick="deletePayMethod(\''+ch.key+'\')">Delete</button></p>'; }); document.getElementById('payMethodsList').innerHTML=h||'<p>Abhi koi Method nahi.</p>'; });
+  db.ref("notifications").on("value",function(s){ var h=''; s.forEach(function(ch){ var v=ch.val()||{}; h+='<p>🔔 '+(v.title||'')+' - '+(v.msg||'')+'</p>'; }); document.getElementById('notifList').innerHTML=h||'<p>Abhi koi Notification nahi.</p>'; document.getElementById('dashNotifs').innerHTML=h||'<p>Koi nayi Notification nahi.</p>'; });
+}
+function approveDeposit(key,phone,amt){ db.ref("deposits/"+key+"/status").set("Approved"); if(phone) db.ref("users/"+phone+"/balance").transaction(function(c){ return (c||0)+Number(amt||0); }); alert('Deposit Approve ho gaya!'); }
+function approveWithdraw(key){ db.ref("withdraws/"+key+"/status").set("Approved"); alert('Withdraw Approve ho gaya!'); }
+function deletePlan(k){ if(confirm('Delete karna hai?')) db.ref("plans/"+k).remove(); }
+function deleteProduct(k){ if(confirm('Delete karna hai?')) db.ref("products/"+k).remove(); }
+function deleteAd(k){ if(confirm('Delete karna hai?')) db.ref("ads/"+k).remove(); }
+function deletePayMethod(k){ if(confirm('Delete karna hai?')) db.ref("paymentMethods/"+k).remove(); }
 if(localStorage.getItem('mk_admin')==='yes'){ document.getElementById('loginPage').style.display='none'; document.getElementById('adminPanel').style.display='block'; loadAdminData(); }
 </script>
-</body>
-</html>
+</body></html>
