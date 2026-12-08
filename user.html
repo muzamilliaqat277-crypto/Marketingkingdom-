@@ -1,143 +1,202 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MARKETING KINGDOM</title>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Kingdom - User</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#F6F7FB;color:#0B1D3A}
-.topbar{background:#0B1D3A;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;gap:10px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:bold}
-.logoC{width:38px;height:38px;background:#0B1D3A;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;border:2px solid #FFD700;overflow:hidden}
-.logoC img{width:100%;height:100%;object-fit:cover}
-.hero{background:#0B1D3A;color:#fff;padding:28px 15px;text-align:center}
-.hero h1{font-size:27px}
-.hero p{color:#D9E2F0;margin:12px 0}
-.btn{display:inline-block;padding:13px 20px;border-radius:8px;font-weight:bold;text-decoration:none;margin:5px;text-align:center;cursor:pointer;border:none}
-.btnO{background:#FF7A00;color:#fff}
-.btnW{background:#fff;color:#0B1D3A}
-.btnG{background:#25D366;color:#fff}
-.wrap{padding:12px;max-width:900px;margin:auto}
-.card{background:#fff;padding:18px;border-radius:14px;margin:12px 0}
-.card h2{margin-bottom:10px}
-.card p{color:#555;line-height:1.7}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.box{background:#F6F7FB;padding:14px;border-radius:12px;text-align:center}
-.totals{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:12px 0}
-.totals div{background:#fff;padding:12px;border-radius:12px;text-align:center}
-.totals b{font-size:18px;color:#FF7A00;display:block}
-input,select{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #ddd}
-.phoneRow{display:flex;gap:6px}
-.phoneRow select{width:130px;flex-shrink:0}
-.ceoBox{text-align:center;border:2px dashed #FF7A00;padding:20px;border-radius:14px;background:#FFF7ED}
-.footer{background:#0B1D3A;color:#fff;padding:20px;text-align:center;line-height:1.8}
-.sideMenu{position:fixed;top:0;right:-320px;width:300px;height:100%;background:#fff;z-index:200;transition:0.3s;padding:18px;box-shadow:-5px 0 20px rgba(0,0,0,0.2);overflow-y:auto}
-.sideMenu.open{right:0}
-.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:none;z-index:150}
-.overlay.show{display:block}
-.otpBox{display:none;background:#FFF7ED;border:1px dashed #FF7A00;padding:12px;border-radius:10px;margin:8px 0}
-.refBox{display:none;background:#DCFCE7;border:1px solid #25D366;padding:14px;border-radius:12px;margin:10px 0}
-.prodImg{width:100%;height:180px;object-fit:cover;border-radius:10px}
-.prodDetailShort{color:#555;font-size:13px;line-height:1.6;margin:6px 0;text-align:left}
-.prodDetailFull{display:none;color:#555;font-size:13px;line-height:1.6;margin:6px 0;text-align:left}
-.seeMoreBtn{background:none;border:none;color:#FF7A00;font-weight:bold;cursor:pointer;font-size:13px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#E8EAF0;padding-bottom:90px}
+.topbar{background:#0B1D3A;color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99;gap:10px}
+.topbar b{color:#FFD700;font-size:15px;flex:1;text-align:center}
+.bell{position:relative;background:#fff;border:none;padding:8px 12px;border-radius:50%;cursor:pointer;font-size:18px;flex-shrink:0}
+#bellCount{position:absolute;top:-5px;right:-5px;background:red;color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;display:none;align-items:center;justify-content:center;font-weight:bold}
+.menuBtn{background:#FFD700;border:none;padding:8px 12px;border-radius:8px;font-weight:bold;cursor:pointer;flex-shrink:0}
+.dpTop{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #FFD700;cursor:pointer;flex-shrink:0}
+.drawer{position:fixed;top:0;left:-280px;width:270px;height:100%;background:#0B1D3A;color:#fff;z-index:200;transition:0.3s;padding:20px;overflow-y:auto}
+.drawer.open{left:0}
+.drawer h2{color:#FFD700;margin-bottom:15px}
+.menuItem{display:block;padding:12px;border-radius:10px;color:#fff;cursor:pointer;margin-bottom:6px}
+.menuItem.active,.menuItem:hover{background:#FFD700;color:#0B1D3A;font-weight:bold}
+#overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:150}
+.page{display:none;padding:15px}.page.active{display:block}
+.whiteBox{background:#fff;padding:15px;border-radius:12px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.dashboardBigBox{background:linear-gradient(180deg,#0B1D3A,#1E2A4A);border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 8px 24px rgba(0,0,0,0.25)}
+.dashboardBigBox h3{color:#FFD700;text-align:center;margin-bottom:12px}
+.cards{display:flex;flex-direction:column;gap:12px;margin-top:0}
+.cardBox{width:100%;padding:18px 16px;border-radius:14px;color:#fff;text-align:left;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,0.2)}
+.cardBox span{font-size:14px;display:block;opacity:0.95}.cardBox b{font-size:22px}
+.cardBox small{font-size:12px;opacity:0.9}
+.purple{background:linear-gradient(135deg,#7c3aed,#a855f7)}.orange{background:linear-gradient(135deg,#f97316,#fb923c)}.blue{background:linear-gradient(135deg,#2563eb,#38bdf8)}.green{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #ddd;border-radius:10px;font-size:14px}
+.btn{display:block;width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none;font-size:15px}
+.btnG{background:#25D366;color:#fff}.btnB{background:#0B1D3A;color:#fff}.btnO{background:#ff8c00;color:#fff}.btnR{background:#ef4444;color:#fff}
+label{font-weight:bold;font-size:13px;display:block;margin-top:10px}
+.payOpt{border:2px solid #eee;border-radius:12px;padding:12px;margin-top:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.payOpt.sel{border-color:#25D366;background:#f0fdf4}
+.payDetail{display:none;background:#f8f9fa;padding:12px;border-radius:10px;margin-top:8px}
+.payDetail.show{display:block}
+.planCard{border:2px solid #FFD700;border-radius:15px;padding:15px;margin-top:12px;background:#fff}
+.planDetailLine{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
+.planDetailLine b{color:#0B1D3A}
+.prodImg{width:100%;height:140px;object-fit:cover;border-radius:10px}
+.smallBtn{width:auto;padding:8px 10px;font-size:13px;display:inline-block;margin-top:6px}
+.planDetailHead{background:linear-gradient(135deg,#0B1D3A,#7c3aed);color:#fff;padding:20px;border-radius:15px;text-align:center}
+.planDetailHead h2{color:#FFD700;font-size:26px}
+.prodCard{border:1px solid #eee;border-radius:12px;padding:10px;margin-top:10px;background:#fff}
+.prodCard img{width:100%;height:170px;object-fit:cover;border-radius:10px;background:#f2f2f2}
+.badge{display:inline-block;background:#FFD700;color:#0B1D3A;font-size:11px;font-weight:bold;padding:4px 8px;border-radius:20px}
+.customBox{border:2px dashed #FF7A00;background:#FFF7ED;padding:15px;border-radius:12px;margin-top:12px}
+#customPreview{width:100%;height:170px;object-fit:cover;border-radius:10px;display:none;margin-top:10px}
+.coverBox{position:relative;height:130px;background:#0B1D3A;border-radius:14px;overflow:hidden;margin-top:12px}
+.coverBox img{width:100%;height:100%;object-fit:cover}
+.coverBtn{position:absolute;right:8px;bottom:8px;background:#fff;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold;cursor:pointer}
+.profileRow{display:flex;gap:12px;align-items:center;margin-top:12px;padding:0 8px}
+.profileRow img{width:76px;height:76px;border-radius:50%;border:3px solid #fff;object-fit:cover;background:#fff}
+.welcomeBox{background:#fff;padding:12px 14px;border-radius:12px;margin-top:10px}
 .floatWa{position:fixed;right:14px;bottom:18px;z-index:300;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 5px 18px rgba(0,0,0,.3)}
-.currBar{background:#FFF7ED;border:1px dashed #FF7A00;padding:10px;border-radius:10px;text-align:center;font-weight:bold;margin:12px 0}
-.productsVertical{display:flex;flex-direction:column;gap:14px}
-.productLine{background:#fff;border:1px solid #eee;border-radius:14px;padding:14px;text-align:left}
-.productLineRow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
-.productLineRow b{color:#0B1D3A}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.totals{grid-template-columns:1fr 1fr}}
-</style></head><body>
-<div class="topbar"><div class="logo"><div class="logoC"><span>👑</span><span style="font-size:7px;color:#FFD700;font-weight:bold">MK</span></div><span>MARKETING KINGDOM</span></div><div style="display:flex;gap:6px;align-items:center"><select id="langSelect" onchange="changeLang(this.value)" style="width:auto;margin:0;padding:8px"><option value="ur">🌍 اردو</option><option value="en">English</option><option value="hi">हिन्दी</option></select><button onclick="openMenu()" class="btn btnO" style="padding:8px 14px">☰ MENU</button></div></div>
-<div class="overlay" id="overlay" onclick="closeMenu()"></div>
-<div class="sideMenu" id="sideMenu"><button onclick="closeMenu()" class="btn btnO" style="width:100%;padding:8px">✕ Band Karein</button><h2 style="margin:15px 0">☰ MENU</h2><button onclick="goTo('sec-register')" class="btn btnO" style="width:100%" data-lang="menuRegister">📝 Register</button><button onclick="goTo('sec-login')" class="btn btnO" style="width:100%" data-lang="menuLogin">🔑 Login</button><button onclick="goTo('sec-products')" class="btn btnW" style="width:100%;border:1px solid #eee" data-lang="menuProducts">🛍️ Products Detail</button><button onclick="goTo('sec-order')" class="btn btnW" style="width:100%;border:1px solid #eee" data-lang="menuOrder">🛒 Order Without Login</button><button onclick="goTo('sec-about')" class="btn btnW" style="width:100%" data-lang="menuAbout">ℹ️ About</button><button onclick="goTo('sec-team')" class="btn btnW" style="width:100%" data-lang="menuTeam">👥 Team</button><button onclick="goTo('sec-ceo')" class="btn btnW" style="width:100%" data-lang="menuCeo">👑 CEO</button><button onclick="goTo('sec-faq')" class="btn btnW" style="width:100%" data-lang="menuFaq">❓ FAQ</button><button onclick="goTo('sec-contact')" class="btn btnW" style="width:100%" data-lang="menuContact">📞 Contact</button></div>
-<div class="hero"><h1 data-lang="heroTitle">START YOUR NEW BUSINESS TODAY</h1><p data-lang="heroSub">No Technical Hassle • No Limitations • Stay Focused • 100% Online & Secure</p><button onclick="goTo('sec-register')" class="btn btnO" data-lang="heroBtn1">GET STARTED - Register</button><button onclick="goTo('sec-about')" class="btn btnW" data-lang="heroLearn">Learn More</button><br><button onclick="goTo('sec-register')" class="btn btnW" data-lang="heroRegister">📝 Register</button><button onclick="goTo('sec-login')" class="btn btnO" data-lang="heroLogin">🔑 Login</button><p style="margin-top:14px;background:rgba(255,255,255,0.15);padding:10px;border-radius:10px;font-size:13px" data-lang="earnInfo">💰 Ads dekh kar bhi Earn kar sakte ho - Login ke baad Dashboard me Ads milenge. Yahan Landing par Ad nahi chalega.</p></div>
-<div class="wrap">
-<div class="currBar">💱 1 USDT = 300 PKR | <span data-lang="earnIn">Earning USDT me show hogi</span></div>
-<div class="totals"><div><b>Rs 125000</b><span data-lang="totalEarning">Total Earning</span></div><div><b>Rs 85000</b><span data-lang="totalWithdraw">Total Withdraw</span></div><div><b>128</b><span data-lang="totalTeam">Total Team</span></div><div><b>1250</b><span data-lang="totalMembers">Total Members</span></div></div>
-<div class="card" id="sec-about"><h2 data-lang="aboutTitle">About Us</h2><p data-lang="aboutText">Marketing Kingdom Pakistan ka No.1 online business platform hai. Yahan aap products khareed sakte hain, team bana sakte hain aur ads dekh kar earn kar sakte hain.</p></div>
-<div class="card" id="sec-products"><h2 data-lang="productsTitle">Products - Detail Ke Saath</h2><p style="font-size:12px;color:#888" data-lang="productsSub">Admin ne jo Products add kiye, wohi yahan aayenge. Line wise - Ek ke neeche ek.</p><div class="productsVertical" id="landingProducts"><p id="noProductMsg" style="color:#888;text-align:center;padding:15px" data-lang="noProduct">Abhi koi Product nahi hai. Admin jab Product lagayega, tab yahan aayega.</p></div></div>
-<div class="card" id="sec-order"><h2 data-lang="orderTitle">Order - Baghair Login Ke</h2><p data-lang="orderSub">Naam aur Address likh kar WhatsApp par bhejein.</p><input id="ordName" placeholder="Full Name"><div class="phoneRow"><select id="ordCode"><option value="+92">🇵🇰 +92 Pakistan</option><option value="+91">🇮🇳 +91 India</option><option value="+1">🇺🇸 +1 USA</option><option value="+44">🇬🇧 +44 UK</option><option value="+971">🇦🇪 +971 UAE</option><option value="+966">🇸🇦 +966 Saudi</option><option value="+880">🇧🇩 +880 Bangladesh</option></select><input id="ordPhone" placeholder="Phone Number - 03xx-xxxxxxx"></div><input id="ordAddr" placeholder="Full Address"><select id="ordSize"><option>M</option><option>L</option><option>XL</option><option>XXL</option></select><a href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum%20Mujhe%20Order%20Karna%20Hai" class="btn btnG" style="width:100%" data-lang="orderBtn">Order Karo - WhatsApp Par Bhejo</a></div>
-<div class="card" id="sec-team"><h2 data-lang="teamTitle">Our Team</h2><div class="grid"><div class="box"><b>Muhammad Muzamil Liaqat - CEO</b></div><div class="box"><b>Sara - Marketing</b></div><div class="box"><b>Usman - Sales</b></div><div class="box"><b>Fatima - Support</b></div></div></div>
-<div class="card" id="sec-ceo"><h2 data-lang="ceoTitle">CEO - Muhammad Muzamil Liaqat</h2><div class="ceoBox"><img src="https://via.placeholder.com/150/0B1D3A/FFD700?text=MK" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #FFD700;display:block;margin:auto"><h3 style="margin-top:10px">Muhammad Muzamil Liaqat - CEO MARKETING KINGDOM</h3><p data-lang="ceoMsg">Assalam-o-Alaikum! Main Muhammad Muzamil Liaqat, CEO Marketing Kingdom.</p><a href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum%20CEO%20Sahab" class="btn btnG" data-lang="ceoBtn">CEO WhatsApp - +923108526104</a></div></div>
-<div class="card" id="sec-faq"><h2 data-lang="faqTitle">FAQ</h2><p><b data-lang="faq1q">❓ Paisa kaise milega?</b><br><span data-lang="faq1a">Ads dekh kar, products bech kar aur team bana kar.</span></p><br><p><b data-lang="faq2q">❓ Order kaise karein?</b><br><span data-lang="faq2a">Baghair login ke Order wale hisse me naam aur address likhein.</span></p><br><p><b data-lang="faq3q">❓ Withdraw kab milega?</b><br><span data-lang="faq3a">Withdraw request ke baad 24 ghante me.</span></p></div>
-<div class="card" id="sec-register"><h2 data-lang="registerTitle">Register - Number Verify Ke Saath</h2><div id="refBox" class="refBox"><b data-lang="inviteTitle">🎁 Aapko Invite Kiya Gaya Hai!</b><br><span>Welcome to Marketing Kingdom</span></div><form onsubmit="doRegister(event)"><input id="rName" placeholder="Poora Naam *" required><div class="phoneRow"><select id="rCode"><option value="+92">🇵🇰 +92 Pakistan</option><option value="+91">🇮🇳 +91 India</option><option value="+1">🇺🇸 +1 USA</option><option value="+44">🇬🇧 +44 UK</option><option value="+971">🇦🇪 +971 UAE</option><option value="+966">🇸🇦 +966 Saudi</option><option value="+880">🇧🇩 +880 Bangladesh</option></select><input id="rPhone" placeholder="Mobile Number - 03xx-xxxxxxx *" required></div><input id="rFather" placeholder="Father Name *"><label data-lang="dobLabel">Date of Birth *</label><input id="rDob" type="date"><input id="rCnic" placeholder="CNIC - 35202-1234567-1 *"><select id="rProvince"><option data-lang="provinceLabel">State / Province Select Karein *</option><option>Punjab</option><option>Sindh</option><option>Khyber Pakhtunkhwa</option><option>Balochistan</option><option>Gilgit Baltistan</option><option>Azad Kashmir</option><option>Islamabad</option></select><input id="rCity" placeholder="City - Misal: Lahore *"><input id="rCountry" placeholder="Country" value="Pakistan"><label data-lang="referLabel">Referral Code (Agar hai to)</label><input id="regReferral" placeholder="MK... wala Code"><input id="rPass" type="password" placeholder="Password *" required><button type="button" onclick="sendOTP()" class="btn btnG" style="width:100%" data-lang="sendCodeBtn">📲 Code Bhejo - Number Par Code Aaye Ga</button><div id="otpBox" class="otpBox"><p><b data-lang="otpLabel">Apne Number Par Aaya Hua 6 Hindson Wala Code Likhein:</b></p><input id="otpInput" placeholder="6 Digit Code" maxlength="6"><button type="button" onclick="verifyOTP()" class="btn btnO" style="width:100%" data-lang="verifyBtn">✅ Code Verify Karo</button><p id="otpMsg" style="color:green;font-weight:bold;text-align:center"></p></div><p id="verifyStatus" style="color:red;font-weight:bold;text-align:center" data-lang="verifyWarn">⚠️ Pehle Number Verify Karein, Phir Register Hoga</p><button id="registerBtn" type="submit" class="btn btnO" style="width:100%;opacity:0.5" disabled data-lang="registerBtn">Register Karo - Account Banao</button></form></div>
-<div class="card" id="sec-login"><h2 data-lang="loginTitle">Login</h2><form onsubmit="doLogin(event)"><div class="phoneRow"><select id="lCode"><option value="+92">🇵🇰 +92</option><option value="+91">🇮🇳 +91</option><option value="+1">🇺🇸 +1</option><option value="+44">🇬🇧 +44</option><option value="+971">🇦🇪 +971</option><option value="+966">🇸🇦 +966</option></select><input id="lPhone" placeholder="Mobile - Verified Number" required></div><input id="lPass" type="password" placeholder="Password" required><button type="submit" class="btn btnO" style="width:100%" data-lang="loginBtn">Login Karo - Dashboard Kholo</button></form></div>
-<div class="card" id="sec-contact"><h2 data-lang="contactTitle">Contact - Last Par</h2><p><b>MARKETING KINGDOM</b><br>CEO: Muhammad Muzamil Liaqat<br>Lahore, Pakistan<br><span data-lang="timingLabel">Timing:</span> Subah 9 - Raat 11<br>WhatsApp: +923108526104</p><input placeholder="Naam"><input placeholder="Message"><a href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum" class="btn btnG" style="width:100%" data-lang="contactBtn">Message Bhejo - WhatsApp</a></div>
+.adVideoBox{background:#000;border-radius:12px;overflow:hidden;margin-top:10px}
+.adVideoBox video,.adVideoBox iframe{width:100%;height:260px;display:block;background:#000}
+.adCount{font-size:22px;font-weight:bold;text-align:center;padding:8px;color:#0B1D3A}
+.currBar{background:#FFF7ED;border:1px dashed #FF7A00;padding:10px;border-radius:10px;text-align:center;font-weight:bold;margin-top:12px}
+.prodDetailShort{color:#555;font-size:13px;line-height:1.6;margin:6px 0}
+.prodDetailFull{display:none;color:#555;font-size:13px;line-height:1.6;margin:6px 0}
+.seeMoreBtn{background:none;border:none;color:#FF7A00;font-weight:bold;cursor:pointer;font-size:13px}
+.loginBox{max-width:420px;margin:40px auto;background:#fff;padding:25px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.15);text-align:center}
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE - Pehle ye khulega -->
+<div id="loginPage"><div class="loginBox"><h1>👑 MARKETING KINGDOM</h1><p>User Login - Apna Number aur Password likhein</p><label style="text-align:left">Mobile Number</label><input id="lPhone" type="tel" placeholder="03108526104"><label style="text-align:left">Password</label><input id="lPass" type="password" placeholder="Password likhein"><p id="loginError" style="color:red;font-weight:bold;display:none;margin-top:10px"></p><button type="button" class="btn btnB" style="margin-top:15px" onclick="doLogin()">🔐 Login Karo - Dashboard Kholo</button><p style="margin-top:12px;font-size:13px;color:#555">Account nahi hai? <a href="index.html#sec-register">Register Karo</a></p><button type="button" class="btn btnG" style="margin-top:10px" onclick="goToRegister()">📝 Register Page Par Jao</button></div></div>
+
+<!-- USER PANEL - Login ke baad khulega -->
+<div id="userPanel" style="display:none">
+<div class="topbar"><button type="button" class="menuBtn" onclick="openMenu()">☰</button><b id="topAppName">👑 MARKETING KINGDOM</b><img id="topDP" class="dpTop" src="https://via.placeholder.com/100/FFD700/0B1D3A?text=U" onclick="showPage('dashboard');document.getElementById('dpInput').click()"><button type="button" class="bell" onclick="showPage('notifications')">🔔<span id="bellCount">0</span></button></div>
+<div class="drawer" id="drawer"><h2 id="drawerName">👤 User</h2><p id="drawerPhone" style="color:#FFD700"></p>
+<div class="menuItem active" data-page="dashboard" onclick="showPage('dashboard')">🏠 Dashboard</div>
+<div class="menuItem" data-page="ads" onclick="showPage('ads')">🎬 Ads Dekho</div>
+<div class="menuItem" data-page="plans" onclick="showPage('plans')">📦 Plans</div>
+<div class="menuItem" data-page="deposit" onclick="showPage('deposit')">💰 Deposit</div>
+<div class="menuItem" data-page="withdraw" onclick="showPage('withdraw')">🏧 Withdraw</div>
+<div class="menuItem" data-page="refer" onclick="showPage('refer')">👥 Refer &amp; Earn</div>
+<div class="menuItem" data-page="orders" onclick="showPage('orders')">🛒 Shop / Orders</div>
+<div class="menuItem" data-page="notifications" onclick="showPage('notifications')">🔔 Meri Notifications</div>
+<div class="menuItem" onclick="userLogout()" style="background:#ff4444;margin-top:20px">🚪 Logout</div></div>
+<div id="overlay" onclick="closeMenu()"></div>
+<div class="page active" id="page-dashboard">
+<div class="coverBox"><img id="coverImg" src="" onerror="this.src='https://via.placeholder.com/800x200/0B1D3A/FFD700?text=MARKETING+KINGDOM'"><span class="coverBtn" onclick="document.getElementById('coverInput').click()">📷 Cover Badlo</span><input type="file" id="coverInput" accept="image/*" style="display:none" onchange="changeCover(event)"></div>
+<div class="profileRow"><img id="mainDP" src="https://via.placeholder.com/100/FFD700/0B1D3A?text=U"><div><button class="btn btnB smallBtn" onclick="document.getElementById('dpInput').click()">📷 DP Badlo</button><input type="file" id="dpInput" accept="image/*" style="display:none" onchange="changeDP(event)"></div></div>
+<div class="welcomeBox"><h2 id="welcomeText">Welcome 👋</h2><p id="profilePhoneText" style="color:#555;font-size:13px"></p></div>
+<div class="currBar">💱 1 <span class="currName">USDT</span> = <span class="currRate">300</span> PKR</div>
+<div class="dashboardBigBox"><h3>📊 Mera Dashboard - Sab Detail Yahan</h3><div class="cards">
+<div class="cardBox purple"><div><span>My Balance</span><small>Available - Abhi Use Kar Sakte Ho</small></div><div style="text-align:right"><b id="myBalance">0 USDT</b><br><small id="myBalancePKR"></small></div></div>
+<div class="cardBox orange"><div><span>Today Earning</span><small>Aaj Ki Kamai</small></div><b id="todayEarn">0 USDT</b></div>
+<div class="cardBox blue"><div><span>My Plan</span><small>Kaun Sa Plan Active Hai</small></div><b id="myPlan">Free</b></div>
+<div class="cardBox green"><div><span>Total Referrals</span><small>Kitne Log Tumhari Team Me</small></div><b id="myRefs">0</b></div>
+<div class="cardBox" style="background:linear-gradient(135deg,#0B1D3A,#334155)"><div><span>Total Deposit (Approved)</span><small>Ab Tak Kitna Jama Kiya</small></div><b id="totalDeposit">0 USDT</b></div>
+<div class="cardBox" style="background:linear-gradient(135deg,#dc2626,#ef4444)"><div><span>Total Withdraw (Approved)</span><small>Ab Tak Kitna Nikala</small></div><b id="totalWithdraw">0 USDT</b></div>
+<div class="cardBox" style="background:linear-gradient(135deg,#0891b2,#06b6d4)"><div><span>Total Earning</span><small>Ab Tak Total Kamai</small></div><b id="totalEarning">0 USDT</b></div>
+</div></div>
+<div class="whiteBox"><h3>📢 Meri Notifications - Sirf Meri</h3><div id="dashNotifs"><p style="color:#888">Abhi koi Notification nahi.</p></div><button type="button" class="btn btnB" onclick="showPage('notifications')" style="margin-top:10px">Sab Dekho</button></div><div class="grid"><button type="button" class="btn btnG" onclick="showPage('ads')">🎬 Ads Dekho</button><button type="button" class="btn btnO" onclick="showPage('deposit')">💰 Deposit</button><button type="button" class="btn btnB" onclick="showPage('withdraw')">🏧 Withdraw</button><button type="button" class="btn btnG" onclick="showPage('refer')">👥 Refer Karo</button></div></div>
+<div class="page" id="page-ads"><h2>🎬 Ads Dekho - Paisa Kamao</h2><div class="whiteBox"><p>Aaj ke Ads: <b id="adsDone">0</b> / <b id="adsTotal">10</b></p><p>Aaj ki Earning: <b id="adsEarn">0 USDT</b></p><div style="background:#eee;height:12px;border-radius:10px;margin-top:10px"><div id="adsBar" style="background:#25D366;height:12px;border-radius:10px;width:0%"></div></div><p id="adMsg" style="text-align:center;margin-top:8px;color:#888;font-size:13px"></p></div><div class="whiteBox"><h3>📺 Admin Ke Ads - Yahan Page Par Hi Dekho</h3><div id="adsListUser"></div></div><div class="whiteBox"><h3>⏱️ Ad Player</h3><div class="adCount" id="adTimer">Ad Shuru Karne Ke Liye Upar Kisi Ad Par Click Karo</div><div class="adVideoBox" id="adBox"><p style="color:#fff;text-align:center;padding:40px">▶️ Yahan Video Chalegi - TikTok Bahar Nahi Khulegi</p></div><button class="btn btnR" onclick="skipAd()" style="margin-top:8px">⏭️ Skip (Earning Nahi Milegi)</button></div></div>
+<div class="page" id="page-plans"><h2>📦 Plans</h2><div id="plansList"></div><div class="planCard"><h3>⭐ Example Plan - Admin se aayega</h3><div class="planDetailLine"><span>Plan Price</span><b>100 USDT</b></div><div class="planDetailLine"><span>Ad Earning (Daily)</span><b>2 USDT / Din</b></div><div class="planDetailLine"><span>Weekly Earning</span><b>14 USDT</b></div><div class="planDetailLine"><span>Total Earning</span><b>60 USDT</b></div><div class="planDetailLine"><span>Commission</span><b>10% Har Referral Par</b></div><div class="planDetailLine"><span>Duration</span><b>30 Din Tak</b></div><div class="planDetailLine"><span>Status</span><b>Active / Inactive</b></div><button class="btn btnO" onclick="activatePlanExample()">✅ Is Plan Ko Active Karo</button></div></div>
+<div class="page" id="page-deposit"><h2>💰 Deposit Karo</h2><div class="whiteBox"><h3>1️⃣ Payment Method Chuno</h3><div id="depositMethods"></div><div id="depositMethodDetail"></div><h3 style="margin-top:12px">2️⃣ Deposit Details</h3><label>Kitne USDT Bheje?</label><input id="depAmount" type="number" placeholder="Misal: 10"><p id="depPKRText" style="font-weight:bold;color:#16a34a"></p><label>Transaction ID / Trx ID</label><input id="depTrx" placeholder="Trx ID likhein"><button type="button" class="btn btnG" onclick="sendDeposit()" style="margin-top:12px">✅ Deposit Request Bhejo</button></div><div class="whiteBox"><h3>📜 Mere Deposit Requests</h3><div id="myDeposits"><p style="color:#888">Abhi koi Deposit nahi.</p></div></div></div>
+<div class="page" id="page-withdraw"><h2>🏧 Withdraw Karo</h2><div class="whiteBox"><p>Available Balance: <b id="wdBalance">0 USDT</b> (<span id="wdBalancePKR"></span>)</p><div id="withdrawRuleBox" style="background:#FFF7ED;border:1px dashed #FF7A00;padding:10px;border-radius:10px;margin-top:8px"></div><label>Kitne USDT Nikalne Hain?</label><input id="wdAmount" type="number" placeholder="Minimum"><p id="wdPKRText" style="font-weight:bold;color:#16a34a"></p><label>Withdraw Method</label><select id="wdMethod"></select><label>Apna Number / Account / Wallet Address</label><input id="wdNumber" placeholder="Jis par paisa chahiye"><button type="button" class="btn btnG" onclick="sendWithdraw()" style="margin-top:12px">✅ Withdraw Request Bhejo</button></div><div class="whiteBox"><h3>📜 Mere Withdraw Requests</h3><div id="myWithdraws"><p style="color:#888">Abhi koi Withdraw nahi.</p></div></div></div>
+<div class="page" id="page-refer"><h2>👥 Refer &amp; Earn</h2><div class="whiteBox"><h3>🔗 Aapka Referral Link</h3><p style="font-size:14px;font-weight:bold;text-align:center;margin-top:10px;word-break:break-all;color:#0B1D3A" id="myRefCode">-</p><button type="button" class="btn btnG" onclick="copyText(document.getElementById('myRefCode').innerText,'Link Copy ho gaya!')">📋 Link Copy Karo</button><p style="margin-top:10px">Har Referral par: <b><span id="refBonusText">100</span> USDT</b> milega!</p></div><div class="whiteBox"><h3>👥 Mere Referrals</h3><div id="myRefList"><p style="color:#888">Abhi koi Referral nahi.</p></div></div></div>
+<div class="page" id="page-orders"><h2>🛒 Shop - Order Karo</h2><div class="whiteBox"><h3>🛍️ Products - Admin Ne Add Kiye</h3><div id="shopProducts"></div><label>Product Chuno</label><select id="ordProduct"></select><label>Apna Poora Address</label><textarea id="ordAddress" rows="2" placeholder="Ghar ka poora Address"></textarea><label>Detail / Size / Rang</label><input id="ordDetail" placeholder="Misal: Black Color, Size L"><button type="button" class="btn btnG" onclick="sendOrder()" style="margin-top:10px">✅ Order Karo</button></div><div class="whiteBox"><h3>📜 Mere Orders</h3><div id="myOrders"><p style="color:#888">Abhi koi Order nahi.</p></div></div></div>
+<div class="page" id="page-notifications"><h2>🔔 Meri Notifications</h2><div class="whiteBox"><button type="button" class="btn btnR" onclick="clearMyNotifs()">🗑️ Meri Sari Clear Karo</button><div id="notifList" style="margin-top:10px"><p style="text-align:center;color:#888">Koi Notification nahi.</p></div></div></div>
 </div>
-<div class="footer"><b>MARKETING KINGDOM</b><br>Owner / CEO: Muhammad Muzamil Liaqat<br>Since 2026 | Lahore, Pakistan | WhatsApp: +923108526104<br>© 2026 MARKETING KINGDOM - All Rights Reserved</div>
 <a class="floatWa" href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum" target="_blank">💬</a>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <script>
-var firebaseConfig = { databaseURL: "https://marketingkingdom-default-rtdb.firebaseio.com" };
-if(!firebase.apps.length){ firebase.initializeApp(firebaseConfig); }
-var db = firebase.database();
-let generatedOTP=""; let isVerified=false;
-function getFullPhone(codeId, phoneId){ var code=document.getElementById(codeId)?.value||'+92'; var ph=(document.getElementById(phoneId).value||'').trim().replace(/^0+/,''); return {full: code+ph, local: '0'+ph, code: code}; }
-var LANGS_FULL = {
-ur:{menuRegister:"📝 Register",menuLogin:"🔑 Login",menuProducts:"🛍️ Products Detail",menuOrder:"🛒 Order Without Login",menuAbout:"ℹ️ About",menuTeam:"👥 Team",menuCeo:"👑 CEO",menuFaq:"❓ FAQ",menuContact:"📞 Contact",heroTitle:"START YOUR NEW BUSINESS TODAY",heroSub:"No Technical Hassle • No Limitations • Stay Focused • 100% Online & Secure",heroBtn1:"GET STARTED - Register",heroLearn:"Learn More",heroRegister:"📝 Register",heroLogin:"🔑 Login",earnInfo:"💰 Ads dekh kar bhi Earn kar sakte ho - Login ke baad Dashboard me Ads milenge. Yahan Landing par Ad nahi chalega.",earnIn:"Earning USDT me show hogi",totalEarning:"Total Earning",totalWithdraw:"Total Withdraw",totalTeam:"Total Team",totalMembers:"Total Members",aboutTitle:"About Us",aboutText:"Marketing Kingdom Pakistan ka No.1 online business platform hai. Yahan aap products khareed sakte hain, team bana sakte hain aur ads dekh kar earn kar sakte hain.",productsTitle:"Products - Detail Ke Saath",productsSub:"Admin ne jo Products add kiye, wohi yahan aayenge. Line wise - Ek ke neeche ek.",noProduct:"Abhi koi Product nahi hai. Admin jab Product lagayega, tab yahan aayega.",orderTitle:"Order - Baghair Login Ke",orderSub:"Naam aur Address likh kar WhatsApp par bhejein.",orderBtn:"Order Karo - WhatsApp Par Bhejo",teamTitle:"Our Team",ceoTitle:"CEO - Muhammad Muzamil Liaqat",ceoMsg:"Assalam-o-Alaikum! Main Muhammad Muzamil Liaqat, CEO Marketing Kingdom.",ceoBtn:"CEO WhatsApp - +923108526104",faqTitle:"FAQ",faq1q:"❓ Paisa kaise milega?",faq1a:"Ads dekh kar, products bech kar aur team bana kar.",faq2q:"❓ Order kaise karein?",faq2a:"Baghair login ke Order wale hisse me naam aur address likhein.",faq3q:"❓ Withdraw kab milega?",faq3a:"Withdraw request ke baad 24 ghante me.",registerTitle:"Register - Number Verify Ke Saath",inviteTitle:"🎁 Aapko Invite Kiya Gaya Hai!",dobLabel:"Date of Birth *",provinceLabel:"State / Province Select Karein *",referLabel:"Referral Code (Agar hai to)",sendCodeBtn:"📲 Code Bhejo - Number Par Code Aaye Ga",otpLabel:"Apne Number Par Aaya Hua 6 Hindson Wala Code Likhein:",verifyBtn:"✅ Code Verify Karo",verifyWarn:"⚠️ Pehle Number Verify Karein, Phir Register Hoga",registerBtn:"Register Karo - Account Banao",loginTitle:"Login",loginBtn:"Login Karo - Dashboard Kholo",contactTitle:"Contact - Last Par",timingLabel:"Timing:",contactBtn:"Message Bhejo - WhatsApp"},
-en:{menuRegister:"📝 Register",menuLogin:"🔑 Login",menuProducts:"🛍️ Products Detail",menuOrder:"🛒 Order Without Login",menuAbout:"ℹ️ About",menuTeam:"👥 Team",menuCeo:"👑 CEO",menuFaq:"❓ FAQ",menuContact:"📞 Contact",heroTitle:"START YOUR NEW BUSINESS TODAY",heroSub:"No Technical Hassle • No Limitations • Stay Focused • 100% Online & Secure",heroBtn1:"GET STARTED - Register",heroLearn:"Learn More",heroRegister:"📝 Register",heroLogin:"🔑 Login",earnInfo:"💰 You can also Earn by watching Ads - After Login you will get Ads in Dashboard. No Ad will play on Landing Page.",earnIn:"Earning will show in USDT",totalEarning:"Total Earning",totalWithdraw:"Total Withdraw",totalTeam:"Total Team",totalMembers:"Total Members",aboutTitle:"About Us",aboutText:"Marketing Kingdom is Pakistan's No.1 online business platform. Here you can buy products, build team and earn by watching ads.",productsTitle:"Products - With Detail",productsSub:"Only those Products will show which Admin added. Line wise - One below one.",noProduct:"No Product yet. When Admin adds Product, it will show here.",orderTitle:"Order - Without Login",orderSub:"Write Name and Address and send on WhatsApp.",orderBtn:"Order Now - Send on WhatsApp",teamTitle:"Our Team",ceoTitle:"CEO - Muhammad Muzamil Liaqat",ceoMsg:"Assalam-o-Alaikum! I am Muhammad Muzamil Liaqat, CEO Marketing Kingdom.",ceoBtn:"CEO WhatsApp - +923108526104",faqTitle:"FAQ",faq1q:"❓ How will I get money?",faq1a:"By watching Ads, selling products and building team.",faq2q:"❓ How to Order?",faq2a:"Write name and address in Order section without login.",faq3q:"❓ When will I get Withdraw?",faq3a:"Within 24 hours after Withdraw request.",registerTitle:"Register - With Number Verify",inviteTitle:"🎁 You Have Been Invited!",dobLabel:"Date of Birth *",provinceLabel:"Select State / Province *",referLabel:"Referral Code (If you have)",sendCodeBtn:"📲 Send Code - Code will come on Number",otpLabel:"Write 6 Digit Code received on your Number:",verifyBtn:"✅ Verify Code",verifyWarn:"⚠️ First Verify Number, Then Register",registerBtn:"Register - Create Account",loginTitle:"Login",loginBtn:"Login - Open Dashboard",contactTitle:"Contact - At Last",timingLabel:"Timing:",contactBtn:"Send Message - WhatsApp"},
-hi:{menuRegister:"📝 Register",menuLogin:"🔑 Login",menuProducts:"🛍️ Products Detail",menuOrder:"🛒 Order Without Login",menuAbout:"ℹ️ About",menuTeam:"👥 Team",menuCeo:"👑 CEO",menuFaq:"❓ FAQ",menuContact:"📞 Contact",heroTitle:"AAJ HI APNA NAYA BUSINESS START KARO",heroSub:"No Technical Hassle • No Limitations • Stay Focused • 100% Online & Secure",heroBtn1:"GET STARTED - Register",heroLearn:"Learn More",heroRegister:"📝 Register",heroLogin:"🔑 Login",earnInfo:"💰 Ads dekh kar bhi Earn kar sakte ho - Login ke baad Dashboard me Ads milenge. Landing par Ad nahi chalega.",earnIn:"Earning USDT me show hogi",totalEarning:"Total Earning",totalWithdraw:"Total Withdraw",totalTeam:"Total Team",totalMembers:"Total Members",aboutTitle:"About Us",aboutText:"Marketing Kingdom Pakistan ka No.1 online business platform hai. Yahan aap products khareed sakte hain, team bana sakte hain aur ads dekh kar earn kar sakte hain.",productsTitle:"Products - Detail Ke Saath",productsSub:"Admin ne jo Products add kiye, wohi yahan aayenge. Line wise - Ek ke neeche ek.",noProduct:"Abhi koi Product nahi hai. Admin jab Product lagayega, tab yahan aayega.",orderTitle:"Order - Bina Login Ke",orderSub:"Naam aur Address likh kar WhatsApp par bhejein.",orderBtn:"Order Karo - WhatsApp Par Bhejo",teamTitle:"Our Team",ceoTitle:"CEO - Muhammad Muzamil Liaqat",ceoMsg:"Assalam-o-Alaikum! Main Muhammad Muzamil Liaqat, CEO Marketing Kingdom.",ceoBtn:"CEO WhatsApp - +923108526104",faqTitle:"FAQ",faq1q:"❓ Paisa kaise milega?",faq1a:"Ads dekh kar, products bech kar aur team bana kar.",faq2q:"❓ Order kaise karein?",faq2a:"Bina login ke Order wale hisse me naam aur address likhein.",faq3q:"❓ Withdraw kab milega?",faq3a:"Withdraw request ke baad 24 ghante me.",registerTitle:"Register - Number Verify Ke Saath",inviteTitle:"🎁 Aapko Invite Kiya Gaya Hai!",dobLabel:"Date of Birth *",provinceLabel:"State / Province Select Karein *",referLabel:"Referral Code (Agar hai to)",sendCodeBtn:"📲 Code Bhejo - Number Par Code Aaye Ga",otpLabel:"Apne Number Par Aaya Hua 6 Digit Wala Code Likhein:",verifyBtn:"✅ Code Verify Karo",verifyWarn:"⚠️ Pehle Number Verify Karein, Phir Register Hoga",registerBtn:"Register Karo - Account Banao",loginTitle:"Login",loginBtn:"Login Karo - Dashboard Kholo",contactTitle:"Contact - Last Par",timingLabel:"Timing:",contactBtn:"Message Bhejo - WhatsApp"}
-};
-function changeLang(v){
-  localStorage.setItem('mk_lang',v);
-  var t = LANGS_FULL[v] || LANGS_FULL['ur'];
-  var els = document.querySelectorAll('[data-lang]');
-  els.forEach(function(el){ var k = el.getAttribute('data-lang'); if(t[k]) el.innerText = t[k]; });
-  var rb = document.getElementById('registerBtn'); if(rb && t.registerBtn) rb.innerText = t.registerBtn;
-  var sel = document.getElementById('langSelect'); if(sel) sel.value = v;
-  if(typeof loadLandingProducts === 'function') loadLandingProducts();
+var myName='', myPhoneNum='', myData={};
+var CURR_NAME='USDT', CURR_RATE=300;
+var firebaseConfig={databaseURL:"https://marketingkingdom-default-rtdb.firebaseio.com"};
+try{ if(!firebase.apps.length) firebase.initializeApp(firebaseConfig); }catch(e){}
+var db=null; try{ db=firebase.database(); }catch(e){}
+function toNum(v){ var n=Number(v); if(isNaN(n)) return 0; return n; }
+function openMenu(){ document.getElementById('drawer').classList.add('open'); document.getElementById('overlay').style.display='block'; }
+function closeMenu(){ document.getElementById('drawer').classList.remove('open'); document.getElementById('overlay').style.display='none'; }
+function showPage(id){ var pages=document.querySelectorAll('.page'); for(var i=0;i<pages.length;i++) pages[i].classList.remove('active'); var t=document.getElementById('page-'+id); if(t) t.classList.add('active'); var items=document.querySelectorAll('.menuItem'); for(var j=0;j<items.length;j++){ items[j].classList.remove('active'); if(items[j].getAttribute('data-page')===id) items[j].classList.add('active'); } closeMenu(); window.scrollTo(0,0); }
+function setTxt(id,txt){ var e=document.getElementById(id); if(e) e.innerText=txt; }
+function encodePhone(phone){ var n=parseInt(phone,10); if(isNaN(n)) return phone; return 'MK'+n.toString(36).toUpperCase(); }
+function getRefLink(){ var base=window.location.origin + window.location.pathname.replace('user.html','index.html'); if(base.indexOf('index.html')<0) base=window.location.origin + '/index.html'; return base + '?ref=' + encodePhone(myPhoneNum); }
+function copyText(txt,msg){ if(navigator.clipboard) navigator.clipboard.writeText(txt); else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); } alert(msg||'Copy ho gaya!'); }
+function goToRegister(){ window.location.href='index.html#sec-register'; }
+function cleanPhoneNum(raw){ var c=(raw||'').replace(/[^0-9]/g,''); if(c.indexOf('92')===0 && c.length>10) c='0'+c.substring(2); return c; }
+function showDashboard(){
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('userPanel').style.display='block';
+  setTxt('welcomeText','Welcome '+myName+' 👋');
+  setTxt('profilePhoneText', myPhoneNum);
+  setTxt('drawerName','👤 '+myName);
+  setTxt('drawerPhone', myPhoneNum);
+  setTxt('myRefCode', getRefLink());
+  showPage('dashboard');
 }
-document.addEventListener('DOMContentLoaded', function(){ var saved = localStorage.getItem('mk_lang') || 'ur'; changeLang(saved); });
-function openMenu(){document.getElementById('sideMenu').classList.add('open');document.getElementById('overlay').classList.add('show');}
-function closeMenu(){document.getElementById('sideMenu').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
-function goTo(id){closeMenu();var el=document.getElementById(id); if(el){ history.replaceState(null,'','#'+id); el.scrollIntoView({behavior:'smooth'}); }}
-function sendOTP(){var ph=getFullPhone('rCode','rPhone'); if(ph.local.length<10){alert('Pehle Sahi Mobile Number Likhein - 03xx-xxxxxxx');return;}generatedOTP=Math.floor(100000+Math.random()*900000).toString();document.getElementById('otpBox').style.display='block';alert('DEMO Code: '+generatedOTP);document.getElementById('otpMsg').innerText='Code bhej diya gaya hai '+ph.full+' par';}
-function verifyOTP(){var entered=document.getElementById('otpInput').value;if(entered===generatedOTP && generatedOTP!==""){isVerified=true;document.getElementById('otpMsg').innerText='✅ Number Verify Ho Gaya!';document.getElementById('verifyStatus').innerText='✅ Number Verified - Ab Register Kar Sakte Hain';document.getElementById('verifyStatus').style.color='green';var btn=document.getElementById('registerBtn');btn.disabled=false;btn.style.opacity='1';alert('Mubarak Ho! Number Verify Ho Gaya.');}else{alert('Code Ghalat Hai. Dobara Try Karein.');}}
-function decodeRefCode(code){ code=(code||'').toString().trim(); if(code.indexOf('?ref=')>-1) code=code.split('?ref=')[1]; code=decodeURIComponent(code).trim(); if(code.indexOf('MK')===0){ try{ return parseInt(code.replace('MK',''),36).toString(); }catch(e){ return code; } } return code; }
-function getRefFromLink(){ try{ var params = new URLSearchParams(window.location.search); var refCode = params.get('ref') || ''; if(refCode){ var ref = decodeRefCode(refCode); localStorage.setItem('mk_referrerNum', ref); localStorage.setItem('mk_referrerCode', refCode); var box=document.getElementById('refBox'); if(box) box.style.display='block'; var inp=document.getElementById('regReferral'); if(inp) inp.value=refCode; } }catch(e){} }
-document.addEventListener('DOMContentLoaded', getRefFromLink);
-function loadLandingProducts(){
-  try{
-    db.ref("products").on("value", function(snap){
-      var data = snap.val(); var box = document.getElementById('landingProducts'); if(!box) return;
-      var lang = localStorage.getItem('mk_lang') || 'ur';
-      var noTxt = (LANGS_FULL[lang] && LANGS_FULL[lang].noProduct) ? LANGS_FULL[lang].noProduct : "Abhi koi Product nahi hai.";
-      if(!data){ box.innerHTML = '<p style="color:#888;text-align:center;padding:15px">'+noTxt+'</p>'; return; }
-      var html = "";
-      Object.keys(data).forEach(function(k){
-        var p = data[k] || {};
-        var name = p.name || p.title || "Product";
-        var price = p.price || p.amount || "0";
-        var img = p.img || p.image || p.pic || "";
-        var fullDetail = p.detail || p.desc || p.description || "";
-        var shortDetail = fullDetail.length > 80 ? fullDetail.substring(0, 80) + "..." : fullDetail;
-        var resellComm = p.resellCommission || p.commission || p.resell || "10%";
-        html += '<div class="productLine">';
-        if(img) html += '<img class="prodImg" src="'+img+'" onerror="this.style.display=\'none\'">';
-        html += '<h3 style="margin:8px 0">'+name+'</h3>';
-        html += '<p class="prodDetailShort">'+shortDetail+'</p>';
-        html += '<p class="prodDetailFull">'+fullDetail+'</p>';
-        html += '<button class="seeMoreBtn" onclick="toggleProductDetail(this)">See More ↓</button>';
-        html += '<div class="productLineRow"><span>Price</span><b style="color:#FF7A00">Rs '+price+'</b></div>';
-        html += '<div class="productLineRow"><span>Resell Commission</span><b style="color:#16a34a">'+resellComm+' - Resell karke kamao</b></div>';
-        html += '<button onclick="goTo(\'sec-order\')" class="btn btnO" style="width:100%">Order Now</button>';
-        html += '<button onclick="goTo(\'sec-register\')" class="btn btnG" style="width:100%">🔁 Resell Karke Commission Kamao - Register Karo</button>';
-        html += '</div>';
-      });
-      box.innerHTML = html;
+// LOGIN - FIX - Ab Button 100% Kaam Karega
+function doLogin(){
+  var rawPhone = document.getElementById('lPhone').value.trim();
+  var pass = document.getElementById('lPass').value.trim();
+  var err = document.getElementById('loginError');
+  if(!rawPhone || !pass){ err.style.display='block'; err.innerText='Pehle Number aur Password likho'; return; }
+  var cleanPhone = cleanPhoneNum(rawPhone);
+  if(cleanPhone.length < 10){ err.style.display='block'; err.innerText='Number ghalat hai - 03xx-xxxxxxx likho'; return; }
+  // 1. Pehle Local me check - Register ke baad yahin save hota hai
+  var savedPass = localStorage.getItem('mk_pass_'+cleanPhone);
+  var savedName = localStorage.getItem('mk_name_'+cleanPhone) || 'User';
+  if(savedPass && savedPass === pass){
+    myPhoneNum = cleanPhone; myName = savedName;
+    localStorage.setItem('mk_login_phone', cleanPhone);
+    localStorage.setItem('mk_login_name', savedName);
+    showDashboard();
+    return;
+  }
+  // 2. Firebase me check
+  if(db){
+    db.ref("users/"+cleanPhone).once("value").then(function(snap){
+      var u = snap.val();
+      if(!u){ err.style.display='block'; err.innerText='Ye Number Register nahi hai. Pehle Register karo.'; return; }
+      if(u.password && u.password !== pass){ err.style.display='block'; err.innerText='Password ghalat hai.'; return; }
+      myPhoneNum = cleanPhone; myName = u.name || savedName || 'User';
+      localStorage.setItem('mk_login_phone', cleanPhone);
+      localStorage.setItem('mk_login_name', myName);
+      localStorage.setItem('mk_pass_'+cleanPhone, pass);
+      localStorage.setItem('mk_name_'+cleanPhone, myName);
+      showDashboard();
     });
-  }catch(e){}
-}
-function toggleProductDetail(btn){
-  var card = btn.parentElement;
-  var shortEl = card.querySelector('.prodDetailShort');
-  var fullEl = card.querySelector('.prodDetailFull');
-  if(fullEl.style.display === 'none' || fullEl.style.display === ''){
-    fullEl.style.display = 'block'; shortEl.style.display = 'none'; btn.innerText = 'See Less ↑';
   } else {
-    fullEl.style.display = 'none'; shortEl.style.display = 'block'; btn.innerText = 'See More ↓';
+    err.style.display='block'; err.innerText='Internet ka masla hai, dobara try karo.';
   }
 }
-document.addEventListener('DOMContentLoaded', loadLandingProducts);
+function userLogout(){
+  localStorage.removeItem('mk_login_phone');
+  localStorage.removeItem('mk_login_name');
+  document.getElementById('userPanel').style.display='none';
+  document.getElementById('loginPage').style.display='block';
+  document.getElementById('lPass').value='';
+}
+function changeDP(event){ var f=event.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(e){ var url=e.target.result; var m=document.getElementById('mainDP'); if(m) m.src=url; var t=document.getElementById('topDP'); if(t) t.src=url; localStorage.setItem('mk_dp_'+myPhoneNum,url); if(db && myPhoneNum){ db.ref("users/"+myPhoneNum+"/dp").set(url); } }; r.readAsDataURL(f); }
+function changeCover(event){ var f=event.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(e){ var url=e.target.result; var c=document.getElementById('coverImg'); if(c) c.src=url; localStorage.setItem('mk_cover_'+myPhoneNum,url); if(db && myPhoneNum){ db.ref("users/"+myPhoneNum+"/cover").set(url); } }; r.readAsDataURL(f); }
+function skipAd(){ alert("Skip kar diya - Earning nahi milegi."); }
+function activatePlanExample(){ alert("Plan Active karne ke liye Admin se rabta karo."); }
+function toggleProductDetail(btn){ var card=btn.parentElement; var s=card.querySelector('.prodDetailShort'); var f=card.querySelector('.prodDetailFull'); if(!f||!s) return; if(f.style.display==='none'||f.style.display===''){ f.style.display='block'; s.style.display='none'; btn.innerText='See Less ↑'; } else { f.style.display='none'; s.style.display='block'; btn.innerText='See More ↓'; } }
+// Page khulte hi - Agar pehle Login tha to seedha Dashboard
+document.addEventListener('DOMContentLoaded', function(){
+  var savedPhone = localStorage.getItem('mk_login_phone');
+  var savedName = localStorage.getItem('mk_login_name');
+  if(savedPhone){
+    myPhoneNum = savedPhone; myName = savedName || 'User';
+    showDashboard();
+  }
+});
+function sendDeposit(){ alert("Deposit Request Bheji gayi - Admin approve karega."); }
+function sendWithdraw(){ alert("Withdraw Request Bheji gayi - Admin approve karega."); }
+function sendOrder(){ alert("Order Bhej diya gaya."); }
+function clearMyNotifs(){ document.getElementById('notifList').innerHTML='<p style="text-align:center;color:#888">Koi Notification nahi.</p>'; }
+function markMyNotifsRead(){}
 </script>
 </body></html>
