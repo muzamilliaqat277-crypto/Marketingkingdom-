@@ -44,8 +44,7 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px s
 <div class="hero"><h1>START YOUR NEW BUSINESS TODAY</h1><p>No Technical Hassle • No Limitations • Stay Focused • 100% Online & Secure</p><button onclick="goTo('sec-register')" class="btn btnO">GET STARTED - Register</button><button onclick="goTo('sec-about')" class="btn btnW">Learn More</button><br><button onclick="goTo('sec-register')" class="btn btnW">📝 Register</button><button onclick="goTo('sec-login')" class="btn btnO">🔑 Login</button><p style="margin-top:14px;background:rgba(255,255,255,0.15);padding:10px;border-radius:10px;font-size:13px">💰 Ads dekh kar bhi Earn kar sakte ho - Login ke baad Dashboard me Ads milenge.</p></div>
 <div class="wrap">
 <div class="currBar">💱 1 USDT = 300 PKR | Earning USDT me show hogi</div>
-<div class="totals"><div><b>Rs 125000</b><span>Total Earning</span></div><div><b>Rs 85000</b><span>Total Withdraw</span></div><div><b>128</b><span>Total Team</span></div><div><b>1250</b><span>Total Members</span></div></div>
-<div class="card" id="sec-about"><h2>About Us</h2><p>Marketing Kingdom Pakistan ka No.1 online business platform hai.</p></div>
+<div class="totals"><div><b>Rs 125000</b><span>Total Earning</span></div><div><b>Rs 85000</b><span>Total Withdraw</span></div><div><b>128</b><span>Total Team</span></div><div><b>1250</b><span>Total Members</span></div></div><div class="card" id="sec-about"><h2>About Us</h2><p>Marketing Kingdom Pakistan ka No.1 online business platform hai.</p></div>
 <div class="card" id="sec-products"><h2>Products - Detail Ke Saath</h2><p style="font-size:12px;color:#888">Admin ne jo Products add kiye, wohi yahan aayenge. Line wise.</p><div class="productsVertical" id="landingProducts"><p style="color:#888;text-align:center;padding:15px">Abhi koi Product nahi hai.</p></div></div>
 <div class="card" id="sec-order"><h2>Order - Baghair Login Ke</h2><input id="ordName" placeholder="Full Name"><div class="phoneRow"><select id="ordCode"><option value="+92">🇵🇰 +92</option><option value="+91">🇮🇳 +91</option></select><input id="ordPhone" placeholder="Phone Number"></div><input id="ordAddr" placeholder="Full Address"><a href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum" class="btn btnG" style="width:100%">Order Karo - WhatsApp Par Bhejo</a></div>
 <div class="card" id="sec-team"><h2>Our Team</h2><div class="grid"><div class="box"><b>Muhammad Muzamil Liaqat - CEO</b></div><div class="box"><b>Sara - Marketing</b></div><div class="box"><b>Usman - Sales</b></div><div class="box"><b>Fatima - Support</b></div></div></div>
@@ -56,8 +55,7 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px s
 <div class="card" id="sec-contact"><h2>Contact</h2><p>MARKETING KINGDOM<br>CEO: Muhammad Muzamil Liaqat<br>Lahore, Pakistan<br>WhatsApp: +923108526104</p><a href="https://api.whatsapp.com/send?phone=923108526104" class="btn btnG" style="width:100%">Message Bhejo - WhatsApp</a></div>
 </div>
 <div class="footer"><b>MARKETING KINGDOM</b><br>Owner / CEO: Muhammad Muzamil Liaqat<br>© 2026 MARKETING KINGDOM</div>
-<a class="floatWa" href="https://api.whatsapp.com/send?phone=923108526104" target="_blank">💬</a>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<a class="floatWa" href="https://api.whatsapp.com/send?phone=923108526104" target="_blank">💬</a><script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <script>
 var firebaseConfig={databaseURL:"https://marketingkingdom-default-rtdb.firebaseio.com"};
@@ -81,17 +79,22 @@ function doRegister(event){
   var city=document.getElementById('rCity')?document.getElementById('rCity').value.trim():'';
   var referCode=document.getElementById('regReferral')?document.getElementById('regReferral').value.trim():'';
   if(!name||!rawPhone||!pass){ alert('Naam, Number aur Password zaroori hai'); return; }
-  var cleanPhone=cleanPhone(rawPhone);
-  localStorage.setItem('mk_pass_'+cleanPhone,pass);
-  localStorage.setItem('mk_name_'+cleanPhone,name);
-  localStorage.setItem('mk_login_phone',cleanPhone);
+  var cPhone=rawPhone.replace(/[^0-9]/g,''); if(cPhone.indexOf('92')===0&&cPhone.length>10) cPhone='0'+cPhone.substring(2); var cleanP=cPhone;
+  localStorage.setItem('mk_pass_'+cleanP,pass);
+  localStorage.setItem('mk_name_'+cleanP,name);
+  localStorage.setItem('mk_login_phone',cleanP);
   localStorage.setItem('mk_login_name',name);
-  db.ref("users/"+cleanPhone).set({name:name,phone:cleanPhone,password:pass,father:father,city:city,referBy:referCode,balance:0,plan:'Free',status:'active',contribution:0,createdAt:new Date().toISOString()}).then(function(){ alert('Mubarak ho '+name+' - Register ho gaya! Ab user.html par Login karo.'); window.location.href='user.html'; });
+  localStorage.setItem('mk_user',JSON.stringify({name:name,phone:cleanP}));
+  localStorage.setItem('mk_phone',cleanP);
+  localStorage.setItem('mk_name',name);
+  db.ref("users/"+cleanP).set({name:name,phone:cleanP,password:pass,father:father,city:city,referBy:referCode,balance:0,plan:'Free',status:'active',contribution:0,createdAt:new Date().toISOString()}).then(function(){ alert('Mubarak ho '+name+' - Register ho gaya! Ab user.html par Login karo.'); window.location.href='user.html'; });
 }
 function goUserLogin(event){
   if(event) event.preventDefault();
   var ph=cleanPhone(document.getElementById('lPhone').value);
+  var pw=document.getElementById('lPass').value.trim();
   localStorage.setItem('mk_login_phone',ph);
+  localStorage.setItem('mk_phone',ph);
   window.location.href='user.html';
 }
 function loadLandingProducts(){
