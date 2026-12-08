@@ -1,97 +1,26 @@
-<!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin - Marketing Kingdom</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#F2F4F8}.top{background:#0B1D3A;color:#FFC107;padding:14px;text-align:center}
-.card{background:#fff;margin:12px;border-radius:14px;padding:16px}
-input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
-.btn{background:#FF7A00;color:#fff;border:0;padding:11px;width:100%;border-radius:10px;font-weight:bold}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid #eee}
-</style></head><body>
-<div class="top"><h2>👑 MARKETING KINGDOM - ADMIN</h2><p style="color:#fff;font-size:12px">Same Theme - Full Control</p></div>
-
-<div class="card"><h3>📢 Notice Board Control</h3>
-<input id="noticeInput" placeholder="Notice Likho...">
-<button class="btn" onclick="saveNotice()">Notice Save Karo</button></div>
-
-<div class="card"><h3>👥 Team Control - Full Detail</h3>
-<input placeholder="Member Name / Number">
-<select><option>Active</option><option>Block</option><option>Remove</option></select>
-<button class="btn">Team Update Karo</button>
-<table><tr><th>Name</th><th>Earning</th><th>Status</th><th>Action</th></tr>
-<tr><td>Ali Khan</td><td>120 USDT</td><td>Active</td><td><button>Block</button></td></tr></table></div>
-
-<script>
-function saveNotice(){let v=document.getElementById('noticeInput').value; if(v){alert("Notice Save Ho Gaya: "+v+" ✅ User ko Show Hoga");}}
-</script><!-- ADMIN PART 2 - Isko ADMIN PART 1 ke neeche paste karo -->
-
-<div class="card"><h3>📣 Ads Control - Full Detail</h3>
-<p style="font-size:12px;color:#666">Ad Add karo - User ko Show hoga - Professional ke sath</p>
-<input placeholder="Ad Title - Jaise: Watch Ad & Earn">
-<input placeholder="Ad Link / Video Link">
-<input placeholder="Earning per Ad - Jaise: 2 USDT">
-<input placeholder="Daily Limit - Jaise: 5 Ads">
-<select><option>Ad ON - Show Karo</option><option>Ad OFF - Chupao</option></select>
-<button class="btn" onclick="alert('Ad Save Ho Gaya ✅ User ko Show Hoga')">Ad Save Karo</button>
-<table><tr><th>Ad</th><th>Earning</th><th>Status</th><th>Action</th></tr>
-<tr><td>Watch Ad 1</td><td>2 USDT</td><td>ON</td><td><button>Edit</button> <button>Delete</button></td></tr>
-<tr><td>Follow Ad 2</td><td>5 USDT</td><td>ON</td><td><button>Edit</button> <button>Delete</button></td></tr></table>
-</div>
-
-<div class="card"><h3>💼 Plans Control - Full Detail</h3>
-<input placeholder="Plan Name - Starter / Pro / Elite">
-<input placeholder="Price USDT - Jaise: 100">
-<input placeholder="Daily Profit USDT - Jaise: 5">
-<input placeholder="Total Profit USDT - Jaise: 150">
-<input placeholder="Duration Days - Jaise: 30">
-<select><option>Plan ON</option><option>Plan OFF</option></select>
-<button class="btn" onclick="alert('Plan Save Ho Gaya ✅')">Plan Save Karo</button>
-<table><tr><th>Plan</th><th>Price</th><th>Daily</th><th>Action</th></tr>
-<tr><td>Starter</td><td>100</td><td>5</td><td><button>Edit</button> <button>Delete</button></td></tr>
-<tr><td>Pro</td><td>500</td><td>30</td><td><button>Edit</button> <button>Delete</button></td></tr></table>
-</div>
-
-<div class="card"><h3>🛍️ Products Control - Full Detail</h3>
-<input placeholder="Product Name">
-<input placeholder="Product Price USDT">
-<input placeholder="Product Photo Link">
-<textarea placeholder="Product Detail / Description" style="width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px"></textarea>
-<select><option>Product ON</option><option>Product OFF</option></select>
-<button class="btn" onclick="alert('Product Save Ho Gaya ✅')">Product Save Karo</button>
-<table><tr><th>Product</th><th>Price</th><th>Action</th></tr>
-<tr><td>Social Booster</td><td>120</td><td><button>Edit</button> <button>Delete</button></td></tr></table>
-</div><!-- ADMIN PART 3 - Isko ADMIN PART 2 ke neeche paste karo -->
-
-<div class="card"><h3>💳 Payment Numbers Control</h3>
-<p style="font-size:12px;color:#666">Yahan Number change karoge - User ke Deposit me wahi Number show hoga</p>
-<input value="0300-1234567" placeholder="Easypaisa Number">
-<input value="0300-1234567" placeholder="JazzCash Number">
-<input <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin - Marketing Kingdom</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#F2F4F8;padding-bottom:20px}
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#F2F4F8}
 .top{background:#0B1D3A;color:#FFC107;padding:14px;text-align:center}.top p{color:#fff;font-size:12px}
-.card{background:#fff;margin:10px;border-radius:12px;padding:14px}.card h3{margin-bottom:8px}
-input,select,textarea{width:100%;padding:11px;margin:5px 0;border:1px solid #ddd;border-radius:10px}
+.card{background:#fff;margin:10px;border-radius:12px;padding:14px}
+input,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ddd;border-radius:10px}
 .btn{background:#FF7A00;color:#fff;border:0;padding:11px;width:100%;border-radius:10px;font-weight:bold;cursor:pointer}
-.btn2{background:#0B1D3A;color:#fff;border:0;padding:9px 14px;border-radius:8px;cursor:pointer}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid #eee;text-align:left}
-.ok{background:#0B9D58;color:#fff;border:0;padding:6px 10px;border-radius:6px;cursor:pointer}.no{background:red;color:#fff;border:0;padding:6px 10px;border-radius:6px;cursor:pointer}
+.no{background:red;color:#fff;border:0;padding:6px 10px;border-radius:6px;cursor:pointer}
 </style></head><body>
-
-<div class="top"><h2>👑 MARKETING KINGDOM</h2><p>ADMIN PANEL - Full Control Tumhare Paas</p></div>
+<div class="top"><h2>👑 MARKETING KINGDOM</h2><p>ADMIN PANEL - Full Control</p></div>
 
 <div class="card"><h3>📢 Notice Board Control</h3>
 <input id="aNotice" placeholder="Naya Notice likho...">
-<button class="btn" onclick="save('notice',document.getElementById('aNotice').value)">Notice Save Karo</button></div>
+<button class="btn" onclick="alert('Notice Save ✅ User ko dikhega: '+document.getElementById('aNotice').value)">Notice Save Karo</button></div>
 
 <div class="card"><h3>💰 Balance Control</h3>
-<input id="aBal" placeholder="Total Balance - Jaise 15000" type="number">
-<input id="aToday" placeholder="Today Earning - Jaise 500" type="number">
-<input id="aDep" placeholder="Total Deposit - Jaise 8000" type="number">
-<button class="btn" onclick="saveBal()">Balance Save Karo</button></div>
+<input placeholder="Total Balance - Jaise 15000" type="number">
+<input placeholder="Today Earning - Jaise 500" type="number">
+<input placeholder="Total Deposit - Jaise 8000" type="number">
+<button class="btn" onclick="alert('Balance Save ✅')">Balance Save Karo</button></div>
 
-<div class="card"><h3>👥 Team Control - Full Detail</h3>
+<div class="card"><h3>👥 Team Control</h3>
 <input id="teamName" placeholder="Member Name">
 <input id="teamEarn" placeholder="Member Earning">
 <select id="teamSt"><option>Active</option><option>Block</option></select>
@@ -99,10 +28,10 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
 <table><tr><th>Name</th><th>Earning</th><th>Status</th><th>Action</th></tr><tbody id="teamList">
 <tr><td>Ali Khan</td><td>120 USDT</td><td>Active</td><td><button class="no" onclick="this.closest('tr').remove()">Remove</button></td></tr>
 <tr><td>Sarah</td><td>80 USDT</td><td>Active</td><td><button class="no" onclick="this.closest('tr').remove()">Remove</button></td></tr>
-</tbody></table>
-<p style="font-size:12px;margin-top:6px">Total Team: <b id="teamCount">2</b> Members</p></div>
-
-<div class="card"><h3>📣 Ads Control - Full Detail</h3>
+</tbody></table></div>
+<script>
+function addTeam(){let n=document.getElementById('teamName').value,e=document.getElementById('teamEarn').value,s=document.getElementById('teamSt').value;if(!n){alert('Name Likho');return}let tr=document.createElement('tr');tr.innerHTML='<td>'+n+'</td><td>'+e+' USDT</td><td>'+s+'</td><td><button class="no" onclick="this.closest(\'tr\').remove()">Remove</button></td>';document.getElementById('teamList').appendChild(tr);alert('Member Add ✅')}
+</script><div class="card"><h3>📣 Ads Control - Full Detail</h3>
 <input id="adTitle" placeholder="Ad Title - Jaise Watch Ad">
 <input id="adEarn" placeholder="Earning per Ad - Jaise 2 USDT">
 <select id="adOn"><option>ON - Show Karo</option><option>OFF - Chupao</option></select>
@@ -130,8 +59,11 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
 <table><tr><th>Product</th><th>Price</th><th>Action</th></tr><tbody id="prodList">
 <tr><td>Social Booster</td><td>120</td><td><button class="no" onclick="this.closest('tr').remove()">Delete</button></td></tr>
 </tbody></table></div>
-
-<div class="card"><h3>💳 Payment Numbers - User ko Yahi Dikhega</h3>
+<script>
+function addAd(){let t=document.getElementById('adTitle').value,e=document.getElementById('adEarn').value,s=document.getElementById('adOn').value;if(!t){alert('Ad Title Likho');return}let tr=document.createElement('tr');tr.innerHTML='<td>'+t+'</td><td>'+e+'</td><td>'+s+'</td><td><button class="no" onclick="this.closest(\'tr\').remove()">Delete</button></td>';document.getElementById('adList').appendChild(tr);alert('Ad Save ✅ User ko Show Hoga')}
+function addPlan(){let n=document.getElementById('plName').value,p=document.getElementById('plPrice').value,d=document.getElementById('plDaily').value;if(!n){alert('Plan Name Likho');return}let tr=document.createElement('tr');tr.innerHTML='<td>'+n+'</td><td>'+p+'</td><td>'+d+'</td><td><button class="no" onclick="this.closest(\'tr\').remove()">Delete</button></td>';document.getElementById('planList').appendChild(tr);alert('Plan Save ✅')}
+function addProd(){let n=document.getElementById('prName').value,p=document.getElementById('prPrice').value;if(!n){alert('Product Name Likho');return}let tr=document.createElement('tr');tr.innerHTML='<td>'+n+'</td><td>'+p+'</td><td><button class="no" onclick="this.closest(\'tr\').remove()">Delete</button></td>';document.getElementById('prodList').appendChild(tr);alert('Product Save ✅')}
+</script><div class="card"><h3>💳 Payment Numbers - User ko Yahi Dikhega</h3>
 <input id="payEasy" placeholder="Easypaisa Number - 0300-1234567">
 <input id="payJazz" placeholder="JazzCash Number - 0300-1234567">
 <input id="payUBL" placeholder="UBL - United Bank Limited - IBAN">
@@ -140,78 +72,20 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
 
 <div class="card"><h3>💰 Deposit Requests</h3>
 <table><tr><th>User</th><th>Amount</th><th>Method</th><th>Action</th></tr>
-<tr><td>Muzamil</td><td>100 USDT</td><td>Easypaisa</td><td><button class="ok" onclick="okMsg(this,'Deposit Approved ✅')">Approve</button> <button class="no" onclick="okMsg(this,'Deposit Rejected')">Reject</button></td></tr>
-<tr><td>Ali</td><td>500 USDT</td><td>UBL</td><td><button class="ok" onclick="okMsg(this,'Deposit Approved ✅')">Approve</button> <button class="no" onclick="okMsg(this,'Deposit Rejected')">Reject</button></td></tr></table></div>
+<tr><td>Muzamil</td><td>100 USDT</td><td>Easypaisa</td><td><button style="background:#0B9D58;color:#fff;border:0;padding:6px 10px;border-radius:6px;cursor:pointer" onclick="okMsg(this,'Deposit Approved ✅')">Approve</button> <button class="no" onclick="okMsg(this,'Deposit Rejected')">Reject</button></td></tr>
+<tr><td>Ali</td><td>500 USDT</td><td>UBL</td><td><button style="background:#0B9D58;color:#fff;border:0;padding:6px 10px;border-radius:6px;cursor:pointer" onclick="okMsg(this,'Deposit Approved ✅')">Approve</button> <button class="no" onclick="okMsg(this,'Deposit Rejected')">Reject</button></td></tr></table></div>
 
 <div class="card"><h3>🏧 Withdraw Requests</h3>
 <table><tr><th>User</th><th>Amount</th><th>Account</th><th>Action</th></tr>
-<tr><td>Muzamil</td><td>50 USDT</td><td>0300-XXX</td><td><button class="ok" onclick="okMsg(this,'Withdraw Approved ✅')">Approve</button> <button class="no" onclick="okMsg(this,'Withdraw Rejected')">Reject</button></td></tr></table></div>
+<tr><td>Muzamil</td><td>50 USDT</td><td>0300-XXX</td><td><button style="background:#0B9D58;color:#fff;border:0;padding:6px 10px;border-radius:6px;cursor:pointer" onclick="okMsg(this,'Withdraw Approved ✅')">Approve</button> <button class="no" onclick="okMsg(this,'Withdraw Rejected')">Reject</button></td></tr></table></div>
 
 <div class="card"><h3>📦 Orders Control</h3>
 <table><tr><th>User</th><th>Item</th><th>Type</th><th>Action</th></tr>
-<tr><td>Ali</td><td>Pro Plan</td><td>Buy</td><td><button class="ok" onclick="okMsg(this,'Order Approved ✅')">Approve</button> <button class="no" onclick="okMsg(this,'Order Rejected')">Reject</button></td></tr>
-<tr><td>Sarah</td><td>Social Booster</td><td>Resell</td><td><button class="ok" onclick="okMsg(this,'Order Approved ✅')">Approve</button> <button class="no" onclick="okMsg(this,'Order Rejected')">Reject</button></td></tr></table></div>
+<tr><td>Ali</td><td>Pro Plan</td><td>Buy</td><td><button style="background:#0B9D58;color:#fff;border:0;padding:6px 10px;border-radius:6px;cursor:pointer" onclick="okMsg(this,'Order Approved ✅')">Approve</button> <button class="no" onclick="okMsg(this,'Order Rejected')">Reject</button></td></tr>
+<tr><td>Sarah</td><td>Social Booster</td><td>Resell</td><td><button style="background:#0B9D58;color:#fff;border:0;padding:6px 10px;border-radius:6px;cursor:pointer" onclick="okMsg(this,'Order Approved ✅')">Approve</button> <button class="no" onclick="okMsg(this,'Order Rejected')">Reject</button></td></tr></table></div>
 
-<div class="card"><button class="btn2" style="width:100%" onclick="alert('Admin se Logout Ho Gaye')">Logout</button></div>
-
+<div class="card"><button class="btn2" style="width:100%;background:#0B1D3A;color:#fff;border:0;padding:11px;border-radius:10px" onclick="alert('Admin Logout ✅')">Logout</button></div>
 <script>
-function save(k,v){if(!v){alert('Pehle Likho');return}localStorage.setItem('mk_'+k,v);alert('Save Ho Gaya ✅\nUser ko dikhega: '+v)}
-function saveBal(){
-let b=document.getElementById('aBal').value,t=document.getElementById('aToday').value,d=document.getElementById('aDep').value;
-if(b)localStorage.setItem('mk_bal',b);if(t)localStorage.setItem('mk_today',t);if(d)localStorage.setItem('mk_dep',d);
-alert('Balance Save Ho Gaya ✅');
-}
-function addTeam(){
-let n=document.getElementById('teamName').value,e=document.getElementById('teamEarn').value,s=document.getElementById('teamSt').value;
-if(!n){alert('Name Likho');return}
-let tr=document.createElement('tr');tr.innerHTML='<td>'+n+'</td><td>'+e+' USDT</td><td>'+s+'</td><td><button class="no" onclick="this.closest(\'tr\').remove()">Remove</button></td>';
-document.getElementById('teamList').appendChild(tr);
-document.getElementById('teamCount').innerText=document.getElementById('teamList').rows.length;
-alert('Member Add Ho Gaya ✅');
-}
-function addAd(){
-let t=document.getElementById('adTitle').value,e=document.getElementById('adEarn').value,s=document.getElementById('adOn').value;
-if(!t){alert('Ad Title Likho');return}
-let tr=document.createElement('tr');tr.innerHTML='<td>'+t+'</td><td>'+e+'</td><td>'+s+'</td><td><button class="no" onclick="this.closest(\'tr\').remove()">Delete</button></td>';
-document.getElementById('adList').appendChild(tr);alert('Ad Save Ho Gaya ✅ User ko Show Hoga');
-}
-function addPlan(){
-let n=document.getElementById('plName').value,p=document.getElementById('plPrice').value,d=document.getElementById('plDaily').value;
-if(!n){alert('Plan Name Likho');return}
-let tr=document.createElement('tr');tr.innerHTML='<td>'+n+'</td><td>'+p+'</td><td>'+d+'</td><td><button class="no" onclick="this.closest(\'tr\').remove()">Delete</button></td>';
-document.getElementById('planList').appendChild(tr);localStorage.setItem('mk_plan',n+' - '+p+' USDT');alert('Plan Save Ho Gaya ✅');
-}
-function addProd(){
-let n=document.getElementById('prName').value,p=document.getElementById('prPrice').value;
-if(!n){alert('Product Name Likho');return}
-let tr=document.createElement('tr');tr.innerHTML='<td>'+n+'</td><td>'+p+'</td><td><button class="no" onclick="this.closest(\'tr\').remove()">Delete</button></td>';
-document.getElementById('prodList').appendChild(tr);localStorage.setItem('mk_prod',n+' - '+p+' USDT');alert('Product Save Ho Gaya ✅');
-}
-function savePay(){
-let e=document.getElementById('payEasy').value,j=document.getElementById('payJazz').value,u=document.getElementById('payUBL').value;
-let all='Easypaisa: '+e+' | JazzCash: '+j+' | UBL: '+u;
-localStorage.setItem('mk_pay',all);alert('Numbers Save Ho Gaye ✅\n'+all);
-}
+function savePay(){let e=document.getElementById('payEasy').value,j=document.getElementById('payJazz').value,u=document.getElementById('payUBL').value;alert('Numbers Save ✅\nEasypaisa: '+e+'\nJazzCash: '+j+'\nUBL: '+u)}
 function okMsg(btn,msg){btn.closest('tr').style.background='#E8F5E9';alert(msg)}
-</script></body></html>="PK12UNIL0109000123456789" placeholder="UBL - United Bank Limited - Account / IBAN">
-<input placeholder="UBL Account Title">
-<button class="btn" onclick="alert('Payment Numbers Save Ho Gaye ✅ User ko Naye Number Show Honge')">Numbers Save Karo</button>
-</div>
-
-<div class="card"><h3>💰 Deposit Requests Control</h3>
-<table><tr><th>User</th><th>Amount</th><th>Method</th><th>Action</th></tr>
-<tr><td>Muzamil</td><td>100 USDT</td><td>Easypaisa</td><td><button onclick="alert('Deposit Approved ✅ User Balance me Add Ho Gaya')" style="background:#0B9D58;color:#fff;border:0;padding:6px 10px;border-radius:6px">Approve</button> <button style="background:red;color:#fff;border:0;padding:6px 10px;border-radius:6px">Reject</button></td></tr>
-<tr><td>Ali</td><td>500 USDT</td><td>UBL</td><td><button style="background:#0B9D58;color:#fff;border:0;padding:6px 10px;border-radius:6px">Approve</button> <button style="background:red;color:#fff;border:0;padding:6px 10px;border-radius:6px">Reject</button></td></tr></table>
-</div>
-
-<div class="card"><h3>🏧 Withdraw Requests Control</h3>
-<table><tr><th>User</th><th>Amount</th><th>Account</th><th>Action</th></tr>
-<tr><td>Muzamil</td><td>50 USDT</td><td>0300-XXXXXXX</td><td><button onclick="alert('Withdraw Approved ✅')" style="background:#0B9D58;color:#fff;border:0;padding:6px 10px;border-radius:6px">Approve</button> <button style="background:red;color:#fff;border:0;padding:6px 10px;border-radius:6px">Reject</button></td></tr></table>
-</div>
-
-<div class="card"><h3>📦 Orders Control</h3>
-<table><tr><th>User</th><th>Item</th><th>Type</th><th>Action</th></tr>
-<tr><td>Ali</td><td>Pro Plan</td><td>Buy</td><td><button>Approve</button> <button>Reject</button></td></tr>
-<tr><td>Sarah</td><td>Social Booster</td><td>Resell</td><td><button>Approve</button> <button>Reject</button></td></tr></table>
-</div>
-</body></html>
+</script></body></html>
