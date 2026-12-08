@@ -1,305 +1,369 @@
 <!DOCTYPE html>
-<html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin - Marketing Kingdom</title>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ADMIN - MARKETING KINGDOM</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f2f2f2;padding-bottom:80px}
-.topbar{background:#0B1D3A;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99}
-.topbar b{color:#FFD700}.menuBtn{background:#FFD700;border:none;padding:8px 12px;border-radius:8px;font-weight:bold;cursor:pointer}
-.drawer{position:fixed;top:0;left:-280px;width:270px;height:100%;background:#0B1D3A;color:#fff;z-index:200;transition:0.3s;padding:20px;overflow-y:auto}
-.drawer.open{left:0}.drawer h2{color:#FFD700;margin-bottom:15px}
-.menuItem{display:block;padding:12px;border-radius:10px;color:#fff;cursor:pointer;margin-bottom:6px}
-.menuItem.active,.menuItem:hover{background:#FFD700;color:#0B1D3A;font-weight:bold}
-#overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:150}
-.page{display:none;padding:15px}.page.active{display:block}
-.whiteBox{background:#fff;padding:15px;border-radius:12px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
-input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #ddd;border-radius:10px;font-size:14px}
-.btn{display:block;width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;text-align:center;font-size:15px}
-.btnG{background:#25D366;color:#fff}.btnB{background:#0B1D3A;color:#fff}.btnO{background:#ff8c00;color:#fff}.btnR{background:#ef4444;color:#fff}.btnW{background:#fff;color:#0B1D3A;border:1px solid #ddd}
-label{font-weight:bold;font-size:13px;display:block;margin-top:10px}
-.smallBtn{padding:8px 14px;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
-.pendingBox{background:#FFF7ED;border:1px dashed #FF7A00;padding:12px;border-radius:10px;margin-top:10px}
-.userRow{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:12px;border-radius:10px;margin-top:8px;box-shadow:0 1px 5px rgba(0,0,0,0.08)}
-.dashGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.dashCard{background:#fff;padding:15px;border-radius:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
-.dashCard b{font-size:22px;color:#0B1D3A}.dashCard span{font-size:12px;color:#888}
-.noticePreview{background:#FFD700;border:2px solid #0B1D3A;border-radius:12px;padding:14px;text-align:center;margin-top:10px}
-.bankBox{background:#FFF7ED;border:2px solid #FF7A00;padding:14px;border-radius:12px;margin-top:12px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#F6F7FB;color:#0B1D3A}
+.topbar{background:#0B1D3A;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.btn{display:inline-block;padding:12px 18px;border-radius:8px;font-weight:bold;text-decoration:none;margin:5px;text-align:center;cursor:pointer;border:none}
+.btnO{background:#FF7A00;color:#fff}.btnW{background:#fff;color:#0B1D3A}.btnG{background:#25D366;color:#fff}.btnR{background:#EF4444;color:#fff}.btnB{background:#0B1D3A;color:#fff}
+.btnSmall{padding:7px 12px;font-size:12px}
+.wrap{padding:12px;max-width:1000px;margin:auto}
+.card{background:#fff;padding:18px;border-radius:14px;margin:12px 0}
+.card h2{margin-bottom:10px}.card p{color:#555;line-height:1.7}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #ddd}
+.page{display:none}.page.active{display:block}
+.menuItem{padding:12px;border-radius:8px;cursor:pointer;margin:4px 0;background:#F6F7FB;font-weight:bold}
+.menuItem.active{background:#FF7A00;color:#fff}
+.drawer{position:fixed;top:0;right:-320px;width:300px;height:100%;background:#fff;z-index:200;transition:0.3s;padding:18px;overflow-y:auto;box-shadow:-5px 0 20px rgba(0,0,0,0.2)}
+.drawer.open{right:0}
+.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:none;z-index:150}
+.whiteBox{background:#F6F7FB;padding:12px;border-radius:10px;margin:8px 0}
+.planCardAdmin{border:1px solid #eee;border-radius:10px;padding:12px;margin:8px 0;background:#FFF7ED}
+.prodImgA{width:100%;height:100px;object-fit:cover;border-radius:8px}
+.totals{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:12px 0}
+.totals div{background:#fff;padding:12px;border-radius:12px;text-align:center;border:1px solid #eee}
+.totals b{font-size:16px;color:#FF7A00;display:block}
+.switchBtn{width:100%;padding:12px}
+.floatWa{position:fixed;right:14px;bottom:18px;z-index:300;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none}
+@media(max-width:600px){.totals{grid-template-columns:1fr 1fr}}
 </style></head><body>
-<div class="topbar"><button type="button" class="menuBtn" onclick="openMenu()">☰ Menu</button><b>👑 ADMIN PANEL</b><button type="button" class="menuBtn" onclick="adminLogout()">🚪 Logout</button></div>
-<div class="drawer" id="drawer"><h2>👑 ADMIN PANEL</h2><p>👤 Admin - Muhammad Muzamil Liaqat</p>
+<div id="loginPage" style="max-width:400px;margin:80px auto;padding:20px"><div class="card" style="text-align:center"><img id="loginLogo" src="" style="width:80px;height:80px;object-fit:contain;display:none;margin:0 auto;background:#fff;border-radius:50%;padding:5px"><h2>👑 ADMIN LOGIN</h2><p style="font-size:12px;color:#888">Sirf Admin - 03108526104</p><input id="adminPhone" placeholder="Admin Number - 03108526104"><input id="adminPass" type="password" placeholder="Password"><p id="loginError" style="color:red;display:none"></p><button onclick="doAdminLogin()" class="btn btnO" style="width:100%">Login Karo</button></div></div>
+<div id="adminPanel" style="display:none">
+<div class="topbar"><b id="topAppName">👑 ADMIN - MARKETING KINGDOM</b><div><button onclick="showPage('notifications')" class="btn btnW" style="padding:8px 12px">🔔<span id="bellCount" style="background:#EF4444;color:#fff;border-radius:50%;padding:2px 7px;font-size:11px;display:none">0</span></button><button onclick="openMenu()" class="btn btnO" style="padding:8px 14px">☰ MENU</button></div></div>
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+<div class="drawer" id="drawer">
+<button onclick="closeMenu()" class="btn btnO" style="width:100%">✕ Band Karein</button>
+<h3 style="margin:12px 0">☰ ADMIN MENU - FULL CONTROL</h3>
 <div class="menuItem active" data-page="dashboard" onclick="showPage('dashboard')">🏠 Dashboard</div>
-<div class="menuItem" data-page="notice" onclick="showPage('notice')">📢 Notice Board Control</div>
-<div class="menuItem" data-page="banks" onclick="showPage('banks')">🏦 Deposit Accounts - UBL / Easypaisa</div>
-<div class="menuItem" data-page="landing" onclick="showPage('landing')">🌐 Landing Control</div>
-<div class="menuItem" data-page="plans" onclick="showPage('plans')">📦 Plans Control - Professional</div>
-<div class="menuItem" data-page="adscontrol" onclick="showPage('adscontrol')">🎬 Ads Control - Facebook / TikTok / WhatsApp</div>
-<div class="menuItem" data-page="users" onclick="showPage('users')">👥 Users Control</div>
-<div class="menuItem" data-page="pending" onclick="showPage('pending')">⏳ Pending Approvals</div>
-<div class="menuItem" data-page="products" onclick="showPage('products')">🛍️ Products / Gallery</div>
-<div class="menuItem" onclick="adminLogout()" style="background:#ff4444;margin-top:20px">🚪 Logout</div></div>
-<div id="overlay" onclick="closeMenu()"></div>
-<div class="page active" id="page-dashboard"><h2>🏠 Admin Dashboard</h2><div class="dashGrid"><div class="dashCard"><b id="dashUsers">0</b><br><span>Total Users</span></div><div class="dashCard"><b id="dashBalance">0</b><br><span>Total Balance USDT</span></div><div class="dashCard"><b id="dashDeposit">0</b><br><span>Total Deposit PKR</span></div><div class="dashCard"><b id="dashWithdraw">0</b><br><span>Total Withdraw USDT</span></div><div class="dashCard"><b id="dashPlans">0</b><br><span>Total Plans</span></div><div class="dashCard"><b id="dashProducts">0</b><br><span>Total Products</span></div><div class="dashCard"><b id="dashOrders">0</b><br><span>Total Orders</span></div><div class="dashCard"><b id="dashPendingCount" style="color:#ef4444">0</b><br><span>Pending Approvals</span></div></div>
-<div class="whiteBox"><h3>📢 Abhi Ka Notice Board - User Ko Kya Dikh Raha Hai?</h3><div id="dashTopMsg" class="noticePreview">Abhi koi Notice nahi lagaya.</div><button type="button" class="btn btnB" onclick="showPage('notice')" style="margin-top:10px">📢 Notice Badlo →</button></div>
-<div class="whiteBox"><h3>🏦 Mere Deposit Accounts - User Ko Ye Dikh Rahe Hain</h3><p style="line-height:1.8;margin-top:8px"><b>Naam:</b> Muhammad Muzamil Liaqat<br><b>Easypaisa:</b> 03108526104<br><b>Bank - UBL - United Bank Limited:</b> 1360316410388<br><b>Title:</b> Muhammad Muzamil Liaqat</p><button type="button" class="btn btnO" onclick="showPage('banks')" style="margin-top:10px">🏦 Accounts Badlo →</button></div></div>
-<div class="page" id="page-notice"><h2>📢 Notice Board Control - User Dashboard Wala - LAZMI</h2><p style="color:#888;font-size:13px">Yahan jo likhoge, User ke Dashboard ke upar Notice Board par wohi dikhega.</p><div class="whiteBox"><label>Notice Title - Upar Bara Likha Hoga</label><input id="topTitle" placeholder="Jaise: Aaj Offer Hai! - Ya - Important Notice"><label>Notice Detail - Poora Message</label><textarea id="topDetail" rows="3" placeholder="Poora Message likho..."></textarea><label>Notice Colour</label><select id="topColor"><option value="#FFD700">🟡 Yellow - Normal</option><option value="#25D366">🟢 Green - Offer / Khushi</option><option value="#ff8c00">🟠 Orange - Warning</option><option value="#ff4444">🔴 Red - Zaroori / Urgent</option></select><label><input type="checkbox" id="topShow" checked style="width:auto"> ✅ Notice Board User Ko Dikhao</label><button type="button" class="btn btnG" onclick="saveTopMsg()">💾 Notice Save Karo - User Ko Dikh Jayega</button><button type="button" class="btn btnR" onclick="clearTopMsg()" style="margin-top:8px">❌ Notice Band Karo</button><p id="topMsgStatus" style="text-align:center;color:green;font-weight:bold;margin-top:8px"></p><div class="noticePreview" id="topMsgPreview">Preview yahan dikhega</div></div></div>
-<div class="page" id="page-banks"><h2>🏦 Deposit Accounts Control - UBL</h2><div class="bankBox"><label>Account Holder Naam</label><input id="setAccountTitle" value="Muhammad Muzamil Liaqat"><label>Easypaisa Number</label><input id="setEasypaisa" value="03108526104"><label>JazzCash Number</label><input id="setJazzcash" value="03108526104"><label>Bank Name - UBL - United Bank Limited</label><input id="setBankName" value="UBL - United Bank Limited"><label>Bank Account Number - UBL</label><input id="setBankAccount" value="1360316410388"><label>Deposit Number - Purana Wala</label><input id="setDepNum" value="03108526104"><button type="button" class="btn btnG" onclick="saveBanks()">💾 Bank Accounts Save Karo - User Ko Dikh Jayenge</button><p id="bankStatus" style="text-align:center;color:green;font-weight:bold;margin-top:8px"></p></div></div>
-<div class="page" id="page-landing"><h2>🌐 Landing + Rates Control</h2><div class="whiteBox"><label>App Name</label><input id="setAppName" placeholder="Marketing Kingdom"><label>Hero Title - Upar Bara</label><input id="setHeroTitle" placeholder="Welcome To Marketing Kingdom"><label>Hero Sub - Chota</label><input id="setHeroSub" placeholder="Roz Earning Karo..."><label>About Text</label><textarea id="setAbout" rows="3" placeholder="App ke bare me likho..."></textarea><label>CEO Name</label><input id="setCeoName" value="Muhammad Muzamil Liaqat"><label>CEO Message</label><textarea id="setCeoMsg" rows="3" placeholder="CEO ka Message..."></textarea><label>WhatsApp Number</label><input id="setWhatsapp" placeholder="923108526104"><label>Currency Name</label><input id="setCurrName" value="USDT"><label>Currency Rate - 1 USDT = Kitne PKR?</label><input id="setCurrRate" value="300"><button type="button" class="btn btnG" onclick="saveLanding()">💾 Landing Save Karo</button><p id="landingStatus" style="text-align:center;color:green;font-weight:bold;margin-top:8px"></p></div><div class="whiteBox"><h3>💰 Referral + Ad Rate Control - User Me Khud Badal Jayega</h3><label>Referral Rate - 1 Referral Par Kitne USDT?</label><input id="setRefRate" value="0.25"><label>Ad Rate - 1 Ad Par Kitne USDT?</label><input id="setAdRate" value="0.006"><button type="button" class="btn btnO" onclick="saveGlobalRates()">💾 Rates Save Karo</button></div></div>
-<div class="page" id="page-plans"><h2>📦 Plans Control - Professional - Pics Wali Tarah</h2><div class="whiteBox"><h3>➕ Naya Plan Add Karo - Professional Card Banega</h3><label>Plan Name</label><input id="newPlanName" placeholder="Basic / Standard / Premium"><label>Price (PKR)</label><input id="newPlanPrice" type="number" placeholder="1000"><label>Daily Earning (USDT)</label><input id="newPlanDaily" type="number" step="0.01" placeholder="0.06"><label>Days - Kitne Din Chalega?</label><input id="newPlanDays" type="number" placeholder="30"><label>Plan Badge - Jaise: BEST SELLER / POPULAR</label><input id="newPlanBadge" placeholder="BEST SELLER - Optional"><button type="button" class="btn btnG" onclick="addNewPlan()">➕ Plan Add Karo - User Ko Professional Dikhenga</button></div><div class="whiteBox"><h3>📋 Sab Plans - Delete Bhi Yahan Se</h3><div id="adminPlansList"><p style="color:#888">Koi Plan nahi.</p></div></div></div>
-<div class="page" id="page-adscontrol"><h2>🎬 Ads Control - Facebook / TikTok / WhatsApp - NEW</h2><p style="color:#888;font-size:13px">Yahan Link lagao - User pehle Follow karega - Phir Ad dekhega - Phir Earning milegi.</p><div class="whiteBox"><h3>🔗 Social Media Links - User Ko Yehi Khulenga</h3><label>📘 Facebook Page Link</label><input id="setFbLink" placeholder="https://facebook.com/..."><label>🎵 TikTok Profile Link - Follow Karne Wala</label><input id="setTtLink" placeholder="https://tiktok.com/@..."><label>💬 WhatsApp Group / Channel Link</label><input id="setWaLink" placeholder="https://wa.me/... ya https://chat.whatsapp.com/..."><button type="button" class="btn btnG" onclick="saveSocialLinks()">💾 Social Links Save Karo</button><p id="socialStatus" style="text-align:center;color:green;font-weight:bold;margin-top:8px"></p></div><div class="whiteBox"><h3>💰 Ads Earning Control</h3><label>1 Ad Par Kitne USDT Milenge?</label><input id="setAdRate2" value="0.006"><label>1 Din Me Kitne Ads Dekh Sakta Hai User?</label><input id="setAdLimit" value="10"><label><input type="checkbox" id="setFollowMust" checked style="width:auto"> ✅ Follow Lazmi Hai - Bina Follow Ke Ad Nahi Khulega</label><button type="button" class="btn btnO" onclick="saveAdControl()">💾 Ads Control Save Karo</button><p id="adControlStatus" style="text-align:center;color:green;font-weight:bold;margin-top:8px"></p></div></div>
-<div class="page" id="page-users"><h2>👥 Users Control - Sab Users</h2><div class="whiteBox"><label>User Search - Naam / Phone Se Dhoondo</label><input id="userSearchInput" placeholder="Naam ya Phone likho..." onkeyup="filterUsers()"><div id="usersList"></div></div><div class="whiteBox" id="userDetailBox" style="display:none"><h3 id="detailTitle">👤 User Detail</h3><div id="userDetailContent" style="line-height:1.9;margin-top:10px"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><button type="button" class="btn btnG" onclick="quickAddBalance()">➕ Balance Add</button><button type="button" class="btn btnR" onclick="quickCutBalance()">➖ Balance Kato</button><button type="button" class="btn btnB" onclick="quickFreePlan()">🎁 Free Plan Do</button><button type="button" class="btn btnO" onclick="quickActivatePlan()">📦 Plan Active Karo</button></div><button type="button" class="btn btnW" id="blockBtn" onclick="toggleBlockUser()" style="margin-top:8px">🚫 Block Karo</button><label style="margin-top:12px">User Ko Message Bhejo - Notification Jayegi</label><textarea id="msgToUserText" rows="2" placeholder="Message likho..."></textarea><button type="button" class="btn btnB" onclick="sendMsgToUser()">📩 Message Bhejo</button><p id="msgToUserStatus" style="text-align:center;color:green;font-weight:bold;margin-top:8px"></p><button type="button" class="btn btnW" onclick="closeUserDetail()" style="margin-top:10px">❌ Band Karo</button><h4 style="margin-top:14px">👥 Is User Ki Team</h4><div id="detailTeamList"></div></div></div>
-<div class="page" id="page-pending"><h2>⏳ Pending Approvals - Deposit / Withdraw / Orders</h2><p style="color:#888;font-size:13px">Plan ab Pending me nahi jayega - Plan ab User khud lega, Balance kat ke. Yahan sirf Deposit / Withdraw / Orders Pending honge. Dekh kar Approve / Reject karo - Phir Remove ho jayega.</p><div class="whiteBox"><h3>💰 Deposit Pending - Trx ID Check Kar Ke Approve Karo</h3><div id="pendingDepositsAdmin"><p style="color:#888">Koi Deposit Pending nahi.</p></div></div><div class="whiteBox"><h3>🏧 Withdraw Pending</h3><div id="pendingWithdrawsAdmin"><p style="color:#888">Koi Withdraw Pending nahi.</p></div></div><div class="whiteBox"><h3>🛒 Orders Pending</h3><div id="pendingOrdersAdmin"><p style="color:#888">Koi Order Pending nahi.</p></div></div></div>
-<div class="page" id="page-products"><h2>🛍️ Products / Gallery Control</h2><div class="whiteBox"><h3>➕ Naya Product Add Karo</h3><label>Product Name</label><input id="newProdName" placeholder="Product Ka Naam"><label>Price (PKR)</label><input id="newProdPrice" type="number" placeholder="500"><label>Detail - Size / Colour</label><input id="newProdDetail" placeholder="Detail likho..."><label>Product Pic - Gallery Se / Link</label><input type="file" accept="image/*" onchange="previewProdPic(event)"><input id="newProdImg" placeholder="Ya Pic Ka Link paste karo"><img id="prodPreview" style="width:100%;height:120px;object-fit:cover;border-radius:10px;display:none;margin-top:8px"><button type="button" class="btn btnG" onclick="addNewProduct()" style="margin-top:10px">➕ Product Add Karo - Gallery Me Aa Jayega</button></div><div class="whiteBox"><h3>📋 Sab Products</h3><div id="adminProductsList"><p style="color:#888">Koi Product nahi.</p></div></div><div class="whiteBox"><h3>🖼️ Gallery Preview - User Ko Aise Dikhegi</h3><div id="galleryBox" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div></div></div>
-<!-- ADMIN LOCK WALA - PART 1 ENDS HERE - SIRF BOLI HUI CHANGES HAIN --><script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<div class="menuItem" data-page="users" onclick="showPage('users')">👥 Users</div>
+<div class="menuItem" data-page="deposits" onclick="showPage('deposits')">💰 Deposits</div>
+<div class="menuItem" data-page="withdraws" onclick="showPage('withdraws')">🏧 Withdraws</div>
+<div class="menuItem" data-page="orders" onclick="showPage('orders')">🛒 Orders</div>
+<div class="menuItem" data-page="plans" onclick="showPage('plans')">💎 Plans</div>
+<div class="menuItem" data-page="products" onclick="showPage('products')">🛍️ Products</div>
+<div class="menuItem" data-page="ads" onclick="showPage('ads')">🎬 Ads</div>
+<div class="menuItem" data-page="payments" onclick="showPage('payments')">🏦 Payment Methods</div>
+<div class="menuItem" data-page="team" onclick="showPage('team')">👥 Team Members</div>
+<div class="menuItem" data-page="notice" onclick="showPage('notice')">📢 Notice Board</div>
+<div class="menuItem" data-page="settings" onclick="showPage('settings')">⚙️ Settings - Landing + Currency + Bank</div>
+<div class="menuItem" data-page="notifications" onclick="showPage('notifications')">🔔 Notifications</div>
+<button onclick="adminLogout()" class="btn btnR" style="width:100%">🚪 Logout</button>
+</div>
+<div class="wrap">
+<div id="page-dashboard" class="page active"><div class="card"><h2>🏠 Dashboard</h2><div class="totals"><div><b id="totalUsersCircle">0</b><span>Total Users</span></div><div><b id="totalAmountCircle">0</b><span>Total Balance</span></div><div><b id="totalEarningCircle">0</b><span>Total Profit</span></div><div><b id="totalDepositCircle">0</b><span>Total Deposit</span></div><div><b id="totalWithdrawCircle">0</b><span>Total Withdraw</span></div><div><b id="totalOrdersCircle">0</b><span>Total Orders</span></div><div><b id="totalDeposits">0</b><span>Pending Deposits</span></div><div><b id="totalWithdraws">0</b><span>Pending Withdraws</span></div></div><h3>🔔 Latest Notifications</h3><div id="dashNotifs"></div></div></div>
+<div id="page-users" class="page"><div class="card"><h2>👥 Users - <span id="totalUsers">0</span></h2><input id="userSearch" placeholder="Search - Naam / Number" oninput="renderUsers()"><div id="usersList"></div></div></div>
+<div id="page-deposits" class="page"><div class="card"><h2>💰 Deposits</h2><div id="depositList"></div></div></div>
+<div id="page-withdraws" class="page"><div class="card"><h2>🏧 Withdraws</h2><div id="withdrawList"></div></div></div>
+<div id="page-orders" class="page"><div class="card"><h2>🛒 Orders - <span id="totalOrders">0</span></h2><div id="ordersList"></div></div></div>
+<!-- PART 1 ENDS HERE --><div id="page-plans" class="page"><div class="card"><h2>💎 Plans - Add Karo</h2>
+<input id="newPlanName" placeholder="Plan Naam - Misal: Gold Plan">
+<input id="newPlanPrice" type="number" placeholder="Price - USDT me">
+<input id="newPlanDaily" type="number" placeholder="Daily Profit - USDT me">
+<input id="newPlanWeekly" type="number" placeholder="Weekly Profit - USDT me">
+<input id="newPlanDuration" type="number" placeholder="Duration - Din me - Misal: 30">
+<input id="newPlanRefComm" type="number" placeholder="Referral Commission">
+<input id="newPlanAdComm" type="number" placeholder="Ad Commission">
+<input id="newPlanDailyAds" type="number" placeholder="Daily Ads - Kitne Ads">
+<input id="newPlanImgLink" placeholder="Plan Image Link - Ya neeche se Upload karo">
+<input type="file" accept="image/*" onchange="previewPlanImg(event)"><img id="newPlanImgPreview" src="" style="width:100%;height:120px;object-fit:cover;display:none;border-radius:10px">
+<button onclick="addNewPlan()" class="btn btnG" style="width:100%">✅ Plan Add Karo - Total Profit Auto Banega</button>
+<h3 style="margin-top:15px">Plans List</h3><div id="plansListAdmin"></div></div></div>
+<div id="page-products" class="page"><div class="card"><h2>🛍️ Products - Add Karo</h2>
+<input id="prodName" placeholder="Product Naam">
+<input id="prodPrice" type="number" placeholder="Price - Rs me">
+<input id="prodResellComm" type="number" placeholder="Resell Commission - Rs me">
+<textarea id="prodDetail" placeholder="Product Detail - Size, Colour, Material, Delivery..."></textarea>
+<input id="prodImg" placeholder="Product Image Link - Ya neeche se Upload karo">
+<input type="file" accept="image/*" onchange="previewProdImg(event)"><img id="prodImgPreview" src="" style="width:100%;height:120px;object-fit:cover;display:none;border-radius:10px">
+<button onclick="addProduct()" class="btn btnG" style="width:100%">✅ Product Add Karo</button>
+<h3 style="margin-top:15px">Products List</h3><div id="productsListAdmin"></div></div></div>
+<div id="page-ads" class="page"><div class="card"><h2>🎬 Ads - Add Karo</h2>
+<input id="adTitle" placeholder="Ad Title">
+<select id="adPlatform"><option value="Facebook">Facebook</option><option value="Instagram">Instagram</option><option value="TikTok">TikTok</option><option value="YouTube">YouTube</option></select>
+<input id="adLink" placeholder="Ad Link">
+<input id="adFollowLink" placeholder="Follow Link - Lazmi Follow karna hai to yahan Link">
+<input id="adSeconds" type="number" placeholder="Seconds - Misal: 15" value="15">
+<input id="adReward" type="number" placeholder="Reward - USDT me" value="10">
+<input type="file" accept="video/*" onchange="previewAdVideo(event)">
+<button onclick="addAd()" class="btn btnG" style="width:100%">✅ Ad Add Karo</button>
+<h3 style="margin-top:15px">Ads List</h3><div id="adsListAdmin"></div></div></div>
+<div id="page-payments" class="page"><div class="card"><h2>🏦 Payment Methods</h2>
+<input id="payName" placeholder="Method Naam - Easypaisa / JazzCash / UBL">
+<input id="payCurrency" placeholder="Currency - USDT" value="USDT">
+<input id="payAccount" placeholder="Account Number / Title">
+<input id="payTitle" placeholder="Account Title - Naam">
+<input id="payImg" placeholder="Image Link - Ya neeche se Upload">
+<input type="file" accept="image/*" onchange="previewPayImg(event)"><img id="payImgPreview" src="" style="width:100%;height:80px;object-fit:cover;display:none;border-radius:10px">
+<button onclick="addPaymentMethod()" class="btn btnG" style="width:100%">✅ Payment Method Add Karo</button>
+<h3 style="margin-top:15px">Methods List</h3><div id="payMethodsList"></div></div></div>
+<div id="page-team" class="page"><div class="card"><h2>👥 Team Members - Admin Control - Index Par Aayega</h2>
+<input id="teamName" placeholder="Team Member Naam - Misal: Sara">
+<input id="teamRole" placeholder="Kaam - Misal: Marketing">
+<input id="teamImg" placeholder="Photo Link - Ya neeche se Upload karo">
+<input type="file" accept="image/*" onchange="previewTeamImg(event)"><img id="teamImgPreview" src="" style="width:80px;height:80px;object-fit:cover;display:none;border-radius:50%">
+<button onclick="addTeamMember()" class="btn btnG" style="width:100%">✅ Team Member Add Karo</button>
+<h3 style="margin-top:15px">Team List</h3><div id="teamListAdmin"></div></div></div>
+<div id="page-notice" class="page"><div class="card"><h2>📢 Notice Board - Admin Control</h2>
+<input id="noticeTitle" placeholder="Notice Title - Misal: Aaj Withdraw Band Hai">
+<textarea id="noticeMsg" placeholder="Notice Message - Poori Detail likho"></textarea>
+<button onclick="saveNotice()" class="btn btnG" style="width:100%">✅ Notice Lagao - Index + User Dono Par Aayega</button>
+<button onclick="clearNotice()" class="btn btnR" style="width:100%">🗑️ Notice Hatado</button>
+<p id="noticeSaveMsg" style="color:green;font-weight:bold"></p>
+<p style="font-size:12px;color:#888">Jo Notice yahan likhoge, wo Index ke upar aur User Dashboard ke upar Show hoga.</p></div></div>
+<div id="page-settings" class="page">
+<div class="card"><h2>⚙️ Withdraw Rules</h2>
+<p>Referral Lazmi hai ya nahi?</p><button id="referSwitchBtn" onclick="toggleReferRequired()" class="btn btnR switchBtn">OFF Hai - Bina Referral Ke Hoga</button>
+<input id="setMinReferrals" type="number" placeholder="Min Referrals - Misal: 3" value="0">
+<input id="setMinAds" type="number" placeholder="Min Ads - Misal: 5" value="0">
+<input id="setMinWd" type="number" placeholder="Min Withdraw" value="500">
+<button onclick="saveWithdrawRules()" class="btn btnO" style="width:100%">✅ Withdraw Rules Save Karo</button><p id="wdRuleMsg" style="color:green;font-weight:bold"></p></div>
+<div class="card"><h2>💱 Currency Settings</h2>
+<input id="setCurrencyName" placeholder="Currency Naam - USDT" value="USDT">
+<input id="setCurrencyRate" type="number" placeholder="1 USDT = Kitne Rs - Misal: 300" value="300">
+<button onclick="saveCurrencySettings()" class="btn btnO" style="width:100%">✅ Currency Save Karo</button><p id="currSaveMsg" style="color:green;font-weight:bold"></p></div>
+<div class="card"><h2>🏦 Deposit Settings - Bank UBL</h2>
+<input id="setEasy" placeholder="Easypaisa Number">
+<input id="setEasyTitle" placeholder="Easypaisa Title - Naam">
+<input id="setBankTitle" placeholder="Bank Title - Naam">
+<input id="setBankAcc" placeholder="Bank Account Number">
+<input id="setMinDep" type="number" placeholder="Min Deposit" value="500">
+<input id="setMaxDep" type="number" placeholder="Max Deposit" value="100000">
+<button onclick="saveDepositSettings()" class="btn btnO" style="width:100%">✅ Deposit Settings Save Karo</button><p id="depSaveMsg" style="color:green;font-weight:bold"></p><p style="font-size:12px;color:#888">Bank hamesha: UBL - United Bank Limited rahega.</p></div>
+<div class="card"><h2>🎨 Landing Page Settings - Index Control</h2>
+<input id="setHeroTitle" placeholder="Hero Title">
+<input id="setHeroSub" placeholder="Hero Sub Title">
+<textarea id="setAbout" placeholder="About Text - About Us wala"></textarea>
+<input id="setCeoName" placeholder="CEO Naam">
+<textarea id="setCeoMsg" placeholder="CEO Message"></textarea>
+<input id="setWhatsapp" placeholder="WhatsApp Number - 923108526104">
+<input id="setTiming" placeholder="Timing - Subah 9 - Raat 11">
+<button onclick="saveLandingSettings()" class="btn btnO" style="width:100%">✅ Landing Save Karo</button><p id="landingSaveMsg" style="color:green;font-weight:bold"></p></div>
+<div class="card"><h2>🖼️ Logo + Links + Theme</h2>
+<input id="setAppName" placeholder="App Naam - MARKETING KINGDOM">
+<input id="setLogo" placeholder="Logo Link">
+<input type="file" accept="image/*" onchange="previewLogoFile(event)"><img id="logoFilePreview" src="" style="width:80px;height:80px;object-fit:cover;display:none;border-radius:50%">
+<input id="setFacebook" placeholder="Facebook Link">
+<input id="setInstagram" placeholder="Instagram Link">
+<input id="setTiktok" placeholder="TikTok Link">
+<input id="setYoutube" placeholder="YouTube Link">
+<input id="setThemeColor" type="color" value="#0B1D3A">
+<input id="setThemeBg" type="color" value="#F6F7FB">
+<input id="setBgImage" placeholder="Background Image Link">
+<button onclick="saveLogoSettings()" class="btn btnO" style="width:100%">✅ Logo + Links Save Karo</button>
+<button onclick="saveThemeSettings()" class="btn btnB" style="width:100%">🎨 Theme Save Karo</button><p id="logoSaveMsg" style="color:green;font-weight:bold"></p></div>
+<div class="card"><h2>👤 User Settings - Earning</h2>
+<input id="setPerAd" type="number" placeholder="Per Ad Earning" value="10">
+<input id="setAdsCount" type="number" placeholder="Daily Ads Count" value="10">
+<input id="setRefer" type="number" placeholder="Referral Bonus" value="100">
+<input id="setWelcome" type="number" placeholder="Welcome Bonus" value="0">
+<button onclick="saveUserSettings()" class="btn btnO" style="width:100%">✅ Save Karo</button></div>
+</div>
+<div id="page-notifications" class="page"><div class="card"><h2>🔔 Notifications - Admin ko aane wali</h2><button onclick="clearAdminNotifs()" class="btn btnR" style="width:100%">🗑️ Sab Clear Karo</button><div id="notifList"></div></div>
+<div class="card"><h2>📩 Ek User ko Message Bhejo</h2><input id="notifPhone" placeholder="User Number - 03xx..."><input id="notifTitle" placeholder="Title"><textarea id="notifMsg" placeholder="Message"></textarea><button onclick="sendOneNotifClick()" class="btn btnG" style="width:100%">📩 Sirf Is User ko Bhejo</button></div></div>
+</div>
+<a class="floatWa" href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum" target="_blank">💬</a>
+</div>
+<!-- PART 2 ENDS HERE - ABHI SAVE MAT KARNA --><script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <script>
-var firebaseConfig={apiKey:"AIzaSyB8nXl2O0C6o3T4bE5QY9R1tF2G3H4J5K6L",authDomain:"marketing-kingdom.firebaseapp.com",databaseURL:"https://marketing-kingdom-default-rtdb.firebaseio.com",projectId:"marketing-kingdom",storageBucket:"marketing-kingdom.appspot.com",messagingSenderId:"123456789",appId:"1:123456789:web:abc123"};
-firebase.initializeApp(firebaseConfig);
-var db=firebase.database();
-var ALL_USERS={}, SELECTED_USER=null, SELECTED_PHONE=null;
-
-function openMenu(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').style.display='block';}
-function closeMenu(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').style.display='none';}
-function showPage(p){
-document.querySelectorAll('.page').forEach(function(e){e.classList.remove('active');});
-var el=document.getElementById('page-'+p); if(el) el.classList.add('active');
-document.querySelectorAll('.menuItem').forEach(function(e){e.classList.remove('active');});
-var m=document.querySelector('.menuItem[data-page="'+p+'"]'); if(m) m.classList.add('active');
-closeMenu(); window.scrollTo(0,0);
+var ADMIN_PHONE="03108526104"; var ADMIN_PASS="Muzamil@117";
+var allUsers={}; var allDeposits={}; var allWithdraws={}; var allOrders={}; var adminNotifs=[]; var allAds={}; var allProducts={}; var allPlans={};
+var newPlanImgData=''; var newProdImgData=''; var newLogoImgData=''; var newAdVideoData=''; var newPayImgData=''; var newTeamImgData='';
+var payMethods={}; var withdrawRules={referRequired:false,minReferrals:0,minWithdraw:500,minAds:0};
+var CURR_NAME='USDT'; var CURR_RATE=300; var allTeamMembers={};
+var firebaseConfig={databaseURL:"https://marketingkingdom-default-rtdb.firebaseio.com"};
+try{ if(!firebase.apps.length) firebase.initializeApp(firebaseConfig); }catch(e){}
+var db=null; try{ db=firebase.database(); }catch(e){}
+function toNum(v){ var n=Number(v); if(isNaN(n)) return 0; return n; }
+function openMenu(){ document.getElementById('drawer').classList.add('open'); document.getElementById('overlay').style.display='block'; }
+function closeMenu(){ document.getElementById('drawer').classList.remove('open'); document.getElementById('overlay').style.display='none'; }
+function showPage(id){
+var pages=document.querySelectorAll('.page');
+for(var i=0;i<pages.length;i++) pages[i].classList.remove('active');
+var t=document.getElementById('page-'+id); if(t) t.classList.add('active');
+var items=document.querySelectorAll('.menuItem');
+for(var j=0;j<items.length;j++){ items[j].classList.remove('active'); if(items[j].getAttribute('data-page')===id) items[j].classList.add('active'); }
+closeMenu(); sessionStorage.setItem('mk_admin_page',id); window.scrollTo(0,0);
+if(id==='notifications') markAdminNotifsRead();
 }
-function adminLogout(){localStorage.removeItem('mk_admin');location.href='admin-login.html';}
-if(localStorage.getItem('mk_admin')!=='yes'){location.href='admin-login.html';}
-
-function saveTopMsg(){
-var t=document.getElementById('topTitle').value;
-var d=document.getElementById('topDetail').value;
-var c=document.getElementById('topColor').value;
-var s=document.getElementById('topShow').checked;
-db.ref('appSettings').update({topTitle:t,topDetail:d,topColor:c,topShow:s});
-document.getElementById('topMsgStatus').innerText='✅ Notice Save Ho Gaya! User Dashboard par dikh jayega!';
-document.getElementById('topMsgPreview').innerText=t+' - '+d;
-document.getElementById('topMsgPreview').style.background=c;
+function setTxt(id,txt){ var e=document.getElementById(id); if(e) e.innerText=txt; }
+function adminLogout(){ localStorage.removeItem('mk_admin'); localStorage.removeItem('isAdmin'); location.reload(); }
+function doAdminLogin(){
+var ph=document.getElementById('adminPhone').value.trim();
+var pw=document.getElementById('adminPass').value;
+var err=document.getElementById('loginError');
+if(ph!==ADMIN_PHONE){ if(err){ err.style.display='block'; err.innerText='Number ghalat hai'; } return; }
+if(pw!==ADMIN_PASS){ if(err){ err.style.display='block'; err.innerText='Password ghalat hai'; } return; }
+if(err) err.style.display='none';
+try{ localStorage.setItem('mk_admin','yes'); localStorage.setItem('isAdmin','yes'); }catch(e){}
+document.getElementById('loginPage').style.display='none';
+document.getElementById('adminPanel').style.display='block';
+showPage('dashboard'); startAdminListening();
 }
-function clearTopMsg(){db.ref('appSettings').update({topShow:false});document.getElementById('topMsgStatus').innerText='❌ Notice Band Ho Gaya!';}
-function saveBanks(){
-db.ref('appSettings').update({accountTitle:document.getElementById('setAccountTitle').value,easypaisa:document.getElementById('setEasypaisa').value,jazzcash:document.getElementById('setJazzcash').value,bankName:document.getElementById('setBankName').value,bankAccount:document.getElementById('setBankAccount').value,depositNumber:document.getElementById('setDepNum').value});
-document.getElementById('bankStatus').innerText='✅ Bank Accounts Save Ho Gaye!';
+if(localStorage.getItem('mk_admin')==='yes'||localStorage.getItem('isAdmin')==='yes'){
+document.getElementById('loginPage').style.display='none';
+document.getElementById('adminPanel').style.display='block';
+var sp=sessionStorage.getItem('mk_admin_page'); if(sp) showPage(sp);
+startAdminListening();
 }
-function saveLanding(){
-db.ref('appSettings').update({appName:document.getElementById('setAppName').value,heroTitle:document.getElementById('setHeroTitle').value,heroSub:document.getElementById('setHeroSub').value,aboutText:document.getElementById('setAbout').value,ceoName:document.getElementById('setCeoName').value,ceoMsg:document.getElementById('setCeoMsg').value,whatsapp:document.getElementById('setWhatsapp').value,currencyName:document.getElementById('setCurrName').value,currencyRate:Number(document.getElementById('setCurrRate').value)||300});
-document.getElementById('landingStatus').innerText='✅ Landing Save Ho Gayi!';
+function sendToOneUser(phone,title,msg){
+if(!db||!phone) return;
+var clean=String(phone).replace(/\s/g,'');
+db.ref('userNotifs_'+clean).push({title:title,msg:msg,time:Date.now(),read:false,to:clean});
 }
-function saveGlobalRates(){
-db.ref('appSettings').update({refRate:Number(document.getElementById('setRefRate').value)||0.25,adRate:Number(document.getElementById('setAdRate').value)||0.006});
-alert('✅ Rates Save Ho Gaye!');
+function sendOneNotifClick(){
+var ph=document.getElementById('notifPhone').value.trim();
+var ti=document.getElementById('notifTitle').value.trim();
+var ms=document.getElementById('notifMsg').value.trim();
+if(!ph||!ti||!ms){ alert('Number, Title, Message teeno likho'); return; }
+sendToOneUser(ph,ti,ms); alert('Sirf is user ko gaya: '+ph);
+document.getElementById('notifTitle').value=''; document.getElementById('notifMsg').value='';
 }
-function saveSocialLinks(){
-db.ref('appSettings').update({fbLink:document.getElementById('setFbLink').value,ttLink:document.getElementById('setTtLink').value,waLink:document.getElementById('setWaLink').value});
-document.getElementById('socialStatus').innerText='✅ Social Links Save Ho Gaye! User ko yehi khulenge!';
-alert('✅ Social Links Save Ho Gaye!');
+function markAdminNotifsRead(){
+if(!db) return; var updates={};
+adminNotifs.forEach(function(n){ if(!n.read&&n._key) updates['notifications/'+n._key+'/read']=true; });
+if(Object.keys(updates).length) db.ref().update(updates);
 }
-function saveAdControl(){
-var a=document.getElementById('setAdRate2').value;
-var l=document.getElementById('setAdLimit').value;
-var f=document.getElementById('setFollowMust').checked;
-db.ref('appSettings').update({adRate:Number(a)||0.006,adLimit:Number(l)||10,followMust:f});
-document.getElementById('adControlStatus').innerText='✅ Ads Control Save Ho Gaya!';
-alert('✅ Ads Control Save Ho Gaya!');
+function clearAdminNotifs(){ if(!confirm('Sab clear karni hain?')) return; if(db) db.ref('notifications').remove(); adminNotifs=[]; renderAdminNotifs(); }
+function renderAdminNotifs(){
+var list=document.getElementById('notifList'); var dash=document.getElementById('dashNotifs'); var bell=document.getElementById('bellCount');
+var unread=0; adminNotifs.forEach(function(n){ if(!n.read) unread++; });
+if(bell){ bell.innerText=unread; bell.style.display=unread>0?'inline-block':'none'; }
+if(list){ list.innerHTML=adminNotifs.length?adminNotifs.map(function(n){ return '<div class="whiteBox"><b>'+(n.title||'')+'</b><p>'+(n.msg||'')+'</p><small>'+(n.name||'')+' - '+(n.phone||'')+'</small></div>'; }).join(''):'<p>Koi Notification nahi.</p>'; }
+if(dash){ dash.innerHTML=adminNotifs.length?adminNotifs.slice(0,3).map(function(n){ return '<p>🔔 '+(n.title||'')+' - '+(n.msg||'')+'</p>'; }).join(''):'<p>Koi nayi Notification nahi.</p>'; }
 }
-function addNewPlan(){
-var n=document.getElementById('newPlanName').value;
-var p=document.getElementById('newPlanPrice').value;
-var d=document.getElementById('newPlanDaily').value;
-var dy=document.getElementById('newPlanDays').value;
-var bg=document.getElementById('newPlanBadge').value;
-if(!n||!p){alert('Plan Name aur Price likho!');return;}
-db.ref('plans').push({name:n,pricePKR:Number(p),daily:Number(d)||0,days:Number(dy)||30,badge:bg||''});
-alert('✅ Plan Add Ho Gaya! User ko Professional dikhega!');
-document.getElementById('newPlanName').value='';document.getElementById('newPlanPrice').value='';document.getElementById('newPlanDaily').value='';document.getElementById('newPlanDays').value='';document.getElementById('newPlanBadge').value='';
-}
-function loadPlans(){
-db.ref('plans').on('value',function(s){
-var box=document.getElementById('adminPlansList'); box.innerHTML='';
-var v=s.val()||{}; var keys=Object.keys(v);
-if(!keys.length){box.innerHTML='<p style="color:#888">Koi Plan nahi.</p>';return;}
-keys.forEach(function(k){
-var p=v[k];
-var d=document.createElement('div'); d.className='userRow';
-d.innerHTML='<div><b>'+p.name+' '+(p.badge?' - '+p.badge:'')+'</b><br><span style="font-size:12px;color:#888">'+p.pricePKR+' PKR | '+p.daily+' USDT Daily | '+p.days+' Days</span></div><button class="smallBtn" style="background:#ef4444;color:#fff" onclick="delPlan(\''+k+'\')">🗑️ Delete</button>';
-box.appendChild(d);
-});
-});
-}
-function delPlan(k){if(confirm('Ye Plan Delete karna hai?')){db.ref('plans/'+k).remove();}}
-function previewProdPic(e){var f=e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(ev){document.getElementById('prodPreview').src=ev.target.result;document.getElementById('prodPreview').style.display='block';document.getElementById('newProdImg').value=ev.target.result;}; r.readAsDataURL(f);}
-function addNewProduct(){
-var n=document.getElementById('newProdName').value;
-var p=document.getElementById('newProdPrice').value;
-var d=document.getElementById('newProdDetail').value;
-var img=document.getElementById('newProdImg').value;
-if(!n||!p){alert('Product Name aur Price likho!');return;}
-db.ref('products').push({name:n,pricePKR:Number(p),detail:d,img:img});
-alert('✅ Product Add Ho Gaya!');
-document.getElementById('newProdName').value='';document.getElementById('newProdPrice').value='';document.getElementById('newProdDetail').value='';document.getElementById('newProdImg').value='';
-}
-function loadProducts(){
-db.ref('products').on('value',function(s){
-var box=document.getElementById('adminProductsList'); var gal=document.getElementById('galleryBox');
-box.innerHTML=''; gal.innerHTML='';
-var v=s.val()||{}; var keys=Object.keys(v);
-if(!keys.length){box.innerHTML='<p style="color:#888">Koi Product nahi.</p>';return;}
-keys.forEach(function(k){
-var p=v[k];
-var d=document.createElement('div'); d.className='userRow';
-d.innerHTML='<div><b>'+p.name+'</b><br><span style="font-size:12px;color:#888">'+p.pricePKR+' PKR</span></div><button class="smallBtn" style="background:#ef4444;color:#fff" onclick="delProd(\''+k+'\')">🗑️ Delete</button>';
-box.appendChild(d);
-var g=document.createElement('div'); g.style.cssText='background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,0.1)';
-g.innerHTML='<img src="'+(p.img||'')+'" style="width:100%;height:110px;object-fit:cover"><div style="padding:8px"><b style="font-size:13px">'+p.name+'</b><br><span style="font-size:12px;color:#888">'+p.pricePKR+' PKR</span></div>';
-gal.appendChild(g);
-});
-});
-}
-function delProd(k){if(confirm('Ye Product Delete karna hai?')){db.ref('products/'+k).remove();}}
-function loadUsers(){
-db.ref('users').on('value',function(s){
-ALL_USERS=s.val()||{};
-renderUsers();
-var total=Object.keys(ALL_USERS).length;
-var bal=0; Object.values(ALL_USERS).forEach(function(u){bal+=Number(u.balance||0);});
-document.getElementById('dashUsers').innerText=total;
-document.getElementById('dashBalance').innerText=bal.toFixed(2);
-});
+function updateAdminDashboard(){
+var userKeys=Object.keys(allUsers); var totalBal=0;
+userKeys.forEach(function(ph){ totalBal+=toNum(allUsers[ph].balance); });
+var totDep=0; var totWd=0;
+Object.keys(allDeposits).forEach(function(k){ if(allDeposits[k].status=='Approved') totDep+=toNum(allDeposits[k].amount); });
+Object.keys(allWithdraws).forEach(function(k){ if(allWithdraws[k].status=='Approved') totWd+=toNum(allWithdraws[k].amount); });
+setTxt('totalUsersCircle',userKeys.length); setTxt('totalUsers',userKeys.length);
+setTxt('totalAmountCircle',totalBal+' '+CURR_NAME);
+setTxt('totalEarningCircle',(totalBal+totWd-totDep)+' '+CURR_NAME);
+setTxt('totalDepositCircle',totDep+' '+CURR_NAME);
+setTxt('totalWithdrawCircle',totWd+' '+CURR_NAME);
+setTxt('totalOrdersCircle',Object.keys(allOrders).length); setTxt('totalOrders',Object.keys(allOrders).length);
+var pendDep=0; var pendWd=0;
+Object.keys(allDeposits).forEach(function(k){ if(allDeposits[k].status=='Pending') pendDep++; });
+Object.keys(allWithdraws).forEach(function(k){ if(allWithdraws[k].status=='Pending') pendWd++; });
+setTxt('totalDeposits',pendDep); setTxt('totalWithdraws',pendWd);
 }
 function renderUsers(){
-var box=document.getElementById('usersList'); box.innerHTML='';
-var q=(document.getElementById('userSearchInput').value||'').toLowerCase();
-Object.keys(ALL_USERS).forEach(function(phone){
-var u=ALL_USERS[phone];
-var name=(u.name||'User').toLowerCase();
-if(q && !name.includes(q) && !phone.includes(q)) return;
-var d=document.createElement('div'); d.className='userRow';
-d.innerHTML='<div><b>'+(u.name||'User')+'</b><br><span style="font-size:12px;color:#888">'+phone+' | Balance: '+(Number(u.balance||0)).toFixed(2)+' USDT | Plan: '+(u.currentPlan||'Koi Nahi')+'</span></div><button class="smallBtn" style="background:#0B1D3A;color:#fff" onclick="openUserDetail(\''+phone+'\')">👁️ Dekho</button>';
-box.appendChild(d);
+var q=(document.getElementById('userSearch').value||'').toLowerCase();
+var list=document.getElementById('usersList'); if(!list) return; var html='';
+Object.keys(allUsers).forEach(function(ph){
+var u=allUsers[ph]||{};
+if(q && (u.name||'').toLowerCase().indexOf(q)<0 && ph.indexOf(q)<0) return;
+html+='<div class="whiteBox"><b>'+(u.name||'User')+'</b><p>'+ph+' | Plan: '+(u.plan||'Free')+' | Balance: '+toNum(u.balance)+' '+CURR_NAME+' (≈ Rs '+(toNum(u.balance)*CURR_RATE)+')</p><button class="btn btnG btnSmall" onclick="giveBalance(\''+ph+'\')">+ Balance Do</button><button class="btn btnO btnSmall" onclick="blockUser(\''+ph+'\')">Block / Unblock</button><button class="btn btnB btnSmall" onclick="sendToOneUser(\''+ph+'\',\'Admin Message\',prompt(\'Message likhein:\')||\'Hello\')">Message Bhejo</button></div>';
 });
+list.innerHTML=html||'<p>Koi User nahi.</p>';
 }
-function filterUsers(){renderUsers();}
-function openUserDetail(phone){
-SELECTED_PHONE=phone; SELECTED_USER=ALL_USERS[phone]||{};
-document.getElementById('userDetailBox').style.display='block';
-document.getElementById('detailTitle').innerText='👤 '+(SELECTED_USER.name||'User')+' - '+phone;
-document.getElementById('userDetailContent').innerHTML='📱 <b>Phone:</b> '+phone+'<br>👤 <b>Naam:</b> '+(SELECTED_USER.name||'-')+'<br>💰 <b>Balance:</b> '+(Number(SELECTED_USER.balance||0)).toFixed(2)+' USDT<br>💵 <b>Total Earning:</b> '+(Number(SELECTED_USER.earning||0)).toFixed(2)+' USDT<br>📦 <b>Current Plan:</b> '+(SELECTED_USER.currentPlan||'Koi Nahi')+'<br>👥 <b>Referral Code:</b> '+(SELECTED_USER.myReferralCode||'-')+'<br>🚫 <b>Status:</b> '+(SELECTED_USER.blocked?'BLOCKED':'Active');
-document.getElementById('blockBtn').innerText=SELECTED_USER.blocked?'✅ Unblock Karo':'🚫 Block Karo';
-var team=document.getElementById('detailTeamList'); team.innerHTML='';
-var found=false;
-Object.keys(ALL_USERS).forEach(function(p){
-var u=ALL_USERS[p];
-if(u.referredBy===SELECTED_USER.myReferralCode){found=true; var dd=document.createElement('div'); dd.className='userRow'; dd.innerHTML='<div><b>'+(u.name||'User')+'</b><br><span style="font-size:12px">'+p+'</span></div>'; team.appendChild(dd);}
-});
-if(!found) team.innerHTML='<p style="color:#888;font-size:13px">Koi Team nahi.</p>';
-showPage('users');
+function giveBalance(ph){ var amt=prompt('Kitna Balance dena hai? '+CURR_NAME+' me'); if(!amt) return; db.ref('users/'+ph+'/balance').transaction(function(c){ return (c||0)+toNum(amt); }); }
+function blockUser(ph){ var u=allUsers[ph]||{}; var ns=(u.status==='Blocked')?'Active':'Blocked'; db.ref('users/'+ph).update({status:ns}); alert(ph+' - '+ns); }
+function renderDeposits(){
+var el=document.getElementById('depositList'); if(!el) return;
+el.innerHTML=Object.keys(allDeposits).map(function(k){ var d=allDeposits[k]||{}; return '<div class="whiteBox"><b>'+(d.name||'')+' ('+(d.phone||'')+')</b><p>'+toNum(d.amount)+' '+(d.currency||CURR_NAME)+' (≈ Rs '+(toNum(d.amount)*CURR_RATE)+') - Method: '+(d.method||'')+' - Trx: '+(d.trx||'')+' - Status: '+(d.status||'')+'</p><button class="btn btnG btnSmall" onclick="approveDeposit(\''+k+'\')">Approve</button><button class="btn btnR btnSmall" onclick="rejectDeposit(\''+k+'\')">Reject</button></div>'; }).join('')||'<p>Koi Deposit nahi.</p>';
 }
-function closeUserDetail(){document.getElementById('userDetailBox').style.display='none';}
-function quickAddBalance(){var a=prompt('Kitna Balance Add karna hai? USDT me likho:'); if(!a) return; var nb=Number(SELECTED_USER.balance||0)+Number(a); db.ref('users/'+SELECTED_PHONE).update({balance:nb}); db.ref('userNotifs_'+SELECTED_PHONE).push({title:'💰 Balance Add Hua',msg:'Admin ne aapke account me '+a+' USDT add kiye.',type:'balance',time:Date.now()}); alert('✅ Balance Add Ho Gaya!');}
-function quickCutBalance(){var a=prompt('Kitna Balance Katna hai? USDT me likho:'); if(!a) return; var nb=Number(SELECTED_USER.balance||0)-Number(a); if(nb<0) nb=0; db.ref('users/'+SELECTED_PHONE).update({balance:nb}); alert('✅ Balance Kat Gaya!');}
-function quickFreePlan(){var p=prompt('Kaunsa Plan Free dena hai? Naam likho:'); if(!p) return; db.ref('users/'+SELECTED_PHONE).update({currentPlan:p,planTime:Date.now()}); db.ref('userNotifs_'+SELECTED_PHONE).push({title:'🎁 Free Plan Mila',msg:'Admin ne aapko '+p+' Plan Free diya.',type:'plan',time:Date.now()}); alert('✅ Free Plan De Diya!');}
-function quickActivatePlan(){var p=prompt('Kaunsa Plan Active karna hai? Naam likho:'); if(!p) return; db.ref('users/'+SELECTED_PHONE).update({currentPlan:p,planTime:Date.now()}); alert('✅ Plan Active Kar Diya!');}
-function toggleBlockUser(){var nb=!SELECTED_USER.blocked; db.ref('users/'+SELECTED_PHONE).update({blocked:nb}); alert(nb?'🚫 User Block Ho Gaya!':'✅ User Unblock Ho Gaya!');}
-function sendMsgToUser(){var t=document.getElementById('msgToUserText').value; if(!t){alert('Message likho!');return;} db.ref('userNotifs_'+SELECTED_PHONE).push({title:'📩 Admin Message',msg:t,type:'admin',time:Date.now()}); document.getElementById('msgToUserStatus').innerText='✅ Message Bhej Diya!';}
-function loadPending(){
-db.ref('pendingDeposits').on('value',function(s){
-var box=document.getElementById('pendingDepositsAdmin'); box.innerHTML='';
-var v=s.val()||{}; var keys=Object.keys(v);
-if(!keys.length){box.innerHTML='<p style="color:#888">Koi Deposit Pending nahi.</p>';return;}
-keys.forEach(function(k){
-var d=v[k];
-var el=document.createElement('div'); el.className='pendingBox';
-el.innerHTML='<b>'+(d.userName||'')+' - '+d.phone+'</b><br>Amount: '+d.amount+' PKR | Method: '+d.method+'<br>Trx ID: <b>'+(d.trx||'')+'</b><br><div style="display:flex;gap:8px;margin-top:8px"><button class="smallBtn" style="background:#25D366;color:#fff;flex:1" onclick="approveDeposit(\''+k+'\')">✅ Approve</button><button class="smallBtn" style="background:#ef4444;color:#fff;flex:1" onclick="rejectDeposit(\''+k+'\')">❌ Reject</button></div>';
-box.appendChild(el);
-});
-});
-db.ref('pendingWithdraws').on('value',function(s){
-var box=document.getElementById('pendingWithdrawsAdmin'); box.innerHTML='';
-var v=s.val()||{}; var keys=Object.keys(v);
-if(!keys.length){box.innerHTML='<p style="color:#888">Koi Withdraw Pending nahi.</p>';return;}
-keys.forEach(function(k){
-var d=v[k];
-var el=document.createElement('div'); el.className='pendingBox';
-el.innerHTML='<b>'+(d.userName||'')+' - '+d.phone+'</b><br>Amount: '+d.amount+' USDT | Wallet: '+(d.wallet||'')+'<br><div style="display:flex;gap:8px;margin-top:8px"><button class="smallBtn" style="background:#25D366;color:#fff;flex:1" onclick="approveWithdraw(\''+k+'\')">✅ Approve</button><button class="smallBtn" style="background:#ef4444;color:#fff;flex:1" onclick="rejectWithdraw(\''+k+'\')">❌ Reject</button></div>';
-box.appendChild(el);
-});
-});
-db.ref('pendingOrders').on('value',function(s){
-var box=document.getElementById('pendingOrdersAdmin'); box.innerHTML='';
-var v=s.val()||{}; var keys=Object.keys(v);
-if(!keys.length){box.innerHTML='<p style="color:#888">Koi Order Pending nahi.</p>';return;}
-keys.forEach(function(k){
-var d=v[k];
-var el=document.createElement('div'); el.className='pendingBox';
-el.innerHTML='<b>'+(d.userName||'')+' - '+d.phone+'</b><br>Product: '+(d.productName||'')+' | Address: '+(d.address||'')+'<br><div style="display:flex;gap:8px;margin-top:8px"><button class="smallBtn" style="background:#25D366;color:#fff;flex:1" onclick="approveOrder(\''+k+'\')">✅ Approve</button><button class="smallBtn" style="background:#ef4444;color:#fff;flex:1" onclick="rejectOrder(\''+k+'\')">❌ Reject</button></div>';
-box.appendChild(el);
-});
-});
+function approveDeposit(k){ var d=allDeposits[k]; if(!d) return; db.ref('deposits/'+k).update({status:'Approved'}); db.ref('users/'+d.phone+'/balance').transaction(function(c){ return (c||0)+toNum(d.amount); }); sendToOneUser(d.phone,'✅ Deposit Approved','Aapka '+toNum(d.amount)+' '+CURR_NAME+' Deposit Approve ho gaya.'); }
+function rejectDeposit(k){ db.ref('deposits/'+k).update({status:'Rejected'}); }
+function renderWithdraws(){
+var el=document.getElementById('withdrawList'); if(!el) return;
+el.innerHTML=Object.keys(allWithdraws).map(function(k){ var d=allWithdraws[k]||{}; return '<div class="whiteBox"><b>'+(d.name||'')+' ('+(d.phone||'')+')</b><p>'+toNum(d.amount)+' '+(d.currency||CURR_NAME)+' (≈ Rs '+(toNum(d.amount)*CURR_RATE)+') - Method: '+(d.method||'')+' - Number: '+(d.number||'')+' - Status: '+(d.status||'')+'</p><button class="btn btnG btnSmall" onclick="approveWithdraw(\''+k+'\')">Approve</button><button class="btn btnR btnSmall" onclick="rejectWithdraw(\''+k+'\')">Reject</button></div>'; }).join('')||'<p>Koi Withdraw nahi.</p>';
 }
-function approveDeposit(k){
-db.ref('pendingDeposits/'+k).once('value').then(function(s){
-var d=s.val(); if(!d) return;
-db.ref('users/'+d.phone).once('value').then(function(us){
-var u=us.val()||{}; var usdt=Number(d.amount)/300; var nb=Number(u.balance||0)+usdt;
-db.ref('users/'+d.phone).update({balance:nb});
-db.ref('userNotifs_'+d.phone).push({title:'✅ Deposit Approve Ho Gaya',msg:'Aapka '+d.amount+' PKR Deposit Approve ho gaya. '+usdt.toFixed(2)+' USDT Balance me add ho gaye.',type:'deposit',time:Date.now()});
-db.ref('pendingDeposits/'+k).remove(); alert('✅ Deposit Approve Ho Gaya! Pending se Remove ho gaya!');
-});
-});
+function approveWithdraw(k){ var d=allWithdraws[k]; if(!d) return; db.ref('withdraws/'+k).update({status:'Approved'}); db.ref('users/'+d.phone+'/balance').transaction(function(c){ return (c||0)-toNum(d.amount); }); sendToOneUser(d.phone,'✅ Withdraw Approved','Aapka '+toNum(d.amount)+' '+CURR_NAME+' Withdraw Approve ho gaya.'); }
+function rejectWithdraw(k){ var d=allWithdraws[k]; if(!d) return; db.ref('withdraws/'+k).update({status:'Rejected'}); if(d) db.ref('users/'+d.phone+'/balance').transaction(function(c){ return (c||0)+toNum(d.amount); }); }
+function previewPlanImg(e){ var f=e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(ev){ newPlanImgData=ev.target.result; var im=document.getElementById('newPlanImgPreview'); im.src=newPlanImgData; im.style.display='block'; }; r.readAsDataURL(f); }
+function previewProdImg(e){ var f=e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(ev){ newProdImgData=ev.target.result; var im=document.getElementById('prodImgPreview'); im.src=newProdImgData; im.style.display='block'; }; r.readAsDataURL(f); }
+function previewLogoFile(e){ var f=e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(ev){ newLogoImgData=ev.target.result; var im=document.getElementById('logoFilePreview'); im.src=newLogoImgData; im.style.display='block'; }; r.readAsDataURL(f); }
+function previewAdVideo(e){ var f=e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(ev){ newAdVideoData=ev.target.result; alert('Video ready hai, ab Ad Add Karo dabao'); }; r.readAsDataURL(f); }
+function previewPayImg(e){ var f=e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(ev){ newPayImgData=ev.target.result; var im=document.getElementById('payImgPreview'); im.src=newPayImgData; im.style.display='block'; }; r.readAsDataURL(f); }
+function previewTeamImg(e){ var f=e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(ev){ newTeamImgData=ev.target.result; var im=document.getElementById('teamImgPreview'); im.src=newTeamImgData; im.style.display='block'; }; r.readAsDataURL(f); }
+function addNewPlan(){
+var name=document.getElementById('newPlanName').value.trim(); if(!name){ alert('Plan ka naam likhein'); return; }
+var daily=toNum(document.getElementById('newPlanDaily').value); var dur=toNum(document.getElementById('newPlanDuration').value); var total=Number((daily*dur).toFixed(2));
+db.ref('plans').push({name:name,price:toNum(document.getElementById('newPlanPrice').value),refComm:toNum(document.getElementById('newPlanRefComm').value),adComm:toNum(document.getElementById('newPlanAdComm').value),daily:daily,dailyAds:toNum(document.getElementById('newPlanDailyAds').value),weekly:toNum(document.getElementById('newPlanWeekly').value),duration:dur,totalProfit:total,img:document.getElementById('newPlanImgLink').value||newPlanImgData,detail:'Daily: '+document.getElementById('newPlanDaily').value+' | Weekly: '+document.getElementById('newPlanWeekly').value,time:Date.now()});
+alert('Plan Add Ho Gaya - Total Profit: '+total.toFixed(2));
 }
-function rejectDeposit(k){if(confirm('Reject karna hai?')){db.ref('pendingDeposits/'+k).remove(); alert('❌ Deposit Reject Ho Gaya! Pending se Remove ho gaya!');}}
-function approveWithdraw(k){
-db.ref('pendingWithdraws/'+k).once('value').then(function(s){
-var d=s.val(); if(!d) return;
-db.ref('userNotifs_'+d.phone).push({title:'✅ Withdraw Approve Ho Gaya',msg:'Aapka '+d.amount+' USDT Withdraw Approve ho gaya.',type:'withdraw',time:Date.now()});
-db.ref('pendingWithdraws/'+k).remove(); alert('✅ Withdraw Approve Ho Gaya!');
-});
+function renderPlansAdmin(){
+var el=document.getElementById('plansListAdmin'); if(!el) return;
+el.innerHTML=Object.keys(allPlans).map(function(k){ var p=allPlans[k]||{}; return '<div class="planCardAdmin"><b>'+(p.name||'')+'</b><p>Price: '+toNum(p.price)+' '+CURR_NAME+' | Daily: '+toNum(p.daily)+' | Total: '+(Number(p.totalProfit||0)).toFixed(2)+'</p><button class="btn btnR btnSmall" onclick="deletePlan(\''+k+'\')">Delete</button></div>'; }).join('')||'<p>Koi Plan nahi.</p>';
 }
-function rejectWithdraw(k){
-db.ref('pendingWithdraws/'+k).once('value').then(function(s){
-var d=s.val(); if(!d) return;
-db.ref('users/'+d.phone).once('value').then(function(us){var u=us.val()||{}; var nb=Number(u.balance||0)+Number(d.amount); db.ref('users/'+d.phone).update({balance:nb}); db.ref('pendingWithdraws/'+k).remove(); alert('❌ Withdraw Reject - Balance Wapis Kar Diya!');});
-});
+function deletePlan(k){ if(confirm('Delete karein?')) db.ref('plans/'+k).remove(); }
+function addProduct(){
+var name=document.getElementById('prodName').value.trim(); if(!name){ alert('Product naam likhein'); return; }
+db.ref('products').push({name:name,price:toNum(document.getElementById('prodPrice').value),resellComm:toNum(document.getElementById('prodResellComm').value),detail:document.getElementById('prodDetail').value,img:document.getElementById('prodImg').value||newProdImgData,currencyPrice:toNum(document.getElementById('prodPrice').value),time:Date.now()});
+alert('Product Add Ho Gaya');
 }
-function approveOrder(k){db.ref('pendingOrders/'+k).once('value').then(function(s){var d=s.val(); if(!d) return; db.ref('userNotifs_'+d.phone).push({title:'✅ Order Approve Ho Gaya',msg:'Aapka '+(d.productName||'Order')+' Approve ho gaya.',type:'order',time:Date.now()}); db.ref('pendingOrders/'+k).remove(); alert('✅ Order Approve Ho Gaya!');});}
-function rejectOrder(k){if(confirm('Reject karna hai?')){db.ref('pendingOrders/'+k).remove(); alert('❌ Order Reject Ho Gaya!');}}
-function loadSettings(){
-db.ref('appSettings').once('value').then(function(s){
-var v=s.val()||{};
-if(v.topTitle) document.getElementById('topTitle').value=v.topTitle;
-if(v.topDetail) document.getElementById('topDetail').value=v.topDetail;
-if(v.topColor) document.getElementById('topColor').value=v.topColor;
-if(v.topShow!==undefined) document.getElementById('topShow').checked=v.topShow;
-if(v.accountTitle) document.getElementById('setAccountTitle').value=v.accountTitle;
-if(v.easypaisa) document.getElementById('setEasypaisa').value=v.easypaisa;
-if(v.jazzcash) document.getElementById('setJazzcash').value=v.jazzcash;
-if(v.bankName) document.getElementById('setBankName').value=v.bankName;
-if(v.bankAccount) document.getElementById('setBankAccount').value=v.bankAccount;
-if(v.depositNumber) document.getElementById('setDepNum').value=v.depositNumber;
-if(v.appName) document.getElementById('setAppName').value=v.appName;
-if(v.heroTitle) document.getElementById('setHeroTitle').value=v.heroTitle;
-if(v.heroSub) document.getElementById('setHeroSub').value=v.heroSub;
-if(v.aboutText) document.getElementById('setAbout').value=v.aboutText;
-if(v.ceoName) document.getElementById('setCeoName').value=v.ceoName;
-if(v.ceoMsg) document.getElementById('setCeoMsg').value=v.ceoMsg;
-if(v.whatsapp) document.getElementById('setWhatsapp').value=v.whatsapp;
-if(v.currencyName) document.getElementById('setCurrName').value=v.currencyName;
-if(v.currencyRate) document.getElementById('setCurrRate').value=v.currencyRate;
-if(v.refRate) document.getElementById('setRefRate').value=v.refRate;
-if(v.adRate){document.getElementById('setAdRate').value=v.adRate; document.getElementById('setAdRate2').value=v.adRate;}
-if(v.adLimit) document.getElementById('setAdLimit').value=v.adLimit;
-if(v.fbLink) document.getElementById('setFbLink').value=v.fbLink;
-if(v.ttLink) document.getElementById('setTtLink').value=v.ttLink;
-if(v.waLink) document.getElementById('setWaLink').value=v.waLink;
-if(v.followMust!==undefined) document.getElementById('setFollowMust').checked=v.followMust;
-if(v.topShow && v.topTitle){document.getElementById('dashTopMsg').innerText=v.topTitle+' - '+v.topDetail; document.getElementById('dashTopMsg').style.background=v.topColor||'#FFD700';}
-});
-db.ref('plans').once('value').then(function(s){document.getElementById('dashPlans').innerText=Object.keys(s.val()||{}).length;});
-db.ref('products').once('value').then(function(s){document.getElementById('dashProducts').innerText=Object.keys(s.val()||{}).length;});
-db.ref('pendingOrders').once('value').then(function(s){document.getElementById('dashOrders').innerText=Object.keys(s.val()||{}).length;});
+function renderProductsAdmin(){
+var el=document.getElementById('productsListAdmin'); if(!el) return;
+el.innerHTML=Object.keys(allProducts).map(function(k){ var p=allProducts[k]||{}; return '<div class="planCardAdmin">'+(p.img?'<img src="'+p.img+'" class="prodImgA">':'')+'<br><b>'+(p.name||'')+'</b><p>'+toNum(p.price)+' '+CURR_NAME+'</p><button class="btn btnR btnSmall" onclick="deleteProduct(\''+k+'\')">Delete</button></div>'; }).join('');
 }
-loadPlans(); loadProducts(); loadUsers(); loadPending(); loadSettings();
-</script></body></html>
+function deleteProduct(k){ if(confirm('Delete karein?')) db.ref('products/'+k).remove(); }
+function renderOrders(){
+var el=document.getElementById('ordersList'); if(!el) return;
+el.innerHTML=Object.keys(allOrders).map(function(k){ var o=allOrders[k]||{}; return '<div class="whiteBox"><b>'+(o.product||'')+' - '+(o.type||'')+'</b><p>'+(o.name||'')+' ('+(o.phone||'')+') - '+(o.address||'')+'</p></div>'; }).join('')||'<p>Koi Order nahi.</p>';
+}
+function addAd(){
+var title=document.getElementById('adTitle').value.trim(); if(!title){ alert('Title likhein'); return; }
+db.ref('ads').push({title:title,platform:document.getElementById('adPlatform').value,link:document.getElementById('adLink').value,video:newAdVideoData,followLink:document.getElementById('adFollowLink').value,duration:toNum(document.getElementById('adSeconds').value)||15,earn:toNum(document.getElementById('adReward').value)||10,time:Date.now()});
+alert('Ad Add Ho Gaya'); newAdVideoData='';
+}
+function renderAdsAdmin(){
+var el=document.getElementById('adsListAdmin'); if(!el) return;
+el.innerHTML=Object.keys(allAds).map(function(k){ var a=allAds[k]||{}; return '<div class="whiteBox"><b>'+(a.title||'')+'</b><p>'+(a.platform||'')+' | '+(a.duration||15)+' sec | '+toNum(a.earn)+' '+CURR_NAME+' | Follow: '+(a.followLink?'Lazmi':'Nahi')+'</p><button class="btn btnR btnSmall" onclick="deleteAd(\''+k+'\')">Delete</button></div>'; }).join('')||'<p>Koi Ad nahi.</p>';
+}
+function deleteAd(k){ if(confirm('Delete karein?')) db.ref('ads/'+k).remove(); }
+function addPaymentMethod(){
+var name=document.getElementById('payName').value.trim(); if(!name){ alert('Method ka naam likhein'); return; }
+db.ref('paymentMethods').push({name:name,currency:document.getElementById('payCurrency').value||CURR_NAME,account:document.getElementById('payAccount').value,title:document.getElementById('payTitle').value,img:document.getElementById('payImg').value||newPayImgData,time:Date.now()});
+alert('Payment Method Add Ho Gaya - User ko Deposit + Withdraw dono me nazar aayega'); newPayImgData='';
+}
+function renderPayMethodsAdmin(){
+var el=document.getElementById('payMethodsList'); if(!el) return;
+el.innerHTML=Object.keys(payMethods).map(function(k){ var m=payMethods[k]||{}; return '<div class="whiteBox"><b>'+(m.name||'')+'</b><p>'+(m.currency||'')+' | '+(m.account||'')+' | '+(m.title||'')+'</p>'+(m.img?'<img src="'+m.img+'" style="width:60px;height:40px;object-fit:cover;border-radius:6px">':'')+'<br><button class="btn btnR btnSmall" onclick="deletePayMethod(\''+k+'\')">Delete</button></div>'; }).join('')||'<p>Abhi koi Method nahi.</p>';
+}
+function deletePayMethod(k){ if(confirm('Delete karein?')) db.ref('paymentMethods/'+k).remove(); }
+function addTeamMember(){
+var nm=document.getElementById('teamName').value.trim(); if(!nm){ alert('Naam likho'); return; }
+db.ref('teamMembers').push({name:nm,role:document.getElementById('teamRole').value||'',img:document.getElementById('teamImg').value||newTeamImgData,time:Date.now()});
+alert('Team Member Add Ho Gaya - Index par aa jayega'); document.getElementById('teamName').value=''; newTeamImgData='';
+}
+function renderTeamAdmin(){
+var el=document.getElementById('teamListAdmin'); if(!el) return;
+el.innerHTML=Object.keys(allTeamMembers).map(function(k){ var m=allTeamMembers[k]||{}; return '<div class="whiteBox">'+(m.img?'<img src="'+m.img+'" style="width:50px;height:50px;object-fit:cover;border-radius:50%"> ':'')+'<b>'+(m.name||'')+'</b><p>'+(m.role||'')+'</p><button class="btn btnR btnSmall" onclick="deleteTeamMember(\''+k+'\')">Delete</button></div>'; }).join('')||'<p>Koi Team Member nahi.</p>';
+}
+function deleteTeamMember(k){ if(confirm('Delete karein?')) db.ref('teamMembers/'+k).remove(); }
+function saveNotice(){
+var t=document.getElementById('noticeTitle').value.trim(); var m=document.getElementById('noticeMsg').value.trim();
+if(!t||!m){ alert('Title + Message dono likho'); return; }
+db.ref('appSettings').update({noticeTitle:t,noticeMsg:m,noticeTime:Date.now()});
+document.getElementById('noticeSaveMsg').innerText='✅ Notice Lag Gaya! Index + User par Show hoga.';
+}
+function clearNotice(){ db.ref('appSettings').update({noticeTitle:'',noticeMsg:''}); document.getElementById('noticeSaveMsg').innerText='Notice Hata Diya Gaya.'; }
+function toggleReferRequired(){ withdrawRules.referRequired=!withdrawRules.referRequired; updateReferSwitchUI(); db.ref('withdrawSettings').update({referRequired:withdrawRules.referRequired}); }
+function updateReferSwitchUI(){ var b=document.getElementById('referSwitchBtn'); if(!b) return; if(withdrawRules.referRequired){ b.innerText='ON Hai - Referral Lazmi'; b.className='btn btnG switchBtn'; } else { b.innerText='OFF Hai - Bina Referral Ke Hoga'; b.className='btn btnR switchBtn'; } }
+function saveWithdrawRules(){ var r={referRequired:withdrawRules.referRequired,minReferrals:toNum(document.getElementById('setMinReferrals').value),minAds:toNum(document.getElementById('setMinAds').value),minWithdraw:toNum(document.getElementById('setMinWd').value)}; db.ref('withdrawSettings').update(r); document.getElementById('wdRuleMsg').innerText='✅ Withdraw Rules Save Ho Gaye! Referral: '+(r.referRequired?'ON':'OFF')+' | Min Referral: '+r.minReferrals; }
+function saveCurrencySettings(){ var name=document.getElementById('setCurrencyName').value.trim()||'USDT'; var rate=toNum(document.getElementById('setCurrencyRate').value)||300; CURR_NAME=name; CURR_RATE=rate; db.ref('appSettings').update({currencyName:name,currencyRate:rate}); document.getElementById('currSaveMsg').innerText='✅ Currency Save Ho Gayi: 1 '+name+' = Rs '+rate; updateAdminDashboard(); }
+function saveLandingSettings(){ db.ref('appSettings').update({heroTitle:document.getElementById('setHeroTitle').value,heroSub:document.getElementById('setHeroSub').value,aboutText:document.getElementById('setAbout').value,ceoName:document.getElementById('setCeoName').value,ceoMsg:document.getElementById('setCeoMsg').value,whatsapp:document.getElementById('setWhatsapp').value,timing:document.getElementById('setTiming').value}); document.getElementById('landingSaveMsg').innerText='✅ Landing Page Save Ho Gaya!'; }
+function saveThemeSettings(){ db.ref('appSettings').update({themeColor:document.getElementById('setThemeColor').value,themeBg:document.getElementById('setThemeBg').value,bgImage:document.getElementById('setBgImage').value}); alert('Theme Save Ho Gaya'); }
+function saveLogoSettings(){ var logo=document.getElementById('setLogo').value||newLogoImgData; db.ref('appSettings').update({appName:document.getElementById('setAppName').value,logo:logo,youtube:document.getElementById('setYoutube').value,facebook:document.getElementById('setFacebook').value,instagram:document.getElementById('setInstagram').value,tiktok:document.getElementById('setTiktok').value}); document.getElementById('logoSaveMsg').innerText='✅ Logo + Links Save Ho Gaye!'; }
+function saveDepositSettings(){ db.ref('appSettings').update({easyNumber:document.getElementById('setEasy').value,easyTitle:document.getElementById('setEasyTitle').value,bankName:'UBL - United Bank Limited',bankTitle:document.getElementById('setBankTitle').value,bankAcc:document.getElementById('setBankAcc').value,minDeposit:toNum(document.getElementById('setMinDep').value),maxDeposit:toNum(document.getElementById('setMaxDep').value),minWithdraw:toNum(document.getElementById('setMinWd').value)}); document.getElementById('depSaveMsg').innerText='✅ Deposit Settings Save Ho Gaye! Bank: UBL - United Bank Limited'; }
+function saveUserSettings(){ db.ref('appSettings').update({perAd:toNum(document.getElementById('setPerAd').value),adsCount:toNum(document.getElementById('setAdsCount').value),refBonus:toNum(document.getElementById('setRefer').value),welcome:toNum(document.getElementById('setWelcome').value)}); alert('Save Ho Gaya'); }
+function startAdminListening(){
+if(!db) return;
+db.ref('users').on('value',function(s){ allUsers=s.val()||{}; renderUsers(); updateAdminDashboard(); });
+db.ref('deposits').on('value',function(s){ allDeposits=s.val()||{}; renderDeposits(); updateAdminDashboard(); });
+db.ref('withdraws').on('value',function(s){ allWithdraws=s.val()||{}; renderWithdraws(); updateAdminDashboard(); });
+db.ref('orders').on('value',function(s){ allOrders=s.val()||{}; renderOrders(); updateAdminDashboard(); });
+db.ref('notifications').on('value',function(s){ adminNotifs=[]; s.forEach(function(ch){ var v=ch.val()||{}; v._key=ch.key; adminNotifs.unshift(v); }); renderAdminNotifs(); });
+db.ref('ads').on('value',function(s){ allAds=s.val()||{}; renderAdsAdmin(); });
+db.ref('products').on('value',function(s){ allProducts=s.val()||{}; renderProductsAdmin(); });
+db.ref('plans').on('value',function(s){ allPlans=s.val()||{}; renderPlansAdmin(); });
+db.ref('paymentMethods').on('value',function(s){ payMethods=s.val()||{}; renderPayMethodsAdmin(); });
+db.ref('teamMembers').on('value',function(s){ allTeamMembers=s.val()||{}; renderTeamAdmin(); });
+db.ref('withdrawSettings').on('value',function(s){ var v=s.val()||{}; withdrawRules.referRequired=(v.referRequired===true||v.referRequired==='ON'); if(v.minReferrals!==undefined) withdrawRules.minReferrals=v.minReferrals; if(v.minWithdraw!==undefined) withdrawRules.minWithdraw=v.minWithdraw; if(v.minAds!==undefined) withdrawRules.minAds=v.minAds; var mr=document.getElementById('setMinReferrals'); if(mr) mr.value=withdrawRules.minReferrals; var ma=document.getElementById('setMinAds'); if(ma) ma.value=withdrawRules.minAds; updateReferSwitchUI(); });
+db.ref('appSettings').on('value',function(s){ var v=s.val()||{}; if(v.currencyName){ CURR_NAME=v.currencyName; var cn=document.getElementById('setCurrencyName'); if(cn) cn.value=CURR_NAME; } if(v.currencyRate){ CURR_RATE=toNum(v.currencyRate); var cr=document.getElementById('setCurrencyRate'); if(cr) cr.value=CURR_RATE; } if(v.appName) setTxt('topAppName','👑 ADMIN - '+v.appName); if(v.logo){ var li=document.getElementById('loginLogo'); if(li){ li.src=v.logo; li.style.display='block'; } } if(v.whatsapp){ var f=document.querySelector('.floatWa'); if(f) f.href='https://api.whatsapp.com/send?phone='+v.whatsapp; } if(v.heroTitle) document.getElementById('setHeroTitle').value=v.heroTitle; if(v.aboutText) document.getElementById('setAbout').value=v.aboutText; if(v.ceoName) document.getElementById('setCeoName').value=v.ceoName; if(v.noticeTitle) document.getElementById('noticeTitle').value=v.noticeTitle; if(v.noticeMsg) document.getElementById('noticeMsg').value=v.noticeMsg; updateAdminDashboard(); });
+}
+</script>
+</body></html>
