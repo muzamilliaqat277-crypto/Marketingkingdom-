@@ -2,147 +2,196 @@
 <html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Marketing Kingdom</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f2f2f2;padding-bottom:40px}
-.topbar{background:#0B1D3A;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99}
-.topbar b{color:#FFD700}.menuBtn{background:#FFD700;border:none;padding:8px 12px;border-radius:8px;font-weight:bold;cursor:pointer}
-.hero{background:#0B1D3A;color:#fff;padding:30px 15px;text-align:center}
-.hero h1{color:#FFD700;font-size:28px}.hero p{color:#ddd;margin-top:8px;font-size:14px}
-.whiteBox{background:#fff;padding:15px;border-radius:12px;margin:12px 15px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
-input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #ddd;border-radius:10px;font-size:14px}
-.btn{display:block;width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none;font-size:15px}
-.btnG{background:#25D366;color:#fff}.btnB{background:#0B1D3A;color:#fff}.btnO{background:#ff8c00;color:#fff}.btnW{background:#fff;color:#0B1D3A;border:1px solid #ddd}
-label{font-weight:bold;font-size:13px;display:block;margin-top:10px}
-.noticeBoard{background:#FFD700;border:2px solid #0B1D3A;border-radius:12px;padding:14px;margin:12px 15px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,0.15)}
-.planCard{background:#fff;padding:15px;border-radius:12px;margin:12px 15px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border:2px solid #FFD700}
-.prodGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.prodCard{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.08);border:1px solid #eee}
-.tabs{display:flex;gap:10px;margin:12px 15px}.tabBtn{flex:1;padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;background:#ddd}.tabBtn.active{background:#0B1D3A;color:#fff}
+body{background:#f2f2f2;color:#0B1D3A}
+.topbar{background:#0B1D3A;color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99}
+.topbar b{color:#FFD700;font-size:18px}
+.topBtns{display:flex;gap:8px;align-items:center}
+.langSel{background:#fff;color:#0B1D3A;border:none;padding:7px 10px;border-radius:8px;font-weight:bold;cursor:pointer}
+.loginBtn{background:#FFD700;color:#0B1D3A;border:none;padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
+.hero{background:linear-gradient(135deg,#0B1D3A,#1a3a6b);color:#fff;padding:30px 15px;text-align:center}
+.hero h1{font-size:26px;line-height:1.3}.hero h1 span{color:#FFD700}
+.hero p{color:#ddd;margin-top:10px;font-size:14px;line-height:1.6}
+.heroBtns{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.btn{padding:13px 20px;border:none;border-radius:12px;font-weight:bold;cursor:pointer;font-size:15px;flex:1;max-width:220px}
+.btnG{background:#25D366;color:#fff}.btnY{background:#FFD700;color:#0B1D3A}
+.section{padding:15px}
+.whiteBox{background:#fff;padding:16px;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,0.07);margin-bottom:14px}
+.whiteBox h2{font-size:18px;margin-bottom:8px}.whiteBox p{font-size:14px;line-height:1.7;color:#444}
+.statGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.statCard{background:#f8f9ff;padding:12px;border-radius:12px;text-align:center;border:1px solid #eef0ff}
+.statCard b{font-size:18px;color:#0B1D3A}.statCard span{font-size:11px;color:#888}
+/* PRODUCTS - LINE ME - CRAWL */
+.prodScroll{display:flex;gap:12px;overflow-x:auto;padding:10px 2px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.prodScroll::-webkit-scrollbar{height:6px}.prodScroll::-webkit-scrollbar-thumb{background:#FFD700;border-radius:10px}
+.prodCard{min-width:170px;max-width:170px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.08);flex-shrink:0}
+.prodCard img{width:100%;height:130px;object-fit:cover}
+.prodCardBody{padding:10px}.prodCardBody b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prodCardBody span{font-size:13px;color:#25D366;font-weight:bold}
+.seeMoreBtn{width:100%;margin-top:8px;padding:8px;border:none;border-radius:8px;background:#0B1D3A;color:#fff;font-weight:bold;cursor:pointer;font-size:13px}
+.scrollHint{text-align:center;font-size:12px;color:#888;margin-top:6px}
+.ceoBox{display:flex;gap:12px;align-items:center}
+.ceoAvatar{width:60px;height:60px;border-radius:50%;background:#FFD700;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.planGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.planCard{background:#FFFBEB;border:2px solid #FFD700;border-radius:12px;padding:12px;text-align:center}
+.planCard b{color:#0B1D3A}.planCard span{font-size:12px;color:#888}
+input,select{width:100%;padding:12px;margin-top:8px;border:1px solid #ddd;border-radius:10px;font-size:14px}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:200;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}.modalBox{background:#fff;width:100%;max-width:500px;border-radius:18px 18px 0 0;padding:20px;max-height:85%;overflow-y:auto}
+.modalBox img{width:100%;height:220px;object-fit:cover;border-radius:12px}
+.closeBtn{float:right;background:#eee;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:bold}
+.footer{background:#0B1D3A;color:#aaa;padding:20px;text-align:center;font-size:12px;line-height:1.7;margin-top:10px}
+.footer b{color:#FFD700}
 </style></head><body>
-<div class="topbar"><b id="topAppName">👑 MARKETING KINGDOM</b><div style="display:flex;gap:6px"><button type="button" class="menuBtn" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">🛍️ Products</button><button type="button" class="menuBtn" onclick="document.getElementById('loginBox').scrollIntoView({behavior:'smooth'})">🔐 Login</button></div></div>
-<div id="topMsgBox" class="noticeBoard" style="display:none"><div style="font-size:12px">📢 NOTICE BOARD</div><div id="noticeTitle" style="font-size:18px;margin-top:4px"></div><div id="noticeDetail" style="font-weight:normal;color:#333;margin-top:4px;font-size:14px"></div></div>
-<div class="hero"><h1 id="heroTitle">Welcome To Marketing Kingdom</h1><p id="heroSub">Roz Earning Karo - Ads Dekho, Referral Karo, Plans Lo</p><p style="margin-top:10px;color:#FFD700;font-weight:bold">👤 CEO: Muhammad Muzamil Liaqat</p><div style="display:flex;gap:8px;margin-top:14px"><button type="button" class="btn btnG" onclick="document.getElementById('loginBox').scrollIntoView({behavior:'smooth'});showAuth('register')">📝 Register Karo</button><button type="button" class="btn btnO" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">🛍️ Products Dekho</button></div></div>
-<div class="whiteBox"><h3>ℹ️ Hamare Bare Me</h3><p id="aboutText" style="margin-top:8px;color:#555;line-height:1.7">Marketing Kingdom - Pakistan ka Trusted Earning Platform. Ads dekho, Plans lo, Referral se Earning karo.</p></div>
-<div class="whiteBox"><h3>👤 CEO Message</h3><p style="margin-top:8px;color:#555;line-height:1.7"><b id="ceoName">Muhammad Muzamil Liaqat</b><br><span id="ceoMsg">Assalam-o-Alaikum! Mera maqsad hai ke har Pakistani ghar baithe Halal Earning kare. Imaan dari se kaam karo, mehnat karo, Allah barkat dega.</span></p></div>
-<div class="whiteBox"><h3>📦 Plans - Pehle Dekh Lo, Phir Join Karo</h3><div id="landingPlans"><p style="color:#888">Plans Loading...</p></div></div>
-<div class="whiteBox" id="productsSection"><h3>🛍️ Hamare Products - Gallery</h3><p style="color:#888;font-size:13px">Admin ne jo Products lagaye hain, wohi yahan dikhenge. Order karne ke liye pehle Register karo.</p><div id="landingProducts" class="prodGrid"><p style="color:#888">Products Loading...</p></div></div>
-<div class="whiteBox"><h3>🏦 Deposit Accounts - Payment Yahan Bhejni Hai</h3><p style="line-height:1.9;margin-top:8px"><b>Naam:</b> Muhammad Muzamil Liaqat<br><b>Easypaisa:</b> <b style="color:#dc2626">03108526104</b><br><b>JazzCash:</b> <b style="color:#dc2626">03108526104</b><br><b>Bank - BL Bank:</b> <b style="color:#dc2626">1360316410388</b><br><b>Title:</b> Muhammad Muzamil Liaqat</p></div>
-<div id="loginBox" class="whiteBox"><div class="tabs"><button type="button" class="tabBtn active" id="tabLogin" onclick="showAuth('login')">🔐 Login</button><button type="button" class="tabBtn" id="tabRegister" onclick="showAuth('register')">📝 Register</button></div>
-<div id="auth-login"><h3>🔐 Login Karo</h3><label>Phone Number</label><input id="loginPhone" placeholder="03xx-xxxxxxx"><label>Password</label><input id="loginPass" type="password" placeholder="Password"><button type="button" class="btn btnB" onclick="doLogin()" style="margin-top:12px">🔐 Login Karo - Dashboard Khulega</button><p id="loginMsg" style="text-align:center;color:red;font-weight:bold;margin-top:8px"></p><p style="text-align:center;margin-top:10px;font-size:13px">Admin ho? <b onclick="showAdminLogin()" style="color:#0B1D3A;cursor:pointer;text-decoration:underline">Admin Login Yahan Karo →</b></p></div>
-<div id="auth-register" style="display:none"><h3>📝 Register Karo - Naya Account</h3><label>Full Name</label><input id="regName" placeholder="Poora Naam"><label>Father Name</label><input id="regFather" placeholder="Father Ka Naam"><label>Phone Number</label><input id="regPhone" placeholder="03xx-xxxxxxx"><label>Password</label><input id="regPass" type="password" placeholder="Password Banao"><label>Date of Birth</label><input id="regDob" type="date"><label>CNIC Number</label><input id="regCnic" placeholder="35202-xxxxxxx-x"><label>Province</label><select id="regProvince"><option>Punjab</option><option>Sindh</option><option>KPK</option><option>Balochistan</option><option>Gilgit Baltistan</option><option>Azad Kashmir</option></select><label>City</label><input id="regCity" placeholder="City"><label>Referral Number - Agar kisi ne bheja hai to (Optional)</label><input id="regRef" placeholder="Referral Number - Khali bhi chor sakte ho"><button type="button" class="btn btnG" onclick="doRegister()" style="margin-top:12px">✅ Register Karo - Account Ban Jayega</button><p id="regMsg" style="text-align:center;color:green;font-weight:bold;margin-top:8px"></p></div>
-<div id="auth-admin" style="display:none"><h3>👑 Admin Login</h3><label>Admin Phone</label><input id="adminPhone" placeholder="Admin Phone"><label>Admin Password</label><input id="adminPass" type="password" placeholder="Admin Password"><button type="button" class="btn btnO" onclick="doAdminLogin()" style="margin-top:12px">👑 Admin Panel Kholo</button><p id="adminMsg" style="text-align:center;color:red;font-weight:bold;margin-top:8px"></p><button type="button" class="btn btnW" onclick="showAuth('login')" style="margin-top:8px">← Wapas User Login Par</button></div></div>
-<div class="whiteBox" style="text-align:center"><h3>📲 WhatsApp Par Rabta Karo</h3><a id="waLink" href="#" target="_blank" class="btn btnG" style="margin-top:10px">💬 WhatsApp Karo - Muhammad Muzamil Liaqat</a></div>
-<!-- INDEX NEW PART 1 ENDS HERE --><script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<div class="topbar"><b>👑 <span data-lang="appName">Marketing Kingdom</span></b><div class="topBtns"><select class="langSel" id="langSelect" onchange="changeLang(this.value)"><option value="ur">🇵🇰 اردو</option><option value="en">🇺🇸 English</option></select><button class="loginBtn" onclick="location.href='user.html'" data-lang="loginBtn">Login</button></div></div>
+<div class="hero"><h1 id="heroTitle" data-lang="heroTitle">Welcome To <span>Marketing Kingdom</span></h1><p id="heroSub" data-lang="heroSub">Roz Earning Karo - Ads Dekho, Plans Lo, Referral Se Kamao. 100% Trusted Platform.</p><div class="heroBtns"><button class="btn btnG" onclick="location.href='user.html'" data-lang="startBtn">🚀 Start Earning</button><button class="btn btnY" onclick="document.getElementById('productsSec').scrollIntoView({behavior:'smooth'})" data-lang="productsBtn">🛍️ Products Dekho</button></div>
+<div class="statGrid"><div class="statCard"><b id="statUsers">500+</b><br><span data-lang="statUsers">Happy Users</span></div><div class="statCard"><b>100%</b><br><span data-lang="statTrusted">Trusted</span></div><div class="statCard"><b>24/7</b><br><span data-lang="statSupport">Support</span></div></div></div>
+<div class="section">
+<div class="whiteBox"><h2 data-lang="aboutTitle">ℹ️ About Us</h2><p id="aboutText" data-lang="aboutText">Marketing Kingdom ek Trusted Online Earning Platform hai. Yahan aap Ads dekh kar, Plans lekar aur Friends ko Refer karke Rozana Earning kar sakte hain. Hamara maqsad har user ko Ghar baithe Earning ka moka dena hai.</p></div>
+<div class="whiteBox"><h2 data-lang="howTitle">💡 Kaise Kamaye? - 3 Asan Steps</h2><p data-lang="howText">1️⃣ <b>Account Banao</b> - Free me Register karo.<br>2️⃣ <b>Plan Lo / Ad Dekho</b> - Deposit karke Plan lo ya Roz Ads dekho.<br>3️⃣ <b>Earning Lo</b> - Rozana Earning lo aur Withdraw karo.</p></div>
+<div class="whiteBox" id="productsSec"><h2 data-lang="productsTitle">🛍️ Hamare Products</h2><p style="font-size:13px;color:#888" data-lang="productsSub">Products ko Right-Left Scroll karo. Detail dekhne ke liye See More dabao.</p><div class="prodScroll" id="landingProducts"><p style="color:#888;padding:10px" data-lang="loading">Products load ho rahe hain...</p></div><p class="scrollHint" data-lang="scrollHint">👉 Products ko Right-Left Scroll karo 👈</p></div>
+<div class="whiteBox"><h2 data-lang="plansTitle">📦 Plans - Earning Plans</h2><p style="font-size:13px;color:#888" data-lang="plansSub">Plan lene ke liye Login karo. Account Number sirf Deposit Page par dikhega.</p><div class="planGrid" id="landingPlans"><p style="color:#888">Plans load ho rahe hain...</p></div></div>
+<div class="whiteBox"><div class="ceoBox"><div class="ceoAvatar">👨‍💼</div><div><h2 style="margin:0" data-lang="ceoTitle">CEO Message</h2><b id="ceoName">Muhammad Muzamil Liaqat</b><p id="ceoMsg" style="margin-top:6px">Assalam-o-Alaikum! Mera maqsad hai ke har Pakistani Ghar baithe Izzat se Kama sake. Marketing Kingdom ko apna samjho, mehnat karo, Allah barkat dega.</p></div></div></div>
+<div class="whiteBox" style="text-align:center"><h2 data-lang="joinTitle">🚀 Aaj Hi Join Karo!</h2><p data-lang="joinText">Free Account Banao aur Aaj se hi Earning Shuru Karo.</p><button class="btn btnG" onclick="location.href='user.html'" style="margin-top:12px;width:100%;max-width:100%" data-lang="joinBtn">✅ Free Account Banao</button></div>
+</div>
+<div class="footer"><b>👑 MARKETING KINGDOM</b><br><span data-lang="footerText">Trusted Online Earning Platform - Pakistan</span><br>CEO: Muhammad Muzamil Liaqat<br>© 2026 Marketing Kingdom - All Rights Reserved</div>
+<div class="modal" id="prodModal"><div class="modalBox"><button class="closeBtn" onclick="closeProdModal()">✖️</button><img id="modalImg" src=""><h2 id="modalName" style="margin-top:12px"></h2><p id="modalPrice" style="color:#25D366;font-weight:bold;font-size:18px;margin-top:6px"></p><p id="modalDetail" style="margin-top:10px;line-height:1.7;color:#444"></p><button class="btn btnG" onclick="location.href='user.html'" style="width:100%;max-width:100%;margin-top:14px" data-lang="buyBtn">🛒 Buy Karne Ke Liye Login Karo</button></div></div>
+<!-- LANDING FIXED PART 1 ENDS HERE --><script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <script>
-var firebaseConfig={databaseURL:"https://marketingkingdom-default-rtdb.firebaseio.com"};
-if(!firebase.apps.length){firebase.initializeApp(firebaseConfig);}
+var firebaseConfig={apiKey:"AIzaSyB8nXl2O0C6o3T4bE5QY9R1tF2G3H4J5K6L",authDomain:"marketing-kingdom.firebaseapp.com",databaseURL:"https://marketing-kingdom-default-rtdb.firebaseio.com",projectId:"marketing-kingdom",storageBucket:"marketing-kingdom.appspot.com",messagingSenderId:"123456789",appId:"1:123456789:web:abc123"};
+firebase.initializeApp(firebaseConfig);
 var db=firebase.database();
-var CURR_RATE=300,CURR_NAME="USDT",APP_WA="";
-function showAuth(type){
-document.getElementById('auth-login').style.display=type==='login'?'block':'none';
-document.getElementById('auth-register').style.display=type==='register'?'block':'none';
-document.getElementById('auth-admin').style.display=type==='admin'?'block':'none';
-document.getElementById('tabLogin').classList.toggle('active',type==='login');
-document.getElementById('tabRegister').classList.toggle('active',type==='register');
+var ALL_PRODUCTS={};
+var LANG={
+ur:{
+appName:"Marketing Kingdom",
+loginBtn:"Login",
+heroTitle:"Welcome To Marketing Kingdom",
+heroSub:"Roz Earning Karo - Ads Dekho, Plans Lo, Referral Se Kamao. 100% Trusted Platform.",
+startBtn:"🚀 Start Earning",
+productsBtn:"🛍️ Products Dekho",
+statUsers:"Happy Users",
+statTrusted:"Trusted",
+statSupport:"Support",
+aboutTitle:"ℹ️ About Us",
+aboutText:"Marketing Kingdom ek Trusted Online Earning Platform hai. Yahan aap Ads dekh kar, Plans lekar aur Friends ko Refer karke Rozana Earning kar sakte hain. Hamara maqsad har user ko Ghar baithe Earning ka moka dena hai.",
+howTitle:"💡 Kaise Kamaye? - 3 Asan Steps",
+howText:"1️⃣ <b>Account Banao</b> - Free me Register karo.<br>2️⃣ <b>Plan Lo / Ad Dekho</b> - Deposit karke Plan lo ya Roz Ads dekho.<br>3️⃣ <b>Earning Lo</b> - Rozana Earning lo aur Withdraw karo.",
+productsTitle:"🛍️ Hamare Products",
+productsSub:"Products ko Right-Left Scroll karo. Detail dekhne ke liye See More dabao.",
+loading:"Products load ho rahe hain...",
+scrollHint:"👉 Products ko Right-Left Scroll karo 👈",
+plansTitle:"📦 Plans - Earning Plans",
+plansSub:"Plan lene ke liye Login karo. Account Number sirf Deposit Page par dikhega.",
+ceoTitle:"CEO Message",
+joinTitle:"🚀 Aaj Hi Join Karo!",
+joinText:"Free Account Banao aur Aaj se hi Earning Shuru Karo.",
+joinBtn:"✅ Free Account Banao",
+footerText:"Trusted Online Earning Platform - Pakistan",
+buyBtn:"🛒 Buy Karne Ke Liye Login Karo",
+seeMore:"👁️ See More",
+priceLabel:"PKR"
+},
+en:{
+appName:"Marketing Kingdom",
+loginBtn:"Login",
+heroTitle:"Welcome To Marketing Kingdom",
+heroSub:"Earn Daily - Watch Ads, Buy Plans, Earn From Referrals. 100% Trusted Platform.",
+startBtn:"🚀 Start Earning",
+productsBtn:"🛍️ View Products",
+statUsers:"Happy Users",
+statTrusted:"Trusted",
+statSupport:"Support",
+aboutTitle:"ℹ️ About Us",
+aboutText:"Marketing Kingdom is a Trusted Online Earning Platform. Here you can earn daily by watching Ads, buying Plans and Referring Friends. Our aim is to give every user a chance to earn from home.",
+howTitle:"💡 How To Earn? - 3 Easy Steps",
+howText:"1️⃣ <b>Create Account</b> - Register Free.<br>2️⃣ <b>Buy Plan / Watch Ad</b> - Deposit and buy Plan or watch Ads daily.<br>3️⃣ <b>Get Earning</b> - Get daily earning and Withdraw.",
+productsTitle:"🛍️ Our Products",
+productsSub:"Scroll Products Right-Left. Press See More to view Detail.",
+loading:"Products loading...",
+scrollHint:"👉 Scroll Products Right-Left 👈",
+plansTitle:"📦 Plans - Earning Plans",
+plansSub:"Login to buy a Plan. Account Number will show only on Deposit Page.",
+ceoTitle:"CEO Message",
+joinTitle:"🚀 Join Today!",
+joinText:"Create Free Account and Start Earning from Today.",
+joinBtn:"✅ Create Free Account",
+footerText:"Trusted Online Earning Platform - Pakistan",
+buyBtn:"🛒 Login To Buy",
+seeMore:"👁️ See More",
+priceLabel:"PKR"
 }
-function showAdminLogin(){showAuth('admin');}
-function cleanPhone(p){p=(p||'').replace(/\D/g,'');if(p.length===11&&p.charAt(0)==='0') p='92'+p.substring(1);if(p.length===10) p='92'+p;return p;}
-function doRegister(){
-var name=document.getElementById('regName').value.trim();
-var father=document.getElementById('regFather').value.trim();
-var phoneRaw=document.getElementById('regPhone').value.trim();
-var pass=document.getElementById('regPass').value.trim();
-var dob=document.getElementById('regDob').value;
-var cnic=document.getElementById('regCnic').value.trim();
-var prov=document.getElementById('regProvince').value;
-var city=document.getElementById('regCity').value.trim();
-var ref=document.getElementById('regRef').value.trim();
-if(!name){alert('Naam likho');return;}
-if(!phoneRaw){alert('Phone likho');return;}
-if(!pass){alert('Password likho');return;}
-var phone=cleanPhone(phoneRaw);
-db.ref('users/'+phone).once('value').then(function(s){
-if(s.exists()){document.getElementById('regMsg').innerText='Ye Phone pehle se Register hai - Login karo.';showAuth('login');return;}
-var myRefNum=Math.floor(1000+Math.random()*9000);
-var newUser={name:name,father:father,phone:phone,fullPhone:phoneRaw,password:pass,dob:dob,cnic:cnic,province:prov,city:city,country:'Pakistan',status:'Active',currentPlan:'Free',balance:0,earning:0,totalDeposit:0,totalWithdraw:0,myRefNum:myRefNum,referBy:ref||'',time:Date.now()};
-db.ref('users/'+phone).set(newUser).then(function(){
-if(ref){
-db.ref('users').once('value').then(function(us){
-var all=us.val()||{};var inviterKey=null;
-Object.keys(all).forEach(function(k){if(String(all[k].myRefNum)===String(ref)) inviterKey=k;});
-if(inviterKey){
-db.ref('teams/'+inviterKey).push({name:name,phone:phone,plan:'Free',time:Date.now()});
-db.ref('userNotifs_'+inviterKey).push({title:'👥 Naya Referral Aaya!',msg:name+' ne aapke Referral se Join kiya.',type:'referral',time:Date.now()});
-}
+};
+var CUR_LANG=localStorage.getItem('mk_lang')||'ur';
+function changeLang(lang){
+CUR_LANG=lang;
+localStorage.setItem('mk_lang',lang);
+document.getElementById('langSelect').value=lang;
+var dict=LANG[lang]||LANG.ur;
+document.querySelectorAll('[data-lang]').forEach(function(el){
+var key=el.getAttribute('data-lang');
+if(dict[key]) el.innerHTML=dict[key];
 });
+if(lang==='en'){document.getElementById('heroTitle').innerHTML='Welcome To <span>Marketing Kingdom</span>';}
+else{document.getElementById('heroTitle').innerHTML='Welcome To <span>Marketing Kingdom</span>';}
+loadProducts();
+loadPlans();
 }
-localStorage.setItem('mk_phone',phone);localStorage.setItem('mk_name',name);
-document.getElementById('regMsg').innerText='✅ Register Ho Gaya! Dashboard khul raha hai...';
-setTimeout(function(){window.location.href='user.html';},800);
-});
-});
+function openProdModal(key){
+var p=ALL_PRODUCTS[key]; if(!p) return;
+document.getElementById('modalImg').src=p.img||'';
+document.getElementById('modalName').innerText=p.name||'';
+document.getElementById('modalPrice').innerText=p.pricePKR+' '+(LANG[CUR_LANG].priceLabel);
+document.getElementById('modalDetail').innerText=p.detail||'No detail available.';
+document.getElementById('prodModal').classList.add('open');
 }
-function doLogin(){
-var phoneRaw=document.getElementById('loginPhone').value.trim();
-var pass=document.getElementById('loginPass').value.trim();
-if(!phoneRaw||!pass){document.getElementById('loginMsg').innerText='Phone aur Password likho';return;}
-var phone=cleanPhone(phoneRaw);
-db.ref('users/'+phone).once('value').then(function(s){
-var u=s.val();
-if(!u){document.getElementById('loginMsg').innerText='Ye Account nahi mila - Pehle Register karo.';return;}
-if(u.password!==pass){document.getElementById('loginMsg').innerText='Password galat hai.';return;}
-if(u.status==='Blocked'){document.getElementById('loginMsg').innerText='Account Block hai - Admin se rabta karo.';return;}
-localStorage.setItem('mk_phone',phone);localStorage.setItem('mk_name',u.name||'User');
-document.getElementById('loginMsg').style.color='green';document.getElementById('loginMsg').innerText='✅ Login Ho Gaya! Dashboard khul raha hai...';
-setTimeout(function(){window.location.href='user.html';},500);
+function closeProdModal(){document.getElementById('prodModal').classList.remove('open');}
+function loadProducts(){
+db.ref('products').on('value',function(s){
+ALL_PRODUCTS=s.val()||{};
+var box=document.getElementById('landingProducts');
+box.innerHTML='';
+var keys=Object.keys(ALL_PRODUCTS);
+if(!keys.length){box.innerHTML='<p style="color:#888;padding:10px">'+LANG[CUR_LANG].loading+'</p>';return;}
+keys.forEach(function(k){
+var p=ALL_PRODUCTS[k];
+var card=document.createElement('div'); card.className='prodCard';
+card.innerHTML='<img src="'+(p.img||'')+'"><div class="prodCardBody"><b>'+(p.name||'')+'</b><span>'+p.pricePKR+' '+(LANG[CUR_LANG].priceLabel)+'</span><button class="seeMoreBtn" onclick="openProdModal(\''+k+'\')">'+LANG[CUR_LANG].seeMore+'</button></div>';
+box.appendChild(card);
+});
 });
 }
-function doAdminLogin(){
-var ph=document.getElementById('adminPhone').value.trim();
-var ps=document.getElementById('adminPass').value.trim();
-if(ph==='03108526104'&&ps==='admin123'){localStorage.setItem('mk_admin','1');window.location.href='admin.html';return;}
-db.ref('appSettings/adminLogin').once('value').then(function(s){
-var v=s.val()||{};var aPh=v.phone||'03108526104';var aPs=v.password||'admin123';
-if(cleanPhone(ph)===cleanPhone(aPh)&&ps===aPs){localStorage.setItem('mk_admin','1');window.location.href='admin.html';}
-else{document.getElementById('adminMsg').innerText='Admin Phone / Password galat hai.';}
+function loadPlans(){
+db.ref('plans').on('value',function(s){
+var v=s.val()||{};
+var box=document.getElementById('landingPlans');
+box.innerHTML='';
+var keys=Object.keys(v);
+if(!keys.length){box.innerHTML='<p style="color:#888">Koi Plan nahi.</p>';return;}
+keys.forEach(function(k){
+var p=v[k];
+var d=document.createElement('div'); d.className='planCard';
+d.innerHTML='<b>'+p.name+'</b><br><span>'+p.pricePKR+' PKR</span><br><span style="color:#25D366;font-weight:bold">Daily: '+p.daily+' USDT</span><br><span>'+p.days+' Days</span>';
+box.appendChild(d);
+});
 });
 }
-function orderFromLanding(name,price){
-alert(name+' Order karne ke liye pehle Register / Login karo.');
-document.getElementById('loginBox').scrollIntoView({behavior:'smooth'});showAuth('register');
+function loadLandingSettings(){
+db.ref('appSettings').once('value').then(function(s){
+var v=s.val()||{};
+if(v.appName){document.querySelectorAll('[data-lang="appName"]').forEach(function(e){e.innerText=v.appName;});}
+if(v.heroTitle){document.getElementById('heroTitle').innerHTML=v.heroTitle;}
+if(v.heroSub){document.getElementById('heroSub').innerText=v.heroSub;}
+if(v.aboutText){document.getElementById('aboutText').innerText=v.aboutText;}
+if(v.ceoName){document.getElementById('ceoName').innerText=v.ceoName;}
+if(v.ceoMsg){document.getElementById('ceoMsg').innerText=v.ceoMsg;}
+});
+db.ref('users').once('value').then(function(s){
+var total=Object.keys(s.val()||{}).length;
+if(total>0) document.getElementById('statUsers').innerText=total+'+';
+});
 }
-db.ref('appSettings').on('value',function(snap){
-var v=snap.val()||{};
-if(v.appName) document.getElementById('topAppName').innerText='👑 '+v.appName;
-if(v.heroTitle) document.getElementById('heroTitle').innerText=v.heroTitle;
-if(v.heroSub) document.getElementById('heroSub').innerText=v.heroSub;
-if(v.aboutText) document.getElementById('aboutText').innerText=v.aboutText;
-if(v.ceoName) document.getElementById('ceoName').innerText=v.ceoName;
-if(v.ceoMsg) document.getElementById('ceoMsg').innerText=v.ceoMsg;
-if(v.whatsapp){APP_WA=v.whatsapp;document.getElementById('waLink').href='https://wa.me/'+v.whatsapp;}
-if(v.currencyRate) CURR_RATE=Number(v.currencyRate);
-if(v.currencyName) CURR_NAME=v.currencyName;
-if(v.topTitle||v.topDetail){
-if(v.topShow===false){document.getElementById('topMsgBox').style.display='none';}
-else{document.getElementById('topMsgBox').style.display='block';document.getElementById('noticeTitle').innerText=v.topTitle||'📢 Notice';document.getElementById('noticeDetail').innerText=v.topDetail||'';if(v.topColor) document.getElementById('topMsgBox').style.background=v.topColor;}
-}else{document.getElementById('topMsgBox').style.display='none';}
-});
-db.ref('plans').on('value',function(snap){
-var d=snap.val()||{};var ks=Object.keys(d);
-document.getElementById('landingPlans').innerHTML=ks.length?ks.map(function(k){
-var p=d[k];var usdt=(Number(p.pricePKR||p.price||0)/CURR_RATE).toFixed(2);
-return '<div class="planCard" style="margin:10px 0"><h3>📦 '+(p.name||'')+'</h3><p>Price: <b>Rs '+(p.pricePKR||p.price||0)+' ('+usdt+' '+CURR_NAME+')</b> | Daily: <b>'+(p.daily||0)+' '+CURR_NAME+'</b> | Days: <b>'+(p.days||30)+'</b></p><button type="button" class="btn btnB" onclick="document.getElementById(\'loginBox\').scrollIntoView({behavior:\'smooth\'});showAuth(\'register\')">📝 Join Kar Ke Plan Lo →</button></div>';
-}).join(''):'<p style="color:#888">Admin ne abhi koi Plan add nahi kiya.</p>';
-});
-db.ref('products').on('value',function(snap){
-var d=snap.val()||{};var ks=Object.keys(d);
-document.getElementById('landingProducts').innerHTML=ks.length?ks.map(function(k){
-var p=d[k];
-return '<div class="prodCard"><img src="'+(p.img||'')+'" style="width:100%;height:130px;object-fit:cover" onerror="this.style.display=\'none\'"><div style="padding:10px"><h4>'+(p.name||'')+'</h4><p style="color:#888;font-size:12px">'+(p.detail||'')+'</p><p style="margin-top:6px"><b style="color:#ff8c00">Rs '+(p.price||'')+'</b></p><button type="button" class="btn btnG" style="margin-top:8px;padding:9px" onclick="orderFromLanding(\''+(p.name||'').replace(/\'/g,'')+'\','+(p.price||0)+')">🛒 Order Karo</button></div></div>';
-}).join(''):'<p style="color:#888">Admin ne abhi koi Product add nahi kiya.</p>';
-});
-var refParam=new URLSearchParams(window.location.search).get('ref');
-if(refParam){document.getElementById('regRef').value=refParam.replace('MK','');document.getElementById('loginBox').scrollIntoView();showAuth('register');}
-</script>
-</body></html>
-<!-- INDEX FILE COMPLETE - NEW WITH PRODUCTS -->
+document.getElementById('prodModal').addEventListener('click',function(e){if(e.target===this) closeProdModal();});
+changeLang(CUR_LANG);
+loadLandingSettings();
+</script></body></html>
