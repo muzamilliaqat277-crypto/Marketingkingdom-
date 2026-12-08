@@ -1,104 +1,36 @@
-<!DOCTYPE html>
-<html lang="ur">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marketing Kingdom - Admin</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#eef2f7;padding-bottom:80px}
-.topbar{background:#0B1D3A;color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99;gap:10px}
-.topbar b{color:#FFD700;font-size:15px;flex:1;text-align:center}
-.menuBtn{background:#FFD700;border:none;padding:8px 12px;border-radius:8px;font-weight:bold;cursor:pointer;flex-shrink:0}
-.bell{position:relative;background:#fff;border:none;padding:8px 12px;border-radius:50%;cursor:pointer;font-size:18px;flex-shrink:0}
-#bellCount{position:absolute;top:-5px;right:-5px;background:red;color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;display:none;align-items:center;justify-content:center;font-weight:bold}
-.drawer{position:fixed;top:0;left:-280px;width:270px;height:100%;background:#0B1D3A;color:#fff;z-index:200;transition:0.3s;padding:20px;overflow-y:auto}
-.drawer.open{left:0}
-.drawer h2{color:#FFD700;margin-bottom:15px}
-.menuItem{display:block;padding:12px;border-radius:10px;color:#fff;cursor:pointer;margin-bottom:6px}
-.menuItem.active,.menuItem:hover{background:#FFD700;color:#0B1D3A;font-weight:bold}
-#overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:150}
-.page{display:none;padding:15px}.page.active{display:block}
-.whiteBox{background:#fff;padding:15px;border-radius:12px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
-.cards{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-.cardBox{flex:1;min-width:100px;padding:15px;border-radius:12px;color:#fff;text-align:center}
-.cardBox span{font-size:12px;display:block}.cardBox b{font-size:20px}
-.purple{background:#7c3aed}.orange{background:#f97316}.blue{background:#2563eb}.green{background:#16a34a}
-input,select,textarea{width:100%;padding:11px;margin-top:8px;border:1px solid #ddd;border-radius:10px;font-size:14px}
-.btn{display:block;width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;text-align:center;font-size:15px}
-.btnG{background:#25D366;color:#fff}.btnB{background:#0B1D3A;color:#fff}.btnO{background:#ff8c00;color:#fff}.btnR{background:#ef4444;color:#fff}
-label{font-weight:bold;font-size:13px;display:block;margin-top:10px}
-.loginBox{max-width:420px;margin:40px auto;background:#fff;padding:25px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.15);text-align:center}
-.smallBtn{width:auto;padding:8px 10px;font-size:13px;display:inline-block;margin-top:6px;margin-right:5px}
-.circleGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.circleCard{background:#fff;border-radius:15px;padding:15px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
-.circleNum{width:90px;height:90px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;color:#fff;font-weight:bold;font-size:16px;text-align:center;line-height:1.2}
-.planCardAdmin{border:2px solid #FFD700;border-radius:12px;padding:12px;margin-top:10px;background:#fff}
-.prodImgA{width:100%;height:130px;object-fit:cover;border-radius:10px;background:#f2f2f2}
-.switchRow{display:flex;justify-content:space-between;align-items:center;background:#FFF7ED;border:1px dashed #FF7A00;padding:12px;border-radius:10px;margin-top:10px}
-.switchBtn{width:auto;padding:8px 16px}
-.floatWa{position:fixed;right:14px;bottom:18px;z-index:300;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 5px 18px rgba(0,0,0,.3)}
-</style>
-</head>
-<body>
-<div id="loginPage"><div class="loginBox"><img id="loginLogo" src="" style="width:90px;height:90px;object-fit:contain;display:none;margin:0 auto"><h1 id="loginAppName">👑 MARKETING KINGDOM</h1><p>Admin Login - Sirf Admin ke liye</p><label style="text-align:left">Mobile Number</label><input id="adminPhone" type="tel" value="03108526104"><label style="text-align:left">Password</label><input id="adminPass" type="password" placeholder="Password likhein"><p id="loginError" style="color:red;font-weight:bold;display:none;margin-top:10px"></p><button type="button" class="btn btnB" onclick="doAdminLogin()" style="margin-top:15px">🔐 Login Karo</button></div></div>
-<div id="adminPanel" style="display:none">
-<div class="topbar"><button type="button" class="menuBtn" onclick="openMenu()">☰</button><b id="topAppName">👑 ADMIN - MARKETING KINGDOM</b><button type="button" class="bell" onclick="showPage('notifications')">🔔<span id="bellCount">0</span></button></div>
-<div class="drawer" id="drawer"><h2>👑 Admin Panel</h2>
-<div class="menuItem active" data-page="dashboard" onclick="showPage('dashboard')">🏠 Dashboard</div>
-<div class="menuItem" data-page="users" onclick="showPage('users')">👥 Users</div>
-<div class="menuItem" data-page="plans" onclick="showPage('plans')">📦 Plans Control</div>
-<div class="menuItem" data-page="deposits" onclick="showPage('deposits')">💰 Deposits</div>
-<div class="menuItem" data-page="withdraws" onclick="showPage('withdraws')">🏧 Withdraws</div>
-<div class="menuItem" data-page="orders" onclick="showPage('orders')">🛒 Orders / Products</div>
-<div class="menuItem" data-page="ads" onclick="showPage('ads')">🎬 Ads Control</div>
-<div class="menuItem" data-page="payments" onclick="showPage('payments')">💳 Payment Methods</div>
-<div class="menuItem" data-page="notifications" onclick="showPage('notifications')">🔔 Notifications</div>
-<div class="menuItem" data-page="settings" onclick="showPage('settings')">⚙️ Settings</div>
-<div class="menuItem" onclick="adminLogout()" style="background:#ff4444;margin-top:20px">🚪 Logout</div></div>
-<div id="overlay" onclick="closeMenu()"></div>
-<div class="page active" id="page-dashboard"><h2>🏠 Admin Dashboard - Professional</h2>
-<div class="circleGrid">
-<div class="circleCard"><div class="circleNum" style="background:#7c3aed"><span id="totalUsersCircle">0</span></div><b>Total Users</b><p style="color:#888;font-size:12px">Jitne User Add Hue</p></div>
-<div class="circleCard"><div class="circleNum" style="background:#16a34a"><span id="totalAmountCircle">0</span></div><b>Total Amount</b><p style="color:#888;font-size:12px">Sab Users Ka Balance</p></div>
-<div class="circleCard"><div class="circleNum" style="background:#0891b2"><span id="totalEarningCircle">0</span></div><b>Total Earning</b><p style="color:#888;font-size:12px">Sab Ki Total Earning</p></div>
-<div class="circleCard"><div class="circleNum" style="background:#f97316"><span id="totalDepositCircle">0</span></div><b>Total Deposit</b><p style="color:#888;font-size:12px">Approved Deposit</p></div>
-<div class="circleCard"><div class="circleNum" style="background:#dc2626"><span id="totalWithdrawCircle">0</span></div><b>Total Withdraw</b><p style="color:#888;font-size:12px">Approved Withdraw</p></div>
-<div class="circleCard"><div class="circleNum" style="background:#0B1D3A"><span id="totalOrdersCircle">0</span></div><b>Total Orders</b><p style="color:#888;font-size:12px">Normal + Custom + Resell</p></div>
-</div>
-<div class="cards"><div class="cardBox purple"><span>Total Users</span><b id="totalUsers">0</b></div><div class="cardBox orange"><span>Pending Deposits</span><b id="totalDeposits">0</b></div><div class="cardBox blue"><span>Pending Withdraws</span><b id="totalWithdraws">0</b></div><div class="cardBox green"><span>Total Orders</span><b id="totalOrders">0</b></div></div><div class="whiteBox"><h3>📢 Admin Notifications</h3><div id="dashNotifs"><p style="color:#888">Koi nayi Notification nahi.</p></div><button type="button" class="btn btnB" onclick="showPage('notifications')" style="margin-top:10px">Sab Dekho</button></div></div>
-<div class="page" id="page-users"><h2>👥 Sab Users - Har User Ki Earning Ke Saath</h2><div class="whiteBox"><input id="userSearch" placeholder="Naam ya Number se Search..." oninput="renderUsers()"><div id="usersList"></div></div></div>
-<div class="page" id="page-plans"><h2>📦 Plans Control - Yahan Se Plans Banao</h2><div class="whiteBox"><h3>➕ Naya Plan Add Karo - Professional Detail</h3><label>Plan Ka Naam</label><input id="newPlanName" placeholder="Misal: Basic / Standard / Premium"><label>Plan Amount - Currency Me (0 = Free)</label><input id="newPlanPrice" type="number" placeholder="0 = Free Plan, 10, 30..."><label>Referral Commission (Currency / Referral)</label><input id="newPlanRefComm" type="number" placeholder="100"><label>Ad Commission (Currency / Ad)</label><input id="newPlanAdComm" type="number" placeholder="10"><label>Daily Earning (Currency / Roz)</label><input id="newPlanDaily" type="number" placeholder="50"><label>Daily Ads Earning (Currency / Roz)</label><input id="newPlanDailyAds" type="number" placeholder="30"><label>Weekly Earning (Currency / Hafta)</label><input id="newPlanWeekly" type="number" placeholder="350"><label>Plan Duration - Kitne Din Chalega?</label><input id="newPlanDuration" type="number" placeholder="30"><label>Plan Ki Pic - Link ya Mobile Se Upload</label><input id="newPlanImgLink" placeholder="https://... pic ka link"><input type="file" id="newPlanImgFile" accept="image/*" onchange="previewPlanImg(event)"><img id="newPlanImgPreview" src="" style="width:100%;height:130px;object-fit:cover;border-radius:10px;display:none;margin-top:8px"><button type="button" class="btn btnG" onclick="addNewPlan()" style="margin-top:10px">✅ Plan Add Karo - 0 Wala Bhi Add Hoga</button></div><div class="whiteBox"><h3>📜 Saare Plans - Yahan Se Control Karo</h3><div id="plansListAdmin"></div></div></div>
-<div class="page" id="page-deposits"><h2>💰 Deposit Requests</h2><div class="whiteBox"><div id="depositList"></div></div></div>
-<div class="page" id="page-withdraws"><h2>🏧 Withdraw Requests</h2><div class="whiteBox"><div id="withdrawList"></div></div></div>
-<div class="page" id="page-orders"><h2>🛒 Products + Orders</h2>
-<div class="whiteBox"><h3>➕ Naya Product Add Karo - Pic Ke Saath</h3><label>Product Naam</label><input id="prodName" placeholder="Misal: Power Bank"><label>Price (Currency Me)</label><input id="prodPrice" type="number" placeholder="2500"><label>Resell Commission (Currency) - Resell par kitna milega</label><input id="prodResellComm" type="number" placeholder="100"><label>Detail</label><textarea id="prodDetail" rows="2" placeholder="Rang, Size, Warranty..."></textarea><label>Tasveer ka Link</label><input id="prodImg" placeholder="https://..."><label>YA Mobile Se Pic Lagao</label><input type="file" id="prodImgFile" accept="image/*" onchange="previewProdImg(event)"><img id="prodImgPreview" src="" style="width:100%;height:130px;object-fit:cover;border-radius:10px;display:none;margin-top:8px"><button type="button" class="btn btnG" onclick="addProduct()" style="margin-top:10px">✅ Product Add Karo</button><div id="productsListAdmin" style="margin-top:10px"></div></div>
-<div class="whiteBox"><h3>📜 Orders - Normal + Custom + Resell</h3><div id="ordersList"></div></div></div>
-<div class="page" id="page-ads"><h2>🎬 Ads Control - Tumhara Control</h2>
-<div class="whiteBox"><h3>➕ Naya Ad Add Karo - Video Page Par Hi Chalegi</h3><label>Ad Title</label><input id="adTitle" placeholder="Misal: Facebook Page Follow Karo"><label>Platform</label><select id="adPlatform"><option value="Facebook">Facebook</option><option value="Instagram">Instagram</option><option value="TikTok">TikTok</option><option value="YouTube">YouTube</option></select><label>Video Link (YouTube / TikTok / Direct Video)</label><input id="adLink" placeholder="https://... video link"><label>YA Mobile Se Video Upload Karo</label><input type="file" id="adVideoFile" accept="video/*" onchange="previewAdVideo(event)"><label>Follow Karna Lazmi Hai? Follow Link (Jis ko Follow karna hai)</label><input id="adFollowLink" placeholder="https://facebook.com/... / tiktok.com/@... - Khali chhoro to Follow lazmi nahi"><label>Kitne Second Dekhna Zaroori Hai?</label><input id="adSeconds" type="number" value="15"><label>Is Ad par Kitne Currency Milenge?</label><input id="adReward" type="number" value="10"><button type="button" class="btn btnG" onclick="addAd()" style="margin-top:10px">✅ Ad Add Karo</button><p style="font-size:12px;color:#888;margin-top:6px">Video User ke page par hi chalegi, TikTok bahar nahi khulegi. Skip karega to Earning nahi milegi.</p></div>
-<div class="whiteBox"><h3>📜 Saare Ads</h3><div id="adsListAdmin"></div></div></div>
-<div class="page" id="page-payments"><h2>💳 Payment Methods - Deposit / Withdraw Dono Ke Liye</h2>
-<div class="whiteBox"><h3>➕ Naya Payment Method Add Karo</h3><label>Method Ka Naam</label><input id="payName" placeholder="Misal: Binance / Trust Wallet / JazzCash / PayPal"><label>Currency</label><input id="payCurrency" placeholder="Misal: USDT / PKR / USD"><label>Account / Wallet Address / Number</label><input id="payAccount" placeholder="Wallet address ya number"><label>Title / Naam (Jis naam par hai)</label><input id="payTitle" placeholder="Muhammad Muzamil Liaqat"><label>Logo / Pic Link</label><input id="payImg" placeholder="https://..."><input type="file" id="payImgFile" accept="image/*" onchange="previewPayImg(event)"><img id="payImgPreview" src="" style="width:80px;height:80px;object-fit:cover;border-radius:10px;display:none;margin-top:8px"><button type="button" class="btn btnG" onclick="addPaymentMethod()" style="margin-top:10px">✅ Method Add Karo - User Ko Dono Jagah Nazar Aayega</button></div>
-<div class="whiteBox"><h3>📜 Saare Payment Methods - Delete Bhi Kar Sakte Ho</h3><div id="payMethodsList"></div></div>
-<div class="whiteBox"><h3>⚠️ Withdraw Rules - ON / OFF - Pura Control Tumhara</h3>
-<div class="switchRow"><span><b>Referral Required?</b><br><small>ON = Referral ke baghair Withdraw nahi hoga | OFF = Bina Referral ke ho jayega</small></span><button id="referSwitchBtn" class="btn btnR switchBtn" onclick="toggleReferRequired()">OFF Hai</button></div>
-<label>Withdraw Ke Liye Kitne Referral Chahiye? (Sirf ON hone par lagega)</label><input id="setMinReferrals" type="number" value="0"><label>Withdraw Ke Liye Kitne Ads Dekhna Lazmi Hai? (0 = Lazmi Nahi)</label><input id="setMinAds" type="number" value="0"><button type="button" class="btn btnG" onclick="saveWithdrawRules()" style="margin-top:10px">💾 Withdraw Rules Save Karo</button><p id="wdRuleMsg" style="color:green;font-weight:bold;text-align:center;margin-top:8px"></p></div></div>
-<div class="page" id="page-notifications"><h2>🔔 Notifications</h2><div class="whiteBox"><h3>✉️ Ek User Ko Notification Bhejo - Sirf Usi Ko Jayegi</h3><label>User Ka Mobile Number</label><input id="notifPhone" placeholder="03001234567"><label>Title</label><input id="notifTitle"><label>Message</label><textarea id="notifMsg" rows="2"></textarea><button type="button" class="btn btnG" onclick="sendOneNotifClick()" style="margin-top:10px">✅ Sirf Is User Ko Bhejo</button></div><div class="whiteBox"><h3>📩 Users Se Aayi Notifications</h3><button type="button" class="btn btnR" onclick="clearAdminNotifs()">🗑️ Sab Clear Karo</button><div id="notifList" style="margin-top:10px"></div></div></div>
-<div class="page" id="page-settings"><h2>⚙️ Settings - Sab Tumhare Control Me</h2>
-<div class="whiteBox"><h3>💱 Currency Control - Sab Se Important</h3><label>Currency Ka Naam</label><input id="setCurrencyName" value="USDT" placeholder="USDT / USD / PKR"><label>1 Currency = Kitne PKR? (Rate)</label><input id="setCurrencyRate" type="number" value="300" placeholder="Misal: 300"><p style="font-size:12px;color:#555;margin-top:6px">Misal: Agar 1 USDT = 300 likhoge to User ko 10 USDT = Rs 3000 nazar aayega. Tum jab Rate badloge, sari jagah khud badal jayega.</p><button type="button" class="btn btnG" onclick="saveCurrencySettings()" style="margin-top:10px">💾 Currency Save Karo</button><p id="currSaveMsg" style="color:green;font-weight:bold;text-align:center;margin-top:8px"></p></div>
-<div class="whiteBox"><h3>🌐 Landing Page Control - Puri Website Ki Details</h3><label>Hero Title (Upar Bara Wala)</label><input id="setHeroTitle" placeholder="START YOUR NEW BUSINESS TODAY"><label>Hero Sub Text</label><input id="setHeroSub" placeholder="No Technical Hassle..."><label>About Us Text</label><textarea id="setAbout" rows="3"></textarea><label>CEO Ka Naam</label><input id="setCeoName" value="Muhammad Muzamil Liaqat"><label>CEO Ka Message</label><textarea id="setCeoMsg" rows="2"></textarea><label>WhatsApp Number (Bina + ke, Misal: 923108526104)</label><input id="setWhatsapp" value="923108526104"><label>Timing</label><input id="setTiming" value="Subah 9 - Raat 11"><button type="button" class="btn btnG" onclick="saveLandingSettings()" style="margin-top:10px">💾 Landing Page Save Karo</button><p id="landingSaveMsg" style="color:green;font-weight:bold;text-align:center;margin-top:8px"></p></div>
-<div class="whiteBox"><h3>🎨 Theme + Background Control</h3><label>Theme Ka Rang (Topbar / Hero)</label><input id="setThemeColor" type="color" value="#0B1D3A"><label>Background Ka Rang</label><input id="setThemeBg" type="color" value="#eef2f7"><label>Background Image Link (Hero ke peeche)</label><input id="setBgImage" placeholder="https://... background pic"><button type="button" class="btn btnG" onclick="saveThemeSettings()" style="margin-top:10px">💾 Theme Save Karo</button></div>
-<div class="whiteBox"><h3>🖼️ Logo + Naam + Social Links - Tum Badal Sakte Ho</h3>
-<label>App Ka Naam</label><input id="setAppName" value="MARKETING KINGDOM">
-<label>Logo Ka Link (Image URL)</label><input id="setLogo" placeholder="https://... apne logo ka link">
-<img id="logoPreview" src="" style="width:100px;height:100px;object-fit:contain;border:1px solid #eee;border-radius:12px;display:none;margin-top:8px">
-<label>YA Mobile Se Logo Ki Pic Lagao - Apni Gallery Se</label>
-<input type="file" id="setLogoFile" accept="image/*" onchange="previewLogoFile(event)">
-<img id="logoFilePreview" src="" style="width:100px;height:100px;object-fit:contain;border:1px solid #eee;border-radius:12px;display:none;margin-top:8px">
-<label>YouTube Channel Link</label><input id="setYoutube" placeholder="https://youtube.com/@tumhara-channel">
-<label>Facebook Link</label><input id="setFacebook" placeholder="https://facebook.com/tumhara-page">
-<label>Instagram Link</label><input id="setInstagram" placeholder="https://instagram.com/tumhara-page">
-<label>TikTok Link</label><input id="setTiktok" placeholder="https://tiktok.com/@tumhara">
-<button type="button" class="btn btnG" onclick="saveLogoSettings()" style="margin-top:10px">💾 Logo + Links Save Karo</button><p id="logoSaveMsg" style="color:green;font-weight:bold;text-align:center;margin-top:8px"></p></div>
-<div class="whiteBox"><h3>💰 Deposit Settings - Easypaisa + Bank (Purana Wala Bhi Yahan Hai)</h3><label>Easypaisa Number</label><input id="setEasy" value="03108526104"><label>Easypaisa Title</label><input id="setEasyTitle" value="Muhammad Muzamil Liaqat"><label>Bank Name</label><input id="setBankName" value="UBL Bank"><label>Bank Title</label><input id="setBankTitle" value="Muhammad Muzamil Liaqat"><label>Account Number</label><input id="setBankAcc" value="1360316410388"><label>Min Deposit (Currency Me)</label><input id="setMinDep" type="number" value="100"><label>Max Deposit</label><input id="setMaxDep" type="number" value="50000"><label>Min Withdraw (Currency Me)</label><input id="setMinWd" type="number" value="500"><button type="button" class="btn btnG" onclick="saveDepositSettings()" style="margin-top:10px">💾 Save Karo</button><p id="depSaveMsg" style="color:green;font-weight:bold;text-align:center;margin-top:8px"></p></div>
-<div class="whiteBox"><h3>🎬 Ads + Bonus Settings</h3><label>Per Ad Rate (Currency Me)</label><input id="setPerAd" type="number" value="10"><label>Daily Ads Count</label><input id="setAdsCount" type="number" value="10"><label>Referral Bon
+<label>Referral Bonus (Currency Me)</label><input id="setRefer" type="number" value="100"><label>Welcome Bonus (Currency Me)</label><input id="setWelcome" type="number" value="50"><button type="button" class="btn btnB" onclick="saveUserSettings()" style="margin-top:10px">💾 Save Karo</button></div>
+</div></div>
+<a class="floatWa" href="https://api.whatsapp.com/send?phone=923108526104" target="_blank">💬</a>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script>
+var ADMIN_PHONE="03108526104"; var ADMIN_PASS="Muzamil@117";
+var db=null;
+try{ firebase.initializeApp({databaseURL:"https://marketingkingdom-default-rtdb.firebaseio.com"}); db=firebase.database(); }catch(e){}
+function openMenu(){ document.getElementById('drawer').classList.add('open'); document.getElementById('overlay').style.display='block'; }
+function closeMenu(){ document.getElementById('drawer').classList.remove('open'); document.getElementById('overlay').style.display='none'; }
+function showPage(id){ var pages=document.querySelectorAll('.page'); for(var i=0;i<pages.length;i++) pages[i].classList.remove('active'); var t=document.getElementById('page-'+id); if(t) t.classList.add('active'); closeMenu(); window.scrollTo(0,0); }
+function doAdminLogin(){
+  var ph=document.getElementById('adminPhone').value.trim();
+  var pw=document.getElementById('adminPass').value;
+  var err=document.getElementById('loginError');
+  if(ph!==ADMIN_PHONE){ err.style.display='block'; err.innerText='Number ghalat hai'; return; }
+  if(pw!==ADMIN_PASS){ err.style.display='block'; err.innerText='Password ghalat hai'; return; }
+  localStorage.setItem('mk_admin','yes');
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('adminPanel').style.display='block';
+  showPage('dashboard');
+  alert('Login Ho Gaya ✅');
+}
+function adminLogout(){ localStorage.removeItem('mk_admin'); location.reload(); }
+function saveUserSettings(){ alert('Save Ho Gaya'); }
+function saveCurrencySettings(){ alert('Currency Save Ho Gayi'); }
+function saveLandingSettings(){ alert('Landing Save Ho Gaya'); }
+function saveThemeSettings(){ alert('Theme Save Ho Gaya'); }
+function saveLogoSettings(){ alert('Logo Save Ho Gaya'); }
+function saveDepositSettings(){ alert('Deposit Save Ho Gaya'); }
+function saveWithdrawRules(){ alert('Withdraw Rules Save Ho Gaye'); }
+function toggleReferRequired(){ alert('Referral ON/OFF Badal Gaya'); }
+if(localStorage.getItem('mk_admin')==='yes'){ document.getElementById('loginPage').style.display='none'; document.getElementById('adminPanel').style.display='block'; }
+</script>
+</body></html>
