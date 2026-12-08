@@ -134,7 +134,35 @@ function playAd(key){ var ad=allAds[key]; if(!ad) return; currentAd={key:key,ad:
 function skipAd(){ if(adTimerInt) clearInterval(adTimerInt); currentAd=null; document.getElementById('adTimer').innerText='❌ Skip kar diya - Earning Nahi Mili'; document.getElementById('adBox').innerHTML='<p style="color:#fff;text-align:center;padding:40px">Skip kar diya - Dobara koshish karo</p>'; }
 function finishAd(){ var ad=currentAd?currentAd.ad:null; if(!ad) return; if(ad.followLink && !adFollowDone){ if(!confirm('Follow kiya? Follow karne ke baad OK dabao, warna Earning nahi milegi.')){ skipAd(); return; } adFollowDone=true; } var earn=toNum(userSettings.perAd||10); adsDoneToday++; adsEarnToday+=earn; document.getElementById('adTimer').innerText='✅ Ad poora dekha! +'+earn+' '+CURR_NAME; if(db&&myPhone()){ db.ref('users/'+myPhone()+'/balance').transaction(function(c){ return (c||0)+earn; }); db.ref('userNotifs_'+myPhone()).push({title:'🎬 Ad Earning',msg:'Aapko Ad dekhne par '+earn+' '+CURR_NAME+' mile.',time:Date.now(),read:false}); } updateTotalsUI(); document.getElementById('adsDone').innerText=adsDoneToday; var total=toNum(userSettings.adsCount||10); document.getElementById('adsBar').style.width=Math.min(100,(adsDoneToday/total*100))+'%'; }
 function closePlanDetail(){ document.getElementById('planDetailBox').style.display='none'; document.getElementById('plansList').style.display='block'; }
-function openPlanDetail(key){ var p=plansData[key]; if(!p) return; document.getElementById('plansList').style.display='none'; var b=document.getElementById('planDetailBox'); b.style.display='block'; document.getElementById('planDetailContent').innerHTML='<div class="planDetailHead"><h2>'+(p.name||'')+'</h2><p>Price: '+toNum(p.price||0)+' '+CURR_NAME+' (≈ Rs '+(toNum(p.price||0)*CURR_RATE)+')</p></div><div class="planDetailRow"><span>Daily Earning</span><b>'+toNum(p.daily||0)+' '+CURR_NAME+'</b></div><div class="planDetailRow"><span>Duration</span><b>'+(p.duration||'')+'</b></div><p style="margin-top:10px">'+(p.detail||'')+'</p><button class="btn btnG" style="margin-top:10px" onclick="buyPlan(\''+key+'\')">✅ Ye Plan Lo</button>'; }
+function openPlanDetail(key){
+  var p = plansData[key]; if(!p) return;
+  document.getElementById('plansList').style.display = 'none';
+  var b = document.getElementById('planDetailBox'); b.style.display = 'block';
+
+  var planTitle = (p.name || 'Plan');
+  if(planTitle.toLowerCase().indexOf('plan') === -1) planTitle = planTitle + ' PLAN';
+
+  var price = toNum(p.price || 0);
+  var daily = toNum(p.daily || p.dailyEarning || 0);
+  var refer = toNum(p.refer || p.referral || p.referCommission || 50);
+  var perAd = toNum(p.perAd || p.adCommission || p.ad || 10);
+  var weekly = toNum(p.weekly || (daily * 7));
+  var durationNum = parseInt(p.duration || '7') || 7;
+  var totalProfit = toNum(p.totalProfit || (daily * durationNum));
+
+  document.getElementById('planDetailContent').innerHTML =
+    '<div class="planDetailHead"><h2>'+planTitle+'</h2><p>Professional Earning Plan</p></div>' +
+    '<div class="planDetailRow"><span>💰 Plan Amount</span><b>Rs '+price+'</b></div>' +
+    '<div class="planDetailRow"><span>👥 Referral Commission</span><b>Rs '+refer+' / Referral</b></div>' +
+    '<div class="planDetailRow"><span>🎬 Ad Commission</span><b>Rs '+perAd+' / Ad</b></div>' +
+    '<div class="planDetailRow"><span>📅 Daily Earning</span><b>Rs '+daily+' / Roz</b></div>' +
+    '<div class="planDetailRow longRow"><span>🎬 Daily Ads Earning</span><b>Rs '+daily+' / Roz - Ads dekh kar</b></div>' +
+    '<div class="planDetailRow"><span>📅 Haftay (Weekly) Earning</span><b>Rs '+weekly+' / Hafta</b></div>' +
+    '<div class="planDetailRow"><span>⏳ Plan Duration</span><b>'+durationNum+' Din</b></div>' +
+    '<div class="planDetailRow longRow"><span>📅 Plan Expire</span><b>'+durationNum+' Din - '+durationNum+' Din ke baad Plan khatam (Expire) ho jayega</b></div>' +
+    '<div class="planDetailRow"><span>🏆 Total Profit</span><b>Rs '+totalProfit+' (Approx)</b></div>' +
+    '<button class="btn btnG" style="margin-top:12px" onclick="buyPlan(\''+key+'\')">✅ Ye Plan Buy Karo - Rs '+price+'</button>';
+}
 function buyPlan(key){ alert('Plan Buy karne ke liye Deposit karein, Admin approve karega.'); }
 function previewCustomImg(e){ var f=e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(ev){ customImgData=ev.target.result; var img=document.getElementById('customPreview'); img.src=customImgData; img.style.display='block'; }; r.readAsDataURL(f); }
 function sendOrder(){ var prod=document.getElementById('ordProduct').value; var addr=document.getElementById('ordAddress').value.trim(); var det=document.getElementById('ordDetail').value; if(!addr){ alert('Address likhein'); return; } if(db) db.ref('orders').push({name:myName,phone:myPhone(),product:prod,address:addr,detail:det,type:'Order',time:Date.now()}); alert('Order Bhej Diya Gaya!'); }
