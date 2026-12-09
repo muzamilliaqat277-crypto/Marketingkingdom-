@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MARKETING KINGDOM - Dashboard</title><style>*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#050510;color:#fff;padding-bottom:40px}.topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#0A0A1A;border-bottom:1px solid #222;position:sticky;top:0;z-index:10}.logo-text{font-weight:900;font-size:22px;line-height:1;background:linear-gradient(90deg,#00E5FF,#A855F7,#FF00FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.card{background:#0A0E2A;border:1.5px solid #00E5FF;box-shadow:0 0 15px rgba(0,229,255,.3);padding:14px;border-radius:14px;margin:12px}.card-purple{border-color:#A855F7;box-shadow:0 0 15px rgba(168,85,247,.3)}.card-green{border-color:#00FF88;box-shadow:0 0 15px rgba(0,255,136,.3)}.card-pink{border-color:#FF00FF;box-shadow:0 0 15px rgba(255,0,255,.3)}button{padding:12px 14px;border:none;border-radius:10px;background:linear-gradient(90deg,#00E5FF,#A855F7);color:#fff;font-weight:800;cursor:pointer;width:100%;margin:6px 0}.green{color:#00FF88}.red{color:#FF4444}.gold{color:#00E5FF}.small{color:#9AA0B5;font-size:12px}.big{font-size:26px;font-weight:900}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}.mini{background:#0A0E2A;border:1.5px solid #00E5FF;border-radius:12px;padding:12px;text-align:center}.sidemenu{position:fixed;left:-260px;top:0;width:250px;height:100%;background:#0A0D24;padding:20px;transition:.3s;z-index:99;border-right:2px solid #00E5FF}.sidemenu.open{left:0}.sidemenu p{padding:12px;background:#12163A;border-radius:10px;margin:8px 0;cursor:pointer}</style></head><body>
+<div class="topbar"><span onclick="toggleMenu()" style="color:#00E5FF;font-size:28px;cursor:pointer">☰</span><span style="display:flex;align-items:center;gap:6px"><span style="font-size:32px">🦅</span><span class="logo-text">MARKETING<br>KINGDOM</span></span><span style="display:flex;gap:10px;align-items:center"><span onclick="showProfile()" style="color:#00E5FF;font-size:28px;cursor:pointer">🔔</span><span onclick="showProfile()" style="width:38px;height:38px;border:2px solid #A855F7;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer">👤</span></span></div>
+<div id="sidemenu" class="sidemenu"><p onclick="showProfile()">🦅 MARKETING KINGDOM</p><p onclick="showProfile()">1. Profile</p><p>2. Dashboard</p><p>3. Ad Watching</p><p>4. Referral Link</p><p>5. Plans</p><p>6. Resale Products</p><p>7. Deposit</p><p>8. Withdraw</p><p>9. Pending</p><p>Log Out</p></div>
+
+<div class="card"><p class="small">Welcome Back</p><h2 style="margin:4px 0">Muhammad Muzamil Liaqat</h2><p class="small">✓ VERIFIED • FOUNDER & MARKETING STRATEGIST</p></div>
+
+<div class="card card-green"><p class="small">Total Balance</p><div class="big">$ 12,450.00</div><p><span class="green">▲ +12.5% </span><span class="small">This Month</span></p><button onclick="showDeposit()">+ Deposit</button><button style="background:transparent;color:#00E5FF;border:1.5px solid #00E5FF" onclick="showWithdraw()">Withdraw</button></div>
+
+<div class="grid">
+<div class="mini"><p class="small">Today Earning</p><div class="big">$ 85.00</div><p class="green">▲ +5.2%</p></div>
+<div class="mini" style="border-color:#A855F7"><p class="small">Total Referrals</p><div class="big">1,250</div><p class="green">▲ +18.0%</p></div>
+<div class="mini" style="border-color:#FF00FF"><p class="small">Ads Watched</p><div class="big">45 / 50</div><p class="red">▼ -2.0%</p></div>
+<div class="mini" style="border-color:#00FF88"><p class="small">Total Profit</p><div class="big">$ 8,940</div><p class="green">▲ +22.4%</p></div>
+</div>
+
+<div class="card card-purple"><h3 style="color:#A855F7">Quick Actions</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button>📺 Watch Ads</button><button>👥 Referral</button><button>📦 Plans</button><button>🛒 Resale</button></div></div>
+
+<div class="card"><h3 class="gold">Recent Transactions</h3><p>✅ Ad Earning - $2.50 <span style="float:right" class="green">+ $2.50</span></p><p>✅ Referral Bonus - $10.00 <span style="float:right" class="green">+ $10.00</span></p><p>❌ Withdraw - $100.00 <span style="float:right" class="red">- $100.00</span></p><p>✅ Daily Profit - $15.00 <span style="float:right" class="green">+ $15.00</span></p></div>
+
+<div style="padding:0 12px"><button>View All Transactions</button><p class="small" style="text-align:center">MARKETING KINGDOM • Premium Member Since 2024</p></div>
+
+<script>
+function toggleMenu(){document.getElementById('sidemenu').classList.toggle('open')}
+function showProfile(){alert('Profile')}
+function showDeposit(){alert('Deposit')}
+function showWithdraw(){alert('Withdraw')}
+</script></body></html>
