@@ -1,5 +1,21 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Product - MARKETING KINGDOM</title>
+<html><head><script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script>
+var firebaseConfig = { apiKey: "AIzaSyBkFCtE49Q5KbVD4azQfihhvnk-1wiaCfI", authDomain: "marketingkingdom.firebaseapp.com", databaseURL: "https://marketingkingdom-default-rtdb.firebaseio.com", projectId: "marketingkingdom", storageBucket: "marketingkingdom.firebasestorage.app", messagingSenderId: "863267180920", appId: "1:863267180920:web:b5ac363ab287b51eb7b88d", measurementId: "G-5DEPM2ZTSB" };
+firebase.initializeApp(firebaseConfig);
+var db = firebase.database();
+db.ref('appSettings').on('value', function(snap){
+  var d = snap.val() || {};
+  for(var k in d){ localStorage.setItem(k, d[k]); }
+  if(d.mk_sell && document.getElementById('sellPrice')) document.getElementById('sellPrice').value = d.mk_sell;
+  if(d.mk_prod_name){
+    var hs = document.querySelectorAll('h2');
+    if(hs[0]) hs[0].innerText = d.mk_prod_name;
+  }
+  if(window.calcComm) calcComm();
+});
+</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Product - MARKETING KINGDOM</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#02020A;color:#fff;padding:0 10px 90px;max-width:600px;margin:auto}
