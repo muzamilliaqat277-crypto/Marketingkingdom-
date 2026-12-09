@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Product - MARKETING KINGDOM</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#02020A;color:#fff;padding:0 10px 90px;max-width:600px;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 6px;border-bottom:1px solid #222}
+.menu{font-size:30px;color:#00E5FF;cursor:pointer}
+.logo{display:flex;align-items:center;gap:8px}
+.logo b{font-size:26px;line-height:1;background:linear-gradient(90deg,#00E5FF,#FF00FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.right{display:flex;gap:12px;align-items:center}.bell{font-size:30px}.profile{width:48px;height:48px;border-radius:50%;border:2px solid #A855F7;display:flex;align-items:center;justify-content:center;font-size:26px}
+h1{font-size:36px;color:#FFE27A;text-shadow:0 0 15px #FFD700;margin:14px 0 2px}
+.sub{color:#00E5FF;font-size:14px;margin-bottom:12px}
+.gallery{background:#0A0E2A;border:2px solid #A855F7;border-radius:16px;padding:10px;box-shadow:0 0 18px rgba(168,85,247,.4)}
+.gMain img{width:100%;height:200px;object-fit:cover;border-radius:12px}
+.thumbs{display:flex;gap:8px;margin-top:8px}
+.thumbs img{width:25%;height:70px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent;opacity:.6}
+.thumbs img.active{border-color:#FFD700;opacity:1}
+.uploadRow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.uploadBtn{background:transparent;color:#00E5FF;border:1.5px solid #00E5FF;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer}
+.uploadRow small{color:#00E5FF;font-size:12px}
+.section{background:#0A0E2A;border:2px solid #00E5FF;border-radius:16px;padding:14px;margin-top:14px;box-shadow:0 0 16px rgba(0,229,255,.25)}
+.section h2{color:#FFE27A;font-size:24px;margin-bottom:8px}
+.section p{color:#C084FC;font-size:13px;line-height:1.6}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input,select,textarea{width:100%;background:#050505;color:#fff;border:1.5px solid #A855F7;border-radius:10px;padding:12px;font-size:15px;outline:none}
+input:focus{border-color:#00E5FF}input::placeholder,textarea::placeholder{color:#888}
+.priceRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;margin-top:6px}
+.priceRow small{color:#C9A86A}.priceRow .w{color:#00E5FF;font-size:24px;font-weight:900}
+.priceRow input{text-align:center;border-color:#FFD700;font-weight:900;font-size:20px}
+.comm{border:1.5px solid #00FF88;border-radius:12px;padding:10px;margin-top:12px;display:flex;justify-content:space-between;color:#00FF88;font-weight:800}
+.detailRow{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #222;font-size:14px}
+.detailRow:last-child{border:none}.detailRow b{text-align:right}
+.detailRow input{background:transparent;border:none;border-bottom:1px solid #333;padding:6px;font-size:14px}
+.addBtn{background:transparent;color:#00E5FF;border:1.5px dashed #00E5FF;padding:10px;border-radius:10px;width:100%;font-weight:800;margin-top:10px;cursor:pointer}
+.orderBtn{width:100%;background:linear-gradient(90deg,#FFE27A,#FFD700);color:#000;border:none;padding:14px;border-radius:12px;font-size:22px;font-weight:900;margin-top:14px;cursor:pointer}
+.draft{width:100%;background:transparent;color:#00E5FF;border:1.5px solid #00E5FF;padding:12px;border-radius:12px;font-size:18px;font-weight:800;margin-top:10px;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:flex-end;justify-content:center;z-index:300}
+.modal.show{display:flex}
+.sheet{background:#0A0E2A;border:2px solid #FFD700;border-radius:20px 20px 0 0;padding:18px;width:100%;max-width:600px;max-height:85vh;overflow:auto}
+.sheet h2{color:#FFE27A;font-size:24px;margin-bottom:12px}
+.opt{border:1.5px solid #00E5FF;border-radius:12px;padding:14px;margin:8px 0;cursor:pointer}
+.opt b{font-size:18px}.opt p{color:#C084FC;font-size:13px;margin-top:4px}
+.opt.sel{border-color:#FFD700;background:#1A1200}
+.close{float:right;font-size:24px;cursor:pointer;color:#fff}
+.bottom{position:fixed;left:0;right:0;bottom:0;max-width:600px;margin:auto;display:flex;justify-content:space-around;background:#0A0D24;border-top:1px solid #222;padding:10px 0;z-index:100}
+.bottom a{text-decoration:none;color:#888;text-align:center;font-size:13px}
+.bottom a.active{color:#FFD700}.bottom span{display:block;font-size:26px}
+</style></head><body>
+<div class="topbar"><span class="menu" onclick="alert('Menu - Dashboard / Plans / Ads / Profile')">☰</span><div class="logo"><span style="font-size:40px">🦅</span><b>MARKETING<br>KINGDOM</b></div><div class="right"><span class="bell">🔔</span><span class="profile">👤</span></div></div>
+<h1>Resale Products</h1>
+<p class="sub">Re-sell products & earn commission — 100% secure</p>
+
+<div class="gallery">
+<div class="gMain"><img id="mainImg" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"></div>
+<div class="thumbs" id="thumbs">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" class="active" onclick="setImg(this)">
+<img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400" onclick="setImg(this)">
+<img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400" onclick="setImg(this)">
+<img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400" onclick="setImg(this)">
+</div>
+<div class="uploadRow"><button class="uploadBtn" onclick="document.getElementById('fileIn').click()">⬆️ Upload Your Own Pic</button><small>3-4 Images • Tap Thumbnail to Change</small><input type="file" id="fileIn" accept="image/*" hidden onchange="addImg(this)"></div>
+</div>
+
+<div class="section"><h2>👟 Nike Air Runner - Red</h2><p>Premium Quality Shoes • Best Seller • Cash on Delivery Available</p>
+<div id="detailList">
+<div class="detailRow"><span>Product Name:</span><b>Nike Air Runner</b></div>
+<div class="detailRow"><span>Category:</span><b>Shoes</b></div>
+<div class="detailRow"><span>Size:</span><b>40 - 45 Available</b></div>
+<div class="detailRow"><span>Color:</span><b>Red / Black / White</b></div>
+<div class="detailRow"><span>Stock:</span><b style="color:#00FF88">In Stock ✅</b></div>
+<div class="detailRow"><span>Delivery:</span><b>2 - 3 Days • All Pakistan</b></div>
+</div>
+<button class="addBtn" onclick="addDetail()">+ Add Detail - Jitni Marzi Add Karo</button>
+</div>
+
+<div class="section"><h2>💲 Pricing Details - Wholesale</h2>
+<div class="priceRow"><div><small>Wholesale Price</small><div class="w">1500 PKR</div></div><div><small>Your Selling Price</small><input id="sellPrice" value="1800" oninput="calcComm()"></div></div>
+<div class="comm"><span>↗ Your Commission</span><b id="commTxt">+ 300 PKR</b></div>
+<button class="orderBtn" onclick="openOrder()">🛒 ORDER NOW</button>
+<button class="draft" onclick="alert('✅ Draft Save ho gaya')">Save as Draft</button>
+</div>
+
+<div class="modal" id="orderModal"><div class="sheet">
+<span class="close" onclick="closeModal()">✕</span>
+<h2 id="modalTitle">Order Kaise Karna Hai?</h2>
+<div id="step1">
+<div class="opt" onclick="selectType(this,'resell')"><b>🔁 Resell Karna Hai</b><p>Apni Price par Becho • Commission Kamao • Customer ko Direct Bhejo</p></div>
+<div class="opt" onclick="selectType(this,'self')"><b>🛒 Khud Order Karna Hai</b><p>Apne Liye Order Karo • Wholesale Price par • Apne Address par</p></div>
+<button class="orderBtn" onclick="goStep2()">Continue →</button>
+</div>
+<div id="step2" style="display:none">
+<label>Full Name</label><input id="cName" placeholder="Enter your full name">
+<label>Address</label><textarea id="cAddr" rows="2" placeholder="House/Street, City, Area"></textarea>
+<label>Contact Number</label><input id="cPhone" placeholder="+92 300 0000000">
+<label>CNIC</label><input id="cCnic" placeholder="XXXXX-XXXXXXX-X">
+<label>Quantity</label><select id="qty" onchange="calcComm()"><option value="1">1 Piece</option><option value="2">2 Pieces</option><option value="3">3 Pieces</option><option value="5">5 Pieces</option></select>
+<label>Size</label><select><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option></select>
+<label>Payment Method</label><select><option>COD - Cash on Delivery</option><option>JazzCash</option><option>EasyPaisa</option><option>Bank Transfer</option></select>
+<div class="comm"><span id="finalLabel">Total Pay:</span><b id="totalPay">2000 PKR</b></div>
+<button class="orderBtn" onclick="confirmOrder()">✅ Confirm Order</button>
+</div>
+</div></div>
+
+<div class="bottom"><a href="dashboard.html"><span>🏠</span>Home</a><a href="product.html" class="active"><span>🛍️</span>Products</a><a href="#"><span>📦</span>Orders</a><a href="#"><span>👤</span>Profile</a></div>
+
+<script>
+var orderType='resell';
+function setImg(el){document.getElementById('mainImg').src=el.src.replace('w=400','w=600');document.querySelectorAll('.thumbs img').forEach(i=>i.classList.remove('active'));el.classList.add('active');}
+function addImg(inp){if(inp.files&&inp.files[0]){var r=new FileReader();r.onload=function(e){var img=document.createElement('img');img.src=e.target.result;img.onclick=function(){setImg(img);};document.getElementById('thumbs').appendChild(img);setImg(img);};r.readAsDataURL(inp.files[0]);}}
+function addDetail(){var k=prompt('Detail ka Naam? - Jaise: Material');if(!k)return;var v=prompt(k+' ki Value?');if(!v)return;var d=document.createElement('div');d.className='detailRow';d.innerHTML='<span>'+k+':</span><b>'+v+'</b>';document.getElementById('detailList').appendChild(d);}
+function calcComm(){var sell=parseInt(document.getElementById('sellPrice').value||'0');var qty=parseInt(document.getElementById('qty')?document.getElementById('qty').value:'1');document.getElementById('commTxt').innerText='+ '+((sell-1500)*qty)+' PKR';var total=orderType==='self'?(1500*qty+200):(sell*qty+200);document.getElementById('totalPay').innerText=total+' PKR';document.getElementById('finalLabel').innerText=orderType==='self'?'Total Pay (Wholesale):':'Total Pay (Customer):';}
+function openOrder(){document.getElementById('orderModal').classList.add('show');document.getElementById('step1').style.display='block';document.getElementById('step2').style.display='none';document.getElementById('modalTitle').innerText='Order Kaise Karna Hai?';}
+function closeModal(){document.getElementById('orderModal').classList.remove('show');}
+function selectType(el,t){orderType=t;document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');}
+function goStep2(){if(!orderType){alert('Pehle Select karo - Resell ya Khud Order');return;}document.getElementById('step1').style.display='none';document.getElementById('step2').style.display='block';document.getElementById('modalTitle').innerText=orderType==='resell'?'Resell - Customer Detail':'Khud Order - Apni Detail';calcComm();}
+function confirmOrder(){var n=document.getElementById('cName').value;if(!n){alert('Name likho pehle');return;}var sell=document.getElementById('sellPrice').value;var qty=document.getElementById('qty').value;if(orderType==='resell'){alert('✅ Resell Order Confirmed!\nProduct: Nike Air Runner\nSelling Price: '+sell+' PKR x '+qty+'\nCommission: '+((sell-1500)*qty)+' PKR\nCustomer: '+n);}else{alert('✅ Self Order Confirmed!\nProduct: Nike Air Runner\nWholesale Price: 1500 PKR x '+qty+'\nTotal: '+(1500*qty+200)+' PKR (Delivery Included)\nCustomer: '+n);}closeModal();window.location.href='dashboard.html';}
+calcComm();
+</script></body></html>
