@@ -50,7 +50,56 @@ input,select,textarea{width:100%;padding:11px;margin:5px 0;border:1px solid #2A3
 
 <div class="card" style="display:flex;gap:14px;align-items:center"><div style="width:90px;height:90px;border-radius:50%;border:8px solid #FF7A8A;border-top-color:#2ED3A0;border-right-color:#2ED3A0;display:flex;align-items:center;justify-content:center;text-align:center;flex-shrink:0"><small>Total<br><b id="showTotalOverview">$0</b></small></div><div><b>Income Payout Overview</b><p style="font-size:13px;margin-top:6px">🟢 <span id="overviewIncome">$0</span> Income</p><p style="font-size:13px">🔴 <span id="overviewPayout">$0</span> Payout</p></div></div>
 
-<div class="profileCard"><img id="userDPImg" src="https://i.pravatar.cc/100?img=12" onclick="document.getElementById('dpFile').click()" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #fff;cursor:pointer"><br><small style="color:#D9E2FF;font-size:11px">DP badalne ke liye pic par click karo</small><br><b id="userName">Muzamil</b><br><small>Active user</small><br><span style="font-size:12px;color:#D9E2FF">Phone: <b id="userPhone" style="color:#fff"></b> • Ref: <b id="userRefNum" style="color:#fff"></b> • Plan: <b id="userPlan" style="color:#FFC107">Free</b></span><div style="display:flex;gap:6px;margin-top:10px"><input id="refLinkInput" readonly style="flex:1;background:#fff;color:#000"><button onclick="copyRefLink()" style="background:#fff;color:#000;border:0;padding:10px;border-radius:8px;font-weight:bold">📋</button><button onclick="shareRefLink()" style="background:#fff;color:#000;border:0;padding:10px;border-radius:8px;font-weight:bold">↗</button></div><p style="font-size:11px;margin-top:6px">Referral Link - Ek Line me - Copy karo - Easily</p></div>
+<div id="userPlans"></div>
+<script>
+function renderUserPlans(){
+let plans = JSON.parse(localStorage.getItem('mk_plans')||'[]');
+let settings = JSON.parse(localStorage.getItem('mk_settings')||'{"cur":"Rs"}');
+document.getElementById('userPlans').innerHTML = plans.map((pl,i)=>{
+let daily = pl.daily || 0;
+let days = pl.days || 30;
+let total = pl.total || (daily * days);
+let comm = pl.comm || 0;
+let profit = pl.price>0 ? Math.round(((total-pl.price)/pl.price)*100) : 0;
+let isHot = i==1;
+return `
+<div style="background:linear-gradient(145deg,#1e1e2f,#151522);border:${isHot?'2px solid #FFD700':'1px solid #2a2a3d'};border-radius:20px;padding:22px;margin:14px 10px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.4);font-family:sans-serif">
+${isHot?'<div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#FFD700,#FFA500);color:#000;font-size:12px;font-weight:800;padding:5px 16px;border-radius:20px">⭐ MOST POPULAR</div>':''}
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h3 style="margin:0;color:#fff;font-size:18px;letter-spacing:1px">${pl.name.toUpperCase()}</h3>
+<span style="background:#FFD70022;color:#FFD700;font-size:11px;padding:5px 10px;border-radius:20px;font-weight:700">+${profit}% PROFIT</span>
+</div>
+<div style="text-align:center;margin:18px 0 5px">
+<span style="color:#aaa;font-size:13px">Investment Amount</span>
+<div style="font-size:34px;font-weight:900;color:#fff;margin-top:4px">${settings.cur} ${pl.price}</div>
+</div>
+<div style="background:#00000040;border-radius:12px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0">
+<div style="text-align:center"><div style="color:#aaa;font-size:11px">DAILY PROFIT</div><div style="color:#00E676;font-weight:800;margin-top:3px">${settings.cur} ${daily}</div></div>
+<div style="text-align:center"><div style="color:#aaa;font-size:11px">DURATION</div><div style="color:#fff;font-weight:800;margin-top:3px">${days} Days</div></div>
+<div style="text-align:center"><div style="color:#aaa;font-size:11px">TOTAL RETURN</div><div style="color:#FFD700;font-weight:800;margin-top:3px">${settings.cur} ${total}</div></div>
+<div style="text-align:center"><div style="color:#aaa;font-size:11px">REFERRAL</div><div style="color:#fff;font-weight:800;margin-top:3px">${comm}%</div></div>
+</div>
+<div style="color:#bbb;font-size:13px;line-height:22px">
+✔ Daily Profit Auto Credit &nbsp;&nbsp; ✔ Instant Withdraw<br>
+✔ 24/7 Support &nbsp;&nbsp; ✔ 100% Secure
+</div>
+<button onclick="buyPlan(${i})" style="width:100%;margin-top:16px;background:linear-gradient(90deg,#FFD700,#FFA500);color:#000;border:none;padding:14px;border-radius:12px;font-size:15px;font-weight:900;letter-spacing:.5px">INVEST NOW →</button>
+</div>`}).join('')||'<p style="text-align:center;color:#aaa">Abhi Koi Plan Available Nahi</p>';
+  }
+document.getElementById('userPlans').innerHTML=plans.map((pl,i)=>`
+<div style="background:#1a1a2e;border:1px solid gold;border-radius:15px;padding:20px;margin:10px;text-align:center">
+<h2 style="color:gold">${pl.name}</h2>
+<h1>${settings.cur} ${pl.price}</h1>
+<p>Daily Earning: <b>${settings.cur} ${pl.daily}</b></p>
+<p>Duration: <b>${pl.days} Days</b></p>
+<p>Total Profit: <b>${settings.cur} ${pl.total}</b></p>
+<p>Referral Commission: <b>${pl.comm}%</b></p>
+<button onclick="buyPlan(${i})" style="background:gold;color:black;padding:12px 25px;border:none;border-radius:10px;font-weight:bold">Buy Now</button>
+</div>`).join('')||'<p style="text-align:center">Abhi Koi Plan Available Nahi</p>';
+}
+function buyPlan(i){ alert(plans[i].name+' Buy karne ke liye Admin se Rabta Karen'); }
+renderUserPlans();
+</script>
 
 <div class="card"><h3>Network</h3><p style="font-size:12px;color:#aaa">Overview of user joins</p><p style="text-align:center;padding:20px;color:#4DA6FF;font-size:28px">📈 ↗↗↗↗<br><small style="font-size:12px;color:#aaa">Team Growth - Admin se aayegi</small></p></div>
 
