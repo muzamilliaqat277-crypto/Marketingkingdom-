@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PLANS - MARKETING KINGDOM</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#02020A;color:#fff;padding:0 10px 20px;max-width:600px;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 6px;border-bottom:1px solid #222}
+.menu{font-size:30px;color:#00E5FF;cursor:pointer}
+.logo{display:flex;align-items:center;gap:8px}
+.logo b{font-size:26px;line-height:1;background:linear-gradient(90deg,#00E5FF,#FF00FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.right{display:flex;gap:12px;align-items:center}.bell{font-size:30px}.profile{width:48px;height:48px;border-radius:50%;border:2px solid #A855F7;display:flex;align-items:center;justify-content:center;font-size:26px}
+.side{position:fixed;top:0;left:-260px;width:240px;height:100%;background:#0A0D24;z-index:200;transition:0.3s;padding:18px}
+.side.open{left:0}
+.side a{display:block;color:#fff;text-decoration:none;padding:12px;border-radius:10px;font-weight:700;margin:4px 0;cursor:pointer}
+.side a.active{background:#1A1200;border:1px solid #FFD700;color:#FFD700}
+.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);display:none;z-index:150}
+.overlay.show{display:block}
+h1{font-size:52px;color:#FFE27A;text-shadow:0 0 20px #FFD700,0 0 40px #FFD700;line-height:1;margin:14px 0 4px}
+.sub{color:#00E5FF;font-size:15px;margin-bottom:16px}
+.plan{background:#0A0E2A;border:2px solid #00E5FF;border-radius:16px;padding:14px;margin:16px 0;box-shadow:0 0 20px rgba(0,229,255,.35);position:relative}
+.plan.gold{border-color:#FFD700;box-shadow:0 0 22px rgba(255,215,0,.45)}
+.plan.purple{border-color:#A855F7;box-shadow:0 0 22px rgba(168,85,247,.45)}
+.planHead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 4px 10px}
+.planHead b{font-size:22px;color:#00E5FF}
+.plan.gold .planHead b{color:#FFD700}.plan.purple .planHead b{color:#C084FC}
+.price{border:1.5px solid #00E5FF;border-radius:10px;padding:7px 12px;font-weight:900;white-space:nowrap}
+.pop{position:absolute;top:-13px;right:14px;background:#FFD700;color:#000;font-size:11px;font-weight:900;padding:5px 10px;border-radius:10px}
+.earnBox{border:1.5px solid #00E5FF;border-radius:12px;padding:12px;background:#050505;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.plan.gold .earnBox{border-color:#FFD700}.plan.purple .earnBox{border-color:#A855F7}
+.earnBox small{color:#D9E2F0;font-size:14px;display:block}
+.earnBox b{font-size:15px}
+.duration{display:flex;justify-content:space-between;align-items:center;margin:10px 0;padding:8px 4px}
+.daysBox{display:flex;gap:6px;align-items:center}
+.daysBox .d{background:#1A1A1A;color:#00E5FF;padding:6px 12px;border-radius:8px;font-weight:800}
+.daysBox .ic{width:30px;height:30px;border:1px solid #00E5FF;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#00E5FF;cursor:pointer}
+.subRow{display:flex;gap:8px}
+.subBtn{flex:1;background:transparent;color:#fff;border:1.5px solid #00E5FF;padding:11px;border-radius:10px;font-weight:900;cursor:pointer}
+.plan.gold .subBtn{border-color:#FFD700}.plan.purple .subBtn{border-color:#A855F7}
+.daysBtn{width:110px;background:transparent;color:#00E5FF;border:1.5px solid #00E5FF;border-radius:10px;font-weight:900;cursor:pointer}
+.footer{text-align:center;color:#00E5FF;font-size:12px;margin:16px 0}
+</style></head><body>
+<div class="side" id="sideMenu"><h3 style="color:#FFD700">☰ MENU</h3><a onclick="goPage('dashboard.html')">🏠 Dashboard</a><a onclick="goPage('ads.html')">▶️ Ad Watching</a><a class="active">📋 Plans</a><a>🏆 Rewards</a><a>🕐 History</a><a>👤 Profile</a><a>⚙️ Settings</a><a onclick="goPage('index.html')" style="color:#FF4444">↩️ Logout</a></div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<div class="topbar"><span class="menu" onclick="toggleMenu()">☰</span><div class="logo"><span style="font-size:40px">🦅</span><b>MARKETING<br>KINGDOM</b></div><div class="right"><span class="bell">🔔</span><span class="profile">👤</span></div></div>
+
+<h1>PLANS</h1>
+<p class="sub">Choose your plan • 30 Days Duration • Customizable</p>
+<div id="planList"></div>
+<p class="footer">• All plans are for 30 days, customizable • Earnings are estimated projections</p>
+
+<script>
+function toggleMenu(){document.getElementById('sideMenu').classList.toggle('open');document.getElementById('overlay').classList.toggle('show');}
+function goPage(p){window.location.href=p;}
+var PLANS=[
+{name:"🦅 Basic Falcon",price:1000,perAd:10,perDay:100,perWeek:700,perMonth:3000,total:3000,cls:"",pop:""},
+{name:"🦅 Silver Eagle",price:3000,perAd:15,perDay:300,perWeek:2100,perMonth:9000,total:9000,cls:"",pop:""},
+{name:"🦅 Golden Phoenix",price:6000,perAd:25,perDay:600,perWeek:4200,perMonth:18000,total:18000,cls:"gold",pop:"Most Popular"},
+{name:"💎 Diamond King",price:12000,perAd:40,perDay:1200,perWeek:8400,perMonth:36000,total:36000,cls:"purple",pop:""},
+{name:"👑 Royal Crown",price:25000,perAd:75,perDay:2250,perWeek:15750,perMonth:67500,total:67500,cls:"gold",pop:""}
+];
+try{var s=JSON.parse(localStorage.getItem('mk_plans')||'[]');if(s&&s.length>0){PLANS=s;}}catch(e){}
+function render(){
+document.getElementById('planList').innerHTML=PLANS.map(function(p){
+return '<div class="plan '+p.cls+'">'+(p.pop?'<span class="pop">'+p.pop+'</span>':'')+'<div class="planHead"><b>'+p.name+'</b><span class="price">'+p.price+' PKR</span></div><div class="earnBox"><div><small>Per Ad Earning:</small><b>'+p.perAd+' PKR</b></div><div><small>Per Day Earning:</small><b>'+p.perDay+' PKR</b></div><div><small>Per Week Earning:</small><b>'+p.perWeek+' PKR</b></div><div><small>Per Month Earning:</small><b>'+p.perMonth+' PKR</b></div><div style="grid-column:1/-1;display:flex;justify-content:space-between"><small>Total Earning:</small><b>'+p.total+' PKR</b></div></div><div class="duration"><span>Time Duration:</span><span class="daysBox"><span class="d">30 Days</span><span class="ic">✏️</span><span class="ic">−</span><span class="ic">+</span></span></div><div class="subRow"><button class="subBtn" onclick="subscribe(\''+p.name+'\','+p.price+')">Subscribe — Total: '+p.price+' PKR</button><button class="daysBtn">30 Days +</button></div></div>';
+}).join('');
+}
+function subscribe(plan,price){localStorage.setItem('mk_plan',plan);localStorage.setItem('mk_plan_price',price);alert('✅ '+plan+' Selected - Total: '+price+' PKR');window.location.href='dashboard.html';}
+render();
+</script></body></html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Ad Watching - MARKETING KINGDOM</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#02020A;color:#fff;padding:0 10px 20px;max-width:600px;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 6px;border-bottom:1px solid #222}
+.menu{font-size:30px;color:#00E5FF;cursor:pointer}
+.logo{display:flex;align-items:center;gap:8px}
+.logo b{font-size:26px;line-height:1;background:linear-gradient(90deg,#00E5FF,#FF00FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.right{display:flex;gap:12px;align-items:center}
+.bell{font-size:30px}.profile{width:48px;height:48px;border-radius:50%;border:2px solid #A855F7;display:flex;align-items:center;justify-content:center;font-size:26px}
+.side{position:fixed;top:0;left:-260px;width:240px;height:100%;background:#0A0D24;z-index:200;transition:0.3s;padding:18px}
+.side.open{left:0}
+.side a{display:block;color:#fff;text-decoration:none;padding:12px;border-radius:10px;font-weight:700;margin:4px 0}
+.side a.active{background:#1A1200;border:1px solid #FFD700;color:#FFD700}
+.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);display:none;z-index:150}
+.overlay.show{display:block}
+.title{text-align:center;font-size:26px;font-weight:900;color:#00E5FF;margin:16px 0 4px}
+.sub{text-align:center;color:#C084FC;font-size:13px;margin-bottom:12px}
+.bal{background:#0A0E2A;border:2px solid #00FF88;border-radius:16px;padding:14px;text-align:center;margin:12px 0;box-shadow:0 0 18px rgba(0,255,136,.25)}
+.bal b{color:#00FF88;font-size:22px}
+.tabs{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.tab{padding:10px 18px;border-radius:20px;border:1.5px solid #A855F7;background:transparent;color:#E9A6FF;font-weight:800;cursor:pointer}
+.tab.active{background:#00E5FF;color:#000;border-color:#00E5FF}
+.info{background:#0A0E2A;border:2px solid #00E5FF;border-radius:14px;padding:12px;color:#00E5FF;font-size:13px;line-height:1.6;margin-bottom:12px}
+.adCard{background:#0A0E2A;border:2px solid #00E5FF;border-radius:16px;padding:14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 0 18px rgba(0,229,255,.25)}
+.adCard:nth-child(2){border-color:#A855F7}
+.adCard:nth-child(3){border-color:#A855F7}
+.adLeft{display:flex;gap:12px;align-items:center}
+.icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.yt{background:#FF0000}.fb{background:#1877F2}.tk{background:#000;border:1px solid #fff}.ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)}.web{background:#12163A;border:1px solid #00E5FF}.scr{background:#12163A;border:1px solid #00FF88}
+.adLeft b{font-size:18px;color:#fff}
+.adLeft small{color:#00E5FF;font-size:13px;display:block;margin:3px 0}
+.adLeft .rew{color:#FFD700;font-size:13px;font-weight:800}
+.adLeft .posted{color:#aaa;font-size:12px}
+.adLeft .link{color:#00E5FF;font-size:11px;word-break:break-all}
+.watchBtn{background:linear-gradient(90deg,#00E5FF,#A855F7);color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:900;cursor:pointer}
+.watchBtn:disabled{opacity:.4}
+.timer{color:#FFD700;font-size:12px;font-weight:800;margin-top:6px}
+.scroll{text-align:center;color:#00E5FF;font-size:13px;margin:14px 0}
+</style></head><body>
+<div class="side" id="sideMenu">
+<h3 style="color:#FFD700">☰ MENU</h3>
+<a href="dashboard.html">🏠 Dashboard</a>
+<a href="ads.html" class="active">▶️ Ad Watching</a>
+<a href="#">🏆 Rewards</a>
+<a href="#">🕐 History</a>
+<a href="#">👤 Profile</a>
+<a href="#">⚙️ Settings</a>
+<a href="#">❓ Help & Support</a>
+<a href="index.html" style="color:#FF4444">↩️ Logout</a>
+</div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<div class="topbar"><span class="menu" onclick="toggleMenu()">☰</span><div class="logo"><span style="font-size:40px">🦅</span><b>MARKETING<br>KINGDOM</b></div><div class="right"><span class="bell">🔔</span><span class="profile">👤</span></div></div>
+
+<div class="title">🔒 Ad Watching</div>
+<p class="sub">Watch ads to earn rewards</p>
+<div class="bal">💰 My Balance<br><b><span id="myBal">0.000</span> USDT</b> | 📊 Total Ads: <b><span id="totalAds">0</span></b></div>
+<div class="tabs">
+<button class="tab active" onclick="filterAd(this,'active')">✓ Active</button>
+<button class="tab" onclick="filterAd(this,'inactive')">Inactive</button>
+<button class="tab" onclick="filterAd(this,'pending')">Pending</button>
+</div>
+<div class="info">Earning set by admin • Link kholega - Wahan Ad dekho - Wapis aao - Earning milegi<br>Duration: 10/20/30 sec</div>
+<div id="adList"></div>
+<div class="scroll">Scroll for more ads ▼</div>
+
+<script>
+var DEFAULT_ADS=[
+{id:1,title:"YouTube Link",icon:"▶️",cls:"yt",dur:30,reward:0.15,by:"CreatorX",link:"https://youtube.com",type:"YouTube",status:"active"},
+{id:2,title:"Facebook Link",icon:"f",cls:"fb",dur:20,reward:0.10,by:"BrandPro",link:"https://facebook.com",type:"Facebook",status:"active"},
+{id:3,title:"TikTok Link",icon:"♪",cls:"tk",dur:15,reward:0.12,by:"ViralAds",link:"https://tiktok.com",type:"TikTok",status:"active"},
+{id:4,title:"Instagram Link",icon:"📸",cls:"ig",dur:20,reward:0.10,by:"SocialHub",link:"https://instagram.com",type:"Instagram",status:"active"},
+{id:5,title:"Website URL",icon:"🌐",cls:"web",dur:10,reward:0.08,by:"WebPromo",link:"https://google.com",type:"Website",status:"active"},
+{id:6,title:"Script Ad",icon:"<>",cls:"scr",dur:30,reward:0.18,by:"TechAds",link:"https://google.com",type:"Script",status:"active"}
+];
+var ADS = JSON.parse(localStorage.getItem('mk_ads')||'null') || DEFAULT_ADS;
+var current='active';
+var balance=parseFloat(localStorage.getItem('mk_balance')||'0');
+function render(){
+var filtered=ADS.filter(a=>a.status===current);
+document.getElementById('myBal').innerText=balance.toFixed(3);
+document.getElementById('totalAds').innerText=filtered.length;
+document.getElementById('adList').innerHTML=filtered.map(function(a){
+return '<div class="adCard"><div class="adLeft"><div class="icon '+a.cls+'">'+a.icon+'</div><div><b>'+a.title+'</b><small>Duration: '+a.dur+' sec</small><div class="rew">🕐 Reward: +$'+parseFloat(a.reward).toFixed(2)+'</div><div class="posted">Posted By: '+a.by+'</div><div class="link">🔗 '+a.link+'</div><div class="timer" id="timer'+a.id+'"></div></div></div><button class="watchBtn" id="btn'+a.id+'" onclick="watchAd('+a.id+',\''+a.link+'\','+a.dur+','+a.reward+')">WATCH</button></div>';
+}).join('')||'<p style="text-align:center;color:#888;padding:20px">Koi Ad Nahi</p>';
+}
+function toggleMenu(){document.getElementById('sideMenu').classList.toggle('open');document.getElementById('overlay').classList.toggle('show');}
+function filterAd(btn,type){document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');current=type;render();}
+function watchAd(id,link,dur,reward){
+var btn=document.getElementById('btn'+id);
+var timer=document.getElementById('timer'+id);
+window.open(link,'_blank');
+btn.disabled=true;btn.innerText='WATCHING...';
+var left=dur;timer.innerText='⏰ '+left+' sec ruko - Us Page par Ad dekho';
+var iv=setInterval(function(){
+left--;
+if(left<=0){clearInterval(iv);balance+=parseFloat(reward);localStorage.setItem('mk_balance',balance);timer.innerText='✅ Earned $'+reward;btn.innerText='EARNED';render();alert('Ad Watched! +$'+reward+' Added - Dashboard me Add Ho Gaya');}
+else{timer.innerText='⏰ '+left+' sec ruko - Us Page par Ad dekho';}
+},1000);
+}
+render();
+</script></body></html>
