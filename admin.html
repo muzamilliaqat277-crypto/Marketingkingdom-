@@ -1,47 +1,51 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ADMIN - MARKETING KINGDOM</title><style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#02020A;color:#fff;padding:12px;max-width:700px;margin:auto}h1{color:#FFE27A;font-size:34px;text-align:center}h2{color:#00E5FF;font-size:22px;margin:18px 0 8px}.card{background:#0A0E2A;border:2px solid #FFD700;border-radius:14px;padding:14px;margin:10px 0}.card.blue{border-color:#00E5FF}.card.purple{border-color:#A855F7}.card.green{border-color:#00FF88}label{display:block;color:#00E5FF;margin:10px 0 4px;font-weight:700}input,select,textarea{width:100%;padding:12px;margin:4px 0;border-radius:10px;border:1px solid #333;background:#050505;color:#fff}button{padding:12px;border:none;border-radius:10px;background:linear-gradient(90deg,#00E5FF,#A855F7);color:#fff;font-weight:800;cursor:pointer;width:100%;margin:6px 0}.btnG{background:linear-gradient(90deg,#FFE27A,#FFD700);color:#000}.btnGreen{background:#00FF88;color:#000}.btnRed{background:#FF4444;color:#fff}.row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #222}.row:last-child{border:none}.small{color:#aaa;font-size:12px}.top{display:flex;justify-content:space-between;align-items:center}.badge{background:#FFD700;color:#000;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:900}</style></head><body>
-<h1>👑 ADMIN PANEL</h1><p style="text-align:center;color:#aaa">MARKETING KINGDOM - 100% Control - Sirf Tumhare Liye</p>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ADMIN</title><style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#02020A;color:#fff;padding:12px;max-width:700px;margin:auto}h1{color:#FFE27A;font-size:32px;text-align:center}h2{color:#00E5FF;font-size:20px}.card{background:#0A0E2A;border:2px solid #FFD700;border-radius:14px;padding:14px;margin:10px 0}.card.blue{border-color:#00E5FF}.card.purple{border-color:#A855F7}.card.green{border-color:#00FF88}label{display:block;color:#00E5FF;margin:10px 0 4px;font-weight:700}input,select,textarea{width:100%;padding:12px;margin:4px 0;border-radius:10px;border:1px solid #333;background:#050505;color:#fff}button{padding:12px;border:none;border-radius:10px;background:linear-gradient(90deg,#00E5FF,#A855F7);color:#fff;font-weight:800;cursor:pointer;width:100%;margin:6px 0}.btnG{background:linear-gradient(90deg,#FFE27A,#FFD700);color:#000}.btnGreen{background:#00FF88;color:#000}.btnRed{background:#FF4444;color:#fff}.row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #222}.small{color:#aaa;font-size:12px}</style></head><body>
+
+<div id="loginBox"><h1>👑 ADMIN LOGIN</h1><p style="text-align:center;color:#aaa">Restricted Access</p><div class="card"><label>Admin Number</label><input id="aNum" type="password" inputmode="numeric" placeholder="•••••••••••" autocomplete="off"><label>Admin Password</label><input id="aPass" type="password" placeholder="••••••••" autocomplete="off"><button class="btnG" onclick="adminLogin()">🔑 Login Karo</button><p id="loginMsg" style="color:#FF4444;text-align:center"></p></div></div>
+
+<div id="adminBox" style="display:none">
+<h1>👑 ADMIN PANEL</h1><p style="text-align:center;color:#aaa">100% Control - Choti se Badi Har Cheez</p>
 <div style="display:flex;gap:8px"><button onclick="showTab('main')">🏠 Main</button><button onclick="showTab('req')">📋 Requests</button><button onclick="showTab('content')">✏️ Content</button></div>
 
 <div id="tab-main">
-<h2>📊 Aaj Ka Control</h2>
-<div class="card"><div class="row"><span>Total Users</span><b>1250</b></div><div class="row"><span>Total Earning</span><b style="color:#00FF88">Rs 125000</b></div><div class="row"><span>Total Withdraw</span><b style="color:#FFD700">Rs 85000</b></div><div class="row"><span>Pending Deposit</span><b style="color:#FF4444">2 Requests</b></div><div class="row"><span>Pending Withdraw</span><b style="color:#FF4444">1 Request</b></div></div>
-
-<h2>💰 Plans Control - Price Badlo</h2>
-<div class="card blue"><label>Basic Falcon Price (PKR)</label><input id="p1" value="1000"><label>Golden Phoenix Price (PKR)</label><input id="p3" value="6000"><label>Royal Crown Price (PKR)</label><input id="p5" value="25000"><button class="btnG" onclick="savePlans()">✅ Plans Save Karo</button></div>
-
-<h2>🛍️ Product Control</h2>
-<div class="card purple"><label>Wholesale Price (PKR)</label><input id="whole" value="1500"><label>Selling Price (PKR)</label><input id="sell" value="1800"><label>Commission Auto:</label><input id="commShow" value="300 PKR" readonly><button onclick="calcAdminComm()">Commission Check Karo</button><button class="btnG" onclick="saveProduct()">✅ Product Save Karo</button></div>
-
-<h2>🎬 Ads Control</h2>
-<div class="card green"><div class="row"><span>YouTube Ad - 30 sec - $0.15</span><button style="width:auto;padding:8px 14px" class="btnGreen" onclick="toggleAd(this)">ON ✅</button></div><div class="row"><span>Facebook Ad - 20 sec - $0.10</span><button style="width:auto;padding:8px 14px" class="btnGreen" onclick="toggleAd(this)">ON ✅</button></div><div class="row"><span>TikTok Ad - 15 sec - $0.12</span><button style="width:auto;padding:8px 14px" class="btnGreen" onclick="toggleAd(this)">ON ✅</button></div><div class="row"><span>Instagram Ad - 20 sec - $0.10</span><button style="width:auto;padding:8px 14px" class="btnGreen" onclick="toggleAd(this)">ON ✅</button></div></div>
+<h2>📊 Live Control - App Se Connected</h2>
+<div class="card"><div class="row"><span>Total Balance (App)</span><b id="vBal">$0.00</b></div><div class="row"><span>Ads Earning</span><b id="vAds">$0.00</b></div><div class="row"><span>Total Deposit</span><b id="vDep">$0.00</b></div><div class="row"><span>Total Withdraw</span><b id="vWd">$0.00</b></div><button onclick="refreshAdmin()">🔄 Refresh Karo</button></div>
+<h2>💰 Plans Control</h2>
+<div class="card blue"><label>Basic Falcon (PKR)</label><input id="p1" value="1000"><label>Golden Phoenix (PKR)</label><input id="p3" value="6000"><label>Royal Crown (PKR)</label><input id="p5" value="25000"><button class="btnG" onclick="savePlans()">✅ Plans Save Karo</button></div>
+<h2>🎬 Ads Reward Control</h2>
+<div class="card green"><label>YouTube Ad Reward (USD)</label><input id="adYt" value="0.15"><label>TikTok Ad Reward (USD)</label><input id="adTk" value="0.12"><label>Facebook Ad Reward (USD)</label><input id="adFb" value="0.10"><button class="btnG" onclick="saveAds()">✅ Ads Save Karo</button></div>
 </div>
 
 <div id="tab-req" style="display:none">
-<h2>⬇️ Deposit Requests - Approve / Reject</h2>
-<div class="card"><b>⬇️ Deposit - 5000 PKR</b><p class="small">Easypaisa • 0310-8526104 • TID: TID-784512 • 2 min pehle</p><div style="display:flex;gap:8px"><button class="btnGreen" onclick="approveReq(this,'Deposit 5000 PKR Approved')">✅ Approve</button><button class="btnRed" onclick="rejectReq(this)">❌ Reject</button></div></div>
-<div class="card"><b>⬇️ Deposit - 1000 PKR</b><p class="small">UBL • 1360316410388 • TID: TID-784500 • Kal</p><div style="display:flex;gap:8px"><button class="btnGreen" onclick="approveReq(this,'Deposit 1000 PKR Approved')">✅ Approve</button><button class="btnRed" onclick="rejectReq(this)">❌ Reject</button></div></div>
-<h2>⬆️ Withdraw Requests - Approve / Reject</h2>
-<div class="card blue"><b>⬆️ Withdraw - 10 USD = 2800 PKR</b><p class="small">Easypaisa • 0345-1234567 • WID: WID-991201 • 5 min pehle</p><div style="display:flex;gap:8px"><button class="btnGreen" onclick="approveReq(this,'Withdraw 10 USD Approved')">✅ Approve - Paisa Bhej Diya</button><button class="btnRed" onclick="rejectReq(this)">❌ Reject</button></div></div>
+<h2>⬇️ Deposit - Approve Karo To Balance Badhega</h2>
+<div class="card"><b>⬇️ Deposit - 5000 PKR = $17.95</b><p class="small">Easypaisa • TID: TID-784512</p><div style="display:flex;gap:8px"><button class="btnGreen" onclick="approveDep(this,17.95)">✅ Approve - Balance Me Add Karo</button><button class="btnRed" onclick="rejectReq(this)">❌ Reject</button></div></div>
+<h2>⬆️ Withdraw - Approve Karo To Balance Kam Hoga</h2>
+<div class="card blue"><b>⬆️ Withdraw - 10 USD = 2800 PKR</b><p class="small">Easypaisa • WID: WID-991201</p><div style="display:flex;gap:8px"><button class="btnGreen" onclick="approveWd(this,10)">✅ Approve - Paisa Bhej Diya</button><button class="btnRed" onclick="rejectReq(this)">❌ Reject</button></div></div>
 </div>
 
 <div id="tab-content" style="display:none">
-<h2>✏️ Landing Page Control</h2>
-<div class="card"><label>Hero Title - Landing Page Ka Bara Title</label><input id="heroTitle" value="START YOUR NEW BUSINESS TODAY"><label>Total Earning - Landing Par Show Hoga</label><input id="totalEarn" value="125000"><label>Total Withdraw - Landing Par Show Hoga</label><input id="totalWd" value="85000"><label>Total Team</label><input id="totalTeam" value="128"><label>Total Members</label><input id="totalMembers" value="1250"><label>1 USDT Rate (PKR)</label><input id="usdtRate" value="300"><button class="btnG" onclick="saveContent()">✅ Landing Save Karo - Sab Jagah Update Ho Jayega</button><p class="small" style="text-align:center;margin-top:8px">Save karne ke baad ye values index.html aur app.html me bhi show hongi.</p></div>
-<h2>📢 Announcement - Sab Users Ko Dikhega</h2>
-<div class="card purple"><textarea id="announce" rows="3" placeholder="Jaise: Aaj Raat 9 Baje New Plan Aa Raha Hai..."></textarea><button onclick="saveAnnounce()">📢 Announcement Lagao</button><p id="announceShow" style="color:#FFD700;margin-top:8px"></p></div>
-<button class="btnRed" onclick="window.location.href='index.html'">↩️ Logout - Landing Par Jao</button>
+<h2>✏️ Landing + Profile Control</h2>
+<div class="card"><label>Hero Title</label><input id="heroTitle" value="START YOUR NEW BUSINESS TODAY"><label>1 USDT Rate (PKR)</label><input id="usdtRate" value="300"><label>Profile Lock?</label><select id="profileLock"><option value="locked">🔒 Locked - User Edit Nahi Kar Sakta</option><option value="unlocked">🔓 Unlocked - User Edit Kar Sakta Hai</option></select><button class="btnG" onclick="saveContent()">✅ Save Karo</button></div>
+<h2>📢 Announcement</h2>
+<div class="card purple"><textarea id="announce" rows="3" placeholder="Announcement likho..."></textarea><button onclick="saveAnnounce()">📢 Announcement Lagao</button></div>
+<button class="btnRed" onclick="adminLogout()">↩️ Logout</button>
+</div>
 </div>
 
 <script>
-function showTab(t){document.getElementById('tab-main').style.display=t==='main'?'block':'none';document.getElementById('tab-req').style.display=t==='req'?'block':'none';document.getElementById('tab-content').style.display=t==='content'?'block':'none';window.scrollTo(0,0);}
-function calcAdminComm(){var w=parseInt(document.getElementById('whole').value||'0');var s=parseInt(document.getElementById('sell').value||'0');document.getElementById('commShow').value=(s-w)+' PKR';}
-function savePlans(){localStorage.setItem('mk_admin_p1',document.getElementById('p1').value);localStorage.setItem('mk_admin_p3',document.getElementById('p3').value);localStorage.setItem('mk_admin_p5',document.getElementById('p5').value);alert('✅ Plans Save Ho Gaye! Basic: '+document.getElementById('p1').value+' PKR, Golden: '+document.getElementById('p3').value+' PKR, Royal: '+document.getElementById('p5').value+' PKR');}
-function saveProduct(){calcAdminComm();localStorage.setItem('mk_admin_whole',document.getElementById('whole').value);localStorage.setItem('mk_admin_sell',document.getElementById('sell').value);alert('✅ Product Save Ho Gaya! Wholesale: '+document.getElementById('whole').value+' PKR, Selling: '+document.getElementById('sell').value+' PKR, Commission: '+document.getElementById('commShow').value);}
-function toggleAd(btn){if(btn.innerText.includes('ON')){btn.innerText='OFF ❌';btn.style.background='#FF4444';}else{btn.innerText='ON ✅';btn.style.background='#00FF88';}}
-function approveReq(btn,msg){alert('✅ '+msg+'\nUser ko Notification mil jayega, Balance Update ho jayega.');btn.parentElement.parentElement.style.borderColor='#00FF88';btn.parentElement.innerHTML='<b style="color:#00FF88">✅ APPROVED</b>';}
-function rejectReq(btn){var r=prompt('Reject ki Wajah likho:');if(!r)return;alert('❌ Rejected: '+r);btn.parentElement.parentElement.style.borderColor='#FF4444';btn.parentElement.innerHTML='<b style="color:#FF4444">❌ REJECTED - '+r+'</b>';}
-function saveContent(){localStorage.setItem('mk_hero',document.getElementById('heroTitle').value);localStorage.setItem('mk_totalEarn',document.getElementById('totalEarn').value);localStorage.setItem('mk_totalWd',document.getElementById('totalWd').value);localStorage.setItem('mk_totalTeam',document.getElementById('totalTeam').value);localStorage.setItem('mk_totalMembers',document.getElementById('totalMembers').value);localStorage.setItem('mk_usdt',document.getElementById('usdtRate').value);alert('✅ Landing Save Ho Gayi! Hero: '+document.getElementById('heroTitle').value);}
-function saveAnnounce(){var t=document.getElementById('announce').value;if(!t){alert('Pehle Announcement likho');return;}localStorage.setItem('mk_announce',t);document.getElementById('announceShow').innerText='📢 Live: '+t;alert('✅ Announcement Live Ho Gayi!');}
-calcAdminComm();
+function mkHash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))%1000000007;}return h;}
+var SECRET_HASH=317554743;
+function adminLogin(){var n=document.getElementById('aNum').value.trim();var p=document.getElementById('aPass').value;if(mkHash(n+":"+p)!==SECRET_HASH){document.getElementById('loginMsg').innerText='❌ Galat Hai';document.getElementById('aNum').value='';document.getElementById('aPass').value='';return;}document.getElementById('loginBox').style.display='none';document.getElementById('adminBox').style.display='block';refreshAdmin();}
+function adminLogout(){document.getElementById('adminBox').style.display='none';document.getElementById('loginBox').style.display='block';document.getElementById('aNum').value='';document.getElementById('aPass').value='';}
+function showTab(t){document.getElementById('tab-main').style.display=t==='main'?'block':'none';document.getElementById('tab-req').style.display=t==='req'?'block':'none';document.getElementById('tab-content').style.display=t==='content'?'block':'none';}
+function getNum(k){return parseFloat(localStorage.getItem(k)||'0')||0;}
+function refreshAdmin(){var ads=getNum('mk_balance');var dep=getNum('mk_total_dep');var wd=getNum('mk_total_wd');var total=ads+dep-wd;if(total<0)total=0;document.getElementById('vBal').innerText='$'+total.toFixed(2);document.getElementById('vAds').innerText='$'+ads.toFixed(2);document.getElementById('vDep').innerText='$'+dep.toFixed(2);document.getElementById('vWd').innerText='$'+wd.toFixed(2);}
+function savePlans(){localStorage.setItem('mk_admin_p1',document.getElementById('p1').value);localStorage.setItem('mk_admin_p3',document.getElementById('p3').value);localStorage.setItem('mk_admin_p5',document.getElementById('p5').value);alert('✅ Plans Save Ho Gaye!');}
+function saveAds(){localStorage.setItem('mk_ad_yt',document.getElementById('adYt').value);localStorage.setItem('mk_ad_tk',document.getElementById('adTk').value);localStorage.setItem('mk_ad_fb',document.getElementById('adFb').value);alert('✅ Ads Reward Save Ho Gaye!');}
+function approveDep(btn,usd){var dep=getNum('mk_total_dep');localStorage.setItem('mk_total_dep',String(dep+usd));refreshAdmin();btn.parentElement.innerHTML='<b style="color:#00FF88">✅ APPROVED - $'+usd+' Balance Me Add Ho Gaya</b>';}
+function approveWd(btn,usd){var wd=getNum('mk_total_wd');localStorage.setItem('mk_total_wd',String(wd+usd));refreshAdmin();btn.parentElement.innerHTML='<b style="color:#00FF88">✅ APPROVED - Withdraw Ho Gaya</b>';}
+function rejectReq(btn){var r=prompt('Reject ki Wajah:');if(!r)return;btn.parentElement.innerHTML='<b style="color:#FF4444">❌ REJECTED - '+r+'</b>';}
+function saveContent(){localStorage.setItem('mk_hero',document.getElementById('heroTitle').value);localStorage.setItem('mk_usdt',document.getElementById('usdtRate').value);localStorage.setItem('mk_profile_lock',document.getElementById('profileLock').value);alert('✅ Save Ho Gaya!');}
+function saveAnnounce(){var t=document.getElementById('announce').value;if(!t){alert('Pehle likho');return;}localStorage.setItem('mk_announce',t);alert('✅ Announcement Live Ho Gayi!');}
+refreshAdmin();
 </script></body></html>
