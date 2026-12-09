@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ADMIN - 100% CONTROL</title>
+<><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ADMIN - 100% CONTROL</title>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <script>
@@ -98,6 +98,13 @@ function loadAdminValues(){
   function sv(id,key){var el=document.getElementById(id);var v=localStorage.getItem(key);if(el&&v!==null&&v!=='')el.value=v;}
   sv('plan1Price','mk_plan1_price');sv('plan1Name','mk_plan1_name');sv('plan2Price','mk_plan2_price');sv('plan3Price','mk_plan3_price');sv('prodName','mk_prod_name');sv('whole','mk_whole');sv('sell','mk_sell');sv('heroTitle','mk_hero');sv('curMain','mk_cur_main');sv('curUsdPkr','mk_cur_usd_pkr');
   try{db.ref('appSettings').once('value',function(snap){var d=snap.val()||{};for(var k in d){localStorage.setItem(k,d[k]);}sv('plan1Price','mk_plan1_price');sv('prodName','mk_prod_name');sv('sell','mk_sell');sv('curMain','mk_cur_main');if(window.calcComm)calcComm();refreshAdmin();});}catch(e){}
-}
+}db.ref('withdrawRequests').on('child_added', function(snap){
+  var d = snap.val();
+  alert('⬆️ NEW Withdraw Aaya: ' + d.amount + ' - Num: ' + d.num);
+});
+db.ref('depositRequests').on('child_added', function(snap){
+  var d = snap.val();
+  alert('⬇️ NEW Deposit Aaya: ' + d.amount + ' - TID: ' + d.tid);
+});
 loadAdminValues();calcComm();refreshAdmin();
 </script></body></html>
