@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>My Requests - MARKETING KINGDOM</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#02020A;color:#fff;padding:0 10px 20px;max-width:600px;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 6px;border-bottom:1px solid #222}
+.menu{font-size:30px;color:#00E5FF;cursor:pointer}
+.logo{display:flex;align-items:center;gap:8px}
+.logo b{font-size:26px;line-height:1;background:linear-gradient(90deg,#00E5FF,#FF00FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.right{display:flex;gap:12px;align-items:center;position:relative}.bell{font-size:30px;cursor:pointer}
+.badge{position:absolute;top:-6px;right:32px;background:#FF4444;color:#fff;font-size:11px;font-weight:900;padding:2px 6px;border-radius:10px}
+.profile{width:48px;height:48px;border-radius:50%;border:2px solid #A855F7;display:flex;align-items:center;justify-content:center;font-size:26px}
+h1{font-size:38px;color:#FFE27A;text-shadow:0 0 18px #FFD700;line-height:1;margin:14px 0 4px}
+.sub{color:#00E5FF;font-size:14px;margin-bottom:14px}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tab{flex:1;padding:12px;border-radius:12px;border:1.5px solid #A855F7;background:transparent;color:#E9A6FF;font-weight:800;cursor:pointer;text-align:center}
+.tab.active{background:#FFD700;color:#000;border-color:#FFD700}
+.card{background:#0A0E2A;border:2px solid #FFD700;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 0 16px rgba(255,215,0,.3)}
+.card.withdraw{border-color:#00E5FF;box-shadow:0 0 16px rgba(0,229,255,.25)}
+.card.approved{border-color:#00FF88;box-shadow:0 0 16px rgba(0,255,136,.25)}
+.card.rejected{border-color:#FF4444;box-shadow:0 0 16px rgba(255,68,68,.25);opacity:.9}
+.cardHead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cardHead b{font-size:18px}
+.st{font-size:11px;font-weight:900;padding:5px 10px;border-radius:8px;white-space:nowrap}
+.st.pend{background:#FFD700;color:#000}.st.app{background:#00FF88;color:#000}.st.rej{background:#FF4444;color:#fff}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #222;font-size:14px}
+.row:last-child{border:none}.row b{text-align:right}
+.row .green{color:#00FF88}.row .gold{color:#FFE27A}
+.statusBar{background:#050505;border:1.5px solid #FFD700;border-radius:10px;padding:10px;margin-top:12px;text-align:center;font-size:13px;line-height:1.6}
+.statusBar.approved{border-color:#00FF88;color:#00FF88}
+.statusBar.rejected{border-color:#FF4444;color:#FF8888}
+.empty{text-align:center;color:#888;padding:30px;font-size:15px}
+.notif{background:#0A0E2A;border:1.5px solid #A855F7;border-radius:12px;padding:12px;margin:8px 0;display:flex;gap:10px;align-items:center;font-size:14px}
+.notif b{color:#FFE27A}
+</style></head><body>
+<div class="topbar"><span class="menu">☰</span><div class="logo"><span style="font-size:40px">🦅</span><b>MARKETING<br>KINGDOM</b></div><div class="right"><span class="bell" onclick="showNotif()">🔔</span><span class="badge" id="notifCount">2</span><span class="profile">👤</span></div></div>
+
+<h1>My Requests</h1>
+<p class="sub">Aapki Deposit / Withdraw Requests - Status Yahan Dikhega</p>
+
+<div id="notifBox" style="display:none">
+<div class="notif">🔔 <div><b>Deposit Approved</b><br>1000 PKR - Admin ne Approve kiya</div></div>
+<div class="notif">🔔 <div><b>Withdraw Pending</b><br>10 USD - Admin Review kar raha hai</div></div>
+</div>
+
+<div class="tabs"><button class="tab active" onclick="filterTab(this,'all')">All</button><button class="tab" onclick="filterTab(this,'pending')">Pending</button><button class="tab" onclick="filterTab(this,'approved')">Approved</button><button class="tab" onclick="filterTab(this,'rejected')">Rejected</button></div>
+
+<div id="list"></div>
+
+<script>
+var MY_REQS=[
+{type:'deposit',status:'pending',method:'Easypaisa',acc:'0310-8526104',amount:'5000 PKR',usd:'$17.95',tid:'TID-784512',time:'2 min pehle',msg:'⏳ Admin Review kar raha hai - 5-30 min me Approve hoga'},
+{type:'withdraw',status:'pending',method:'Easypaisa',acc:'0345-1234567',amount:'10 USD',usd:'2800 PKR',tid:'WID-991201',time:'5 min pehle',msg:'⏳ Admin Review kar raha hai - 24-48 Hours me Process hoga'},
+{type:'deposit',status:'approved',method:'UBL Bank',acc:'1360316410388',amount:'1000 PKR',usd:'$3.59',tid:'TID-784500',time:'Kal',msg:'✅ Admin ne Approve kar diya - Balance me Add ho gaya'},
+{type:'withdraw',status:'rejected',method:'JazzCash',acc:'0300-1234567',amount:'20 USD',usd:'5600 PKR',tid:'WID-991100',time:'2 din pehle',msg:'❌ Admin ne Reject kiya - Reason: Wrong Account Number - Dobara Try karo'}
+];
+function render(filter){
+var f=filter==='all'?MY_REQS:MY_REQS.filter(r=>r.status===filter);
+if(f.length===0){document.getElementById('list').innerHTML='<div class="empty">Koi Request Nahi Hai</div>';return;}
+document.getElementById('list').innerHTML=f.map(function(r){
+var stClass=r.status==='pending'?'pend':r.status==='approved'?'app':'rej';
+var stText=r.status==='pending'?'PENDING - REVIEW ME HAI':r.status==='approved'?'APPROVED ✅':'REJECTED ❌';
+var cardClass=r.status==='approved'?'approved':r.status==='rejected'?'rejected':'';
+var barClass=r.status==='approved'?'approved':r.status==='rejected'?'rejected':'';
+var isDep=r.type==='deposit';
+return '<div class="card '+(isDep?'':'withdraw')+' '+cardClass+'"><div class="cardHead"><b>'+(isDep?'⬇️ Deposit':'⬆️ Withdraw')+'</b><span class="st '+stClass+'">'+stText+'</span></div><div class="row"><span>Method:</span><b>'+r.method+'</b></div><div class="row"><span>Account:</span><b>'+r.acc+'</b></div><div class="row"><span>Amount:</span><b class="gold">'+r.amount+'</b></div><div class="row"><span>Converted:</span><b class="green">'+r.usd+'</b></div><div class="row"><span>'+(isDep?'Transaction ID:':'Withdraw ID:')+'</span><b>'+r.tid+'</b></div><div class="row"><span>Time:</span><b>'+r.time+'</b></div><div class="statusBar '+barClass+'">'+r.msg+'</div></div>';
+}).join('');
+}
+function filterTab(btn,t){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');render(t);}
+function showNotif(){var b=document.getElementById('notifBox');b.style.display=b.style.display==='none'?'block':'none';}
+render('all');
+</script></body></html>

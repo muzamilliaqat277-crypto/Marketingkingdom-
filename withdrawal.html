@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Withdraw - MARKETING KINGDOM</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#02020A;color:#fff;padding:0 10px 20px;max-width:600px;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 6px;border-bottom:1px solid #222}
+.menu{font-size:30px;color:#00E5FF;cursor:pointer}
+.logo{display:flex;align-items:center;gap:8px}
+.logo b{font-size:26px;line-height:1;background:linear-gradient(90deg,#00E5FF,#FF00FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.right{display:flex;gap:12px;align-items:center}.bell{font-size:30px}.profile{width:48px;height:48px;border-radius:50%;border:2px solid #A855F7;display:flex;align-items:center;justify-content:center;font-size:26px}
+h1{font-size:44px;color:#FFE27A;text-shadow:0 0 18px #FFD700;line-height:1;margin:14px 0 4px}
+.sub{color:#00E5FF;font-size:14px;margin-bottom:14px}
+.balBox{background:#0A0E2A;border:2px solid #00FF88;border-radius:16px;padding:16px;text-align:center;box-shadow:0 0 16px rgba(0,255,136,.3)}
+.balBox small{color:#C084FC}.balBox b{font-size:30px;color:#00FF88;display:block;margin:6px 0}
+.section{background:#0A0E2A;border:2px solid #00E5FF;border-radius:16px;padding:14px;margin-top:14px;box-shadow:0 0 16px rgba(0,229,255,.25)}
+.section h2{color:#FFE27A;font-size:20px;margin-bottom:10px}
+label{display:block;color:#00E5FF;font-size:15px;margin:12px 0 6px}
+input,select{width:100%;background:#050505;color:#fff;border:1.5px solid #A855F7;border-radius:10px;padding:13px;font-size:15px;outline:none}
+input:focus{border-color:#00E5FF}input::placeholder{color:#888}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.method{border:1.5px solid #A855F7;border-radius:12px;padding:14px;text-align:center;cursor:pointer;background:#050505}
+.method.sel{border-color:#FFD700;background:#1A1200}
+.method b{font-size:16px;display:block}.method small{color:#C084FC;font-size:12px}
+.amtInput{display:flex;align-items:center;gap:8px;border:1.5px solid #FFD700;border-radius:12px;padding:14px;background:#050505}
+.amtInput span{color:#FFD700;font-size:22px;font-weight:900}
+.amtInput input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:26px;font-weight:900}
+.usdShow{border:1.5px solid #00E5FF;border-radius:12px;padding:12px;margin-top:12px;text-align:center;background:#050505}
+.usdShow b{font-size:28px;color:#00E5FF;display:block}
+.quick{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.quick button{background:transparent;color:#00E5FF;border:1.5px solid #00E5FF;padding:8px 14px;border-radius:20px;font-weight:800;cursor:pointer}
+.feeRow{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #222;font-size:14px}
+.feeRow:last-child{border:none}.feeRow b{text-align:right}
+.submit{width:100%;background:linear-gradient(90deg,#FFE27A,#FFD700);color:#000;border:none;padding:16px;border-radius:12px;font-size:26px;font-weight:900;margin-top:16px;cursor:pointer;box-shadow:0 0 20px rgba(255,215,0,.4)}
+.note{text-align:center;color:#aaa;font-size:12px;margin-top:12px;line-height:1.6}
+</style></head><body>
+<div class="topbar"><span class="menu">☰</span><div class="logo"><span style="font-size:40px">🦅</span><b>MARKETING<br>KINGDOM</b></div><div class="right"><span class="bell">🔔</span><span class="profile">👤</span></div></div>
+<h1>WITHDRAW</h1>
+<p class="sub">Withdraw your earnings securely • Fast & Verified</p>
+<div class="balBox"><small>Available Balance</small><b>$48,562.94</b><small>Min Withdraw: $10 • Max: $5000 / Day</small></div>
+
+<div class="section"><h2>Withdraw Method</h2>
+<div class="methods">
+<div class="method sel" onclick="selectMethod(this,'JazzCash')"><b>📱 JazzCash</b><small>Instant</small></div>
+<div class="method" onclick="selectMethod(this,'EasyPaisa')"><b>📱 EasyPaisa</b><small>Instant</small></div>
+<div class="method" onclick="selectMethod(this,'UBL')"><b>🏦 UBL Bank</b><small>1-2 Hours</small></div>
+<div class="method" onclick="selectMethod(this,'USDT')"><b>💲 USDT</b><small>Crypto</small></div>
+</div>
+<label>Account Number / Wallet</label><input id="accNum" placeholder="0310-8526104 / Account Number">
+<label>Account Holder Name</label><input id="accName" placeholder="Muhammad Muzamil Liaqat">
+</div>
+
+<div class="section"><h2>Withdraw Amount</h2>
+<div class="amtInput"><span>$</span><input id="usdIn" type="number" placeholder="0.00" oninput="convertWithdraw()"></div>
+<div class="usdShow"><small>Aapko Milega - PKR Me</small><b id="pkrOut">0 PKR</b><small>Rate: 1 USD = 278.55 PKR • Live</small></div>
+<div class="quick"><button onclick="setW(10)">$10</button><button onclick="setW(50)">$50</button><button onclick="setW(100)">$100</button><button onclick="setW(300)">$300</button><button onclick="setW(500)">$500</button></div>
+<div style="margin-top:14px"><div class="feeRow"><span>Withdraw Amount:</span><b id="feeAmt">$0.00</b></div><div class="feeRow"><span>Fee (2%):</span><b id="feeVal">$0.00</b></div><div class="feeRow"><span>You Will Receive:</span><b id="feeNet" style="color:#00FF88">$0.00</b></div></div>
+<button class="submit" onclick="submitWithdraw()">SUBMIT WITHDRAW</button>
+<p class="note">Withdraw 5-30 min me Verify hoga • Fake Account par Block ho jayega</p>
+</div>
+
+<script>
+var method='JazzCash';
+function selectMethod(el,m){method=m;document.querySelectorAll('.method').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');}
+function setW(a){document.getElementById('usdIn').value=a;convertWithdraw();}
+function convertWithdraw(){var u=parseFloat(document.getElementById('usdIn').value||'0');var pkr=u*278.55;var fee=u*0.02;var net=u-fee;document.getElementById('pkrOut').innerText=pkr.toLocaleString()+' PKR';document.getElementById('feeAmt').innerText='$'+u.toFixed(2);document.getElementById('feeVal').innerText='$'+fee.toFixed(2);document.getElementById('feeNet').innerText='$'+net.toFixed(2);}
+function submitWithdraw(){var amt=document.getElementById('usdIn').value;var acc=document.getElementById('accNum').value;if(!amt||amt<10){alert('Min Withdraw $10 hai');return;}if(!acc){alert('Account Number likho');return;}alert('✅ Withdraw Request Sent!\nMethod: '+method+'\nAmount: $'+amt+' = '+(amt*278.55).toLocaleString()+' PKR\nAccount: '+acc+'\n5-30 min me Verify hoga');window.location.href='dashboard.html';}
+</script></body></html>
