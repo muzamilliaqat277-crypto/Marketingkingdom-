@@ -3,27 +3,24 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#0A1030;color:#fff;padding-bottom:90px}
-.top{background:#101A45;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
-.top h3{font-size:16px}
-.side{position:fixed;left:10px;top:80px;bottom:90px;width:52px;background:#101A45;border-radius:16px;display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:18px;z-index:10}
-.side span{cursor:pointer;font-size:20px}
-.main{margin-left:70px;padding:10px}
-.card{background:#121B4A;border-radius:14px;padding:14px;margin:8px 0}
+.top{background:linear-gradient(135deg,#0B1235 0%,#16206B 55%,#1E2A8A 100%);padding:10px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10;flex-wrap:nowrap;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.45);border-bottom:1px solid rgba(255,255,255,.12)}
+.main{margin-left:0;padding:10px}
+.card{background:#121B4A;border-radius:14px;padding:14px;margin:8px 0;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .mini{border-radius:14px;padding:14px}
 .mini h2{font-size:20px;margin:6px 0}
 .green{background:#0E3A3A}.pink{background:#3A0E2E}.blue{background:#1A1A5A}
-.profileCard{background:#2B6BFF;border-radius:14px;padding:14px;text-align:center}
+.profileCard{background:linear-gradient(135deg,#2B6BFF,#1E4FD8);border-radius:16px;padding:16px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .btn{background:#FF7A00;color:#fff;border:0;padding:11px;width:100%;border-radius:10px;font-weight:bold;cursor:pointer}
 .btnG{background:#0B9D58;color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
 .btnB{background:#fff;color:#000;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
 .btnO{background:#FF7A00;color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
 .btnSmall{width:auto;margin:2px}
 .whiteBox{background:#0A1030;border:1px solid #2A3F66;border-radius:10px;padding:12px;margin:8px 0;color:#fff}
-.planCard{background:#0A1030;border:1px solid #FF7A00;border-radius:12px;padding:12px;margin:8px 0;color:#fff}
-.box{background:#0A1030;border:1px solid #2A3F66;border-radius:12px;padding:12px;margin:8px 0;color:#fff}
-.planCard img,.box img{width:100%;height:140px;object-fit:cover;border-radius:10px}
-.prodImg{width:100%;height:140px;object-fit:cover;border-radius:10px}
+.planCard{background:#0A1030;border:1px solid #FF7A00;border-radius:12px;padding:12px;margin:8px 0;color:#fff;overflow:hidden}
+.box{background:#0A1030;border:1px solid #2A3F66;border-radius:12px;padding:12px;margin:8px 0;color:#fff;overflow:hidden}
+.planCard img,.box img{width:100%;height:180px;object-fit:contain;background:#fff;padding:8px;border-radius:10px}
+.prodImg{width:100%;height:180px;object-fit:contain;background:#fff;padding:8px;border-radius:10px}
 .prodDetail{display:none}.prodDetail.open{display:block}
 .seeMoreBtn{background:none;border:0;color:#FF7A00;font-weight:bold;cursor:pointer;margin:6px 0}
 input,select,textarea{width:100%;padding:11px;margin:5px 0;border:1px solid #2A3F66;border-radius:10px;background:#0A1030;color:#fff}
@@ -36,57 +33,11 @@ input,select,textarea{width:100%;padding:11px;margin:5px 0;border:1px solid #2A3
 .bot span{cursor:pointer;text-align:center;font-size:12px}
 </style></head><body>
 
-<div<!-- YAHAN SE PASTE KARO - TOP HEADER NAYA -->
-
-<div class="top">
-<button onclick="openMenu()" style="background:none;border:0;color:#fff;font-size:24px">☰</button>
-
-<!-- MARKETING KINGDOM LOGO - CLOUD MLM HATA DIYA -->
-<div style="display:flex;align-items:center;gap:6px">
-<span style="font-size:22px">👑</span>
-<b style="font-size:17px;line-height:1">MARKETING<br><span style="color:#FFC107;font-size:15px">KINGDOM</span></b>
-</div>
-
-<!-- BELL + NOTIFICATION REMOVE OPTION -->
-<div style="margin-left:auto;display:flex;align-items:center;gap:10px">
-<button onclick="showNotifs()" style="background:none;border:0;color:#fff;font-size:22px;position:relative">🔔
-<span id="bellCount" style="display:none;position:absolute;top:-5px;right:-5px;background:red;color:#fff;font-size:10px;padding:2px 5px;border-radius:50%">0</span>
-</button>
-
-<!-- PROFILE PIC - CHANGE KARNE KA OPTION -->
-<img id="topUserDP" src="https://i.pravatar.cc/100?img=12" onclick="document.getElementById('changeDPInput').click()" style="width:40px;height:40px;border-radius:50%;border:2px solid #FF7A00;object-fit:cover;cursor:pointer" title="Pic badalne ke liye click karo">
-<input type="file" id="changeDPInput" style="display:none" accept="image/*" onchange="changeUserDP(this)">
-</div>
-</div>
-
-<!-- PROFILE PIC CHANGE KA POPUP -->
-<div id="dpPopup" style="display:none;position:fixed;top:70px;right:10px;background:#fff;color:#000;padding:12px;border-radius:12px;z-index:999;width:220px">
-<b>Profile Pic Change Karo</b><br><br>
-<input id="dpLinkInput" placeholder="Pic ka Link yahan paste karo">
-<button class="btn btnG" onclick="saveDPLink()">Link se Lagao</button>
-<button class="btn" onclick="document.getElementById('dpPopup').style.display='none'">Band Karo</button>
-</div>
-
-<!-- NOTIFICATION CLEAR KARNE KA OPTION -->
-<div id="notifPopup" style="display:none;position:fixed;top:70px;right:10px;background:#fff;color:#000;padding:12px;border-radius:12px;z-index:999;width:240px">
-<b>🔔 Notifications</b>
-<div id="notifList2"><p>Koi Notification nahi.</p></div>
-<button class="btn" style="background:red" onclick="clearAllNotifs()">🗑️ Saari Notifications Delete Karo</button>
-<button class="btn" onclick="document.getElementById('notifPopup').style.display='none'">Band Karo</button>
-</div>
-
-<div class="card" style="text-align:left">
-<p style="font-size:12px;color:#aaa">Good Morning!</p>
-<b id="topUserFull" style="font-size:20px">Muzamil</b><br>
-<span style="font-size:12px;color:#16a34a">● Active user</span>
-<!-- MLM WALA TEXT HATA DIYA - YAHAN AB KUCH NAHI HOGA -->
-</div>
-
-<!-- YAHAN TAK PASTE KARO -->
+<div class="top"><button onclick="openMenu()" style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:20px;width:38px;height:38px;border-radius:10px;flex-shrink:0">☰</button><div style="line-height:1.1;white-space:nowrap"><b style="font-size:15px;letter-spacing:.5px">MARKETING <span style="color:#FFC107">KINGDOM</span></b><br><small style="color:#A9B4FF;font-size:11px">Welcome! <b id="topUserName" style="color:#fff">Muzamil</b></small></div><span onclick="showNotifs()" style="margin-left:auto;cursor:pointer;position:relative;background:rgba(255,255,255,.12);width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:10px;flex-shrink:0">🔔 <b id="bellCount" style="background:#FF7A00;padding:1px 6px;border-radius:20px;display:none;font-size:11px;position:absolute;top:-4px;right:-4px">0</b></span><span style="text-align:right;line-height:1.1;white-space:nowrap"><b id="topUserFull">Muzamil</b><br><small style="color:#7CFFB2;font-size:11px">● Active user</small></span><img id="topUserDP" src="https://i.pravatar.cc/100?img=12" onclick="document.getElementById('dpFile').click()" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #FF7A00;cursor:pointer;flex-shrink:0"><input type="file" id="dpFile" accept="image/*" style="display:none" onchange="changeDPFile(this)"></div>
+<div id="overlay" onclick="closeMenu()"></div>
+<div id="sideMenu"><b style="color:#FFC107">👑 MARKETING KINGDOM</b><br><br>
 <a onclick="goToPage('sec-home')">🏠 Dashboard</a><a onclick="goToPage('sec-plans')">💼 Plans</a><a onclick="goToPage('sec-products')">🛍️ Products</a><a onclick="goToPage('sec-ads')">📣 Ads</a><a onclick="goToPage('sec-team')">👥 My Team</a><a onclick="goToPage('sec-deposit')">💰 Deposit</a><a onclick="goToPage('sec-withdraw')">🏧 Withdraw</a><a onclick="goToPage('sec-orders')">📦 Orders</a><a onclick="showNotifs()">🔔 Notifications</a><a onclick="goToPage('sec-profile')">👤 Profile</a><a onclick="userLogout()">🚪 Logout</a>
 <br><button class="btn" onclick="closeMenu()">Close ✕</button></div>
-
-<div class="side"><span onclick="goToPage('sec-home')" style="background:#2B6BFF;padding:8px;border-radius:10px">▦</span><span onclick="goToPage('sec-team')">👥</span><span onclick="goToPage('sec-products')">🛍️</span><span onclick="goToPage('sec-deposit')">💰</span><span onclick="goToPage('sec-profile')">👤</span><span onclick="showNotifs()">💬</span></div>
 
 <div class="main" id="sec-home">
 <h3>Dashboard</h3><p style="font-size:12px;color:#aaa">Home • Dashboard</p>
@@ -97,16 +48,20 @@ input,select,textarea{width:100%;padding:11px;margin:5px 0;border:1px solid #2A3
 <div class="mini blue"><span style="font-size:24px">👛</span><p style="color:#A0A0FF;font-size:12px">Total Balance</p><h2 id="showBalance">$0</h2><small style="color:#FF7A00">Per-User - Admin se</small></div>
 </div>
 
-<div class="card" style="display:flex;gap:14px;align-items:center"><div style="width:90px;height:90px;border-radius:50%;border:8px solid #FF7A8A;border-top-color:#2ED3A0;border-right-color:#2ED3A0;display:flex;align-items:center;justify-content:center;text-align:center"><small>Total<br><b id="showTotalOverview">$0</b></small></div><div><b>Income Payout Overview</b><p style="font-size:13px;margin-top:6px">🟢 <span id="overviewIncome">$0</span> Income</p><p style="font-size:13px">🔴 <span id="overviewPayout">$0</span> Payout</p></div></div>
+<div class="card" style="display:flex;gap:14px;align-items:center"><div style="width:90px;height:90px;border-radius:50%;border:8px solid #FF7A8A;border-top-color:#2ED3A0;border-right-color:#2ED3A0;display:flex;align-items:center;justify-content:center;text-align:center;flex-shrink:0"><small>Total<br><b id="showTotalOverview">$0</b></small></div><div><b>Income Payout Overview</b><p style="font-size:13px;margin-top:6px">🟢 <span id="overviewIncome">$0</span> Income</p><p style="font-size:13px">🔴 <span id="overviewPayout">$0</span> Payout</p></div></div>
 
-<div class="profileCard"><img id="userDPImg" src="https://i.pravatar.cc/100?img=12" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #fff"><br><b id="userName">David Jones</b><br><small>Active user</small><br><span style="font-size:12px;color:#aaa">Phone: <b id="userPhone" style="color:#fff"></b> • Ref: <b id="userRefNum" style="color:#fff"></b> • Plan: <b id="userPlan" style="color:#FFC107">Free</b></span><div style="display:flex;gap:6px;margin-top:10px"><input id="refLinkInput" readonly style="flex:1;background:#fff;color:#000"><button onclick="copyRefLink()" style="background:#fff;color:#000;border:0;padding:10px;border-radius:8px;font-weight:bold">📋</button><button onclick="shareRefLink()" style="background:#fff;color:#000;border:0;padding:10px;border-radius:8px;font-weight:bold">↗</button></div><p style="font-size:11px;margin-top:6px">Referral Link - Ek Line me - Copy karo - Easily</p></div>
+<div class="profileCard"><img id="userDPImg" src="https://i.pravatar.cc/100?img=12" onclick="document.getElementById('dpFile').click()" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #fff;cursor:pointer"><br><small style="color:#D9E2FF;font-size:11px">DP badalne ke liye pic par click karo</small><br><b id="userName">Muzamil</b><br><small>Active user</small><br><span style="font-size:12px;color:#D9E2FF">Phone: <b id="userPhone" style="color:#fff"></b> • Ref: <b id="userRefNum" style="color:#fff"></b> • Plan: <b id="userPlan" style="color:#FFC107">Free</b></span><div style="display:flex;gap:6px;margin-top:10px"><input id="refLinkInput" readonly style="flex:1;background:#fff;color:#000"><button onclick="copyRefLink()" style="background:#fff;color:#000;border:0;padding:10px;border-radius:8px;font-weight:bold">📋</button><button onclick="shareRefLink()" style="background:#fff;color:#000;border:0;padding:10px;border-radius:8px;font-weight:bold">↗</button></div><p style="font-size:11px;margin-top:6px">Referral Link - Ek Line me - Copy karo - Easily</p></div>
 
 <div class="card"><h3>Network</h3><p style="font-size:12px;color:#aaa">Overview of user joins</p><p style="text-align:center;padding:20px;color:#4DA6FF;font-size:28px">📈 ↗↗↗↗<br><small style="font-size:12px;color:#aaa">Team Growth - Admin se aayegi</small></p></div>
 
 <div class="card"><div style="display:flex;justify-content:space-between"><span>👥 Total Referrals</span><b id="showTeamCount">0</b></div><hr style="border:1px solid #2A3F66;margin:8px 0"><div style="display:flex;justify-content:space-between"><span>👥 Downline Team Count</span><b id="teamTotal">0</b></div><hr style="border:1px solid #2A3F66;margin:8px 0"><div style="display:flex;justify-content:space-between"><span>🎁 Total Bonus</span><b id="showBonus">$0</b></div><hr style="border:1px solid #2A3F66;margin:8px 0"><div style="display:flex;justify-content:space-between"><span>💰 Commissions</span><b id="showComm">$0</b></div></div>
 
 <div class="card"><h3>📢 Notice Board</h3><p id="noticeText" style="font-size:13px">New campaign tools launched - check Products to boost your reach now.</p></div>
-</div><!-- USER PART 2 - Isko PART 1 ke neeche paste karo -->
+</div>
+<script>
+function changeDPFile(input){var f=input.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){document.getElementById('topUserDP').src=e.target.result;var m=document.getElementById('userDPImg');if(m)m.src=e.target.result;};r.readAsDataURL(f);}
+</script>
+</body></html><!-- USER PART 2 - Isko PART 1 ke neeche paste karo -->
 
 <div class="main" id="sec-plans" style="display:none">
 <h3>Plans</h3><p style="font-size:12px;color:#aaa">Home • Plans</p>
