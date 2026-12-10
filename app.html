@@ -631,6 +631,10 @@ openUserPageFIX=function(page){
 };
 // Start me dashboard load karo
 try{ loadUserAllFIX(); }catch(e){}
+</script><script>
+// SYNC FIX - Admin se update aate hi User auto update hoga
+window.addEventListener('storage', function(e){ loadUserAllFIX(); });
+setInterval(function(){ loadUserAllFIX(); }, 3000);
 </script>
 
 </body>

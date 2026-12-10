@@ -448,6 +448,9 @@ openAdminPageFIX=function(page){
   oldOpenA(page);
 };
 try{ loadAdminAllFIX(); }catch(e){}
+</script><script>
+// SYNC FIX - Admin save karte hi User ko bhejega
+function syncToUserFIX(key, val){ localStorage.setItem(key, val); localStorage.setItem('mk_last_update', Date.now()); }
 </script>
 
 </body>
