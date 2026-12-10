@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MARKETING KINGDOM</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#02020A;color:#fff}
+.topbar{background:#07071A;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;gap:10px;border-bottom:1px solid #222}
+.logo{display:flex;align-items:center;gap:8px;font-weight:bold}
+.logoC{width:38px;height:38px;background:#0A0D24;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;border:2px solid #FFD700;overflow:hidden}
+.hero{background:linear-gradient(135deg,#07071A 0%,#1A0A3A 50%,#2A1A5E 100%);color:#fff;padding:28px 15px;text-align:center}
+.hero h1{font-size:27px;background:linear-gradient(90deg,#00E5FF,#A855F7,#FF00FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#D9E2F0;margin:12px 0}
+.btn{display:inline-block;padding:13px 20px;border-radius:8px;font-weight:bold;text-decoration:none;margin:5px;text-align:center;cursor:pointer;border:none}
+.btnO{background:linear-gradient(90deg,#00E5FF,#A855F7);color:#fff}
+.btnW{background:transparent;color:#00E5FF;border:1.5px solid #00E5FF}
+.btnG{background:#25D366;color:#fff}
+.btnSmall{padding:7px 12px;font-size:12px}
+.wrap{padding:12px;max-width:900px;margin:auto}
+.card{background:#0A0E2A;color:#fff;padding:18px;border-radius:14px;margin:12px 0;border:1.5px solid #00E5FF}
+.card h2{margin-bottom:10px;color:#fff}
+.card p{color:#D9E2F0;line-height:1.7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:#12163A;color:#fff;padding:14px;border-radius:12px;text-align:center;border:1px solid #222}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;width:100%}
+.totals div{background:#0A0E2A;color:#fff;padding:12px;border-radius:12px;text-align:center;border:1.5px solid #A855F7;min-width:0}
+.totals b{font-size:16px;color:#00FF88;display:block}
+.totals span{font-size:12px;color:#D9E2F0}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #333;background:#0A0D24;color:#fff}
+.phoneRow{display:flex;gap:6px}
+.phoneRow select{width:130px;flex-shrink:0}
+.ceoBox{text-align:center;border:2px dashed #00E5FF;padding:20px;border-radius:14px;background:#0A0E2A}
+.footer{background:#07071A;color:#fff;padding:20px;text-align:center;line-height:1.8}
+.sideMenu{position:fixed;top:0;right:-320px;width:300px;height:100%;background:#0A0D24;color:#fff;z-index:200;transition:0.3s;padding:18px;overflow-y:auto}
+.sideMenu.open{right:0}
+.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:none;z-index:150}
+.overlay.show{display:block}
+.otpBox{display:none;background:#0A0E2A;border:1px dashed #00E5FF;padding:12px;border-radius:10px;margin:8px 0}
+.refBox{display:none;background:#0A0E2A;border:1px solid #25D366;padding:14px;border-radius:12px;margin:10px 0}
+.floatWa{position:fixed;right:14px;bottom:18px;z-index:300;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none}
+.currBar{background:#0A0E2A;border:1px dashed #00E5FF;padding:10px;border-radius:10px;text-align:center;font-weight:bold;margin:12px 0;color:#00FF88}
+.adsRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.adsCard{background:#12163A;padding:14px;border-radius:12px;text-align:center;border:1px solid #222}
+@media(min-width:700px){.totals{grid-template-columns:1fr 1fr 1fr 1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="topbar"><div class="logo"><div class="logoC"><span>👑</span><span style="font-size:7px;color:#FFD700;font-weight:bold">MK</span></div><span>MARKETING KINGDOM</span></div><div style="display:flex;gap:6px;align-items:center"><select id="langSelect" onchange="changeLang(this.value)" style="width:auto;margin:0;padding:8px"><option value="ur">🌍 اردو</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="bn">বাংলা</option><option value="ps">پښتو</option><option value="fa">فارسی</option></select><button type="button" onclick="openMenu()" class="btn btnO" style="padding:8px 14px">☰ MENU</button></div></div>
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+<div class="sideMenu" id="sideMenu">
+<button type="button" onclick="closeMenu()" class="btn btnO" style="width:100%;padding:8px">✕ Band Karein</button>
+<h2 style="margin:15px 0">☰ MENU</h2>
+<button onclick="goTo('sec-register')" class="btn btnO" style="width:100%">📝 Register</button>
+<button onclick="goTo('sec-login')" class="btn btnO" style="width:100%">🔑 Login</button>
+<button onclick="goTo('sec-order')" class="btn btnW" style="width:100%">🛒 Order Without Login</button>
+<button onclick="goTo('sec-about')" class="btn btnW" style="width:100%">ℹ️ About</button>
+<button onclick="goTo('sec-team')" class="btn btnW" style="width:100%">👥 Team</button>
+<button onclick="goTo('sec-ceo')" class="btn btnW" style="width:100%">👑 CEO</button>
+<button onclick="goTo('sec-faq')" class="btn btnW" style="width:100%">❓ FAQ</button>
+<button onclick="goTo('sec-contact')" class="btn btnW" style="width:100%">📞 Contact</button>
+</div>
+<div class="hero"><h1 id="heroTitle" data-lang="heroTitle">START YOUR NEW BUSINESS TODAY</h1><p id="heroSub" data-lang="heroSub">No Technical Hassle • No Limitations • Stay Focused • 100% Online & Secure</p><button onclick="goTo('sec-register')" class="btn btnO" data-lang="getStarted">GET STARTED - Register</button><button onclick="goTo('sec-about')" class="btn btnW" data-lang="learnMore">Learn More</button><br><button onclick="goTo('sec-register')" class="btn btnW" data-lang="registerBtn">📝 Register</button><button onclick="goTo('sec-login')" class="btn btnO" data-lang="loginBtn">🔑 Login</button></div>
+<div class="wrap">
+<div class="currBar" id="connBar">💱 1 USDT = 300 PKR | Earning USDT me show hogi</div>
+<div class="totals"><div><b>Rs 125000</b><span data-lang="totalEarn">Total Earning</span></div><div><b>Rs 85000</b><span data-lang="totalWd">Total Withdraw</span></div><div><b>128</b><span data-lang="totalTeam">Total Team</span></div><div><b>1250</b><span data-lang="totalMembers">Total Members</span></div></div>
+<div class="card" id="sec-about"><h2 data-lang="aboutTitle">About Us</h2><p data-lang="aboutText">Marketing Kingdom Pakistan ka No.1 online business platform hai. Yahan aap products khareed sakte hain, team bana sakte hain aur ads dekh kar earn kar sakte hain.</p></div>
+<div class="card" id="sec-ads"><h2 data-lang="adsTitle">🎬 Ads Dekho - Earning Kamao - Aaj Ke Ads</h2><p style="font-size:13px;color:#888" data-lang="adsSub">Neeche wale Pages par Click karo - Follow karo - Ad dekho - Earning milegi.</p><div class="adsRow"><div class="adsCard"><div style="font-size:28px">📘</div><b>Facebook</b><p data-lang="adsFollow">Follow karke Ad dekho</p><button class="btn btnO btnSmall" data-lang="watchAdBtn">▶️ Ad Dekho</button></div><div class="adsCard"><div style="font-size:28px">📸</div><b>Instagram</b><p data-lang="adsFollow">Follow karke Ad dekho</p><button class="btn btnO btnSmall" data-lang="watchAdBtn">▶️ Ad Dekho</button></div><div class="adsCard"><div style="font-size:28px">🎵</div><b>TikTok</b><p data-lang="adsFollow">Follow karke Ad dekho</p><button class="btn btnO btnSmall" data-lang="watchAdBtn">▶️ Ad Dekho</button></div><div class="adsCard"><div style="font-size:28px">▶️</div><b>YouTube</b><p data-lang="adsFollow">Subscribe karke Ad dekho</p><button class="btn btnO btnSmall" data-lang="watchAdBtn">▶️ Ad Dekho</button></div></div></div><div class="card" id="sec-order"><h2 data-lang="orderTitle">Order - Baghair Login Ke</h2><p data-lang="orderSub">Naam aur Address likh kar WhatsApp par bhejein.</p><input id="ordName" placeholder="Full Name"><div class="phoneRow"><select id="ordCode"><option value="+92">🇵🇰 +92 Pakistan</option><option value="+91">🇮🇳 +91 India</option><option value="+1">🇺🇸 +1 USA</option><option value="+44">🇬🇧 +44 UK</option><option value="+971">🇦🇪 +971 UAE</option><option value="+966">🇸🇦 +966 Saudi</option><option value="+880">🇧🇩 +880 Bangladesh</option></select><input id="ordPhone" placeholder="Phone Number - 03xx-xxxxxxx"></div><input id="ordAddr" placeholder="Full Address"><select id="ordSize"><option>M</option><option>L</option><option>XL</option><option>XXL</option></select><a href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum%20Mujhe%20Order%20Karna%20Hai" class="btn btnG" style="width:100%" data-lang="orderBtn">Order Karo - WhatsApp Par Bhejo</a></div>
+<div class="card" id="sec-team"><h2 data-lang="teamTitle">Our Team</h2><div class="grid"><div class="box"><b>Muhammad Muzamil Liaqat - CEO</b></div><div class="box"><b>Sara - Marketing</b></div><div class="box"><b>Usman - Sales</b></div><div class="box"><b>Fatima - Support</b></div></div></div>
+<div class="card" id="sec-ceo"><h2>CEO - Muhammad Muzamil Liaqat</h2><div class="ceoBox"><img src="https://via.placeholder.com/150/0B1D3A/FFD700?text=MK" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #FFD700;display:block;margin:auto"><h3 style="margin-top:10px">Muhammad Muzamil Liaqat - CEO MARKETING KINGDOM</h3><p>Assalam-o-Alaikum! Main Muhammad Muzamil Liaqat, CEO Marketing Kingdom.</p><a href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum%20CEO%20Sahab" class="btn btnG">CEO WhatsApp - +923108526104</a></div></div>
+<div class="card" id="sec-faq"><h2 data-lang="faqTitle">FAQ</h2><p><b>❓ Paisa kaise milega?</b><br>Ads dekh kar, products bech kar aur team bana kar.</p><br><p><b>❓ Order kaise karein?</b><br>Baghair login ke Order wale hisse me naam aur address likhein.</p><br><p><b>❓ Withdraw kab milega?</b><br>Withdraw request ke baad 24 ghante me.</p></div>
+<div class="card" id="sec-register"><h2 data-lang="registerTitle">Register - Number Verify Ke Saath</h2>
+<form onsubmit="doRegister(event)">
+<input id="rName" placeholder="Poora Naam *" required>
+<div class="phoneRow"><select id="rCode"><option value="+92">🇵🇰 +92 Pakistan</option><option value="+91">🇮🇳 +91 India</option><option value="+1">🇺🇸 +1 USA</option><option value="+44">🇬🇧 +44 UK</option><option value="+971">🇦🇪 +971 UAE</option><option value="+966">🇸🇦 +966 Saudi</option><option value="+880">🇧🇩 +880 Bangladesh</option></select><input id="rPhone" placeholder="Mobile Number - 03xx-xxxxxxx *" required></div>
+<input id="rFather" placeholder="Father Name *">
+<label>Date of Birth *</label><input id="rDob" type="date">
+<input id="rCnic" placeholder="CNIC - 35202-1234567-1 *">
+<select id="rProvince"><option>State / Province Select Karein *</option><option>Punjab</option><option>Sindh</option><option>Khyber Pakhtunkhwa</option><option>Balochistan</option><option>Gilgit Baltistan</option><option>Azad Kashmir</option><option>Islamabad</option></select>
+<input id="rCountry" placeholder="Country" value="Pakistan">
+<label>Referral Code (Agar hai to)</label>
+<input id="regReferral" placeholder="MK... wala Code - Link se aao to Auto aa jayega">
+<input id="rPass" type="password" placeholder="Password *" required>
+<button type="button" onclick="sendOTP()" class="btn btnG" style="width:100%">📲 Code Bhejo - Number Par Code Aaye Ga</button>
+<div id="otpBox" class="otpBox">
+<p><b>Apne Number Par Aaya Hua 6 Hindson Wala Code Likhein:</b></p>
+<input id="otpInput" placeholder="6 Digit Code" maxlength="6">
+<button type="button" onclick="verifyOTP()" class="btn btnO" style="width:100%">✅ Code Verify Karo</button>
+<p id="otpMsg" style="color:green;font-weight:bold;text-align:center"></p>
+</div>
+<p id="verifyStatus" style="color:red;font-weight:bold;text-align:center">⚠️ Pehle Number Verify Karein, Phir Register Hoga</p>
+<button id="registerBtn" type="submit" class="btn btnO" style="width:100%;opacity:0.5" disabled>Register Karo - Account Banao</button>
+</form></div>
+<div class="card" id="sec-login"><h2 data-lang="loginTitle">Login</h2>
+<form onsubmit="doLogin(event)">
+<div class="phoneRow"><select id="lCode"><option value="+92">🇵🇰 +92</option><option value="+91">🇮🇳 +91</option><option value="+1">🇺🇸 +1</option><option value="+44">🇬🇧 +44</option><option value="+971">🇦🇪 +971</option><option value="+966">🇸🇦 +966</option></select><input id="lPhone" placeholder="Mobile - Verified Number" required></div>
+<input id="lPass" type="password" placeholder="Password" required>
+<button type="submit" class="btn btnO" style="width:100%">Login Karo - Dashboard Kholo</button>
+</form></div>
+<div class="card" id="sec-contact"><h2 data-lang="contactTitle">Contact - Last Par</h2><p><b>MARKETING KINGDOM</b><br>CEO: Muhammad Muzamil Liaqat<br>Lahore, Pakistan<br>Timing: Subah 9 - Raat 11<br>WhatsApp: +923108526104</p><input placeholder="Naam"><input placeholder="Message"><a href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum" class="btn btnG" style="width:100%">Message Bhejo - WhatsApp</a></div>
+</div>
+<div class="footer"><b>MARKETING KINGDOM</b><br>Owner / CEO: Muhammad Muzamil Liaqat<br>Since 2026 | Lahore, Pakistan | WhatsApp: +923108526104<br>© 2026 MARKETING KINGDOM - All Rights Reserved</div>
+<a class="floatWa" href="https://api.whatsapp.com/send?phone=923108526104&text=Assalam-o-Alaikum" target="_blank">💬</a><script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script>
+// ===== FIXED CONNECTION - Sirf yehi change hai =====
+var firebaseConfig={ apiKey:"PASTE_YOUR_REAL_API_KEY_HERE", authDomain:"marketingkingdom.firebaseapp.com", databaseURL:"https://marketingkingdom-default-rtdb.firebaseio.com", projectId:"marketingkingdom", storageBucket:"marketingkingdom.firebasestorage.app", messagingSenderId:"863267180920", appId:"1:863267180920:web:b5ac363ab287b51eb7b88d" };
+if(!firebase.apps.length){ firebase.initializeApp(firebaseConfig); }
+var db=firebase.database();
+var generatedOTP="";var isVerified=false;var IS_CONNECTED=false;
+db.ref('.info/connected').on('value', function(s){
+  IS_CONNECTED=!!s.val();
+  var bar=document.getElementById('connBar');
+  if(bar){
+    if(IS_CONNECTED){ bar.innerHTML='🟢 CONNECTED - Admin + User jud gaye | 💱 1 USDT = 300 PKR'; bar.style.color='#00FF88'; }
+    else{ bar.innerHTML='🔴 DISCONNECTED - API Key / Rules check karo | 💱 1 USDT = 300 PKR'; bar.style.color='#FF4444'; }
+  }
+});
+db.ref('admin/announcement').on('value', function(s){ if(s.val()){ var bar=document.getElementById('connBar'); if(bar) bar.innerHTML='📢 '+s.val()+' | 🟢 CONNECTED'; } });
+db.ref('admin/plans').on('value', function(s){ if(s.val()){ try{ localStorage.setItem('mk_admin_plans', JSON.stringify(s.val())); }catch(e){} } });
+db.ref('admin/ads').on('value', function(s){ if(s.val()){ try{ localStorage.setItem('mk_admin_ads', JSON.stringify(s.val())); }catch(e){} } });
+db.ref('admin/gallery').on('value', function(s){ if(s.val()){ try{ localStorage.setItem('mk_gallery', JSON.stringify(s.val())); }catch(e){} } });
+// ===== FULL 12 LANGUAGE - Isi wajah se pehle change nahi ho rahi thi =====
+var LANGS={
+ur:{heroTitle:"START YOUR NEW BUSINESS TODAY",heroSub:"No Technical Hassle • No Limitations • Stay Focused • 100% Online & Secure",getStarted:"GET STARTED - Register",learnMore:"Learn More",registerBtn:"📝 Register",loginBtn:"🔑 Login",totalEarn:"Total Earning",totalWd:"Total Withdraw",totalTeam:"Total Team",totalMembers:"Total Members",aboutTitle:"About Us",aboutText:"Marketing Kingdom Pakistan ka No.1 online business platform hai. Yahan aap products khareed sakte hain, team bana sakte hain aur ads dekh kar earn kar sakte hain.",adsTitle:"🎬 Ads Dekho - Earning Kamao - Aaj Ke Ads",adsSub:"Neeche wale Pages par Click karo - Follow karo - Ad dekho - Earning milegi.",adsFollow:"Follow karke Ad dekho",watchAdBtn:"▶️ Ad Dekho",orderTitle:"Order - Baghair Login Ke",orderSub:"Naam aur Address likh kar WhatsApp par bhejein.",orderBtn:"Order Karo - WhatsApp Par Bhejo",teamTitle:"Our Team",faqTitle:"FAQ",registerTitle:"Register - Number Verify Ke Saath",loginTitle:"Login",contactTitle:"Contact - Last Par"},
+en:{heroTitle:"START YOUR NEW BUSINESS TODAY",heroSub:"No Technical Hassle • No Limitations • Stay Focused • 100% Online & Secure",getStarted:"GET STARTED - Register",learnMore:"Learn More",registerBtn:"📝 Register",loginBtn:"🔑 Login",totalEarn:"Total Earning",totalWd:"Total Withdraw",totalTeam:"Total Team",totalMembers:"Total Members",aboutTitle:"About Us",aboutText:"Marketing Kingdom is Pakistan's No.1 online business platform. Here you can buy products, build a team and earn by watching ads.",adsTitle:"🎬 Watch Ads - Earn Money - Today's Ads",adsSub:"Click the pages below - Follow - Watch Ad - You will earn.",adsFollow:"Follow and watch Ad",watchAdBtn:"▶️ Watch Ad",orderTitle:"Order - Without Login",orderSub:"Write Name and Address and send on WhatsApp.",orderBtn:"Order Now - Send on WhatsApp",teamTitle:"Our Team",faqTitle:"FAQ",registerTitle:"Register - With Number Verify",loginTitle:"Login",contactTitle:"Contact - At Last"},
+hi:{heroTitle:"आज ही अपना नया बिज़नेस शुरू करें",heroSub:"कोई तकनीकी परेशानी नहीं • कोई सीमा नहीं • 100% ऑनलाइन और सुरक्षित",getStarted:"शुरू करें - रजिस्टर",learnMore:"और जानें",registerBtn:"📝 रजिस्टर",loginBtn:"🔑 लॉगिन",totalEarn:"कुल कमाई",totalWd:"कुल निकासी",totalTeam:"कुल टीम",totalMembers:"कुल सदस्य",aboutTitle:"हमारे बारे में",aboutText:"मार्केटिंग किंगडम पाकिस्तान का नंबर 1 ऑनलाइन बिज़नेस प्लेटफॉर्म है। यहाँ आप प्रोडक्ट खरीद सकते हैं, टीम बना सकते हैं और विज्ञापन देखकर कमा सकते हैं।",adsTitle:"🎬 विज्ञापन देखें - कमाई करें - आज के विज्ञापन",adsSub:"नीचे वाले पेज पर क्लिक करें - फॉलो करें - विज्ञापन देखें - कमाई मिलेगी।",adsFollow:"फॉलो करके विज्ञापन देखें",watchAdBtn:"▶️ विज्ञापन देखें",orderTitle:"ऑर्डर - बिना लॉगिन के",orderSub:"नाम और पता लिखकर व्हाट्सऐप पर भेजें।",orderBtn:"ऑर्डर करें - व्हाट्सऐप पर भेजें",teamTitle:"हमारी टीम",faqTitle:"FAQ",registerTitle:"रजिस्टर - नंबर वेरिफाई के साथ",loginTitle:"लॉगिन",contactTitle:"संपर्क - अंत में"},
+ar:{heroTitle:"ابدأ عملك الجديد اليوم",heroSub:"بدون متاعب تقنية • بدون قيود • 100% عبر الإنترنت وآمن",getStarted:"ابدأ - سجل",learnMore:"اعرف المزيد",registerBtn:"📝 تسجيل",loginBtn:"🔑 دخول",totalEarn:"إجمالي الأرباح",totalWd:"إجمالي السحب",totalTeam:"إجمالي الفريق",totalMembers:"إجمالي الأعضاء",aboutTitle:"من نحن",aboutText:"ماركتنج كينجدوم هي منصة الأعمال رقم 1 في باكستان. هنا يمكنك شراء المنتجات وبناء فريق والربح من مشاهدة الإعلانات.",adsTitle:"🎬 شاهد الإعلانات - اربح المال - إعلانات اليوم",adsSub:"اضغط على الصفحات أدناه - تابع - شاهد الإعلان - ستربح.",adsFollow:"تابع وشاهد الإعلان",watchAdBtn:"▶️ شاهد الإعلان",orderTitle:"طلب - بدون تسجيل دخول",orderSub:"اكتب الاسم والعنوان وأرسل على واتساب.",orderBtn:"اطلب الآن - أرسل على واتساب",teamTitle:"فريقنا",faqTitle:"FAQ",registerTitle:"تسجيل - مع التحقق من الرقم",loginTitle:"دخول",contactTitle:"اتصل - في النهاية"},
+fr:{heroTitle:"COMMENCEZ VOTRE NOUVELLE AFFAIRE AUJOURD'HUI",heroSub:"Aucun tracas technique • Aucune limite • 100% en ligne et sécurisé",getStarted:"COMMENCER - S'inscrire",learnMore:"En savoir plus",registerBtn:"📝 S'inscrire",loginBtn:"🔑 Connexion",totalEarn:"Gain total",totalWd:"Retrait total",totalTeam:"Équipe totale",totalMembers:"Total membres",aboutTitle:"À propos",aboutText:"Marketing Kingdom est la plateforme d'affaires en ligne n°1 au Pakistan. Ici vous pouvez acheter des produits, créer une équipe et gagner en regardant des publicités.",adsTitle:"🎬 Regardez des pubs - Gagnez - Pubs d'aujourd'hui",adsSub:"Cliquez sur les pages ci-dessous - Suivez - Regardez la pub - Vous gagnerez.",adsFollow:"Suivez et regardez la pub",watchAdBtn:"▶️ Regarder la pub",orderTitle:"Commande - Sans connexion",orderSub:"Écrivez nom et adresse et envoyez sur WhatsApp.",orderBtn:"Commander - Envoyer sur WhatsApp",teamTitle:"Notre équipe",faqTitle:"FAQ",registerTitle:"S'inscrire - Avec vérification du numéro",loginTitle:"Connexion",contactTitle:"Contact - À la fin"},
+es:{heroTitle:"COMIENZA TU NUEVO NEGOCIO HOY",heroSub:"Sin complicaciones técnicas • Sin límites • 100% en línea y seguro",getStarted:"EMPEZAR - Registrarse",learnMore:"Saber más",registerBtn:"📝 Registrarse",loginBtn:"🔑 Iniciar sesión",totalEarn:"Ganancia total",totalWd:"Retiro total",totalTeam:"Equipo total",totalMembers:"Total miembros",aboutTitle:"Sobre nosotros",aboutText:"Marketing Kingdom es la plataforma de negocios en línea n.º 1 en Pakistán. Aquí puedes comprar productos, crear un equipo y ganar viendo anuncios.",adsTitle:"🎬 Mira anuncios - Gana dinero - Anuncios de hoy",adsSub:"Haz clic en las páginas de abajo - Sigue - Mira el anuncio - Ganarás.",adsFollow:"Sigue y mira el anuncio",watchAdBtn:"▶️ Ver anuncio",orderTitle:"Pedido - Sin iniciar sesión",orderSub:"Escribe nombre y dirección y envía por WhatsApp.",orderBtn:"Pedir ahora - Enviar por WhatsApp",teamTitle:"Nuestro equipo",faqTitle:"FAQ",registerTitle:"Registrarse - Con verificación de número",loginTitle:"Iniciar sesión",contactTitle:"Contacto - Al final"},
+de:{heroTitle:"STARTEN SIE HEUTE IHR NEUES GESCHÄFT",heroSub:"Kein technischer Aufwand • Keine Grenzen • 100% online und sicher",getStarted:"LOSLEGEN - Registrieren",learnMore:"Mehr erfahren",registerBtn:"📝 Registrieren",loginBtn:"🔑 Anmelden",totalEarn:"Gesamtverdienst",totalWd:"Gesamtauszahlung",totalTeam:"Gesamtteam",totalMembers:"Mitglieder gesamt",aboutTitle:"Über uns",aboutText:"Marketing Kingdom ist die Nr. 1 Online-Geschäftsplattform in Pakistan. Hier können Sie Produkte kaufen, ein Team aufbauen und durch das Ansehen von Werbung verdienen.",adsTitle:"🎬 Werbung ansehen - Geld verdienen - Heutige Werbung",adsSub:"Klicken Sie unten auf die Seiten - Folgen - Werbung ansehen - Sie verdienen.",adsFollow:"Folgen und Werbung ansehen",watchAdBtn:"▶️ Werbung ansehen",orderTitle:"Bestellung - Ohne Anmeldung",orderSub:"Name und Adresse schreiben und per WhatsApp senden.",orderBtn:"Jetzt bestellen - Per WhatsApp senden",teamTitle:"Unser Team",faqTitle:"FAQ",registerTitle:"Registrieren - Mit Nummernverifizierung",loginTitle:"Anmelden",contactTitle:"Kontakt - Am Ende"},
+tr:{heroTitle:"YENİ İŞİNİZE BUGÜN BAŞLAYIN",heroSub:"Teknik sorun yok • Sınır yok • %100 çevrimiçi ve güvenli",getStarted:"BAŞLA - Kayıt Ol",learnMore:"Daha fazla bilgi",registerBtn:"📝 Kayıt Ol",loginBtn:"🔑 Giriş Yap",totalEarn:"Toplam Kazanç",totalWd:"Toplam Çekim",totalTeam:"Toplam Ekip",totalMembers:"Toplam Üye",aboutTitle:"Hakkımızda",aboutText:"Marketing Kingdom, Pakistan'ın 1 numaralı çevrimiçi iş platformudur. Burada ürün satın alabilir, ekip kurabilir ve reklam izleyerek kazanabilirsiniz.",adsTitle:"🎬 Reklam İzle - Para Kazan - Bugünün Reklamları",adsSub:"Aşağıdaki sayfalara tıkla - Takip et - Reklamı izle - Kazanacaksın.",adsFollow:"Takip edip reklamı izle",watchAdBtn:"▶️ Reklamı İzle",orderTitle:"Sipariş - Giriş Yapmadan",orderSub:"Ad ve adres yazıp WhatsApp'tan gönder.",orderBtn:"Sipariş Ver - WhatsApp'tan Gönder",teamTitle:"Ekibimiz",faqTitle:"FAQ",registerTitle:"Kayıt Ol - Numara Doğrulama ile",loginTitle:"Giriş Yap",contactTitle:"İletişim - En sonda"},
+zh:{heroTitle:"今天就开始您的新业务",heroSub:"无技术麻烦 • 无限制 • 100% 在线且安全",getStarted:"开始 - 注册",learnMore:"了解更多",registerBtn:"📝 注册",loginBtn:"🔑 登录",totalEarn:"总收入",totalWd:"总提现",totalTeam:"总团队",totalMembers:"总成员",aboutTitle:"关于我们",aboutText:"Marketing Kingdom 是巴基斯坦排名第一的在线业务平台。在这里您可以购买产品、组建团队并通过观看广告赚钱。",adsTitle:"🎬 看广告 - 赚钱 - 今天的广告",adsSub:"点击下面的页面 - 关注 - 看广告 - 您会赚钱。",adsFollow:"关注并看广告",watchAdBtn:"▶️ 看广告",orderTitle:"下单 - 无需登录",orderSub:"写下姓名和地址，通过 WhatsApp 发送。",orderBtn:"现在下单 - 通过 WhatsApp 发送",teamTitle:"我们的团队",faqTitle:"FAQ",registerTitle:"注册 - 带号码验证",loginTitle:"登录",contactTitle:"联系 - 在最后"},
+bn:{heroTitle:"আজই আপনার নতুন ব্যবসা শুরু করুন",heroSub:"কোনো প্রযুক্তিগত ঝামেলা নেই • কোনো সীমা নেই • ১০০% অনলাইন ও নিরাপদ",getStarted:"শুরু করুন - রেজিস্টার",learnMore:"আরও জানুন",registerBtn:"📝 রেজিস্টার",loginBtn:"🔑 লগইন",totalEarn:"মোট আয়",totalWd:"মোট উত্তোলন",totalTeam:"মোট টিম",totalMembers:"মোট সদস্য",aboutTitle:"আমাদের সম্পর্কে",aboutText:"মার্কেটিং কিংডম পাকিস্তানের নং ১ অনলাইন ব্যবসা প্ল্যাটফর্ম। এখানে আপনি পণ্য কিনতে পারেন, টিম বানাতে পারেন এবং বিজ্ঞাপন দেখে আয় করতে পারেন।",adsTitle:"🎬 বিজ্ঞাপন দেখুন - আয় করুন - আজকের বিজ্ঞাপন",adsSub:"নিচের পেজে ক্লিক করুন - ফলো করুন - বিজ্ঞাপন দেখুন - আয় পাবেন।",adsFollow:"ফলো করে বিজ্ঞাপন দেখুন",watchAdBtn:"▶️ বিজ্ঞাপন দেখুন",orderTitle:"অর্ডার - লগইন ছাড়া",orderSub:"নাম ও ঠিকানা লিখে হোয়াটসঅ্যাপে পাঠান।",orderBtn:"অর্ডার করুন - হোয়াটসঅ্যাপে পাঠান",teamTitle:"আমাদের টিম",faqTitle:"FAQ",registerTitle:"রেজিস্টার - নম্বর যাচাই সহ",loginTitle:"লগইন",contactTitle:"যোগাযোগ - শেষে"},
+ps:{heroTitle:"نن خپل نوی کاروبار پیل کړئ",heroSub:"هیڅ تخنیکي ستونزه نشته • هیڅ محدودیت نشته • ۱۰۰٪ آنلاین او خوندي",getStarted:"پیل کړئ - راجسټر",learnMore:"نور زده کړئ",registerBtn:"📝 راجسټر",loginBtn:"🔑 ننوتل",totalEarn:"ټول ګټه",totalWd:"ټول ایستل",totalTeam:"ټول ټیم",totalMembers:"ټول غړي",aboutTitle:"زموږ په اړه",aboutText:"مارکیټینګ کینګډم د پاکستان نمبر ۱ آنلاین کاروباري پلیټ فارم دی. دلته تاسو محصولات اخیستلی شئ، ټیم جوړولی شئ او اعلانونه په کتلو سره ګټلی شئ.",adsTitle:"🎬 اعلانونه وګورئ - ګټه وکړئ - د نن اعلانونه",adsSub:"لاندې پاڼو باندې کلیک وکړئ - فالو کړئ - اعلان وګورئ - ګټه به مو ترلاسه کړئ.",adsFollow:"فالو کړئ او اعلان وګورئ",watchAdBtn:"▶️ اعلان وګورئ",orderTitle:"آرډر - پرته له ننوتلو",orderSub:"نوم او پته ولیکئ او په واټس اپ یې واستوئ.",orderBtn:"آرډر وکړئ - په واټس اپ واستوئ",teamTitle:"زموږ ټیم",faqTitle:"FAQ",registerTitle:"راجسټر - د شمېرې تایید سره",loginTitle:"ننوتل",contactTitle:"اړیکه - په پای کې"},
+fa:{heroTitle:"امروز کسب و کار جدید خود را شروع کنید",heroSub:"بدون دردسر فنی • بدون محدودیت • ۱۰۰٪ آنلاین و امن",getStarted:"شروع کنید - ثبت نام",learnMore:"بیشتر بدانید",registerBtn:"📝 ثبت نام",loginBtn:"🔑 ورود",totalEarn:"کل درآمد",totalWd:"کل برداشت",totalTeam:"کل تیم",totalMembers:"کل اعضا",aboutTitle:"درباره ما",aboutText:"مارکتینگ کینگدام پلتفرم کسب و کار آنلاین شماره ۱ پاکستان است. اینجا می توانید محصول بخرید، تیم بسازید و با تماشای تبلیغات درآمد کسب کنید.",adsTitle:"🎬 تبلیغات ببینید - درآمد کسب کنید - تبلیغات امروز",adsSub:"روی صفحات زیر کلیک کنید - دنبال کنید - تبلیغ را ببینید - درآمد خواهید داشت.",adsFollow:"دنبال کنید و تبلیغ را ببینید",watchAdBtn:"▶️ تبلیغ را ببینید",orderTitle:"سفارش - بدون ورود",orderSub:"نام و آدرس را بنویسید و در واتساپ ارسال کنید.",orderBtn:"سفارش دهید - در واتساپ ارسال کنید",teamTitle:"تیم ما",faqTitle:"FAQ",registerTitle:"ثبت نام - با تایید شماره",loginTitle:"ورود",contactTitle:"تماس - در انتها"}
+};
+function changeLang(lang){
+  var data=LANGS[lang]||LANGS['ur'];
+  var els=document.querySelectorAll('[data-lang]');
+  els.forEach(function(el){ var k=el.getAttribute('data-lang'); if(data[k]){ el.innerText=data[k]; } });
+  var sel=document.getElementById('langSelect'); if(sel) sel.value=lang;
+  try{ localStorage.setItem('mk_lang',lang); }catch(e){}
+}
+function openMenu(){ document.getElementById('sideMenu').classList.add('open'); document.getElementById('overlay').classList.add('show'); }
+function closeMenu(){ document.getElementById('sideMenu').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
+function goTo(id){ closeMenu(); var el=document.getElementById(id); if(el){ el.scrollIntoView({behavior:'smooth'}); } }
+function sendOTP(){ alert('Code Bheja Gaya - Demo: 123456'); generatedOTP='123456'; document.getElementById('otpBox').style.display='block'; }
+function verifyOTP(){ var v=document.getElementById('otpInput').value; if(v===generatedOTP){ isVerified=true; document.getElementById('otpMsg').innerText='✅ Verified!'; document.getElementById('verifyStatus').innerText='✅ Number Verified'; document.getElementById('verifyStatus').style.color='green'; document.getElementById('registerBtn').disabled=false; document.getElementById('registerBtn').style.opacity='1'; }else{ document.getElementById('otpMsg').innerText='❌ Galat Code'; } }
+function doRegister(e){
+  e.preventDefault();
+  if(!isVerified){ alert('Pehle Number Verify Karein'); return; }
+  if(!IS_CONNECTED){ alert('❌ Connection nahi hai - API Key / Rules check karo'); return; }
+  var name=document.getElementById('rName').value;
+  var phone=document.getElementById('rCode').value+document.getElementById('rPhone').value;
+  var pass=document.getElementById('rPass').value;
+  var father=document.getElementById('rFather').value;
+  var cnic=document.getElementById('rCnic').value;
+  var ref=document.getElementById('regReferral').value||'';
+  if(!name || !phone || !pass){ alert('Naam, Phone aur Password zaroori hai'); return; }
+  var code='MK'+Math.floor(1000+Math.random()*9000);
+  var userData={ name:name, phone:phone, father:father, cnic:cnic, password:pass, refCode:code, referBy:ref, balance:0, created:new Date().toLocaleString() };
+  db.ref('admin/users/'+code).set(userData).then(function(){
+    try{ var users=JSON.parse(localStorage.getItem('mk_users')||'[]'); users.push(userData); localStorage.setItem('mk_users', JSON.stringify(users)); localStorage.setItem('mk_my_user', JSON.stringify(userData)); }catch(e){}
+    alert('✅ Registered! Ref Code: '+code+' - Ab Login Karein');
+    document.getElementById('sec-login').scrollIntoView({behavior:'smooth'});
+  }).catch(function(err){ alert('❌ Register nahi hua - Rules me .read/.write true karo: '+err.message); });
+}
+function doLogin(e){
+  e.preventDefault();
+  var phone=document.getElementById('lCode').value+document.getElementById('lPhone').value;
+  var pass=document.getElementById('lPass').value;
+  if(!phone || !pass){ alert('Phone aur Password likho'); return; }
+  db.ref('admin/users').once('value').then(function(snap){
+    var users=snap.val()||{}; var found=null;
+    for(var k in users){ if(users[k].phone===phone && users[k].password===pass){ found=users[k]; break; } }
+    if(found){ try{ localStorage.setItem('mk_my_user', JSON.stringify(found)); }catch(e){} alert('✅ Login Success! Welcome '+found.name); window.location.href='app.html'; }
+    else{
+      try{ var lu=JSON.parse(localStorage.getItem('mk_users')||'[]'); var lf=null; for(var i=0;i<lu.length;i++){ if(lu[i].phone===phone && lu[i].password===pass){ lf=lu[i]; break; } } if(lf){ localStorage.setItem('mk_my_user', JSON.stringify(lf)); alert('✅ Login Success! (Offline) Welcome '+lf.name); window.location.href='app.html'; return; } }catch(e){}
+      alert('❌ Phone ya Password galat hai - Pehle Register karo');
+    }
+  }).catch(function(err){ alert('❌ Login Error - Rules check karo: '+err.message); });
+}
+var savedLang=localStorage.getItem('mk_lang'); if(savedLang && LANGS[savedLang]){ changeLang(savedLang); }
+</script></body></html>
