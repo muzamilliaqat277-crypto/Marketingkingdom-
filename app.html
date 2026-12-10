@@ -61,28 +61,11 @@ input:focus{border-color:#00E5FF}
 <div onclick="if(confirm('Log Out karna hai?')){localStorage.removeItem('mk_user_last_page');alert('Log Out ho gaya');location.reload();}" style="padding:13px;background:#0A0D24;border-radius:10px;margin-top:8px;cursor:pointer;color:#FF8888;border:1px solid #FF4444">🚪 Log Out</div>
 </div>
 
-<script>
+<>
 function openMenuSimpleFIX(){ var m=document.getElementById('myMenuFIX'); if(m) m.style.display='block'; }
 function openPageFIX(p){
   var m=document.getElementById('myMenuFIX'); if(m) m.style.display='none';
   try{localStorage.setItem('mk_user_last_page',p);}catch(e){}
-  <script>
-function userSyncCheckFIX(){
-  try{
-    var last=localStorage.getItem('mk_last_update')||'';
-    var shown=localStorage.getItem('mk_last_shown')||'';
-    if(last!==shown){
-      localStorage.setItem('mk_last_shown', last);
-      if(typeof loadDashUserFIX==='function') loadDashUserFIX();
-      if(typeof renderUserProductsFIX==='function') renderUserProductsFIX("");
-      if(typeof loadPlansFIX==='function') loadPlansFIX();
-      if(typeof loadAdsUserFIX==='function') loadAdsUserFIX();
-      if(typeof loadTeamFIX==='function') loadTeamFIX();
-    }
-  }catch(e){}
-}
-setInterval(userSyncCheckFIX, 3000);
-</script>
   var secs=document.querySelectorAll('.userSec'); for(var i=0;i<secs.length;i++){ secs[i].classList.remove('active'); secs[i].style.display='none'; }
   var t=document.getElementById('u-'+p); if(!t) t=document.getElementById('page-'+p);
   if(t){ t.classList.add('active'); t.style.display='block'; }
