@@ -8,98 +8,191 @@ body{background:#02020A;color:#fff;padding:0 10px 90px;max-width:600px;margin:au
 .logo{display:flex;align-items:center;gap:8px}
 .logo b{font-size:26px;line-height:1;background:linear-gradient(90deg,#00E5FF,#FF00FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .right{display:flex;gap:12px;align-items:center}.bell{font-size:30px}.profile{width:48px;height:48px;border-radius:50%;border:2px solid #A855F7;display:flex;align-items:center;justify-content:center;font-size:26px}
-h1{font-size:36px;color:#FFE27A;text-shadow:0 0 15px #FFD700;margin:14px 0 2px}
+h1{font-size:32px;color:#FFE27A;text-shadow:0 0 15px #FFD700;margin:14px 0 2px}
 .sub{color:#00E5FF;font-size:14px;margin-bottom:12px}
-.searchBox{display:flex;gap:8px;margin:10px 0}
-.searchBox input{flex:1;background:#0A0E2A;border:1.5px solid #00E5FF;border-radius:12px;padding:13px;color:#fff;font-size:15px;outline:none}
-.searchBox input::placeholder{color:#888}
-.searchBox button{background:linear-gradient(90deg,#FFE27A,#FFD700);color:#000;border:none;border-radius:12px;padding:0 18px;font-weight:900;font-size:18px;cursor:pointer}
 .section{background:#0A0E2A;border:2px solid #00E5FF;border-radius:16px;padding:14px;margin-top:14px;box-shadow:0 0 16px rgba(0,229,255,.25)}
-.section h2{color:#FFE27A;font-size:24px;margin-bottom:8px}
+.section h2{color:#FFE27A;font-size:22px;margin-bottom:8px}
 .section p{color:#C084FC;font-size:13px;line-height:1.6}
 label{display:block;font-weight:700;margin:10px 0 4px}
 input,select,textarea{width:100%;background:#050505;color:#fff;border:1.5px solid #A855F7;border-radius:10px;padding:12px;font-size:15px;outline:none}
 input:focus{border-color:#00E5FF}
-.notice{background:#FFD700;color:#000;padding:11px;border-radius:10px;font-weight:800;font-size:14px;margin-top:12px}
+.btn{width:100%;background:linear-gradient(90deg,#FFE27A,#FFD700);color:#000;border:none;padding:14px;border-radius:12px;font-size:18px;font-weight:900;margin-top:12px;cursor:pointer}
+.btn2{width:100%;background:transparent;color:#00E5FF;border:1.5px solid #00E5FF;padding:12px;border-radius:12px;font-size:16px;font-weight:800;margin-top:10px;cursor:pointer}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .box{background:#0A0E2A;border:1.5px solid #A855F7;border-radius:14px;padding:14px;text-align:center}
 .box b{display:block;color:#FFE27A;font-size:20px;margin-top:4px}
 .box span{color:#C084FC;font-size:12px}
-.btn{width:100%;background:linear-gradient(90deg,#FFE27A,#FFD700);color:#000;border:none;padding:14px;border-radius:12px;font-size:18px;font-weight:900;margin-top:12px;cursor:pointer}
-.btn2{width:100%;background:transparent;color:#00E5FF;border:1.5px solid #00E5FF;padding:12px;border-radius:12px;font-size:16px;font-weight:800;margin-top:10px;cursor:pointer}
 .bottom{position:fixed;left:0;right:0;bottom:0;max-width:600px;margin:auto;display:flex;justify-content:space-around;background:#0A0D24;border-top:1px solid #222;padding:10px 0;z-index:100}
 .bottom a{text-decoration:none;color:#888;text-align:center;font-size:13px}
 .bottom a.active{color:#FFD700}.bottom span{display:block;font-size:26px}
 .userSec{display:none}.userSec.active{display:block}
+/* مینو - آپ کی لسٹ کے مطابق - بائیں طرف سے کھلے گا */
+.sideMenu{position:fixed;top:0;left:0;bottom:0;width:260px;background:#0A0E2A;border-right:2px solid #00E5FF;padding:18px;z-index:200;transform:translateX(-100%);transition:.3s;overflow-y:auto}
+.sideMenu.open{transform:translateX(0)}
+.sideMenu a{display:block;color:#fff;text-decoration:none;padding:13px 8px;border-bottom:1px solid #222;font-weight:700}
+.sideMenu a b{color:#FFE27A}
 </style></head><body>
+<!-- مینو - آپ کی لسٹ کے مطابق - شروع میں Dashboard, پھر Profile, پھر Products, پھر Team, پھر Referral, آخر میں Log Out -->
+<div id="sideMenu" class="sideMenu">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#FFE27A;font-size:20px">☰ MENU</b><span style="font-size:24px;cursor:pointer" onclick="closeUserMenu()">✕</span></div>
+<a href="#" onclick="goUserFIX('dashboard');return false">📊 <b>Dashboard</b></a>
+<a href="#" onclick="goUserFIX('profile');return false">👤 <b>Profile</b></a>
+<a href="#" onclick="goUserFIX('products');return false">🛍️ <b>Products</b></a>
+<a href="#" onclick="goUserFIX('cart');return false">🛒 <b>Cart / Save Cart</b></a>
+<a href="#" onclick="goUserFIX('orders');return false">📦 <b>Orders</b></a>
+<a href="#" onclick="goUserFIX('team');return false">👥 <b>My Team</b></a>
+<a href="#" onclick="goUserFIX('referral');return false">🔗 <b>Referral Link</b></a>
+<a href="#" onclick="goUserFIX('noti');return false">🔔 <b>Notifications</b></a>
+<a href="#" onclick="goUserFIX('settings');return false">⚙️ <b>Settings</b></a>
+<a href="#" onclick="if(confirm('Log Out karna hai?')){localStorage.removeItem('mk_user_last_page');alert('Log Out ho gaya');location.reload();}return false" style="color:#FF4444">🚪 <b>Log Out</b></a>
+</div>
 
-<!-- اوپر والا بار - آپ والا ہی ڈیزائن -->
-<div class="topbar"><span class="menu" onclick="alert('مینیو جلد آئے گا')">☰</span><div class="logo"><span style="font-size:40px">🦅</span><b>MARKETING<br>KINGDOM</b></div><div class="right"><span class="bell" onclick="goPage('noti')">🔔</span><span class="profile" onclick="goPage('profile')">👤</span></div></div>
+<div class="topbar"><span class="menu" onclick="openUserMenu()">☰</span><div class="logo"><span style="font-size:40px">🦅</span><b>MARKETING<br>KINGDOM</b></div><div class="right"><span class="bell" onclick="goUserFIX('noti')">🔔</span><span style="font-size:26px;cursor:pointer" onclick="goUserFIX('cart')">🛒</span><span class="profile" onclick="goUserFIX('profile')">👤</span></div></div>
 
-<!-- ہوم / ڈیش بورڈ -->
-<div id="page-home" class="userSec active">
-<h1>Welcome Back 👋</h1>
-<p class="sub">Shop • Resell • Order - All in One Place</p>
-<div class="notice" id="noticeBox">📢 آج نئے پروڈکٹس شامل ہوئے ہیں - چیک کریں</div>
-
-<div class="searchBox"><input id="homeSearch" placeholder="🔍 پروڈکٹ سرچ کریں..." oninput="goPage('products');document.getElementById('searchInput').value=this.value;doSearch()"><button onclick="goPage('products')">🔍</button></div>
-
+<!-- ڈیش بورڈ - آپ کی لسٹ کے مطابق -->
+<div id="page-dashboard" class="userSec active">
+<h1>Dashboard 📊</h1><p class="sub">Sab kuch yahan se dekho</p>
+<div style="background:#FFD700;color:#000;padding:11px;border-radius:10px;font-weight:800" id="noticeBoxFIX">📢 Aaj naye products aaye hain</div>
 <div class="grid">
-<div class="box" onclick="goPage('products')">🛍️<b>Products</b><span>دیکھیں اور خریدیں</span></div>
-<div class="box" onclick="goPage('orders')">📦<b>Orders</b><span>اپنے آرڈر دیکھیں</span></div>
-<div class="box" onclick="goPage('cart')">🛒<b>Cart</b><span id="cartCount">0 آئٹم</span></div>
-<div class="box" onclick="goPage('profile')">👤<b>Profile</b><span>اپنی پروفائل</span></div>
+<div class="box">🛍️<b id="dProdFIX">0</b><span>Total Products</span></div>
+<div class="box">📦<b id="dOrdFIX">0</b><span>Total Orders</span></div>
+<div class="box">🛒<b id="dCartFIX">0</b><span>Cart Items</span></div>
+<div class="box">👥<b id="dTeamFIX">0</b><span>Team Members</span></div>
+</div>
+<div class="section"><h2>📊 Overview - Circle Structure</h2><p>Neeche circle mein dikhega ke kitne products, kitne orders, kitna cart hai</p>
+<div style="display:flex;gap:10px;justify-content:center;margin-top:10px;text-align:center">
+<div style="width:80px;height:80px;border-radius:50%;border:6px solid #00E5FF;display:flex;align-items:center;justify-content:center;flex-direction:column"><b id="cProdFIX" style="color:#FFE27A">0</b><span style="font-size:10px;color:#C084FC">Products</span></div>
+<div style="width:80px;height:80px;border-radius:50%;border:6px solid #FFD700;display:flex;align-items:center;justify-content:center;flex-direction:column"><b id="cOrdFIX" style="color:#FFE27A">0</b><span style="font-size:10px;color:#C084FC">Orders</span></div>
+<div style="width:80px;height:80px;border-radius:50%;border:6px solid #00FF88;display:flex;align-items:center;justify-content:center;flex-direction:column"><b id="cCartFIX" style="color:#FFE27A">0</b><span style="font-size:10px;color:#C084FC">Cart</span></div>
+</div>
+<button class="btn" onclick="goUserFIX('products')">🛍️ Products Dekho →</button>
+</div>
+</div><!-- ===== یوزر - پروفائل پیج - پارٹ 1 کے بعد لگاؤ ===== -->
+<div id="page-profile" class="userSec">
+<h1>My Profile 👤</h1><p class="sub">Apni profile yahan se dekho aur badlo</p>
+
+<!-- کور پک - یوزر خود لگائے گا - گیلری سے -->
+<div style="background:#0A0E2A;border:2px solid #A855F7;border-radius:16px;overflow:hidden">
+<div id="coverBoxFIX" style="width:100%;height:150px;background:#12163A;display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden;cursor:pointer" onclick="document.getElementById('coverInputFIX').click()">🖼️ Cover Pic Lagao</div>
+<input type="file" id="coverInputFIX" accept="image/*" hidden onchange="changeCoverFIX(this)">
+<div style="padding:10px;display:flex;justify-content:space-between;align-items:center"><small style="color:#00E5FF">Cover Pic - Gallery se khud lagao</small><button onclick="document.getElementById('coverInputFIX').click()" style="background:transparent;color:#00E5FF;border:1px solid #00E5FF;padding:8px 12px;border-radius:8px;cursor:pointer">📷 Change Cover</button></div>
 </div>
 
-<div class="section"><h2>🔥 آج کے خاص پروڈکٹس</h2><p>نیچے پروڈکٹس والے پیج پر سب پروڈکٹس دیکھیں</p>
-<button class="btn" onclick="goPage('products')">🛍️ سب پروڈکٹس دیکھیں →</button>
-<button class="btn2" onclick="goPage('orders')">📦 میرے آرڈرز دیکھیں</button>
-</div>
+<!-- ڈی پی - یوزر خود لگائے گا -->
+<div class="section" style="text-align:center;border-color:#A855F7;margin-top:14px">
+<div id="dpBoxFIX" style="width:100px;height:100px;border-radius:50%;border:3px solid #A855F7;margin:-50px auto 10px;background:#02020A;display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden;position:relative;z-index:2">👤</div>
+<button class="btn2" style="width:auto" onclick="document.getElementById('dpInputFIX').click()">📷 DP Badlo - Apni Marzi Se</button>
+<input type="file" id="dpInputFIX" accept="image/*" hidden onchange="changeDpFIX(this)">
+<h2 id="profNameShowFIX" style="margin-top:10px">User Name</h2>
+<p id="profPhoneShowFIX" style="color:#C084FC">0300-0000000</p>
+<p style="color:#00FF88;font-size:13px">✅ Profile ka control aapke paas hai - Cover + DP aap khud badal sakte ho</p>
 </div>
 
-<!-- باقی پیجز اگلے پارٹ میں آئیں گے - پروڈکٹس + کارٹ + آرڈر + پروفائل -->
+<!-- ریفرل لنک - کاپی کر کے شیئر کرو -->
+<div class="section"><h2>🔗 Mera Referral Link</h2><p>Is link ko copy karke kisi ko bhi bhejo</p>
+<label>Referral Link</label><input id="myRefLinkFIX" value="https://marketingkingdom.com/join?ref=USER001" readonly>
+<button class="btn" onclick="copyRefFIX()">📋 Copy Karo</button>
+<button class="btn2" onclick="shareRefFIX()">📤 Share Karo</button>
+<p id="refCopyMsgFIX" style="color:#00FF88;margin-top:8px"></p>
+</div>
 
-<div class="bottom">
-<a href="#" class="active" onclick="goPage('home');return false"><span>🏠</span>Home</a>
-<a href="#" onclick="goPage('products');return false"><span>🛍️</span>Products</a>
-<a href="#" onclick="goPage('orders');return false"><span>📦</span>Orders</a>
-<a href="#" onclick="goPage('profile');return false"><span>👤</span>Profile</a>
+<!-- رجسٹر والی ڈیٹیل - فکس - یہی رہے گی -->
+<div class="section"><h2>✏️ Contact Details - Register Wali - Fix</h2>
+<label>Full Name</label><input id="profNameFIX" placeholder="Apna naam likho">
+<label>Phone Number</label><input id="profPhoneFIX" placeholder="+92 300 0000000">
+<label>Email</label><input id="profEmailFIX" placeholder="email@gmail.com">
+<label>City</label><input id="profCityFIX" placeholder="Lahore">
+<label>Address</label><textarea id="profAddrFIX" rows="2" placeholder="Full address..."></textarea>
+<label>CNIC</label><input id="profCnicFIX" placeholder="XXXXX-XXXXXXX-X">
+<button class="btn" onclick="saveProfileFIX()">💾 Profile Update Karo - Ye Button Ab Kaam Karega</button>
+<p id="profileSavedFIX" style="color:#00FF88;margin-top:8px"></p>
+</div>
+
+<!-- 4 پکس - صرف ایڈمن لگائے گا - یوزر کا کنٹرول نہیں -->
+<div class="section" style="border-color:#FFD700"><h2>🖼️ Gallery - 4 Pics - Sirf Admin Lagayega</h2><p>Ye 4 pics sirf Admin lagayega - User ka is par control nahi hoga</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+<div id="g1BoxFIX" style="height:120px;background:#12163A;border:1.5px solid #A855F7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden">🖼️ 1</div>
+<div id="g2BoxFIX" style="height:120px;background:#12163A;border:1.5px solid #A855F7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden">🖼️ 2</div>
+<div id="g3BoxFIX" style="height:120px;background:#12163A;border:1.5px solid #A855F7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden">🖼️ 3</div>
+<div id="g4BoxFIX" style="height:120px;background:#12163A;border:1.5px solid #A855F7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden">🖼️ 4</div>
+</div>
+<p style="font-size:12px;color:#888;margin-top:8px">🔒 Lock - Ye pics Admin ke control mein hain</p>
+</div>
 </div>
 
 <script>
-function goPage(p){
-  document.querySelectorAll('.userSec').forEach(s=>s.classList.remove('active'));
-  var el=document.getElementById('page-'+p);
-  if(el) el.classList.add('active');
-  document.querySelectorAll('.bottom a').forEach(a=>a.classList.remove('active'));
-  window.scrollTo(0,0);
-  try{localStorage.setItem('mk_user_last_page',p);}catch(e){}
+// ===== پروفائل - صرف ایک ہی نام کا ایک ہی فنکشن - اپڈیٹ فکس =====
+function changeCoverFIX(inp){
+  if(!inp.files||!inp.files[0])return; var r=new FileReader();
+  r.onload=function(e){ try{localStorage.setItem('user_cover_pic',e.target.result);}catch(err){} var b=document.getElementById('coverBoxFIX'); if(b) b.innerHTML='<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover">'; alert('✅ Cover Pic lag gayi'); };
+  r.readAsDataURL(inp.files[0]);
 }
-window.addEventListener('load',function(){
-  try{var last=localStorage.getItem('mk_user_last_page'); if(last) goPage(last);}catch(e){}
-});
-</script>
-</body></html><!-- ===== یوزر - پروڈکٹس پیج - پارٹ 2 کو پارٹ 1 کے اندر لگاؤ - باقی پیجز والی لائن سے پہلے ===== -->
+function changeDpFIX(inp){
+  if(!inp.files||!inp.files[0])return; var r=new FileReader();
+  r.onload=function(e){ try{localStorage.setItem('user_dp_pic',e.target.result);}catch(err){} var b=document.getElementById('dpBoxFIX'); if(b) b.innerHTML='<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover">'; alert('✅ DP lag gayi'); };
+  r.readAsDataURL(inp.files[0]);
+}
+function copyRefFIX(){
+  var v=document.getElementById('myRefLinkFIX').value;
+  try{ navigator.clipboard.writeText(v); }catch(e){}
+  document.getElementById('refCopyMsgFIX').innerText='✅ Copy ho gaya: '+v;
+  alert('✅ Referral Link Copy Ho Gaya');
+}
+function shareRefFIX(){
+  var v=document.getElementById('myRefLinkFIX').value;
+  try{ window.open('https://wa.me/?text='+encodeURIComponent('Join karo: '+v),'_blank'); }catch(e){ alert(v); }
+}
+function saveProfileFIX(){
+  var o={name:document.getElementById('profNameFIX').value,phone:document.getElementById('profPhoneFIX').value,email:document.getElementById('profEmailFIX').value,city:document.getElementById('profCityFIX').value,addr:document.getElementById('profAddrFIX').value,cnic:document.getElementById('profCnicFIX').value};
+  if(!o.name){ alert('Naam likho pehle'); return; }
+  try{ localStorage.setItem('shop_profile',JSON.stringify(o)); }catch(e){ alert('Save nahi hua - Jagah bhar gayi hai, pic chhoti lagao'); return; }
+  document.getElementById('profNameShowFIX').innerText=o.name;
+  document.getElementById('profPhoneShowFIX').innerText=o.phone||'';
+  document.getElementById('profileSavedFIX').innerText='✅ Update ho gaya - '+o.name+' - Refresh ke baad bhi rahega';
+  alert('✅ Profile Update Ho Gayi');
+}
+function loadProfileFIX(){
+  try{
+    var o=JSON.parse(localStorage.getItem('shop_profile')||'{}'); if(!o.name) return;
+    document.getElementById('profNameFIX').value=o.name||''; document.getElementById('profPhoneFIX').value=o.phone||''; document.getElementById('profEmailFIX').value=o.email||''; document.getElementById('profCityFIX').value=o.city||''; document.getElementById('profAddrFIX').value=o.addr||''; document.getElementById('profCnicFIX').value=o.cnic||'';
+    document.getElementById('profNameShowFIX').innerText=o.name; document.getElementById('profPhoneShowFIX').innerText=o.phone||'';
+    // Referral link - naam se banao
+    var code='USER-'+o.name.replace(/\s/g,'').toUpperCase().substring(0,8);
+    document.getElementById('myRefLinkFIX').value='https://marketingkingdom.com/join?ref='+code;
+  }catch(e){}
+  try{ var cov=localStorage.getItem('user_cover_pic'); if(cov){ var cb=document.getElementById('coverBoxFIX'); if(cb) cb.innerHTML='<img src="'+cov+'" style="width:100%;height:100%;object-fit:cover">'; } }catch(e){}
+  try{ var dp=localStorage.getItem('user_dp_pic'); if(dp){ var db=document.getElementById('dpBoxFIX'); if(db) db.innerHTML='<img src="'+dp+'" style="width:100%;height:100%;object-fit:cover">'; } }catch(e){}
+  try{
+    // Gallery 4 pics - sirf Admin wali
+    var g=JSON.parse(localStorage.getItem('admin_gallery')||'[]');
+    var ids=['g1BoxFIX','g2BoxFIX','g3BoxFIX','g4BoxFIX'];
+    ids.forEach(function(id,i){ if(g[i]){ var el=document.getElementById(id); if(el) el.innerHTML='<img src="'+g[i]+'" style="width:100%;height:100%;object-fit:cover">'; } });
+  }catch(e){}
+}
+</script><!-- ===== یوزر - پروڈکٹس پیج - پارٹ 2 کے بعد لگاؤ ===== -->
 <div id="page-products" class="userSec">
-<h1>Resale Products</h1>
-<p class="sub">Re-sell products & earn commission — 100% secure</p>
+<h1>Resale Products</h1><p class="sub">Re-sell products & earn commission — 100% secure</p>
 
-<div class="searchBox"><input id="searchInput" placeholder="🔍 پروڈکٹ سرچ کریں... جیسے Nike, Shoes" oninput="doSearch()"><button onclick="doSearch()">🔍</button></div>
+<div class="searchBox"><input id="searchInput" placeholder="🔍 پروڈکٹ سرچ کریں..." oninput="doUserSearchFIX()"><button onclick="doUserSearchFIX()">🔍</button></div>
 
-<!-- اوپر والا پروڈکٹ - ڈیٹیل والا حصہ -->
+<!-- اوپر والا پروڈکٹ - آپ والا ہی ڈیزائن لاک -->
 <div class="section" style="border-color:#A855F7">
-<div style="border-radius:12px;overflow:hidden"><img id="mainImg" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" style="width:100%;height:200px;object-fit:cover"></div>
-<div id="thumbs" style="display:flex;gap:8px;margin-top:8px;overflow-x:auto;padding-bottom:4px">
-<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" style="width:70px;height:70px;object-fit:cover;border-radius:10px;border:2px solid #FFD700;cursor:pointer" onclick="setImg(this)">
-<img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400" style="width:70px;height:70px;object-fit:cover;border-radius:10px;opacity:.6;cursor:pointer" onclick="setImg(this)">
-<img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400" style="width:70px;height:70px;object-fit:cover;border-radius:10px;opacity:.6;cursor:pointer" onclick="setImg(this)">
-<img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400" style="width:70px;height:70px;object-fit:cover;border-radius:10px;opacity:.6;cursor:pointer" onclick="setImg(this)">
+<div style="border-radius:12px;overflow:hidden"><img id="mainImgFIX" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" style="width:100%;height:200px;object-fit:cover"></div>
+<div id="thumbsFIX" style="display:flex;gap:8px;margin-top:8px;overflow-x:auto;padding-bottom:4px">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" style="width:70px;height:70px;object-fit:cover;border-radius:10px;border:2px solid #FFD700;cursor:pointer" onclick="setUserImgFIX(this)">
+<img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400" style="width:70px;height:70px;object-fit:cover;border-radius:10px;opacity:.6;cursor:pointer" onclick="setUserImgFIX(this)">
+<img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400" style="width:70px;height:70px;object-fit:cover;border-radius:10px;opacity:.6;cursor:pointer" onclick="setUserImgFIX(this)">
+<img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400" style="width:70px;height:70px;object-fit:cover;border-radius:10px;opacity:.6;cursor:pointer" onclick="setUserImgFIX(this)">
 </div>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px"><button class="btn2" style="width:auto;margin:0;padding:10px 14px" onclick="document.getElementById('fileIn').click()">⬆️ Upload Your Own Pic</button><small style="color:#00E5FF;font-size:12px">3-4 Images • Tap Thumbnail to Change</small><input type="file" id="fileIn" accept="image/*" hidden onchange="addImg(this)"></div>
+<!-- کسٹمر اپنی مرضی سے پک اپ لوڈ کرے - گیلری سے -->
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px"><button class="btn2" style="width:auto;margin:0;padding:10px 14px" onclick="document.getElementById('userPicInputFIX').click()">⬆️ Upload Your Own Pic - Gallery Se</button><small style="color:#00E5FF;font-size:12px">3-4 Images • Tap Thumbnail to Change</small><input type="file" id="userPicInputFIX" accept="image/*" hidden onchange="addUserImgFIX(this)"></div>
 </div>
 
-<div class="section"><h2 id="pTitle">👟 Nike Air Runner - Red</h2><p id="pDesc">Premium Quality Shoes • Best Seller • Cash on Delivery Available</p>
-<div id="detailList">
+<div class="section"><h2 id="pTitleFIX">👟 Nike Air Runner - Red</h2>
+<p id="pShortFIX">Premium Quality Shoes • Best Seller • Cash on Delivery Available</p>
+<p id="pFullFIX" style="display:none">Full Detail: Premium Quality Shoes, Best Material, Comfortable Sole, All Size Available, Cash on Delivery All Pakistan, 2-3 Days Delivery, Return Available.</p>
+<button class="btn2" style="width:auto;padding:8px 14px" onclick="toggleSeeMoreFIX()">👁️ See More / See Less</button>
+<div id="detailListFIX">
 <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #222;font-size:14px"><span>Product Name:</span><b>Nike Air Runner</b></div>
 <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #222;font-size:14px"><span>Category:</span><b>Shoes</b></div>
 <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #222;font-size:14px"><span>Size:</span><b>40 - 45 Available</b></div>
@@ -107,300 +200,336 @@ window.addEventListener('load',function(){
 <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #222;font-size:14px"><span>Stock:</span><b style="color:#00FF88">In Stock ✅</b></div>
 <div style="display:flex;justify-content:space-between;padding:9px 0;font-size:14px"><span>Delivery:</span><b>2 - 3 Days • All Pakistan</b></div>
 </div>
-<button class="btn2" onclick="addDetail()">+ Add Detail - Jitni Marzi Add Karo</button>
 </div>
 
-<div class="section"><h2>💲 Pricing Details - Wholesale</h2>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;margin-top:6px"><div><small style="color:#C9A86A">Wholesale Price</small><div id="wholeTxt" style="color:#00E5FF;font-size:24px;font-weight:900">1500 PKR</div></div><div><small style="color:#C9A86A">Your Selling Price</small><input id="sellPrice" value="1800" oninput="calcComm()" style="text-align:center;border-color:#FFD700;font-weight:900;font-size:20px"></div></div>
-<div style="border:1.5px solid #00FF88;border-radius:12px;padding:10px;margin-top:12px;display:flex;justify-content:space-between;color:#00FF88;font-weight:800"><span>↗ Your Commission</span><b id="commTxt">+ 300 PKR</b></div>
-<button class="btn" onclick="openOrder()">🛒 ORDER NOW</button>
-<button class="btn2" onclick="alert('✅ Draft Save ho gaya')">Save as Draft</button>
+<!-- ہول سیل / ری سیل - الگ الگ -->
+<div class="section"><h2>💲 Wholesale / Resell - Alag Alag</h2>
+<div style="display:flex;gap:8px">
+<button id="wholesaleBtnFIX" onclick="selectModeFIX('wholesale')" style="flex:1;background:#00E5FF;color:#000;border:none;padding:12px;border-radius:10px;font-weight:900;cursor:pointer">🏷️ Wholesale</button>
+<button id="resellBtnFIX" onclick="selectModeFIX('resell')" style="flex:1;background:transparent;color:#FFD700;border:1.5px solid #FFD700;padding:12px;border-radius:10px;font-weight:900;cursor:pointer">🔁 Resell</button>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;margin-top:12px"><div><small style="color:#C9A86A">Wholesale Price</small><div id="wholeTxtFIX" style="color:#00E5FF;font-size:24px;font-weight:900">1500 PKR</div></div><div><small style="color:#C9A86A">Your Selling Price</small><input id="sellPriceFIX" value="1800" oninput="calcCommFIX()" style="text-align:center;border-color:#FFD700;font-weight:900;font-size:20px"></div></div>
+<div style="border:1.5px solid #00FF88;border-radius:12px;padding:10px;margin-top:12px;display:flex;justify-content:space-between;color:#00FF88;font-weight:800"><span>↗ Your Commission</span><b id="commTxtFIX">+ 300 PKR</b></div>
+<p id="modeMsgFIX" style="font-size:13px;color:#C084FC;margin-top:8px">Resell Mode: Aap apni price likho, commission neeche show hoga</p>
+<!-- کوانٹیٹی + سائز -->
+<label>Quantity - Kitni leni hai?</label><select id="qtyFIX" onchange="calcCommFIX()"><option value="1">1 Piece</option><option value="2">2 Pieces</option><option value="3">3 Pieces</option><option value="5">5 Pieces</option></select>
+<label>Size - Agar size wali cheez hai to select karo</label><select id="sizeFIX"><option>Size Select Karo (Agar Zaroorat Hai)</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option><option>Free Size - Bracelet / Watch Ke Liye</option></select>
+<button class="btn" onclick="orderNowFIX()">🛒 ORDER NOW</button>
+<button class="btn2" onclick="saveCartFIX()">💾 Save Cart - Baad Mein Order Karne Ke Liye</button>
 </div>
 
-<!-- نیچے اسکرولنگ پروڈکٹس لسٹ -->
-<div class="section"><h2>🛍️ All Products - Scroll Karo</h2><p>کسی بھی پروڈکٹ پر کلک کرو تو اوپر اسی کی ڈیٹیل کھل جائے گی</p><div id="allProducts"></div><p id="noResult" style="display:none;color:#FFD700;margin-top:10px">کوئی پروڈکٹ نہیں ملا - دوسرا نام لکھ کر دیکھیں</p></div>
+<!-- نیچے اسکرولنگ لسٹ -->
+<div class="section"><h2>🛍️ All Products - Scroll Karo - Left / Right</h2><p>Kisi bhi product par click karo to upar usi ki detail khul jayegi</p><div id="allProductsFIX" style="max-height:400px;overflow-y:auto;padding-right:4px"></div><p id="noResultFIX" style="display:none;color:#FFD700;margin-top:10px">Koi product nahi mila</p></div>
 </div>
-
-<!-- آرڈر والا پاپ اپ - اسی والے ڈیزائن میں -->
-<div id="orderModal" style="position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:flex-end;justify-content:center;z-index:300"><div style="background:#0A0E2A;border:2px solid #FFD700;border-radius:20px 20px 0 0;padding:18px;width:100%;max-width:600px;max-height:85vh;overflow:auto">
-<span style="float:right;font-size:24px;cursor:pointer" onclick="closeModal()">✕</span>
-<h2 id="modalTitle" style="color:#FFE27A;font-size:24px;margin-bottom:12px">Order Kaise Karna Hai?</h2>
-<div id="step1">
-<div onclick="selectType(this,'resell')" style="border:1.5px solid #00E5FF;border-radius:12px;padding:14px;margin:8px 0;cursor:pointer"><b>🔁 Resell Karna Hai</b><p style="color:#C084FC;font-size:13px">Apni Price par Becho • Commission Kamao</p></div>
-<div onclick="selectType(this,'self')" style="border:1.5px solid #00E5FF;border-radius:12px;padding:14px;margin:8px 0;cursor:pointer"><b>🛒 Khud Order Karna Hai</b><p style="color:#C084FC;font-size:13px">Apne Liye Order Karo • Wholesale Price par</p></div>
-<button class="btn" onclick="goStep2()">Continue →</button>
-</div>
-<div id="step2" style="display:none">
-<label>Full Name</label><input id="cName" placeholder="Enter your full name">
-<label>Address</label><textarea id="cAddr" rows="2" placeholder="House/Street, City, Area"></textarea>
-<label>Contact Number</label><input id="cPhone" placeholder="+92 300 0000000">
-<label>Quantity</label><select id="qty" onchange="calcComm()"><option value="1">1 Piece</option><option value="2">2 Pieces</option><option value="3">3 Pieces</option><option value="5">5 Pieces</option></select>
-<label>Size</label><select><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option></select>
-<label>Payment Method</label><select><option>COD - Cash on Delivery</option><option>JazzCash</option><option>EasyPaisa</option><option>Bank Transfer</option></select>
-<div style="border:1.5px solid #00FF88;border-radius:12px;padding:10px;margin-top:12px;display:flex;justify-content:space-between;color:#00FF88;font-weight:800"><span id="finalLabel">Total Pay:</span><b id="totalPay">2000 PKR</b></div>
-<button class="btn" onclick="confirmOrder()">✅ Confirm Order</button>
-</div>
-</div></div>
 
 <script>
-var orderType='resell';
-var currentWhole=1500;
-var allProds=[
-{name:"Nike Air Runner - Red",cat:"Shoes",price:1800,whole:1500,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400",desc:"Premium Quality Shoes • Best Seller"},
-{name:"White Sneakers",cat:"Shoes",price:2200,whole:1800,img:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400",desc:"Comfortable • Daily Use"},
-{name:"Running Shoes Yellow",cat:"Shoes",price:2500,whole:2000,img:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400",desc:"Light Weight • Best Quality"},
-{name:"Casual Shoes",cat:"Shoes",price:1900,whole:1500,img:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400",desc:"All Size Available • COD"}
+var userModeFIX='resell'; var userWholeFIX=1500;
+var userProdsFIX=[
+{name:"Nike Air Runner - Red",cat:"Shoes",price:1800,whole:1500,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400",desc:"Premium Quality Shoes • Best Seller",full:"Premium Quality Shoes, Best Material, Comfortable Sole, All Size Available, COD All Pakistan"},
+{name:"White Sneakers",cat:"Shoes",price:2200,whole:1800,img:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400",desc:"Comfortable • Daily Use",full:"Comfortable Sneakers, Daily Use, Soft Sole"},
+{name:"Running Shoes Yellow",cat:"Shoes",price:2500,whole:2000,img:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400",desc:"Light Weight • Best Quality",full:"Light Weight Running Shoes, Best Quality"},
+{name:"Casual Shoes",cat:"Shoes",price:1900,whole:1500,img:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400",desc:"All Size Available • COD",full:"Casual Shoes, All Size Available"}
 ];
-function renderProducts(filter){
-  var box=document.getElementById('allProducts');if(!box)return;
+function renderUserProductsFIX(filter){
+  var box=document.getElementById('allProductsFIX'); if(!box) return;
   var q=(filter||"").toLowerCase();
-  var list=allProds.filter(p=>p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q));
-  document.getElementById('noResult').style.display=list.length?"none":"block";
-  var h="";list.forEach(function(p){var idx=allProds.indexOf(p);h+='<div onclick="openProduct('+idx+')" style="display:flex;gap:12px;align-items:center;background:#0A0E2A;border:1.5px solid #A855F7;border-radius:14px;padding:10px;margin-top:10px;cursor:pointer"><img src="'+p.img+'" style="width:70px;height:70px;object-fit:cover;border-radius:10px"><div style="flex:1"><b style="color:#FFE27A">'+p.name+'</b><p style="color:#C084FC;font-size:12px">'+p.desc+'</p><div style="color:#00FF88;font-weight:900;margin-top:4px">'+p.price+' PKR • Wholesale '+p.whole+' PKR</div></div><div style="color:#FFD700;font-size:22px">›</div></div>';});
+  var list=userProdsFIX.filter(p=>p.name.toLowerCase().includes(q));
+  try{ var ap=JSON.parse(localStorage.getItem('shop_products')||'[]'); ap.forEach(function(a){ if(!list.find(x=>x.name===a.name)) list.push({name:a.name,cat:a.cat||'Product',price:Number(a.price||0),whole:Number(a.whole||0),img:a.pic||a.img||'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400',desc:a.detail||'New Product',full:a.detail||''}); }); }catch(e){}
+  document.getElementById('noResultFIX').style.display=list.length?"none":"block";
+  var h=""; list.forEach(function(p){ h+='<div onclick="openUserProdFIX(\''+p.name.replace(/'/g,'')+'\')" style="display:flex;gap:12px;align-items:center;background:#0A0E2A;border:1.5px solid #A855F7;border-radius:14px;padding:10px;margin-top:10px;cursor:pointer"><img src="'+p.img+'" style="width:70px;height:70px;object-fit:cover;border-radius:10px"><div style="flex:1"><b style="color:#FFE27A">'+p.name+'</b><p style="color:#C084FC;font-size:12px">'+p.desc+'</p><div style="color:#00FF88;font-weight:900;margin-top:4px">'+p.price+' PKR • Wholesale '+p.whole+' PKR</div></div><div style="color:#FFD700;font-size:22px">›</div></div>'; });
   box.innerHTML=h;
 }
-function doSearch(){renderProducts(document.getElementById('searchInput').value);}
-function openProduct(idx){
-  var p=allProds[idx];if(!p)return;
-  document.getElementById('pTitle').innerText="👟 "+p.name;
-  document.getElementById('pDesc').innerText=p.desc+" • Cash on Delivery Available";
-  document.getElementById('mainImg').src=p.img.replace('w=400','w=600');
-  document.getElementById('wholeTxt').innerText=p.whole+" PKR";
-  document.getElementById('sellPrice').value=p.price;
-  currentWhole=p.whole;calcComm();window.scrollTo(0,0);
+function doUserSearchFIX(){ renderUserProductsFIX(document.getElementById('searchInput').value); }
+function openUserProdFIX(nm){
+  var p=userProdsFIX.find(x=>x.name===nm);
+  if(!p){ try{ var ap=JSON.parse(localStorage.getItem('shop_products')||'[]'); var f=ap.find(x=>x.name===nm); if(f) p={name:f.name,price:Number(f.price),whole:Number(f.whole||0),img:f.pic||f.img,desc:f.detail||'',full:f.detail||''}; }catch(e){} }
+  if(!p) return;
+  document.getElementById('pTitleFIX').innerText='👟 '+p.name; document.getElementById('pShortFIX').innerText=p.desc; document.getElementById('pFullFIX').innerText='Full Detail: '+(p.full||p.desc); document.getElementById('mainImgFIX').src=p.img.replace('w=400','w=600'); document.getElementById('wholeTxtFIX').innerText=p.whole+' PKR'; document.getElementById('sellPriceFIX').value=p.price; userWholeFIX=p.whole; calcCommFIX(); window.scrollTo(0,0);
 }
-function setImg(el){document.getElementById('mainImg').src=el.src.replace('w=400','w=600');document.querySelectorAll('#thumbs img').forEach(i=>{i.style.border='none';i.style.opacity='.6';});el.style.border='2px solid #FFD700';el.style.opacity='1';}
-function addImg(inp){if(inp.files&&inp.files[0]){var r=new FileReader();r.onload=function(e){var img=document.createElement('img');img.src=e.target.result;img.style.cssText='width:70px;height:70px;object-fit:cover;border-radius:10px;cursor:pointer';img.onclick=function(){setImg(img);};document.getElementById('thumbs').appendChild(img);setImg(img);};r.readAsDataURL(inp.files[0]);}}
-function addDetail(){var k=prompt('Detail ka Naam? - Jaise: Material');if(!k)return;var v=prompt(k+' ki Value?');if(!v)return;var d=document.createElement('div');d.style.cssText='display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #222;font-size:14px';d.innerHTML='<span>'+k+':</span><b>'+v+'</b>';document.getElementById('detailList').appendChild(d);}
-function calcComm(){var sell=parseInt(document.getElementById('sellPrice').value||'0');var qty=parseInt(document.getElementById('qty')?document.getElementById('qty').value:'1');document.getElementById('commTxt').innerText='+ '+((sell-currentWhole)*qty)+' PKR';var total=orderType==='self'?(currentWhole*qty+200):(sell*qty+200);document.getElementById('totalPay').innerText=total+' PKR';document.getElementById('finalLabel').innerText=orderType==='self'?'Total Pay (Wholesale):':'Total Pay (Customer):';}
-function openOrder(){document.getElementById('orderModal').style.display='flex';document.getElementById('step1').style.display='block';document.getElementById('step2').style.display='none';document.getElementById('modalTitle').innerText='Order Kaise Karna Hai?';}
-function closeModal(){document.getElementById('orderModal').style.display='none';}
-function selectType(el,t){orderType=t;document.querySelectorAll('#step1 div').forEach(o=>o.style.borderColor='#00E5FF');el.style.borderColor='#FFD700';}
-function goStep2(){document.getElementById('step1').style.display='none';document.getElementById('step2').style.display='block';document.getElementById('modalTitle').innerText=orderType==='resell'?'Resell - Customer Detail':'Khud Order - Apni Detail';calcComm();}
-function confirmOrder(){
-  var n=document.getElementById('cName').value;if(!n){alert('Name likho pehle');return;}
-  var sell=document.getElementById('sellPrice').value;var qty=document.getElementById('qty').value;
-  var ord={name:n,addr:document.getElementById('cAddr').value,phone:document.getElementById('cPhone').value,prod:document.getElementById('pTitle').innerText,qty:qty,total:document.getElementById('totalPay').innerText,type:orderType,time:new Date().toLocaleString()};
-  var arr=JSON.parse(localStorage.getItem('shop_orders')||'[]');arr.push(ord);localStorage.setItem('shop_orders',JSON.stringify(arr));
-  if(orderType==='resell'){alert('✅ Resell Order Confirmed!\nSelling Price: '+sell+' PKR x '+qty+'\nCommission: '+((sell-currentWhole)*qty)+' PKR\nCustomer: '+n);}else{alert('✅ Self Order Confirmed!\nWholesale: '+currentWhole+' PKR x '+qty+'\nTotal: '+(currentWhole*qty+200)+' PKR\nCustomer: '+n);}
-  closeModal();goPage('orders');showOrders();
+function setUserImgFIX(el){ document.getElementById('mainImgFIX').src=el.src.replace('w=400','w=600'); document.querySelectorAll('#thumbsFIX img').forEach(i=>{i.style.border='none';i.style.opacity='.6';}); el.style.border='2px solid #FFD700'; el.style.opacity='1'; }
+function addUserImgFIX(inp){ if(!inp.files||!inp.files[0])return; var r=new FileReader(); r.onload=function(e){ var img=document.createElement('img'); img.src=e.target.result; img.style.cssText='width:70px;height:70px;object-fit:cover;border-radius:10px;cursor:pointer'; img.onclick=function(){setUserImgFIX(img);}; document.getElementById('thumbsFIX').appendChild(img); setUserImgFIX(img); alert('✅ Aapki pic lag gayi'); }; r.readAsDataURL(inp.files[0]); }
+function toggleSeeMoreFIX(){ var f=document.getElementById('pFullFIX'); if(f.style.display==='none'){ f.style.display='block'; } else { f.style.display='none'; } }
+function selectModeFIX(m){
+  userModeFIX=m;
+  var w=document.getElementById('wholesaleBtnFIX'); var r=document.getElementById('resellBtnFIX');
+  if(m==='wholesale'){ w.style.background='#00E5FF'; w.style.color='#000'; r.style.background='transparent'; r.style.color='#FFD700'; document.getElementById('modeMsgFIX').innerText='Wholesale Mode: Fixed rate par order hoga - Commission nahi hoga'; document.getElementById('sellPriceFIX').value=userWholeFIX; }
+  else{ r.style.background='#FFD700'; r.style.color='#000'; w.style.background='transparent'; w.style.color='#00E5FF'; document.getElementById('modeMsgFIX').innerText='Resell Mode: Aap apni price likho, commission neeche show hoga'; document.getElementById('sellPriceFIX').value=userWholeFIX+300; }
+  calcCommFIX();
 }
-renderProducts("");calcComm();
-</script><!-- ===== یوزر - کارٹ پیج ===== -->
+function calcCommFIX(){
+  var sell=parseInt(document.getElementById('sellPriceFIX').value||'0'); var qty=parseInt(document.getElementById('qtyFIX').value||'1');
+  var comm=(sell-userWholeFIX)*qty;
+  document.getElementById('commTxtFIX').innerText='+ '+comm+' PKR ( '+qty+' x '+(sell-userWholeFIX)+' )';
+  if(userModeFIX==='wholesale') document.getElementById('commTxtFIX').innerText='Wholesale - No Commission';
+}
+function saveCartFIX(){
+  var nm=document.getElementById('pTitleFIX').innerText.replace('👟 ',''); var pr=document.getElementById('sellPriceFIX').value; var im=document.getElementById('mainImgFIX').src; var qty=document.getElementById('qtyFIX').value;
+  var cart=JSON.parse(localStorage.getItem('shop_cart')||'[]'); cart.push({name:nm,price:pr,img:im,qty:qty,mode:userModeFIX}); localStorage.setItem('shop_cart',JSON.stringify(cart));
+  alert('✅ Save Cart Ho Gaya - Upar Cart icon se dobara dekh sakte ho');
+}
+function orderNowFIX(){ saveCartFIX(); goUserFIX('cart'); }
+renderUserProductsFIX(""); calcCommFIX();
+</script><!-- ===== یوزر - چیک آؤٹ / کارٹ / آرڈر پیج - پارٹ 3 کے بعد لگاؤ ===== -->
 <div id="page-cart" class="userSec">
-<h1>My Cart 🛒</h1>
-<p class="sub">Jo products pasand aaye, yahan se order karo</p>
-<div class="section"><h2>🛒 Cart Items</h2><div id="cartList">Cart khaali hai</div><div id="cartTotalBox" style="border:1.5px solid #00FF88;border-radius:12px;padding:10px;margin-top:12px;display:flex;justify-content:space-between;color:#00FF88;font-weight:800"><span>Total:</span><b id="cartTotal">0 PKR</b></div>
-<button class="btn" onclick="checkoutCart()">✅ Checkout Karo →</button>
-<button class="btn2" onclick="goPage('products')">🛍️ Aur Products Dekho</button>
+<h1>Cart / Checkout 🛒</h1><p class="sub">Save Cart wale products yahan dikhenge</p>
+
+<div class="section"><h2>🛒 Aapke Select Kiye Hue Products</h2>
+<div id="cartListFIX">Loading...</div>
+<button class="btn2" onclick="loadCartFIX()">🔄 Cart Refresh Karo</button>
+</div>
+
+<!-- کسٹمر ڈیٹیل - آپ کی لسٹ کے مطابق -->
+<div class="section"><h2>👤 Customer Details</h2>
+<label>Full Name</label><input id="coNameFIX" placeholder="Apna poora naam likho">
+<label>Phone Number</label><input id="coPhoneFIX" placeholder="03XX-XXXXXXX">
+<label>CNIC</label><input id="coCnicFIX" placeholder="XXXXX-XXXXXXX-X">
+<label>Full Address</label><textarea id="coAddrFIX" rows="2" placeholder="Makan, Gali, Mohalla, Shehar..."></textarea>
+<label>City</label><input id="coCityFIX" placeholder="Lahore">
+</div>
+
+<!-- کوانٹیٹی + سائز - آپ کی لسٹ کے مطابق -->
+<div class="section"><h2>📦 Quantity + Size</h2>
+<label>Quantity - Kitni leni hai?</label><select id="coQtyFIX" onchange="calcCheckoutFIX()"><option value="1">1 Piece</option><option value="2">2 Pieces</option><option value="3">3 Pieces</option><option value="5">5 Pieces</option><option value="10">10 Pieces</option></select>
+<label>Size - Agar size wali cheez hai to select karo</label><select id="coSizeFIX"><option>Size Select Karo</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option><option>M</option><option>L</option><option>XL</option><option>Free Size - Bracelet / Watch / Bag Ke Liye</option></select>
+<p style="font-size:12px;color:#C084FC;margin-top:6px">Shoes ko size chahiye, Bracelet ko size nahi chahiye - is liye Free Size ka option bhi hai</p>
+</div>
+
+<!-- پیمنٹ - آپ کی لسٹ کے مطابق -->
+<div class="section"><h2>💳 Payment Method</h2>
+<div style="display:grid;gap:8px">
+<label style="display:flex;gap:10px;align-items:center;background:#0A0E2A;border:1.5px solid #A855F7;border-radius:12px;padding:12px;cursor:pointer"><input type="radio" name="payFIX" value="COD" checked onchange="showPayInfoFIX()" style="width:auto"> <b>💵 Cash on Delivery (COD)</b></label>
+<label style="display:flex;gap:10px;align-items:center;background:#0A0E2A;border:1.5px solid #A855F7;border-radius:12px;padding:12px;cursor:pointer"><input type="radio" name="payFIX" value="Easypaisa" onchange="showPayInfoFIX()" style="width:auto"> <b>📱 Easypaisa - Advance Payment</b></label>
+<label style="display:flex;gap:10px;align-items:center;background:#0A0E2A;border:1.5px solid #A855F7;border-radius:12px;padding:12px;cursor:pointer"><input type="radio" name="payFIX" value="JazzCash" onchange="showPayInfoFIX()" style="width:auto"> <b>📱 JazzCash - Advance Payment</b></label>
+<label style="display:flex;gap:10px;align-items:center;background:#0A0E2A;border:1.5px solid #A855F7;border-radius:12px;padding:12px;cursor:pointer"><input type="radio" name="payFIX" value="Bank" onchange="showPayInfoFIX()" style="width:auto"> <b>🏦 Bank Transfer - Advance Payment</b></label>
+</div>
+
+<!-- COD ہو تو ایڈوانس کی ضرورت نہیں - باقی ہو تو اکاؤنٹ نمبر دکھے گا -->
+<div id="codInfoFIX" style="background:#00FF88;color:#000;padding:12px;border-radius:12px;margin-top:12px;font-weight:800">✅ COD Select Hai - Advance Payment Ki Zaroorat Nahi Hai - Paise Delivery Par Dene Hain</div>
+
+<div id="advanceInfoFIX" style="display:none;background:#0A0E2A;border:1.5px solid #FFD700;border-radius:12px;padding:12px;margin-top:12px">
+<b style="color:#FFE27A">🏦 Advance Payment Ke Liye Account:</b>
+<p style="margin-top:8px">Easypaisa: <b style="color:#fff">03108526104</b></p>
+<p>Name: <b style="color:#fff">Mohammad Muzammil Liaqat</b></p>
+<p style="margin-top:8px">Bank - UBL: <b style="color:#fff">1360316410388</b></p>
+<p>Account Holder: <b style="color:#fff">Mohammad Muzammil Liaqat</b></p>
+<label style="margin-top:10px">Aapne Jis Number Se Paise Bheje Hain - Wo Number Likho</label><input id="senderNumFIX" placeholder="03XX-XXXXXXX">
+<label>Transaction ID (TID)</label><input id="tidFIX" placeholder="TID likho">
+<label>Payment Screenshot - Gallery Se Lagao</label><div id="payShotBoxFIX" onclick="document.getElementById('payShotInputFIX').click()" style="width:100%;height:100px;border:1.5px dashed #00E5FF;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;overflow:hidden">📷 Screenshot Lagao</div><input type="file" id="payShotInputFIX" accept="image/*" hidden onchange="payShotFIX(this)">
 </div>
 </div>
 
-<!-- ===== یوزر - آرڈرز پیج ===== -->
-<div id="page-orders" class="userSec">
-<h1>My Orders 📦</h1>
-<p class="sub">Aap ke saare orders yahan dikhenge</p>
-<div class="section"><h2>📦 Orders List</h2><div id="ordersList">Koi order nahi hai</div><button class="btn2" onclick="goPage('products')">🛍️ Naya Order Karo</button></div>
+<!-- ڈیلیوری چارجز + ٹوٹل - آپ کی لسٹ کے مطابق -->
+<div class="section"><h2>🧾 Bill - Delivery Charges Ke Saath</h2>
+<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #222"><span>Product Price:</span><b id="billProdFIX">1800 PKR</b></div>
+<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #222"><span>Quantity:</span><b id="billQtyFIX">1</b></div>
+<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #222"><span>Delivery Charges:</span><b id="billDelFIX">250 PKR</b></div>
+<div style="display:flex;justify-content:space-between;padding:10px 0;font-size:18px"><span>Total:</span><b id="billTotalFIX" style="color:#FFE27A">2050 PKR</b></div>
+<label>Delivery Charges - Shehar Ke Hisab Se</label><select id="delChargeFIX" onchange="calcCheckoutFIX()"><option value="250">Lahore - 250 PKR</option><option value="300">Karachi / Islamabad - 300 PKR</option><option value="350">Other City - 350 PKR</option></select>
 </div>
 
-<!-- ===== یوزر - پروفائل پیج ===== -->
-<div id="page-profile" class="userSec">
-<h1>My Profile 👤</h1>
-<p class="sub">Apni detail yahan se badlo</p>
-<div class="section" style="border-color:#A855F7;text-align:center">
-<div id="profilePicBox" style="width:90px;height:90px;border-radius:50%;border:2px solid #A855F7;margin:auto;display:flex;align-items:center;justify-content:center;font-size:40px;background:#0A0E2A;overflow:hidden">👤</div>
-<button class="btn2" style="width:auto;margin-top:10px" onclick="document.getElementById('profilePicInput').click()">📷 Profile Pic Badlo</button>
-<input type="file" id="profilePicInput" accept="image/*" hidden onchange="changeProfilePic(this)">
-<h2 id="profileNameShow" style="margin-top:10px">User Name</h2><p id="profilePhoneShow">0300-0000000</p>
-</div>
-<div class="section"><h2>✏️ Profile Edit Karo</h2>
-<label>Full Name</label><input id="profName" placeholder="Apna naam likho">
-<label>Phone Number</label><input id="profPhone" placeholder="+92 300 0000000">
-<label>City</label><input id="profCity" placeholder="Lahore">
-<label>Address</label><textarea id="profAddr" rows="2" placeholder="Full address..."></textarea>
-<button class="btn" onclick="saveProfile()">💾 Profile Save Karo</button>
-<button class="btn2" onclick="if(confirm('Logout karna hai?')){localStorage.removeItem('mk_user_last_page');alert('Logout ho gaya');location.reload();}">🚪 Logout</button>
-</div>
-</div>
-
-<!-- ===== یوزر - نوٹیفکیشن پیج ===== -->
-<div id="page-noti" class="userSec">
-<h1>Notifications 🔔</h1>
-<p class="sub">Naye products aur offers yahan aayenge</p>
-<div class="section"><h2>🔔 Sab Notifications</h2><div id="notiList">Koi notification nahi hai</div></div>
+<button class="btn" onclick="confirmOrderFIX()">✅ CONFIRM ORDER Karo</button>
+<button class="btn2" onclick="goUserFIX('products')">⬅️ Wapas Products Par Jao</button>
+<p id="orderMsgFIX" style="color:#00FF88;margin-top:10px;text-align:center"></p>
 </div>
 
 <script>
-function addToCart(name, price, img){
-  var cart = JSON.parse(localStorage.getItem('shop_cart') || '[]');
-  cart.push({name:name, price:price, img:img||''});
-  localStorage.setItem('shop_cart', JSON.stringify(cart));
-  showCart(); alert('✅ Cart me add ho gaya: ' + name);
+var payShotDataFIX='';
+function showPayInfoFIX(){
+  var v=document.querySelector('input[name="payFIX"]:checked').value;
+  var cod=document.getElementById('codInfoFIX'); var adv=document.getElementById('advanceInfoFIX');
+  if(v==='COD'){ cod.style.display='block'; adv.style.display='none'; }
+  else{ cod.style.display='none'; adv.style.display='block'; }
 }
-function showCart(){
-  var cart = JSON.parse(localStorage.getItem('shop_cart') || '[]');
-  var box = document.getElementById('cartList'); if(!box) return;
-  var totalEl = document.getElementById('cartTotal');
-  var countEl = document.getElementById('cartCount');
-  if(countEl) countEl.innerText = cart.length + ' item';
-  if(!cart.length){ box.innerHTML = 'Cart khaali hai - Products se add karo'; if(totalEl) totalEl.innerText='0 PKR'; return; }
-  var h=''; var tot=0;
-  cart.forEach(function(p,i){ tot += Number(p.price||0); h+='<div style="display:flex;gap:10px;align-items:center;background:#0A0E2A;border:1.5px solid #A855F7;border-radius:12px;padding:10px;margin-top:10px"><img src="'+(p.img||'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200')+'" style="width:60px;height:60px;object-fit:cover;border-radius:10px"><div style="flex:1"><b style="color:#FFE27A">'+p.name+'</b><br><span style="color:#00FF88;font-weight:900">'+p.price+' PKR</span></div><button onclick="removeCart('+i+')" style="background:transparent;color:#FF4444;border:1px solid #FF4444;padding:6px 10px;border-radius:8px;cursor:pointer">🗑️</button></div>'; });
-  box.innerHTML=h; if(totalEl) totalEl.innerText=tot+' PKR';
-}
-function removeCart(i){
-  var cart = JSON.parse(localStorage.getItem('shop_cart') || '[]');
-  cart.splice(i,1); localStorage.setItem('shop_cart', JSON.stringify(cart)); showCart();
-}
-function checkoutCart(){
-  var cart = JSON.parse(localStorage.getItem('shop_cart') || '[]');
-  if(!cart.length){ alert('Cart khaali hai - pehle product add karo'); goPage('products'); return; }
-  goPage('products'); openOrder();
-}
-function showOrders(){
-  var arr = JSON.parse(localStorage.getItem('shop_orders') || '[]');
-  var box = document.getElementById('ordersList'); if(!box) return;
-  if(!arr.length){ box.innerHTML='Koi order nahi hai - pehle order karo'; return; }
-  var h=''; arr.slice().reverse().forEach(function(o){ h+='<div style="background:#0A0E2A;border:1.5px solid #00E5FF;border-radius:12px;padding:12px;margin-top:10px"><b style="color:#FFE27A">'+o.prod+'</b><br><span style="color:#C084FC;font-size:13px">Customer: '+o.name+' • Qty: '+o.qty+' • '+o.type+'</span><br><span style="color:#00FF88;font-weight:900">'+o.total+'</span><br><small style="color:#888">'+o.time+'</small></div>'; });
-  box.innerHTML=h;
-}
-function saveProfile(){
-  var o={name:document.getElementById('profName').value, phone:document.getElementById('profPhone').value, city:document.getElementById('profCity').value, addr:document.getElementById('profAddr').value};
-  if(!o.name){ alert('Naam likho pehle'); return; }
-  localStorage.setItem('shop_profile', JSON.stringify(o));
-  document.getElementById('profileNameShow').innerText=o.name;
-  document.getElementById('profilePhoneShow').innerText=o.phone||'';
-  alert('✅ Profile save ho gayi');
-}
-function loadProfile(){
-  try{
-    var o=JSON.parse(localStorage.getItem('shop_profile')||'{}'); if(!o.name) return;
-    document.getElementById('profName').value=o.name||''; document.getElementById('profPhone').value=o.phone||''; document.getElementById('profCity').value=o.city||''; document.getElementById('profAddr').value=o.addr||'';
-    document.getElementById('profileNameShow').innerText=o.name; document.getElementById('profilePhoneShow').innerText=o.phone||'';
-    var pic=localStorage.getItem('shop_profile_pic'); if(pic){ var b=document.getElementById('profilePicBox'); if(b) b.innerHTML='<img src="'+pic+'" style="width:100%;height:100%;object-fit:cover">'; }
-  }catch(e){}
-}
-function changeProfilePic(inp){
-  if(!inp.files||!inp.files[0]) return; var r=new FileReader();
-  r.onload=function(e){ localStorage.setItem('shop_profile_pic', e.target.result); var b=document.getElementById('profilePicBox'); if(b) b.innerHTML='<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover">'; alert('✅ Profile pic lag gayi'); };
+function payShotFIX(inp){
+  if(!inp.files||!inp.files[0])return; var r=new FileReader();
+  r.onload=function(e){ payShotDataFIX=e.target.result; var b=document.getElementById('payShotBoxFIX'); if(b) b.innerHTML='<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover">'; alert('✅ Screenshot lag gaya'); };
   r.readAsDataURL(inp.files[0]);
 }
-function showNotis(){
-  var box=document.getElementById('notiList'); if(!box) return;
-  var arr=JSON.parse(localStorage.getItem('shop_notis')||'[]');
-  if(!arr.length){ box.innerHTML='<p>📢 Aaj naye products aaye hain - Products page check karo</p>'; return; }
-  var h=''; arr.forEach(function(n){ h+='<div style="border:1.5px solid #FFD700;border-radius:12px;padding:12px;margin-top:10px"><b style="color:#FFE27A">'+n.title+'</b><br><span style="color:#C084FC">'+n.text+'</span></div>'; }); box.innerHTML=h;
+function calcCheckoutFIX(){
+  var qty=parseInt(document.getElementById('coQtyFIX').value||'1');
+  var del=parseInt(document.getElementById('delChargeFIX').value||'250');
+  var prod=1800;
+  try{ var cart=JSON.parse(localStorage.getItem('shop_cart')||'[]'); if(cart.length) prod=parseInt(cart[cart.length-1].price||'1800'); }catch(e){}
+  try{ var sp=document.getElementById('sellPriceFIX'); if(sp&&sp.value) prod=parseInt(sp.value); }catch(e){}
+  document.getElementById('billProdFIX').innerText=(prod*qty)+' PKR';
+  document.getElementById('billQtyFIX').innerText=qty;
+  document.getElementById('billDelFIX').innerText=del+' PKR';
+  document.getElementById('billTotalFIX').innerText=(prod*qty+del)+' PKR';
 }
-// Cart / Orders ko har page khulne par refresh karo
-var oldGoPage = goPage;
-goPage = function(p){
-  oldGoPage(p);
-  if(p==='cart') showCart();
-  if(p==='orders') showOrders();
-  if(p==='profile') loadProfile();
-  if(p==='noti') showNotis();
-  if(p==='products') renderProducts(document.getElementById('searchInput')?document.getElementById('searchInput').value:"");
-};
-showCart(); showOrders(); loadProfile();
-</script><!-- ===== یوزر - پارٹ 4 - اس کو پارٹ 2 والے script سے پہلے یا بعد میں لگا دو، پرانا script ڈیلیٹ نہیں کرنا ===== -->
+function loadCartFIX(){
+  var box=document.getElementById('cartListFIX'); if(!box) return;
+  var cart=JSON.parse(localStorage.getItem('shop_cart')||'[]');
+  if(!cart.length){ box.innerHTML='Cart khali hai - Pehle product se Save Cart karo'; return; }
+  var h=''; cart.forEach(function(c,i){ h+='<div style="display:flex;gap:10px;align-items:center;border:1px solid #A855F7;border-radius:12px;padding:10px;margin-top:10px"><img src="'+c.img+'" style="width:60px;height:60px;object-fit:cover;border-radius:8px"><div style="flex:1"><b style="color:#FFE27A">'+c.name+'</b><br>'+c.price+' PKR • Qty: '+c.qty+' • '+c.mode+'<br><button onclick="delCartFIX('+i+')" style="background:transparent;color:#FF4444;border:1px solid #FF4444;padding:6px 10px;border-radius:8px;margin-top:6px">🗑️ Delete</button></div></div>'; });
+  box.innerHTML=h; calcCheckoutFIX();
+}
+function delCartFIX(i){ var cart=JSON.parse(localStorage.getItem('shop_cart')||'[]'); cart.splice(i,1); localStorage.setItem('shop_cart',JSON.stringify(cart)); loadCartFIX(); }
+function confirmOrderFIX(){
+  var nm=document.getElementById('coNameFIX').value; var ph=document.getElementById('coPhoneFIX').value; var ad=document.getElementById('coAddrFIX').value;
+  if(!nm||!ph||!ad){ alert('❌ Naam + Phone + Address zaroori hai'); return; }
+  var pay=document.querySelector('input[name="payFIX"]:checked').value;
+  if(pay!=='COD'){
+    var sn=document.getElementById('senderNumFIX').value; var tid=document.getElementById('tidFIX').value;
+    if(!sn||!tid){ alert('❌ Advance Payment ke liye Sender Number + TID zaroori hai'); return; }
+  }
+  var qty=document.getElementById('coQtyFIX').value; var size=document.getElementById('coSizeFIX').value; var total=document.getElementById('billTotalFIX').innerText;
+  var cart=JSON.parse(localStorage.getItem('shop_cart')||'[]'); var prodName=cart.length?cart[cart.length-1].name:document.getElementById('pTitleFIX').innerText;
+  var ord={prod:prodName,name:nm,phone:ph,addr:ad,city:document.getElementById('coCityFIX').value,cnic:document.getElementById('coCnicFIX').value,qty:qty,size:size,pay:pay,total:total,time:new Date().toLocaleString(),shot:payShotDataFIX,sender:document.getElementById('senderNumFIX')?document.getElementById('senderNumFIX').value:'',tid:document.getElementById('tidFIX')?document.getElementById('tidFIX').value:''};
+  var arr=JSON.parse(localStorage.getItem('shop_orders')||'[]'); arr.push(ord); localStorage.setItem('shop_orders',JSON.stringify(arr));
+  localStorage.setItem('shop_cart',JSON.stringify([]));
+  document.getElementById('orderMsgFIX').innerText='✅ Order Confirm Ho Gaya - '+total+' - Payment: '+pay;
+  alert('✅ Order Confirm Ho Gaya\n'+prodName+'\n'+total+'\nPayment: '+pay);
+  goUserFIX('orders');
+}
+calcCheckoutFIX(); loadCartFIX();
+</script><!-- ===== یوزر - ٹیم + ریفرل + آرڈرز + نوٹیفکیشن - پارٹ 4 کے بعد لگاؤ ===== -->
+
+<!-- مائی ٹیم - آپ کی لسٹ کے مطابق - صرف نام دکھے گا -->
+<div id="page-team" class="userSec">
+<h1>My Team 👥</h1><p class="sub">Sirf naam dikhega - Kisi ki detail nahi dikhegi</p>
+<div class="section"><h2>👥 Meri Team - Total: <b id="teamCountFIX" style="color:#FFE27A">0</b></h2>
+<p>🔒 Privacy Lock - Ek user ka doosre user ki detail kabhi nahi dikhegi</p>
+<div id="teamListFIX">Loading...</div>
+<button class="btn2" onclick="loadTeamFIX()">🔄 Team Refresh Karo</button>
+</div>
+<div class="section"><h2>📝 Team Mein Kaise Aayega?</h2><p>Jo banda aapke Referral Link se join karega, wo yahan naam se show hoga. Uska number, address, CNIC - kuch nahi dikhega.</p><button class="btn" onclick="goUserFIX('referral')">🔗 Referral Link Dekho →</button></div>
+</div>
+
+<!-- ریفرل لنک - آپ کی لسٹ کے مطابق -->
+<div id="page-referral" class="userSec">
+<h1>Referral 🔗</h1><p class="sub">Link copy karke aage bhejo</p>
+<div class="section"><h2>🔗 Mera Referral Link</h2>
+<p>Yahan se copy karke kisi ko bhi join karwa sakte ho</p>
+<label>Referral Link</label><input id="refLinkPageFIX" value="https://marketingkingdom.com/join?ref=USER001" readonly>
+<button class="btn" onclick="copyRefPageFIX()">📋 Copy Karo</button>
+<button class="btn2" onclick="shareRefPageFIX()">📤 WhatsApp Par Share Karo</button>
+<p id="refPageMsgFIX" style="color:#00FF88;margin-top:8px"></p>
+</div>
+<div class="section"><h2>👥 Referral Se Aaye Hue Log</h2><p>Sirf naam dikhega</p><div id="refListFIX">Abhi koi nahi aaya</div></div>
+<div class="section" style="border-color:#FFD700"><h2>⚠️ Note</h2><p>Referral sirf join karwane ke liye hai - Is par koi paisa, commission ya earning nahi hai. Sirf Products ka order hoga.</p></div>
+</div>
+
+<!-- آرڈرز - آپ کی لسٹ کے مطابق -->
+<div id="page-orders" class="userSec">
+<h1>My Orders 📦</h1><p class="sub">Aapke sab orders yahan dikhenge</p>
+<div class="section"><div id="myOrdersFIX">Loading...</div><button class="btn2" onclick="loadMyOrdersFIX()">🔄 Orders Refresh Karo</button></div>
+<div class="section"><h2>📦 Order Status Kaise Pata Chalega?</h2><p>✅ Confirm = Order mil gaya hai<br>📦 Processing = Taiyar ho raha hai<br>🚚 On The Way = Raste mein hai<br>✅ Delivered = Mil gaya</p></div>
+</div>
+
+<!-- نوٹیفکیشن - آپ کی لسٹ کے مطابق -->
+<div id="page-noti" class="userSec">
+<h1>Notifications 🔔</h1><p class="sub">Saari notification yahan aayengi</p>
+<div class="section"><div id="notiListFIX">Loading...</div><button class="btn2" onclick="loadNotiFIX()">🔄 Refresh Karo</button><button class="btn2" style="color:#FF4444;border-color:#FF4444" onclick="if(confirm('Sab notification delete karni hain?')){localStorage.setItem('shop_noti',JSON.stringify([]));loadNotiFIX();}">🗑️ Sab Clear Karo</button></div>
+</div>
+
+<!-- سیٹنگز - آپ کی لسٹ کے مطابق -->
+<div id="page-settings" class="userSec">
+<h1>Settings ⚙️</h1>
+<div class="section"><h2>📱 WhatsApp Support</h2><p>Order ke liye WhatsApp par rabta karo</p><label>WhatsApp Number</label><input id="waNumFIX" value="03108526104" readonly><button class="btn" onclick="window.open('https://wa.me/923108526104','_blank')">💬 WhatsApp Khol lo</button></div>
+<div class="section"><h2>🚪 Account</h2><button class="btn2" style="color:#FF4444;border-color:#FF4444" onclick="if(confirm('Log Out karna hai?')){localStorage.removeItem('mk_user_last_page');alert('Log Out ho gaya');location.reload();}">🚪 Log Out Karo</button></div>
+</div>
+
 <script>
-// ===== 1. پروڈکٹ کارڈ میں Add to Cart بٹن - پرانا renderProducts بدل دو =====
-function renderProducts(filter){
-  var box=document.getElementById('allProducts');if(!box)return;
-  var q=(filter||"").toLowerCase();
-  var list=allProds.filter(p=>p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q));
-  document.getElementById('noResult').style.display=list.length?"none":"block";
-  var h="";list.forEach(function(p){
-    var idx=allProds.indexOf(p);
-    h+='<div style="background:#0A0E2A;border:1.5px solid #A855F7;border-radius:14px;padding:10px;margin-top:10px">'
-    +'<div onclick="openProduct('+idx+')" style="display:flex;gap:12px;align-items:center;cursor:pointer"><img src="'+p.img+'" style="width:70px;height:70px;object-fit:cover;border-radius:10px"><div style="flex:1"><b style="color:#FFE27A">'+p.name+'</b><p style="color:#C084FC;font-size:12px">'+p.desc+'</p><div style="color:#00FF88;font-weight:900;margin-top:4px">'+p.price+' PKR • Wholesale '+p.whole+' PKR</div></div><div style="color:#FFD700;font-size:22px">›</div></div>'
-    +'<div style="display:flex;gap:8px;margin-top:10px"><button onclick="addToCart(\''+p.name+'\','+p.price+',\''+p.img+'\')" style="flex:1;background:linear-gradient(90deg,#FFE27A,#FFD700);color:#000;border:none;padding:11px;border-radius:10px;font-weight:900;cursor:pointer">🛒 Add to Cart</button><button onclick="openProduct('+idx+');openOrder()" style="flex:1;background:transparent;color:#00E5FF;border:1.5px solid #00E5FF;padding:11px;border-radius:10px;font-weight:800;cursor:pointer">⚡ Buy Now</button></div>'
-    +'</div>';
-  });
+// ===== ٹیم + ریفرل + آرڈرز + نوٹیفکیشن - صرف ایک ہی نام کا ایک ہی فنکشن =====
+function loadTeamFIX(){
+  var box=document.getElementById('teamListFIX'); if(!box) return;
+  var team=[]; try{ team=JSON.parse(localStorage.getItem('shop_team')||'[]'); }catch(e){}
+  // Demo ke liye agar khali hai to sample naam dikhao - real mein referral se aayenge
+  if(!team.length){ team=[{name:"Ahmed Khan"},{name:"Fatima Ali"},{name:"Usman Raza"}]; }
+  document.getElementById('teamCountFIX').innerText=team.length;
+  var h=''; team.forEach(function(m,i){ h+='<div style="display:flex;gap:10px;align-items:center;border:1px solid #A855F7;border-radius:12px;padding:12px;margin-top:10px"><div style="width:40px;height:40px;border-radius:50%;background:#12163A;display:flex;align-items:center;justify-content:center;font-size:20px">👤</div><div><b style="color:#FFE27A">'+m.name+'</b><br><small style="color:#00FF88">✅ Team Member '+(i+1)+'</small><br><small style="color:#888">🔒 Detail Hidden - Sirf Naam Dikhega</small></div></div>'; });
+  box.innerHTML=h;
+  var rl=document.getElementById('refListFIX'); if(rl) rl.innerHTML=h;
+}
+function copyRefPageFIX(){
+  var v=document.getElementById('refLinkPageFIX').value;
+  try{ navigator.clipboard.writeText(v); }catch(e){}
+  document.getElementById('refPageMsgFIX').innerText='✅ Copy ho gaya: '+v;
+  alert('✅ Referral Link Copy Ho Gaya');
+}
+function shareRefPageFIX(){
+  var v=document.getElementById('refLinkPageFIX').value;
+  try{ window.open('https://wa.me/?text='+encodeURIComponent('Join karo MARKETING KINGDOM: '+v),'_blank'); }catch(e){ alert(v); }
+}
+function loadMyOrdersFIX(){
+  var box=document.getElementById('myOrdersFIX'); if(!box) return;
+  var arr=[]; try{ arr=JSON.parse(localStorage.getItem('shop_orders')||'[]'); }catch(e){}
+  if(!arr.length){ box.innerHTML='Abhi koi order nahi hai - Pehle product order karo'; return; }
+  var h=''; arr.slice().reverse().forEach(function(o){ h+='<div style="border:1px solid #00E5FF;border-radius:12px;padding:12px;margin-top:10px"><b style="color:#FFE27A">'+o.prod+'</b><br>'+o.name+' • '+o.total+'<br><small style="color:#C084FC">'+(o.time||'')+' • Payment: '+(o.pay||'COD')+' • Qty: '+(o.qty||'1')+'</small><br><span style="color:#00FF88;font-weight:800">✅ Confirm - Processing Mein Hai</span></div>'; });
   box.innerHTML=h;
 }
-
-// ===== 2. اوپر والے پروڈکٹ میں بھی Add to Cart بٹن =====
-function addTopCartButtons(){
-  var box=document.querySelector('#page-products .section:nth-of-type(3)');
-  // اگر بٹن پہلے سے نہیں ہے تو لگاؤ
-  if(document.getElementById('topAddCartBtn')) return;
-  var btn=document.createElement('button');
-  btn.id='topAddCartBtn';
-  btn.innerText='🛒 Add to Cart - Ye Wala Product';
-  btn.style.cssText='width:100%;background:transparent;color:#FFD700;border:1.5px solid #FFD700;padding:12px;border-radius:12px;font-size:16px;font-weight:800;margin-top:10px;cursor:pointer';
-  btn.onclick=function(){
-    var nm=document.getElementById('pTitle').innerText.replace('👟 ','');
-    var pr=document.getElementById('sellPrice').value;
-    var im=document.getElementById('mainImg').src;
-    addToCart(nm, pr, im);
-  };
-  var orderBtn=document.querySelector('#page-products .orderBtn');
-  if(orderBtn) orderBtn.parentNode.insertBefore(btn, orderBtn);
+function loadNotiFIX(){
+  var box=document.getElementById('notiListFIX'); if(!box) return;
+  var n=[]; try{ n=JSON.parse(localStorage.getItem('shop_noti')||'[]'); }catch(e){}
+  var notice=localStorage.getItem('mk_notice')||'Aaj naye products aaye hain';
+  var h='<div style="border:1px solid #FFD700;border-radius:12px;padding:12px;margin-top:10px"><b style="color:#FFE27A">📢 Admin Notice</b><br>'+notice+'<br><small style="color:#888">Abhi</small></div>';
+  if(!n.length){
+    h+='<div style="border:1px solid #00E5FF;border-radius:12px;padding:12px;margin-top:10px"><b style="color:#00E5FF">👋 Welcome!</b><br>MARKETING KINGDOM mein welcome - Naye products dekho<br><small style="color:#888">Abhi</small></div>';
+  }
+  n.forEach(function(x){ h+='<div style="border:1px solid #A855F7;border-radius:12px;padding:12px;margin-top:10px"><b style="color:#FFE27A">🔔 '+x.title+'</b><br>'+x.msg+'<br><small style="color:#888">'+(x.time||'')+'</small></div>'; });
+  box.innerHTML=h;
 }
-
-// ===== 3. چیک آؤٹ - کارٹ سے سیدھا آرڈر =====
-function checkoutCart(){
-  var cart = JSON.parse(localStorage.getItem('shop_cart') || '[]');
-  if(!cart.length){ alert('Cart khaali hai - pehle product add karo'); goPage('products'); return; }
-  var tot=0; cart.forEach(function(p){ tot+=Number(p.price||0); });
-  var name=prompt('Full Name likho:'); if(!name) return;
-  var addr=prompt('Full Address likho:'); if(!addr) return;
-  var phone=prompt('Phone Number likho:'); if(!phone) return;
-  var pay=prompt('Payment likho: COD / JazzCash / EasyPaisa', 'COD - Cash on Delivery'); if(!pay) pay='COD';
-  var names=cart.map(function(p){return p.name;}).join(' + ');
-  var ord={name:name,addr:addr,phone:phone,prod:names,qty:cart.length,total:(tot+200)+' PKR',type:'Cart Order - '+pay,time:new Date().toLocaleString()};
-  var arr=JSON.parse(localStorage.getItem('shop_orders')||'[]'); arr.push(ord); localStorage.setItem('shop_orders', JSON.stringify(arr));
-  localStorage.setItem('shop_cart', JSON.stringify([]));
-  showCart();
-  alert('✅ Order Confirm Ho Gaya!\nProducts: '+names+'\nTotal: '+(tot+200)+' PKR (Delivery Included)\nPayment: '+pay);
-  goPage('orders'); showOrders();
-}
-
-// ===== 4. آخری فکس - Refresh par sab bana rahe =====
-window.addEventListener('load', function(){
-  try{ renderProducts(""); }catch(e){}
-  try{ showCart(); }catch(e){}
-  try{ showOrders(); }catch(e){}
-  try{ loadProfile(); }catch(e){}
-  try{ addTopCartButtons(); }catch(e){}
-  try{ calcComm(); }catch(e){}
-});
-// جب Products page khule to top button dobara lagao
-var oldGo2 = goPage;
-goPage = function(p){
-  oldGo2(p);
-  if(p==='products'){ try{ renderProducts(document.getElementById('searchInput')?document.getElementById('searchInput').value:""); addTopCartButtons(); }catch(e){} }
-};
-renderProducts(""); addTopCartButtons();
-</script><!-- ===== یوزر ایپ - آخری پارٹ - اس کو سب سے آخر میں لگاؤ - </body> سے پہلے ===== -->
-<script>
-// ===== یوزر ایپ - FINAL LOAD - Refresh par sab wapis aayega =====
-window.addEventListener('load', function(){
+// Profile se referral link sync karo
+function syncRefLinkFIX(){
   try{
-    // 1. آخری پیج یاد رکھنا
-    var last = localStorage.getItem('mk_user_last_page') || 'home';
-    if(typeof goPage === 'function') goPage(last);
-    // 2. سب کچھ دوبارہ دکھانا
-    if(typeof renderProducts === 'function') renderProducts("");
-    if(typeof showCart === 'function') showCart();
-    if(typeof showOrders === 'function') showOrders();
-    if(typeof loadProfile === 'function') loadProfile();
-    if(typeof showNotis === 'function') showNotis();
-    if(typeof calcComm === 'function') calcComm();
-    if(typeof addTopCartButtons === 'function') addTopCartButtons();
-    // 3. نوٹس - اگر ایڈمن نے بدلا ہو تو وہی دکھے
-    try{
-      var n = localStorage.getItem('mk_notice');
-      if(n){ var nb=document.getElementById('noticeBox'); if(nb) nb.innerText='📢 '+n; }
-    }catch(e){}
-    console.log('✅ User App Load Ho Gayi - Sab Ready Hai');
-  }catch(e){ console.log('Load me chhota sa issue tha, refresh karo'); }
+    var o=JSON.parse(localStorage.getItem('shop_profile')||'{}');
+    var link=document.getElementById('myRefLinkFIX')?document.getElementById('myRefLinkFIX').value:'https://marketingkingdom.com/join?ref=USER001';
+    if(o.name) link='https://marketingkingdom.com/join?ref=USER-'+o.name.replace(/\s/g,'').toUpperCase().substring(0,8);
+    var a=document.getElementById('refLinkPageFIX'); if(a) a.value=link;
+    var b=document.getElementById('myRefLinkFIX'); if(b) b.value=link;
+  }catch(e){}
+}
+</script><!-- ===== یوزر - آخری پارٹ - سب کو جوڑنے والا - پارٹ 5 کے بعد لگاؤ ===== -->
+<script>
+// ===== مینو - کھولنا / بند کرنا - صرف ایک ہی نام کا ایک ہی فنکشن =====
+function openUserMenu(){ var m=document.getElementById('sideMenu'); if(m) m.classList.add('open'); }
+function closeUserMenu(){ var m=document.getElementById('sideMenu'); if(m) m.classList.remove('open'); }
+function goUserFIX(p){
+  closeUserMenu();
+  document.querySelectorAll('.userSec').forEach(function(s){ s.classList.remove('active'); });
+  var el=document.getElementById('page-'+p); if(el) el.classList.add('active');
+  document.querySelectorAll('.bottom a').forEach(function(a){ a.classList.remove('active'); });
+  try{ localStorage.setItem('mk_user_last_page',p); }catch(e){}
+  if(p==='products') renderUserProductsFIX("");
+  if(p==='cart') loadCartFIX();
+  if(p==='orders') loadMyOrdersFIX();
+  if(p==='team') loadTeamFIX();
+  if(p==='referral') syncRefLinkFIX();
+  if(p==='profile') loadProfileFIX();
+  if(p==='noti') loadNotiFIX();
+  if(p==='dashboard') loadDashUserFIX();
+  window.scrollTo(0,0);
+}
+// ===== ڈیش بورڈ اپڈیٹ - پروڈکٹس / آرڈرز / کارٹ / ٹیم - ایک ہی جگہ سے =====
+function loadDashUserFIX(){
+  try{
+    var pr=JSON.parse(localStorage.getItem('shop_products')||'[]');
+    var od=JSON.parse(localStorage.getItem('shop_orders')||'[]');
+    var ct=JSON.parse(localStorage.getItem('shop_cart')||'[]');
+    var tm=JSON.parse(localStorage.getItem('shop_team')||'[]');
+    var totalProd=pr.length+4; // 4 demo products + admin wale
+    var dP=document.getElementById('dProdFIX'); if(dP) dP.innerText=totalProd;
+    var dO=document.getElementById('dOrdFIX'); if(dO) dO.innerText=od.length;
+    var dC=document.getElementById('dCartFIX'); if(dC) dC.innerText=ct.length;
+    var dT=document.getElementById('dTeamFIX'); if(dT) dT.innerText=tm.length||3;
+    var cP=document.getElementById('cProdFIX'); if(cP) cP.innerText=totalProd;
+    var cO=document.getElementById('cOrdFIX'); if(cO) cO.innerText=od.length;
+    var cC=document.getElementById('cCartFIX'); if(cC) cC.innerText=ct.length;
+    var nb=document.getElementById('noticeBoxFIX'); var n=localStorage.getItem('mk_notice'); if(nb&&n) nb.innerText='📢 '+n;
+  }catch(e){}
+}
+// ===== شروع میں کیا کھلے گا - آخری پیج یاد رہے گا =====
+window.addEventListener('load',function(){
+  try{
+    loadDashUserFIX(); loadProfileFIX(); loadTeamFIX(); loadMyOrdersFIX(); loadNotiFIX(); loadCartFIX(); syncRefLinkFIX(); renderUserProductsFIX(""); calcCheckoutFIX();
+    var last=localStorage.getItem('mk_user_last_page')||'dashboard';
+    goUserFIX(last);
+  }catch(e){ goUserFIX('dashboard'); }
 });
-
-// ===== واٹس ایپ فلوٹنگ بٹن - اسی تھیم میں =====
+// باہر کلک کرو تو مینو بند ہو جائے
+document.addEventListener('click',function(e){
+  var m=document.getElementById('sideMenu'); if(!m) return;
+  if(!m.contains(e.target) && !e.target.classList.contains('menu')){ m.classList.remove('open'); }
+});
 </script>
-<div style="position:fixed;bottom:80px;right:14px;z-index:99">
-<button onclick="window.open('https://wa.me/923108526104?text='+encodeURIComponent('Assalam-o-Alaikum, Mujhe Product Chahiye'),'__blank')" style="width:52px;height:52px;border-radius:50%;background:#25D366;border:none;font-size:24px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.4)">💬</button>
-</div>
 </body></html>

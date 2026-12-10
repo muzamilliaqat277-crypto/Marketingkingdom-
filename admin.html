@@ -15,473 +15,297 @@ h1{font-size:32px;color:#FFE27A;text-shadow:0 0 15px #FFD700;margin:14px 0 2px}
 .section p{color:#C084FC;font-size:13px;line-height:1.6}
 label{display:block;font-weight:700;margin:10px 0 4px}
 input,select,textarea{width:100%;background:#050505;color:#fff;border:1.5px solid #A855F7;border-radius:10px;padding:12px;font-size:15px;outline:none}
-input:focus{border-color:#00E5FF}input::placeholder,textarea::placeholder{color:#888}
+input:focus{border-color:#00E5FF}
 .btn{width:100%;background:linear-gradient(90deg,#FFE27A,#FFD700);color:#000;border:none;padding:14px;border-radius:12px;font-size:18px;font-weight:900;margin-top:12px;cursor:pointer}
 .btn2{width:100%;background:transparent;color:#00E5FF;border:1.5px solid #00E5FF;padding:12px;border-radius:12px;font-size:16px;font-weight:800;margin-top:10px;cursor:pointer}
 .btnR{width:100%;background:transparent;color:#FF4444;border:1.5px solid #FF4444;padding:12px;border-radius:12px;font-size:16px;font-weight:800;margin-top:10px;cursor:pointer}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .box{background:#0A0E2A;border:1.5px solid #A855F7;border-radius:14px;padding:14px;text-align:center}
-.box b{display:block;color:#FFE27A;font-size:22px;margin-top:4px}
+.box b{display:block;color:#FFE27A;font-size:20px;margin-top:4px}
 .box span{color:#C084FC;font-size:12px}
-.notice{background:#FFD700;color:#000;padding:11px;border-radius:10px;font-weight:800;font-size:14px;margin-top:12px}
 .bottom{position:fixed;left:0;right:0;bottom:0;max-width:600px;margin:auto;display:flex;justify-content:space-around;background:#0A0D24;border-top:1px solid #222;padding:10px 0;z-index:100}
 .bottom a{text-decoration:none;color:#888;text-align:center;font-size:13px}
 .bottom a.active{color:#FFD700}.bottom span{display:block;font-size:26px}
 .adminSec{display:none}.adminSec.active{display:block}
-.sideMenu{position:fixed;top:0;left:0;bottom:0;width:250px;background:#0A0E2A;border-right:2px solid #00E5FF;padding:18px;z-index:200;transform:translateX(-100%);transition:.3s}
+.sideMenu{position:fixed;top:0;left:0;bottom:0;width:260px;background:#0A0E2A;border-right:2px solid #00E5FF;padding:18px;z-index:200;transform:translateX(-100%);transition:.3s;overflow-y:auto}
 .sideMenu.open{transform:translateX(0)}
-.sideMenu a{display:block;color:#fff;text-decoration:none;padding:12px 8px;border-bottom:1px solid #222;font-weight:700}
+.sideMenu a{display:block;color:#fff;text-decoration:none;padding:13px 8px;border-bottom:1px solid #222;font-weight:700}
 .sideMenu a b{color:#FFE27A}
 </style></head><body>
-
-<!-- سائیڈ مینو -->
+<!-- مینو - ایڈمن - آپ کی لسٹ کے مطابق -->
 <div id="sideMenu" class="sideMenu">
-<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#FFE27A;font-size:20px">👑 ADMIN MENU</b><span style="font-size:24px;cursor:pointer" onclick="closeMenu()">✕</span></div>
-<a href="#" onclick="goAdmin('dashboard');return false">📊 <b>Dashboard</b></a>
-<a href="#" onclick="goAdmin('products');return false">🛍️ <b>Products</b></a>
-<a href="#" onclick="goAdmin('orders');return false">📦 <b>Orders</b></a>
-<a href="#" onclick="goAdmin('noti');return false">🔔 <b>Notifications</b></a>
-<a href="#" onclick="goAdmin('settings');return false">⚙️ <b>Settings</b></a>
-<a href="#" onclick="goAdmin('security');return false">🔐 <b>Password</b></a>
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#FFE27A;font-size:20px">☰ ADMIN MENU</b><span style="font-size:24px;cursor:pointer" onclick="closeAdminMenu()">✕</span></div>
+<a href="#" onclick="goAdminFIX('dashboard');return false">📊 <b>Dashboard</b></a>
+<a href="#" onclick="goAdminFIX('products');return false">🛍️ <b>Products Control</b></a>
+<a href="#" onclick="goAdminFIX('orders');return false">📦 <b>Orders Control</b></a>
+<a href="#" onclick="goAdminFIX('gallery');return false">🖼️ <b>Gallery - 4 Pics Control</b></a>
+<a href="#" onclick="goAdminFIX('notice');return false">📢 <b>Notice Control</b></a>
+<a href="#" onclick="goAdminFIX('settings');return false">⚙️ <b>Settings</b></a>
+<a href="#" onclick="if(confirm('Log Out karna hai?')){localStorage.removeItem('mk_admin_login');alert('Log Out ho gaya');location.reload();}return false" style="color:#FF4444">🚪 <b>Log Out</b></a>
 </div>
 
-<div class="topbar"><span class="menu" onclick="openMenu()">☰</span><div class="logo"><span style="font-size:40px">🦅</span><b>MARKETING<br>KINGDOM</b></div><div class="right"><span class="bell" onclick="goAdmin('noti')">🔔</span><span class="profile">👑</span></div></div>
+<div class="topbar"><span class="menu" onclick="openAdminMenu()">☰</span><div class="logo"><span style="font-size:40px">🦅</span><b>MARKETING<br>KINGDOM</b></div><div class="right"><span class="bell" onclick="goAdminFIX('orders')">🔔</span><span class="profile">👑</span></div></div>
 
-<!-- لاگ ان -->
-<div id="adminLogin">
-<h1>Admin Login 👑</h1>
-<p class="sub">Sirf Admin Login Kar Sakta Hai</p>
-<div class="section"><h2>🔐 Login Karo</h2>
-<label>Admin Phone</label><input id="adminPhone" value="03108526104">
-<label>Admin Password</label><input id="adminPass" type="password" placeholder="Password likho - Pehli dafa: admin123">
-<button class="btn" onclick="adminLogin()">✅ Login Karo</button>
-<p style="margin-top:10px">Pehli dafa password: <b style="color:#FFE27A">admin123</b> hai - Baad me Settings se badal sakti ho</p>
-</div>
-</div>
+<!-- لاگ ان - صرف ایڈمن -->
+<div id="adminLogin"><h1>Admin Login 👑</h1><p class="sub">Sirf Admin Login Kar Sakta Hai</p><div class="section"><label>Admin Phone</label><input id="adminPhoneFIX" value="03108526104"><label>Password</label><input id="adminPassFIX" type="password" placeholder="Pehli dafa: admin123"><button class="btn" onclick="adminLoginFIX()">✅ Login Karo</button><p style="margin-top:10px">Pehli dafa password: <b style="color:#FFE27A">admin123</b> hai - Baad mein Settings se badal sakte ho</p></div></div>
 
-<!-- ڈیش بورڈ -->
 <div id="adminMain" style="display:none">
-<div id="page-dashboard" class="adminSec active">
-<h1>Admin Dashboard 📊</h1>
-<p class="sub">Sab kuch yahan se control hoga</p>
-<div class="notice" id="noticePreview">📢 Notice Preview - Yahan se notice badlo</div>
-<div class="grid">
-<div class="box" onclick="goAdmin('products')">🛍️<b id="dProd">0</b><span>Total Products</span></div>
-<div class="box" onclick="goAdmin('orders')">📦<b id="dOrd">0</b><span>Total Orders</span></div>
-<div class="box">🛒<b id="dCart">0</b><span>Cart Items</span></div>
-<div class="box">🔔<b id="dNoti">0</b><span>Notifications</span></div>
-</div>
-<div class="section"><h2>📢 Notice Board - User ko dikhega</h2>
-<label>Notice Text</label><textarea id="noticeText" rows="2" placeholder="Aaj naye products aaye hain..."></textarea>
-<button class="btn" onclick="saveNotice()">💾 Notice Save Karo</button>
-</div>
-<div class="section"><h2>⚡ Quick Actions</h2>
-<button class="btn2" onclick="goAdmin('products')">🛍️ Product Add Karo →</button>
-<button class="btn2" onclick="goAdmin('orders')">📦 Orders Dekho →</button>
-<button class="btn2" onclick="goAdmin('noti')">🔔 Notification Bhejo →</button>
-</div>
-</div>
+<!-- ڈیش بورڈ - ایڈمن -->
+<div id="page-dashboard" class="adminSec active"><h1>Admin Dashboard 📊</h1><p class="sub">Sab kuch yahan se control hoga</p>
+<div class="grid"><div class="box">🛍️<b id="dProdFIX">0</b><span>Total Products</span></div><div class="box">📦<b id="dOrdFIX">0</b><span>Total Orders</span></div><div class="box">👥<b id="dTeamFIX">3</b><span>Team Members</span></div><div class="box">🔔<b id="dNotiFIX">1</b><span>Notifications</span></div></div>
+<div class="section"><h2>⚡ Jaldi Jao</h2><button class="btn2" onclick="goAdminFIX('products')">🛍️ Products Control →</button><button class="btn2" onclick="goAdminFIX('orders')">📦 Orders Control →</button><button class="btn2" onclick="goAdminFIX('gallery')">🖼️ Gallery 4 Pics Control →</button><button class="btn2" onclick="goAdminFIX('notice')">📢 Notice Control →</button></div>
+<div class="section" style="border-color:#FFD700"><h2>⚠️ Note - Admin Control</h2><p>Har cheez ka control aapke paas hai - Product, Order, Notice, Gallery, WhatsApp, Password - Sab yahan se badlega aur User ko turant dikhega. Ek hi chabi hai, is liye update wala issue nahi aayega.</p></div>
+</div><!-- ===== ایڈمن - پروڈکٹس کنٹرول - پارٹ 1 کے بعد لگاؤ ===== -->
+<div id="page-products" class="adminSec">
+<h1>Products Control 🛍️</h1><p class="sub">Yahan se product add karo - User ko turant dikhega</p>
+
+<div class="section" style="border-color:#00FF88"><h2>➕ Product Add / Update - Ek Hi Form</h2>
+<label>Product Name</label><input id="apNameFIX" placeholder="Misaal: Nike Air Runner">
+<label>Category</label><select id="apCatFIX"><option>Shoes</option><option>Clothes</option><option>Watch</option><option>Bag</option><option>Beauty</option><option>Other</option></select>
+<label>Wholesale Price</label><input id="apWholeFIX" type="number" placeholder="1500">
+<label>Selling Price</label><input id="apPriceFIX" type="number" placeholder="1800">
+<label>Commission - Khud Ban Jayega</label><input id="apCommFIX" readonly placeholder="Selling - Wholesale = Commission" style="border-color:#00FF88;color:#00FF88;font-weight:900">
+<label>Detail</label><textarea id="apDetailFIX" rows="2" placeholder="Full detail likho - Ye See More mein dikhegi"></textarea>
+<label>Is Product Ki Apni Pic - Gallery Se</label>
+<div id="apPicBoxFIX" onclick="document.getElementById('apPicInputFIX').click()" style="width:100%;height:130px;border:1.5px dashed #00E5FF;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:40px;cursor:pointer;overflow:hidden">📷 Pic Lagao</div>
+<input type="file" id="apPicInputFIX" accept="image/*" hidden onchange="apPreviewFIX(this)">
+<p id="apPicTxtFIX" style="font-size:12px;color:#888">Chhoti pic lagao - Bari pic se jagah bhar jati hai - Ye pic sirf isi product ki hogi</p>
+<input type="hidden" id="apEditIndexFIX" value="-1">
+<button class="btn" id="apBtnFIX" onclick="apSaveFIX()">➕ Product Add Karo</button>
+<button class="btn2" onclick="apClearFormFIX()">🔄 Form Clear Karo - Naya Product Likhne Ke Liye</button>
+<button class="btnR" onclick="if(confirm('Sab products delete karne hain? Ye wapas nahi aayenge.')){localStorage.setItem('shop_products',JSON.stringify([]));apShowFIX();loadDashAdminFIX();}">🗑️ Sab Delete Karo - Fresh Start</button>
 </div>
 
-<div class="bottom">
-<a href="#" class="active" onclick="goAdmin('dashboard');return false"><span>📊</span>Dashboard</a>
-<a href="#" onclick="goAdmin('products');return false"><span>🛍️</span>Products</a>
-<a href="#" onclick="goAdmin('orders');return false"><span>📦</span>Orders</a>
-<a href="#" onclick="goAdmin('settings');return false"><span>⚙️</span>Settings</a>
+<div class="section"><h2>🛍️ Sab Products - Yahan Se Edit / Delete Hoga</h2><p>Jo product edit karna hai, uske neeche Edit dabao - Upar wala form usi product se bhar jayega</p><div id="apListFIX">Loading...</div></div>
 </div>
 
 <script>
-function openMenu(){ document.getElementById('sideMenu').classList.add('open'); }
-function closeMenu(){ document.getElementById('sideMenu').classList.remove('open'); }
-function adminLogin(){
-  var ph=document.getElementById('adminPhone').value;
-  var ps=document.getElementById('adminPass').value;
+// ===== پروڈکٹس کنٹرول - صرف ایک ہی نام کا ایک ہی فنکشن - یہی اپڈیٹ فکس ہے =====
+var apCurFIX=''; var apOldFIX='';
+function apPreviewFIX(inp){
+  if(!inp.files||!inp.files[0])return; var r=new FileReader();
+  r.onload=function(e){ apCurFIX=e.target.result; var b=document.getElementById('apPicBoxFIX'); if(b) b.innerHTML='<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover">'; document.getElementById('apPicTxtFIX').innerText='✅ Nayi pic lag gayi - Ye sirf isi product ki hogi'; apCalcCommFIX(); };
+  r.readAsDataURL(inp.files[0]);
+}
+function apCalcCommFIX(){
+  var w=parseInt(document.getElementById('apWholeFIX').value||'0'); var s=parseInt(document.getElementById('apPriceFIX').value||'0');
+  document.getElementById('apCommFIX').value=(s-w)>0?(s-w)+' PKR Commission': '0 PKR';
+}
+function apClearFormFIX(){
+  document.getElementById('apNameFIX').value=''; document.getElementById('apPriceFIX').value=''; document.getElementById('apWholeFIX').value=''; document.getElementById('apCommFIX').value=''; document.getElementById('apDetailFIX').value=''; document.getElementById('apEditIndexFIX').value='-1'; apCurFIX=''; apOldFIX=''; document.getElementById('apBtnFIX').innerText='➕ Product Add Karo'; document.getElementById('apPicBoxFIX').innerHTML='📷 Pic Lagao';
+}
+function apSaveFIX(){
+  try{
+    var n=document.getElementById('apNameFIX').value; var pr=document.getElementById('apPriceFIX').value;
+    if(!n||!pr){ alert('❌ Name + Price zaroori hai'); return; }
+    var whole=Number(document.getElementById('apWholeFIX').value||0); var sell=Number(pr); var pic=apCurFIX||apOldFIX||'';
+    var obj={name:n,cat:document.getElementById('apCatFIX').value,price:sell,whole:whole,comm:sell-whole,detail:document.getElementById('apDetailFIX').value,pic:pic,img:pic,time:new Date().toLocaleString()};
+    var idx=Number(document.getElementById('apEditIndexFIX').value); var a=JSON.parse(localStorage.getItem('shop_products')||'[]');
+    if(idx>=0){ a[idx]=obj; alert('✅ UPDATE Ho Gaya: '+n+' - User ko bhi wahi dikhega'); }
+    else{ a.push(obj); alert('✅ Product Add Ho Gaya: '+n); }
+    localStorage.setItem('shop_products',JSON.stringify(a));
+    apClearFormFIX(); apShowFIX(); loadDashAdminFIX();
+  }catch(e){ alert('❌ Save nahi hua - Pic chhoti lagao, bari pic se jagah bhar jati hai'); }
+}
+function apShowFIX(){
+  var el=document.getElementById('apListFIX'); if(!el) return;
+  var a=JSON.parse(localStorage.getItem('shop_products')||'[]');
+  if(!a.length){ el.innerHTML='Koi product nahi hai - Upar se add karo'; return; }
+  var h=''; a.forEach(function(p,i){ var pic=p.pic||p.img||''; var ph=pic?'<img src="'+pic+'" style="width:60px;height:60px;object-fit:cover;border-radius:8px">':'📷'; h+='<div style="display:flex;gap:10px;align-items:center;border:1px solid #A855F7;border-radius:12px;padding:10px;margin-top:10px">'+ph+'<div style="flex:1"><b style="color:#FFE27A">'+p.name+'</b><br>'+p.price+' PKR • Wholesale '+p.whole+' • Comm '+(p.comm||0)+'<br><button onclick="apEditFIX('+i+')" style="background:transparent;color:#00E5FF;border:1px solid #00E5FF;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer">✏️ Edit</button> <button onclick="apDelFIX('+i+')" style="background:transparent;color:#FF4444;border:1px solid #FF4444;padding:6px 10px;border-radius:8px;margin-top:6px;cursor:pointer">🗑️ Delete</button></div></div>'; });
+  el.innerHTML=h;
+}
+function apEditFIX(i){
+  var a=JSON.parse(localStorage.getItem('shop_products')||'[]'); var p=a[i]; if(!p) return;
+  document.getElementById('apNameFIX').value=p.name; document.getElementById('apPriceFIX').value=p.price; document.getElementById('apWholeFIX').value=p.whole||''; document.getElementById('apDetailFIX').value=p.detail||''; document.getElementById('apCatFIX').value=p.cat||'Shoes'; document.getElementById('apEditIndexFIX').value=i; apOldFIX=p.pic||p.img||''; apCurFIX=p.pic||p.img||'';
+  var b=document.getElementById('apPicBoxFIX'); if(b&&apOldFIX) b.innerHTML='<img src="'+apOldFIX+'" style="width:100%;height:100%;object-fit:cover">';
+  apCalcCommFIX(); document.getElementById('apBtnFIX').innerText='💾 UPDATE Save Karo - '+p.name; window.scrollTo(0,0); alert('✏️ UPDATE Mode On - '+p.name+' - Ab badlo aur UPDATE dabao');
+}
+function apDelFIX(i){
+  if(!confirm('Delete karna hai?')) return;
+  var a=JSON.parse(localStorage.getItem('shop_products')||'[]'); a.splice(i,1); localStorage.setItem('shop_products',JSON.stringify(a)); apShowFIX(); loadDashAdminFIX();
+}
+// Price likhte hi commission khud bane
+document.addEventListener('input',function(e){ if(e.target.id==='apWholeFIX'||e.target.id==='apPriceFIX') apCalcCommFIX(); });
+</script><!-- ===== ایڈمن - آرڈرز + گیلری + نوٹس - پارٹ 2 کے بعد لگاؤ ===== -->
+
+<!-- آرڈرز کنٹرول -->
+<div id="page-orders" class="adminSec">
+<h1>Orders Control 📦</h1><p class="sub">User ke sab orders yahan dikhenge - Yahan se status badlo</p>
+<div class="section"><h2>📦 Sab Orders</h2><div id="adminOrdersFIX">Loading...</div><button class="btn2" onclick="showOrdersFIX()">🔄 Refresh Karo</button><button class="btnR" onclick="if(confirm('Sab orders delete karne hain?')){localStorage.setItem('shop_orders',JSON.stringify([]));showOrdersFIX();loadDashAdminFIX();}">🗑️ Sab Orders Delete Karo</button></div>
+<div class="section"><h2>📦 Order Status Ka Matlab</h2><p>✅ Confirm = Order mil gaya<br>📦 Processing = Taiyar ho raha hai<br>🚚 On The Way = Raste mein hai<br>✅ Delivered = Mil gaya<br><br>Status badalne se User ko uske My Orders mein wahi dikhega</p></div>
+</div>
+
+<!-- گیلری - 4 پکس - صرف ایڈمن -->
+<div id="page-gallery" class="adminSec">
+<h1>Gallery Control 🖼️</h1><p class="sub">Ye 4 pics sirf Admin lagayega - User ka is par control nahi hoga - Lock</p>
+<div class="section" style="border-color:#FFD700"><h2>🖼️ 4 Pics - Profile Ke Last Mein Dikhenge</h2>
+<label>Pic 1</label><div id="ag1BoxFIX" onclick="document.getElementById('ag1InputFIX').click()" style="width:100%;height:110px;border:1.5px dashed #FFD700;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;overflow:hidden">📷 Pic 1 Lagao</div><input type="file" id="ag1InputFIX" accept="image/*" hidden onchange="agChangeFIX(this,0)">
+<label>Pic 2</label><div id="ag2BoxFIX" onclick="document.getElementById('ag2InputFIX').click()" style="width:100%;height:110px;border:1.5px dashed #FFD700;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;overflow:hidden">📷 Pic 2 Lagao</div><input type="file" id="ag2InputFIX" accept="image/*" hidden onchange="agChangeFIX(this,1)">
+<label>Pic 3</label><div id="ag3BoxFIX" onclick="document.getElementById('ag3InputFIX').click()" style="width:100%;height:110px;border:1.5px dashed #FFD700;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;overflow:hidden">📷 Pic 3 Lagao</div><input type="file" id="ag3InputFIX" accept="image/*" hidden onchange="agChangeFIX(this,2)">
+<label>Pic 4</label><div id="ag4BoxFIX" onclick="document.getElementById('ag4InputFIX').click()" style="width:100%;height:110px;border:1.5px dashed #FFD700;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;overflow:hidden">📷 Pic 4 Lagao</div><input type="file" id="ag4InputFIX" accept="image/*" hidden onchange="agChangeFIX(this,3)">
+<button class="btn" onclick="agSaveFIX()">💾 Gallery Save Karo - User Profile Mein Dikhegi</button>
+<button class="btnR" onclick="if(confirm('Gallery ki sab pics delete karni hain?')){localStorage.setItem('admin_gallery',JSON.stringify([]));agLoadFIX();}">🗑️ Gallery Clear Karo</button>
+<p style="font-size:12px;color:#888;margin-top:8px">🔒 Lock - Ye pics User khud nahi badal sakta</p>
+</div>
+</div>
+
+<!-- نوٹس کنٹرول -->
+<div id="page-notice" class="adminSec">
+<h1>Notice Control 📢</h1><p class="sub">Ye notice User ke Dashboard par dikhega</p>
+<div class="section"><h2>📢 Notice Likho</h2><textarea id="noticeTextFIX" rows="3" placeholder="Misaal: Aaj naye shoes aaye hain - Jaldi order karo..."></textarea><button class="btn" onclick="saveNoticeFIX()">💾 Notice Update Karo</button><p id="noticePreviewFIX" style="background:#FFD700;color:#000;padding:10px;border-radius:10px;margin-top:10px;font-weight:800">📢 Notice Preview</p></div>
+<div class="section"><h2>🔔 User Ko Notification Bhejo</h2><label>Title</label><input id="notiTitleFIX" placeholder="Misaal: Naya Product Aaya"><label>Message</label><textarea id="notiMsgFIX" rows="2" placeholder="Message likho..."></textarea><button class="btn2" onclick="sendNotiFIX()">📤 Notification Bhejo - User Ke Bell Mein Jayegi</button></div>
+</div>
+
+<script>
+// ===== آرڈرز + گیلری + نوٹس - صرف ایک ہی نام کا ایک ہی فنکشن =====
+function showOrdersFIX(){
+  var el=document.getElementById('adminOrdersFIX'); if(!el) return;
+  var arr=[]; try{ arr=JSON.parse(localStorage.getItem('shop_orders')||'[]'); }catch(e){}
+  if(!arr.length){ el.innerHTML='Koi order nahi hai'; return; }
+  var h=''; arr.slice().reverse().forEach(function(o,idx){
+    var realIdx=arr.length-1-idx;
+    var st=o.status||'Confirm';
+    h+='<div style="border:1px solid #00E5FF;border-radius:12px;padding:12px;margin-top:10px"><b style="color:#FFE27A">'+o.prod+'</b><br><b>'+o.name+'</b> • '+o.phone+'<br>'+o.addr+' • '+(o.city||'')+'<br>CNIC: '+(o.cnic||'-')+' • Qty: '+(o.qty||'1')+' • Size: '+(o.size||'-')+'<br>Payment: '+(o.pay||'COD')+' • Total: <b style="color:#FFE27A">'+o.total+'</b><br><small style="color:#C084FC">'+(o.time||'')+'</small>';
+    if(o.sender) h+='<br><small>Sender: '+o.sender+' • TID: '+(o.tid||'-')+'</small>';
+    if(o.shot) h+='<br><img src="'+o.shot+'" style="width:100px;height:100px;object-fit:cover;border-radius:8px;margin-top:6px">';
+    h+='<br><label style="margin-top:8px">Status Badlo:</label><select onchange="changeOrderStatusFIX('+realIdx+',this.value)" style="border-color:#00FF88"><option '+(st==='Confirm'?'selected':'')+'>Confirm</option><option '+(st==='Processing'?'selected':'')+'>Processing</option><option '+(st==='On The Way'?'selected':'')+'>On The Way</option><option '+(st==='Delivered'?'selected':'')+'>Delivered</option></select>';
+    h+='<br><button onclick="delOrderFIX('+realIdx+')" style="background:transparent;color:#FF4444;border:1px solid #FF4444;padding:6px 10px;border-radius:8px;margin-top:8px;cursor:pointer">🗑️ Is Order Ko Delete Karo</button></div>';
+  });
+  el.innerHTML=h;
+}
+function changeOrderStatusFIX(i,st){
+  var arr=JSON.parse(localStorage.getItem('shop_orders')||'[]'); if(!arr[i]) return; arr[i].status=st; localStorage.setItem('shop_orders',JSON.stringify(arr));
+  // User ko notification bhi bhejo
+  var noti=JSON.parse(localStorage.getItem('shop_noti')||'[]'); noti.push({title:'Order Status Update',msg:arr[i].prod+' ka status ab '+st+' hai',time:new Date().toLocaleString()}); localStorage.setItem('shop_noti',JSON.stringify(noti));
+  alert('✅ Status Update Ho Gaya: '+st); showOrdersFIX();
+}
+function delOrderFIX(i){ if(!confirm('Is order ko delete karna hai?')) return; var arr=JSON.parse(localStorage.getItem('shop_orders')||'[]'); arr.splice(i,1); localStorage.setItem('shop_orders',JSON.stringify(arr)); showOrdersFIX(); loadDashAdminFIX(); }
+// Gallery - 4 pics
+var agTempFIX=[null,null,null,null];
+function agChangeFIX(inp,idx){
+  if(!inp.files||!inp.files[0])return; var r=new FileReader();
+  r.onload=function(e){ agTempFIX[idx]=e.target.result; var ids=['ag1BoxFIX','ag2BoxFIX','ag3BoxFIX','ag4BoxFIX']; var b=document.getElementById(ids[idx]); if(b) b.innerHTML='<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover">'; };
+  r.readAsDataURL(inp.files[0]);
+}
+function agSaveFIX(){
+  try{
+    var old=JSON.parse(localStorage.getItem('admin_gallery')||'[]');
+    for(var i=0;i<4;i++){ if(agTempFIX[i]) old[i]=agTempFIX[i]; }
+    localStorage.setItem('admin_gallery',JSON.stringify(old)); alert('✅ Gallery Save Ho Gayi - User Profile Mein Dikhegi');
+  }catch(e){ alert('❌ Save nahi hui - Pic chhoti lagao'); }
+}
+function agLoadFIX(){
+  try{ var g=JSON.parse(localStorage.getItem('admin_gallery')||'[]'); var ids=['ag1BoxFIX','ag2BoxFIX','ag3BoxFIX','ag4BoxFIX']; ids.forEach(function(id,i){ if(g[i]){ var el=document.getElementById(id); if(el) el.innerHTML='<img src="'+g[i]+'" style="width:100%;height:100%;object-fit:cover">'; } }); }catch(e){}
+}
+// Notice + Notification
+function saveNoticeFIX(){
+  var v=document.getElementById('noticeTextFIX').value; if(!v){ alert('Notice likho pehle'); return; }
+  localStorage.setItem('mk_notice',v); document.getElementById('noticePreviewFIX').innerText='📢 '+v; alert('✅ Notice Update Ho Gaya - User Dashboard Par Dikhega');
+}
+function sendNotiFIX(){
+  var t=document.getElementById('notiTitleFIX').value; var m=document.getElementById('notiMsgFIX').value;
+  if(!t||!m){ alert('Title + Message dono likho'); return; }
+  var n=JSON.parse(localStorage.getItem('shop_noti')||'[]'); n.push({title:t,msg:m,time:new Date().toLocaleString()}); localStorage.setItem('shop_noti',JSON.stringify(n));
+  document.getElementById('notiTitleFIX').value=''; document.getElementById('notiMsgFIX').value=''; alert('✅ Notification Bhej Di - User Ke Bell Mein Jayegi');
+}
+</script><!-- ===== ایڈمن - سیٹنگز + جوڑنے والا اسکرپٹ - پارٹ 3 کے بعد لگاؤ ===== -->
+<div id="page-settings" class="adminSec">
+<h1>Settings ⚙️</h1><p class="sub">Sab setting yahan se badlegi - User ko turant dikhegi</p>
+
+<div class="section"><h2>📱 WhatsApp Number</h2><p>User ke Settings mein yahi number dikhega</p><label>WhatsApp Number</label><input id="setWAFIX" value="03108526104"><button class="btn2" onclick="saveWAFIX()">💾 WhatsApp Update Karo</button></div>
+
+<div class="section" style="border-color:#FFD700"><h2>🏦 Product Payment Ke Liye Account - Order Wala</h2><p>Ye account User ke Checkout mein dikhega - Sirf Product Order ke liye Advance Payment ke liye</p>
+<label>Easypaisa Number</label><input id="setEasyFIX" value="03108526104">
+<label>Easypaisa Account Holder Name</label><input id="setEasyNameFIX" value="Mohammad Muzammil Liaqat">
+<label>Bank - UBL Account Number</label><input id="setBankFIX" value="1360316410388">
+<label>Bank Account Holder Name</label><input id="setBankNameFIX" value="Mohammad Muzammil Liaqat">
+<button class="btn" onclick="savePayAccountsFIX()">💾 Account Numbers Save Karo</button>
+<p id="payAccMsgFIX" style="color:#00FF88;margin-top:8px"></p>
+</div>
+
+<div class="section" style="border-color:#FF4444"><h2>🔐 Password Badlo</h2>
+<label>Old Password</label><input id="p9OldFIX" type="password" placeholder="Purana password likho">
+<label>New Password</label><input id="p9NewFIX" type="password" placeholder="Naya password likho">
+<label>Confirm New Password</label><input id="p9ConfirmFIX" type="password" placeholder="Dobara naya password likho">
+<button class="btnR" onclick="changePassFIX()">🔐 Password Update Karo</button>
+</div>
+
+<div class="section"><h2>🚪 Log Out</h2><button class="btnR" onclick="if(confirm('Log Out karna hai?')){localStorage.removeItem('mk_admin_login');alert('Log Out ho gaya');location.reload();}">🚪 Log Out Karo</button></div>
+</div>
+</div>
+
+<div class="bottom"><a href="#" class="active" onclick="goAdminFIX('dashboard');return false"><span>📊</span>Dashboard</a><a href="#" onclick="goAdminFIX('products');return false"><span>🛍️</span>Products</a><a href="#" onclick="goAdminFIX('orders');return false"><span>📦</span>Orders</a><a href="#" onclick="goAdminFIX('settings');return false"><span>⚙️</span>Settings</a></div>
+
+<script>
+// ===== ایڈمن - مینو + لاگ ان + ڈیش بورڈ + جوڑنے والا - صرف ایک ہی نام کا ایک ہی فنکشن =====
+function openAdminMenu(){ var m=document.getElementById('sideMenu'); if(m) m.classList.add('open'); }
+function closeAdminMenu(){ var m=document.getElementById('sideMenu'); if(m) m.classList.remove('open'); }
+function goAdminFIX(p){
+  closeAdminMenu();
+  document.querySelectorAll('.adminSec').forEach(function(s){ s.classList.remove('active'); });
+  var el=document.getElementById('page-'+p); if(el) el.classList.add('active');
+  if(p==='products') apShowFIX();
+  if(p==='orders') showOrdersFIX();
+  if(p==='gallery') agLoadFIX();
+  if(p==='notice'){ var n=localStorage.getItem('mk_notice'); if(n){ document.getElementById('noticePreviewFIX').innerText='📢 '+n; document.getElementById('noticeTextFIX').value=n; } }
+  if(p==='settings') loadPayAccountsFIX();
+  if(p==='dashboard') loadDashAdminFIX();
+  try{ localStorage.setItem('mk_admin_last_page',p); }catch(e){}
+  window.scrollTo(0,0);
+}
+function adminLoginFIX(){
+  var ph=document.getElementById('adminPhoneFIX').value; var ps=document.getElementById('adminPassFIX').value;
   var saved=localStorage.getItem('mk_admin_pass')||'admin123';
   if(ph!=='03108526104'){ alert('❌ Phone galat hai'); return; }
   if(ps!==saved){ alert('❌ Password galat hai'); return; }
   localStorage.setItem('mk_admin_login','yes');
   document.getElementById('adminLogin').style.display='none';
   document.getElementById('adminMain').style.display='block';
-  loadDashboard(); alert('✅ Welcome Admin 👑');
+  loadDashAdminFIX(); alert('✅ Welcome Admin 👑');
 }
-function saveNotice(){
-  var v=document.getElementById('noticeText').value;
-  if(!v){ alert('Notice likho pehle'); return; }
-  localStorage.setItem('mk_notice', v);
-  document.getElementById('noticePreview').innerText='📢 '+v;
-  alert('✅ Notice save ho gaya - User ko bhi dikhega');
-}
-function loadDashboard(){
+function loadDashAdminFIX(){
   try{
-    var prods=JSON.parse(localStorage.getItem('shop_products')||localStorage.getItem('mk_admin_prods')||'[]');
-    var ords=JSON.parse(localStorage.getItem('shop_orders')||'[]');
-    var cart=JSON.parse(localStorage.getItem('shop_cart')||'[]');
-    var notis=JSON.parse(localStorage.getItem('shop_notis')||'[]');
-    document.getElementById('dProd').innerText=prods.length;
-    document.getElementById('dOrd').innerText=ords.length;
-    document.getElementById('dCart').innerText=cart.length;
-    document.getElementById('dNoti').innerText=notis.length;
-    var n=localStorage.getItem('mk_notice'); if(n){ document.getElementById('noticePreview').innerText='📢 '+n; document.getElementById('noticeText').value=n; }
+    var pr=JSON.parse(localStorage.getItem('shop_products')||'[]'); var od=JSON.parse(localStorage.getItem('shop_orders')||'[]'); var nt=JSON.parse(localStorage.getItem('shop_noti')||'[]');
+    document.getElementById('dProdFIX').innerText=pr.length; document.getElementById('dOrdFIX').innerText=od.length; document.getElementById('dNotiFIX').innerText=nt.length+1;
   }catch(e){}
 }
-function goAdmin(p){
-  closeMenu();
-  document.querySelectorAll('.adminSec').forEach(s=>s.classList.remove('active'));
-  var el=document.getElementById('page-'+p); if(el) el.classList.add('active');
-  document.querySelectorAll('.bottom a').forEach(a=>a.classList.remove('active'));
-  try{ localStorage.setItem('mk_admin_last_page', p); loadDashboard(); }catch(e){}
-  window.scrollTo(0,0);
+function saveWAFIX(){
+  var v=document.getElementById('setWAFIX').value; if(!v){ alert('Number likho'); return; }
+  localStorage.setItem('mk_wa_set',JSON.stringify({num:v})); alert('✅ WhatsApp Update Ho Gaya: '+v);
 }
-window.addEventListener('load', function(){
+function savePayAccountsFIX(){
+  var o={easy:document.getElementById('setEasyFIX').value,easyName:document.getElementById('setEasyNameFIX').value,bank:document.getElementById('setBankFIX').value,bankName:document.getElementById('setBankNameFIX').value};
+  localStorage.setItem('mk_pay_accounts',JSON.stringify(o));
+  document.getElementById('payAccMsgFIX').innerText='✅ Account Save Ho Gaya - '+o.easy+' / '+o.bank;
+  alert('✅ Account Numbers Save Ho Gaye');
+}
+function loadPayAccountsFIX(){
   try{
+    var o=JSON.parse(localStorage.getItem('mk_pay_accounts')||'{}'); if(!o.easy) return;
+    document.getElementById('setEasyFIX').value=o.easy||''; document.getElementById('setEasyNameFIX').value=o.easyName||''; document.getElementById('setBankFIX').value=o.bank||''; document.getElementById('setBankNameFIX').value=o.bankName||'';
+  }catch(e){}
+}
+function changePassFIX(){
+  var oldP=document.getElementById('p9OldFIX').value; var n=document.getElementById('p9NewFIX').value; var c=document.getElementById('p9ConfirmFIX').value;
+  var saved=localStorage.getItem('mk_admin_pass')||'admin123';
+  if(oldP!==saved){ alert('❌ Old password galat hai'); return; }
+  if(!n||n!==c){ alert('❌ Naya password match nahi hua'); return; }
+  localStorage.setItem('mk_admin_pass',n); alert('✅ Password Update Ho Gaya');
+  document.getElementById('p9OldFIX').value=''; document.getElementById('p9NewFIX').value=''; document.getElementById('p9ConfirmFIX').value='';
+}
+window.addEventListener('load',function(){
+  try{
+    loadDashAdminFIX(); apShowFIX(); showOrdersFIX(); agLoadFIX(); loadPayAccountsFIX();
+    var n=localStorage.getItem('mk_notice'); if(n){ document.getElementById('noticePreviewFIX').innerText='📢 '+n; document.getElementById('noticeTextFIX').value=n; }
     if(localStorage.getItem('mk_admin_login')==='yes'){
-      document.getElementById('adminLogin').style.display='none';
-      document.getElementById('adminMain').style.display='block';
-      var last=localStorage.getItem('mk_admin_last_page')||'dashboard'; goAdmin(last);
-      loadDashboard();
+      document.getElementById('adminLogin').style.display='none'; document.getElementById('adminMain').style.display='block';
+      var last=localStorage.getItem('mk_admin_last_page')||'dashboard'; goAdminFIX(last);
     }
   }catch(e){}
 });
-</script>
-</body></html><!-- ===== ایڈمن - پروڈکٹس پیج - اس کو ایڈمن پارٹ 1 میں ڈیش بورڈ والے div کے بعد لگاؤ ===== -->
-<div id="page-products" class="adminSec">
-<h1>Products 🛍️</h1>
-<p class="sub">Yahan se product add karo - User ko turant dikhega</p>
-
-<div class="section" style="border-color:#00FF88"><h2>➕ Product Add / Update Karo</h2>
-<label>Product Name</label><input id="apName" placeholder="Misaal: Nike Air Runner">
-<label>Category</label><select id="apCat"><option>Shoes</option><option>Clothes</option><option>Watch</option><option>Bag</option><option>Beauty</option><option>Other</option></select>
-<label>Wholesale Price PKR</label><input id="apWhole" type="number" placeholder="1500">
-<label>Selling Price PKR</label><input id="apPrice" type="number" placeholder="1800">
-<label>Detail - User ko dikhegi</label><textarea id="apDetail" rows="2" placeholder="Product ki poori detail... Size, Color, Material..."></textarea>
-
-<label>Is Product Ki Apni Pic - Gallery Se</label>
-<div id="apPicBox" onclick="document.getElementById('apPicInput').click()" style="width:100%;height:120px;border:1.5px dashed #00E5FF;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:40px;cursor:pointer;overflow:hidden;background:#050505">📷</div>
-<input type="file" id="apPicInput" accept="image/*" hidden onchange="apPreviewPic(this)">
-<p id="apPicTxt" style="font-size:12px;color:#888;margin-top:6px">Abhi koi pic nahi - Chhoti pic lagao, bari pic se jagah bhar jati hai</p>
-
-<input type="hidden" id="apEditIndex" value="-1">
-<button class="btn" id="apBtn" onclick="apSave()">➕ Product Add Karo</button>
-<button class="btn2" onclick="if(confirm('Sab products delete karne hain?')){localStorage.setItem('shop_products',JSON.stringify([]));localStorage.setItem('mk_admin_prods',JSON.stringify([]));apShow();loadDashboard();alert('✅ Sab delete ho gaye - Fresh start');}">🗑️ Sab Purane Products Delete Karo - Fresh Start</button>
-</div>
-
-<div class="section"><h2>🛍️ Sab Products - List</h2><p>Neeche kisi bhi product ko Edit / Delete kar sakti ho</p><div id="apList">Loading...</div></div>
-</div>
-
-<script>
-var apCurrentPic='';
-var apOldPic='';
-function apPreviewPic(inp){
-  if(!inp.files||!inp.files[0]) return; var r=new FileReader();
-  r.onload=function(e){
-    apCurrentPic=e.target.result;
-    var b=document.getElementById('apPicBox'); if(b) b.innerHTML='<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover">';
-    document.getElementById('apPicTxt').innerText='✅ Nayi pic lag gayi - Ye sirf isi product ki hogi';
-  };
-  r.readAsDataURL(inp.files[0]);
-}
-function apSave(){
-  try{
-    var n=document.getElementById('apName').value;
-    var pr=document.getElementById('apPrice').value;
-    if(!n||!pr){ alert('Name + Price zaroori hai'); return; }
-    var whole=Number(document.getElementById('apWhole').value||0);
-    var sell=Number(pr);
-    var finalPic=apCurrentPic||apOldPic||'';
-    var obj={name:n,cat:document.getElementById('apCat').value,price:sell,whole:whole,comm:sell-whole,detail:document.getElementById('apDetail').value,pic:finalPic,img:finalPic,time:new Date().toLocaleString()};
-    var editIdx=Number(document.getElementById('apEditIndex').value);
-    var a=JSON.parse(localStorage.getItem('shop_products')||'[]');
-    if(editIdx>=0){ a[editIdx]=obj; alert('✅ UPDATE ho gaya: '+n); }
-    else{ a.push(obj); alert('✅ Product add ho gaya - Total: '+a.length); }
-    localStorage.setItem('shop_products',JSON.stringify(a));
-    localStorage.setItem('mk_admin_prods',JSON.stringify(a));
-    // Form saaf karo
-    document.getElementById('apName').value=''; document.getElementById('apPrice').value=''; document.getElementById('apWhole').value=''; document.getElementById('apDetail').value='';
-    document.getElementById('apEditIndex').value='-1'; apCurrentPic=''; apOldPic='';
-    document.getElementById('apBtn').innerText='➕ Product Add Karo';
-    document.getElementById('apPicBox').innerHTML='📷';
-    document.getElementById('apPicTxt').innerText='Abhi koi pic nahi - Chhoti pic lagao';
-    apShow(); loadDashboard();
-  }catch(e){ alert('Save nahi hua - Pic chhoti lagao, bari pic se jagah bhar jati hai'); }
-}
-function apShow(){
-  var el=document.getElementById('apList'); if(!el) return;
-  var a=JSON.parse(localStorage.getItem('shop_products')||'[]');
-  if(!a.length){ el.innerHTML='<p style="color:#888">Koi product nahi - Upar se add karo</p>'; return; }
-  var h=''; a.forEach(function(p,i){
-    var pic=p.pic||p.img||'';
-    var picHtml=pic?'<img src="'+pic+'" style="width:65px;height:65px;object-fit:cover;border-radius:8px;border:1px solid #00FF88">':'<div style="width:65px;height:65px;background:#222;border-radius:8px;display:flex;align-items:center;justify-content:center">📷</div>';
-    h+='<div style="display:flex;gap:10px;align-items:center;background:#0A0E2A;border:1.5px solid #A855F7;border-radius:12px;padding:10px;margin-top:10px">'+picHtml+'<div style="flex:1"><b style="color:#FFE27A">'+p.name+'</b><br><span style="color:#C084FC;font-size:12px">'+(p.cat||'')+' • '+p.price+' PKR • Comm: '+(p.comm||0)+' PKR</span><br><button onclick="apEdit('+i+')" style="background:transparent;color:#00E5FF;border:1px solid #00E5FF;padding:6px 10px;border-radius:8px;cursor:pointer;margin-top:6px">✏️ Edit</button> <button onclick="apDetail('+i+')" style="background:transparent;color:#FFD700;border:1px solid #FFD700;padding:6px 10px;border-radius:8px;cursor:pointer;margin-top:6px">👁️ Detail</button> <button onclick="apDel('+i+')" style="background:transparent;color:#FF4444;border:1px solid #FF4444;padding:6px 10px;border-radius:8px;cursor:pointer;margin-top:6px">🗑️ Delete</button></div></div>';
-  });
-  el.innerHTML=h;
-}
-function apDetail(i){
-  var a=JSON.parse(localStorage.getItem('shop_products')||'[]'); var p=a[i]; if(!p) return;
-  alert('DETAIL:\nName: '+p.name+'\nCategory: '+(p.cat||'')+'\nWholesale: '+(p.whole||'')+'\nSelling: '+p.price+'\nCommission: '+(p.comm||0)+'\nDetail: '+(p.detail||''));
-}
-function apEdit(i){
-  var a=JSON.parse(localStorage.getItem('shop_products')||'[]'); var p=a[i]; if(!p) return;
-  document.getElementById('apName').value=p.name; document.getElementById('apPrice').value=p.price; document.getElementById('apWhole').value=p.whole||''; document.getElementById('apDetail').value=p.detail||''; document.getElementById('apCat').value=p.cat||'Shoes';
-  document.getElementById('apEditIndex').value=i; apOldPic=p.pic||p.img||''; apCurrentPic=p.pic||p.img||'';
-  var b=document.getElementById('apPicBox'); if(b){ if(apOldPic){ b.innerHTML='<img src="'+apOldPic+'" style="width:100%;height:100%;object-fit:cover">'; } else { b.innerHTML='📷 Nayi pic lagao'; } }
-  document.getElementById('apBtn').innerText='💾 UPDATE Save Karo - '+p.name;
-  window.scrollTo(0,0); alert('✏️ UPDATE Mode On - '+p.name+' - Pic change nahi karogi to purani hi rahegi');
-}
-function apDel(i){
-  if(!confirm('Delete karna hai?')) return;
-  var a=JSON.parse(localStorage.getItem('shop_products')||'[]'); a.splice(i,1);
-  localStorage.setItem('shop_products',JSON.stringify(a)); localStorage.setItem('mk_admin_prods',JSON.stringify(a));
-  alert('✅ Delete ho gaya'); apShow(); loadDashboard();
-}
-// Jab products page khule to list dikhao
-var oldGoAdmin = goAdmin;
-goAdmin = function(p){
-  oldGoAdmin(p);
-  if(p==='products') apShow();
-};
-apShow();
-</script><!-- ===== ایڈمن - آرڈرز پیج ===== -->
-<div id="page-orders" class="adminSec">
-<h1>Orders 📦</h1>
-<p class="sub">User ke saare orders yahan aayenge</p>
-<div class="section"><h2>📦 Sab Orders</h2><div id="adminOrdersList">Loading...</div>
-<button class="btn2" onclick="showAdminOrders()">🔄 Refresh Karo</button>
-</div>
-</div>
-
-<!-- ===== ایڈمن - نوٹیفکیشن پیج ===== -->
-<div id="page-noti" class="adminSec">
-<h1>Notifications 🔔</h1>
-<p class="sub">Admin bhejega - User ko milega</p>
-<div class="section"><h2>📤 Nayi Notification Bhejo</h2>
-<label>Notification Title</label><input id="notiTitleAdmin" placeholder="Misaal: Naya Product Aa Gaya">
-<label>Notification Text</label><textarea id="notiTextAdmin" rows="2" placeholder="Notification ki detail..."></textarea>
-<button class="btn" onclick="sendNoti()">📤 Notification Bhejo</button>
-</div>
-<div class="section"><h2>🔔 Bheji Hui Notifications</h2><div id="notiAdminList">Loading...</div></div>
-</div>
-
-<script>
-function showAdminOrders(){
-  var el=document.getElementById('adminOrdersList'); if(!el) return;
-  var arr=JSON.parse(localStorage.getItem('shop_orders')||'[]');
-  if(!arr.length){ el.innerHTML='<p style="color:#888">Koi order nahi hai - User jab order karega to yahan aayega</p>'; return; }
-  var h=''; arr.slice().reverse().forEach(function(o, idx){
-    var realIdx = arr.length - 1 - idx;
-    h+='<div style="background:#0A0E2A;border:1.5px solid #00E5FF;border-radius:12px;padding:12px;margin-top:10px"><b style="color:#FFE27A">'+o.prod+'</b><br><span style="color:#C084FC;font-size:13px">Customer: '+o.name+' • Phone: '+(o.phone||'')+' • Qty: '+o.qty+' • '+o.type+'</span><br><span style="color:#888;font-size:12px">Address: '+(o.addr||'')+'</span><br><span style="color:#00FF88;font-weight:900">'+o.total+'</span> <small style="color:#888">'+(o.time||'')+'</small><br><div style="display:flex;gap:8px;margin-top:8px"><button onclick="confirmAdminOrder('+realIdx+')" style="flex:1;background:#00FF88;color:#000;border:none;padding:9px;border-radius:8px;font-weight:900;cursor:pointer">✅ Confirm Karo</button><button onclick="delAdminOrder('+realIdx+')" style="flex:1;background:transparent;color:#FF4444;border:1px solid #FF4444;padding:9px;border-radius:8px;font-weight:800;cursor:pointer">🗑️ Delete</button></div></div>';
-  });
-  el.innerHTML=h;
-}
-function confirmAdminOrder(i){
-  var arr=JSON.parse(localStorage.getItem('shop_orders')||'[]');
-  if(!arr[i]) return;
-  arr[i].status='Confirmed';
-  localStorage.setItem('shop_orders', JSON.stringify(arr));
-  alert('✅ Order Confirm ho gaya: '+arr[i].prod+'\nCustomer: '+arr[i].name);
-  showAdminOrders();
-}
-function delAdminOrder(i){
-  if(!confirm('Ye order delete karna hai?')) return;
-  var arr=JSON.parse(localStorage.getItem('shop_orders')||'[]');
-  arr.splice(i,1); localStorage.setItem('shop_orders', JSON.stringify(arr));
-  alert('✅ Order delete ho gaya'); showAdminOrders(); loadDashboard();
-}
-function sendNoti(){
-  var t=document.getElementById('notiTitleAdmin').value;
-  var txt=document.getElementById('notiTextAdmin').value;
-  if(!t){ alert('Title likho pehle'); return; }
-  var arr=JSON.parse(localStorage.getItem('shop_notis')||'[]');
-  arr.push({title:t, text:txt||'', time:new Date().toLocaleString()});
-  localStorage.setItem('shop_notis', JSON.stringify(arr));
-  document.getElementById('notiTitleAdmin').value=''; document.getElementById('notiTextAdmin').value='';
-  alert('✅ Notification bhej di gayi - User ko mil gayi');
-  showNotisAdmin(); loadDashboard();
-}
-function showNotisAdmin(){
-  var el=document.getElementById('notiAdminList'); if(!el) return;
-  var arr=JSON.parse(localStorage.getItem('shop_notis')||'[]');
-  if(!arr.length){ el.innerHTML='<p style="color:#888">Koi notification nahi hai</p>'; return; }
-  var h=''; arr.slice().reverse().forEach(function(n, idx){
-    var realIdx=arr.length-1-idx;
-    h+='<div style="border:1.5px solid #FFD700;border-radius:12px;padding:12px;margin-top:10px"><b style="color:#FFE27A">'+n.title+'</b><br><span style="color:#C084FC">'+n.text+'</span><br><small style="color:#888">'+(n.time||'')+'</small><br><button onclick="delNoti('+realIdx+')" style="background:transparent;color:#FF4444;border:1px solid #FF4444;padding:6px 10px;border-radius:8px;cursor:pointer;margin-top:6px">🗑️ Delete</button></div>';
-  });
-  el.innerHTML=h;
-}
-function delNoti(i){
-  var arr=JSON.parse(localStorage.getItem('shop_notis')||'[]');
-  arr.splice(i,1); localStorage.setItem('shop_notis', JSON.stringify(arr));
-  showNotisAdmin(); loadDashboard();
-}
-// Jab orders / noti page khule to list dikhao
-var oldGoAdmin2 = goAdmin;
-goAdmin = function(p){
-  oldGoAdmin2(p);
-  if(p==='orders') showAdminOrders();
-  if(p==='noti') showNotisAdmin();
-  if(p==='products') apShow();
-};
-showAdminOrders(); showNotisAdmin();
-</script><!-- ===== ایڈمن - سیٹنگز پیج ===== -->
-<div id="page-settings" class="adminSec">
-<h1>Settings ⚙️</h1>
-<p class="sub">Sab kuch admin ki marzi se - User ko wohi dikhega</p>
-
-<div class="section"><h2>👑 Logo - Admin ki marzi se</h2>
-<label>Logo Text</label><input id="setLogoText" placeholder="MARKETING KINGDOM">
-<label><input type="checkbox" id="setLogoShow" style="width:auto" checked> ✅ Logo Show Ho?</label>
-<button class="btn2" onclick="saveLogoSet()">💾 Logo Save Karo</button>
-</div>
-
-<div class="section"><h2>📱 WhatsApp - Admin ka Number</h2>
-<label>WhatsApp Number</label><input id="setWA" value="03108526104">
-<label>WhatsApp Text</label><input id="setWAText" placeholder="Assalam-o-Alaikum, Mujhe Product Chahiye">
-<label><input type="checkbox" id="setWAShow" style="width:auto" checked> ✅ WhatsApp Button Show Ho?</label>
-<button class="btn2" onclick="saveWASet()">💾 WhatsApp Save Karo</button>
-</div>
-
-<div class="section"><h2>📋 Menu - Admin ki marzi se</h2>
-<label><input type="checkbox" id="menuProdShow" style="width:auto" checked> ✅ Products Menu Show Ho?</label>
-<label><input type="checkbox" id="menuOrdShow" style="width:auto" checked> ✅ Orders Menu Show Ho?</label>
-<label><input type="checkbox" id="menuCartShow" style="width:auto" checked> ✅ Cart Menu Show Ho?</label>
-<button class="btn2" onclick="saveMenuSet()">💾 Menu Save Karo</button>
-</div>
-
-<div class="section"><h2>🔗 Social Links</h2>
-<label>Facebook Link</label><input id="setFB" placeholder="https://facebook.com/...">
-<label>Instagram Link</label><input id="setIG" placeholder="https://instagram.com/...">
-<label>TikTok Link</label><input id="setTT" placeholder="https://tiktok.com/...">
-<label>YouTube Link</label><input id="setYT" placeholder="https://youtube.com/...">
-<button class="btn2" onclick="saveSocialSet()">💾 Social Links Save Karo</button>
-</div>
-</div>
-
-<!-- ===== ایڈمن - سیکیورٹی / پاسورڈ پیج ===== -->
-<div id="page-security" class="adminSec">
-<h1>Password 🔐</h1>
-<p class="sub">Password + Account - Ek hi jagah se badlo</p>
-
-<div class="section" style="border-color:#FF4444"><h2>🔐 1. Admin Password Badlo</h2>
-<label>Admin Phone</label><input id="p9Phone" value="03108526104" readonly>
-<label>Old Password</label><input id="p9Old" type="password" placeholder="Purana password likho">
-<label>New Password</label><input id="p9New" type="password" placeholder="Naya password likho">
-<label>Confirm New Password</label><input id="p9Confirm" type="password" placeholder="Dobara naya password likho">
-<button class="btnR" onclick="changeAdminPass()">🔐 Password Change Karo</button>
-</div>
-
-<div class="section" style="border-color:#00FF88"><h2>💰 2. Account Number Badlo</h2>
-<label>Easypaisa Number - Naya</label><input id="p9EasyNum" value="03108526104">
-<label>Easypaisa Name - Naya</label><input id="p9EasyName" value="Muhammad Muzammil Liaqat">
-<label>JazzCash Number - Naya</label><input id="p9JazzNum" placeholder="0300-1234567">
-<label>JazzCash Name</label><input id="p9JazzName" placeholder="Muhammad Muzammil Liaqat">
-<label>Bank Account Number - Naya</label><input id="p9UBLNum" value="1360316410388">
-<label>Bank Holder Name - Naya</label><input id="p9UBLName" value="Muhammad Muzammil Liaqat">
-<button class="btn" onclick="changeAccountNum()">💰 Account Number Change Karo</button>
-</div>
-
-<div class="section"><h2>👁️ 3. Abhi Kya Save Hai - Check Karo</h2>
-<button class="btn2" onclick="checkCurrentSet()">👁️ Current Password + Account Dekho</button>
-</div>
-
-<div class="section" style="border-color:#FF4444"><h2>⚠️ Danger Zone - Admin Only</h2>
-<p>Sab data delete ho jayega - Wapis nahi aayega</p>
-<button class="btnR" onclick="if(confirm('Sab data delete karna hai? Ye wapis nahi aayega')){try{localStorage.clear();alert('✅ Sab data delete ho gaya - Fresh Start');location.reload();}catch(e){alert('Delete nahi hua')}}">🗑️ Sab Data Delete Karo - Fresh Start</button>
-<button class="btn2" onclick="if(confirm('Logout karna hai?')){localStorage.removeItem('mk_admin_login');alert('Logout ho gaya');location.reload();}">🚪 Logout Karo</button>
-</div>
-</div>
-
-<script>
-function saveLogoSet(){
-  var o={text:document.getElementById('setLogoText').value, show:document.getElementById('setLogoShow').checked};
-  localStorage.setItem('mk_logo_set', JSON.stringify(o));
-  alert('✅ Logo save ho gaya: '+(o.text||'MARKETING KINGDOM'));
-}
-function saveWASet(){
-  var o={num:document.getElementById('setWA').value, txt:document.getElementById('setWAText').value, show:document.getElementById('setWAShow').checked};
-  localStorage.setItem('mk_wa_set', JSON.stringify(o));
-  alert('✅ WhatsApp save ho gaya: '+o.num);
-}
-function saveMenuSet(){
-  var o={prod:document.getElementById('menuProdShow').checked, ord:document.getElementById('menuOrdShow').checked, cart:document.getElementById('menuCartShow').checked};
-  localStorage.setItem('mk_menu_set', JSON.stringify(o));
-  alert('✅ Menu save ho gaya');
-}
-function saveSocialSet(){
-  var o={fb:document.getElementById('setFB').value, ig:document.getElementById('setIG').value, tt:document.getElementById('setTT').value, yt:document.getElementById('setYT').value};
-  localStorage.setItem('mk_social_set', JSON.stringify(o));
-  alert('✅ Social links save ho gaye');
-}
-function changeAdminPass(){
-  try{
-    var oldP=document.getElementById('p9Old').value;
-    var n=document.getElementById('p9New').value;
-    var c=document.getElementById('p9Confirm').value;
-    var saved=localStorage.getItem('mk_admin_pass')||'admin123';
-    if(oldP!==saved){ alert('❌ Old password galat hai'); return; }
-    if(!n||n!==c){ alert('❌ Naya password match nahi hua'); return; }
-    localStorage.setItem('mk_admin_pass', n);
-    alert('✅ Password badal gaya - Naya password: '+n);
-    document.getElementById('p9Old').value=''; document.getElementById('p9New').value=''; document.getElementById('p9Confirm').value='';
-  }catch(e){ alert('Password nahi badla'); }
-}
-function changeAccountNum(){
-  try{
-    var o={easyNum:document.getElementById('p9EasyNum').value, easyName:document.getElementById('p9EasyName').value, jazzNum:document.getElementById('p9JazzNum').value, jazzName:document.getElementById('p9JazzName').value, ublNum:document.getElementById('p9UBLNum').value, ublName:document.getElementById('p9UBLName').value};
-    localStorage.setItem('mk_acc_set', JSON.stringify(o));
-    localStorage.setItem('mk_dep_set', JSON.stringify(o));
-    alert('✅ Account number badal gaya\nEasypaisa: '+o.easyNum+'\nBank: '+o.ublNum);
-  }catch(e){ alert('Account nahi badla'); }
-}
-function checkCurrentSet(){
-  try{
-    var d=JSON.parse(localStorage.getItem('mk_acc_set')||'{}');
-    var p=localStorage.getItem('mk_admin_pass')||'admin123';
-    alert('Current Save Hai:\nPassword: '+p+'\nEasypaisa: '+(d.easyNum||'03108526104')+'\nBank: '+(d.ublNum||'1360316410388'));
-  }catch(e){ alert('Check nahi hua'); }
-}
-function loadSettings(){
-  try{
-    var wa=JSON.parse(localStorage.getItem('mk_wa_set')||'{}'); if(wa.num) document.getElementById('setWA').value=wa.num;
-    var acc=JSON.parse(localStorage.getItem('mk_acc_set')||'{}'); if(acc.easyNum) document.getElementById('p9EasyNum').value=acc.easyNum; if(acc.ublNum) document.getElementById('p9UBLNum').value=acc.ublNum;
-    var soc=JSON.parse(localStorage.getItem('mk_social_set')||'{}'); if(soc.fb) document.getElementById('setFB').value=soc.fb; if(soc.ig) document.getElementById('setIG').value=soc.ig;
-  }catch(e){}
-}
-var oldGoAdmin3 = goAdmin;
-goAdmin = function(p){
-  oldGoAdmin3(p);
-  if(p==='settings'||p==='security') loadSettings();
-  if(p==='orders') showAdminOrders();
-  if(p==='noti') showNotisAdmin();
-  if(p==='products') apShow();
-};
-loadSettings();
-</script><!-- ===== ایڈمن - آخری پارٹ - اس کو سب سے آخر میں لگاؤ - </body> سے پہلے ===== -->
-<script>
-// ===== ایڈمن - FINAL LOAD - Refresh par sab wapis aayega =====
-window.addEventListener('load', function(){
-  try{
-    // 1. Agar login hai to login page chhupao
-    if(localStorage.getItem('mk_admin_login')==='yes'){
-      var lg=document.getElementById('adminLogin'); if(lg) lg.style.display='none';
-      var mn=document.getElementById('adminMain'); if(mn) mn.style.display='block';
-      var last=localStorage.getItem('mk_admin_last_page')||'dashboard';
-      if(typeof goAdmin==='function') goAdmin(last);
-    }
-    // 2. Sab list dobara dikhao
-    if(typeof loadDashboard==='function') loadDashboard();
-    if(typeof apShow==='function') apShow();
-    if(typeof showAdminOrders==='function') showAdminOrders();
-    if(typeof showNotisAdmin==='function') showNotisAdmin();
-    if(typeof loadSettings==='function') loadSettings();
-    // 3. Notice wapis dikhao
-    try{
-      var n=localStorage.getItem('mk_notice');
-      if(n){ var np=document.getElementById('noticePreview'); if(np) np.innerText='📢 '+n; var nt=document.getElementById('noticeText'); if(nt) nt.value=n; }
-    }catch(e){}
-    console.log('✅ Admin App Load Ho Gayi - Sab Ready Hai');
-  }catch(e){ console.log('Load me chhota sa issue tha, refresh karo'); }
+document.addEventListener('click',function(e){
+  var m=document.getElementById('sideMenu'); if(!m) return;
+  if(!m.contains(e.target) && !e.target.classList.contains('menu')){ m.classList.remove('open'); }
 });
 </script>
-<div style="position:fixed;bottom:80px;right:14px;z-index:99">
-<button onclick="try{var w=JSON.parse(localStorage.getItem('mk_wa_set')||'{}');var num=w.num||'03108526104';window.open('https://wa.me/92'+num.replace(/^0/,'')+'?text='+encodeURIComponent(w.txt||'Assalam-o-Alaikum'),'_blank');}catch(e){window.open('https://wa.me/923108526104','_blank')}" style="width:52px;height:52px;border-radius:50%;background:#25D366;border:none;font-size:24px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.4)">💬</button>
-</div>
 </body></html>
