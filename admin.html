@@ -576,7 +576,18 @@ fixPreviewPic=function(inp){
   r.readAsDataURL(inp.files[0]);
 };
 window.addEventListener('load',function(){setTimeout(fixV2Show,800);});
-</script>
+</script><script>
+function deleteAllProductsFix(){
+  if(!confirm('Sab Products Delete Karne Hain? Purani Boottle Wali Pics Bhi Delete Ho Jayengi'))return;
+  localStorage.setItem('mk_admin_prods',JSON.stringify([]));
+  localStorage.setItem('mk_prods',JSON.stringify([]));
+  localStorage.removeItem('mk_pic_p1');localStorage.removeItem('mk_pic_p2');localStorage.removeItem('mk_pic_p3');localStorage.removeItem('mk_pic_plan');
+  alert('✅ Sab Products Delete Ho Gaye - Ab Fresh Start Hoga - Koi Purani Pic Nahi Rahegi');
+  if(typeof fixV2Show==='function')fixV2Show();
+  if(typeof fixShowProducts==='function')fixShowProducts();
+  location.reload();
+}
+</script>.<button class="btn btnR" style="width:100%" onclick="deleteAllProductsFix()">🗑️ Sab Purane Products + Purani Pics Delete Karo - Fresh Start</button>
 </body></html><!-- ===== PART 9 - PASSWORD + ACCOUNT NUMBER - EK HI JAGAH ===== -->
 <div id="a-security2" class="adminSec" style="display:none">
 <div class="card" style="border-color:#FF4444"><h2>🔐 Password + Account Number - Ek Hi Jagah Se Badlo</h2><p>Admin yahan se apna Password aur Easypaisa / Bank Account Number dono badal sakta hai - User ko naya hi nazar aayega.</p>
