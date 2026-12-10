@@ -8,9 +8,9 @@ body{background:#02020A;color:#fff;overflow-x:hidden}
 .logoC{width:38px;height:38px;background:#0A0D24;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;border:2px solid #FFD700;overflow:hidden}
 .logoC img{width:100%;height:100%;object-fit:cover}
 .topIcons{display:flex;gap:10px;align-items:center}
-.iconBtn{width:38px;height:38px;background:#0A0D24;border:1px solid #333;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;position:relative}
+.iconBtn{width:38px;height:38px;background:#0A0D24;border:1px solid #333;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;position:relative;pointer-events:auto;z-index:10}
 .badge{position:absolute;top:-4px;right:-4px;background:#FF4444;color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.btn{padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer;border:none;margin:5px;text-align:center}
+.btn{padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer;border:none;margin:5px;text-align:center;pointer-events:auto;position:relative;z-index:10}
 .btnO{background:linear-gradient(90deg,#00E5FF,#A855F7);color:#fff}
 .btnG{background:#25D366;color:#fff}
 .btnR{background:#FF4444;color:#fff}
@@ -26,14 +26,15 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;bor
 .earnBox{background:#0A0E2A;padding:14px;border-radius:12px;text-align:center;border:1.5px solid #A855F7}
 .earnBox b{font-size:18px;color:#00FF88;display:block}
 @media(min-width:700px){.earnGrid{grid-template-columns:1fr 1fr 1fr 1fr}}
-.menuOverlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);z-index:200;display:none}
-.menuDrawer{position:fixed;top:0;right:0;width:280px;max-width:85%;height:100%;background:#07071A;z-index:201;padding:16px;overflow-y:auto;transform:translateX(100%);transition:0.3s;border-left:2px solid #00E5FF}
+.menuOverlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);z-index:200;display:none;pointer-events:none}
+.menuOverlay.show{display:block;pointer-events:auto}
+.menuDrawer{position:fixed;top:0;right:0;width:280px;max-width:85%;height:100%;background:#07071A;z-index:201;padding:16px;overflow-y:auto;transform:translateX(100%);transition:0.3s;border-left:2px solid #00E5FF;pointer-events:auto}
 .menuDrawer.open{transform:translateX(0)}
 .menuDrawer.left{left:0;right:auto;transform:translateX(-100%);border-left:none;border-right:2px solid #00E5FF}
 .menuDrawer.left.open{transform:translateX(0)}
-.menuItem{padding:13px 12px;border-radius:10px;margin:4px 0;background:#0A0D24;cursor:pointer;display:flex;gap:10px;align-items:center;font-weight:bold;border:1px solid #222}
+.menuItem{padding:13px 12px;border-radius:10px;margin:4px 0;background:#0A0D24;cursor:pointer;display:flex;gap:10px;align-items:center;font-weight:bold;border:1px solid #222;pointer-events:auto}
 .menuItem.active{background:linear-gradient(90deg,#00E5FF,#A855F7)}
-.picBox{width:70px;height:70px;background:#12163A;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden;cursor:pointer;border:1.5px dashed #00E5FF}
+.picBox{width:70px;height:70px;background:#12163A;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden;cursor:pointer;border:1.5px dashed #00E5FF;pointer-events:auto}
 .picBox img{width:100%;height:100%;object-fit:cover}
 </style></head><body>
 <div class="topbar">
@@ -356,7 +357,7 @@ UBL Bank: 1360316410388 - Muhammad Muzammil Liaqat<br>
 </div>
 
 <script>
-// ===== ADMIN - 1 HI SCRIPT - SAB BUTTONS ISI SE CHALENGE - DUPLICATE NAHI =====
+// ===== ADMIN - 1 HI SCRIPT - SAB BUTTONS ISI SE CHALENGE - FIXED =====
 let adminData = JSON.parse(localStorage.getItem('mk_admin') || '{}');
 let adminPlans = JSON.parse(localStorage.getItem('mk_admin_plans') || '[]');
 let adminProds = JSON.parse(localStorage.getItem('mk_admin_prods') || '[]');
@@ -367,117 +368,93 @@ let adminDeps = JSON.parse(localStorage.getItem('mk_admin_deps') || '[]');
 let adminWds = JSON.parse(localStorage.getItem('mk_admin_wds') || '[]');
 let adminUsers = JSON.parse(localStorage.getItem('mk_admin_users') || '[]');
 
-function saveAdmin(){localStorage.setItem('mk_admin',JSON.stringify(adminData));}
-function openMenu(){document.getElementById('menuDrawer').classList.add('open');document.getElementById('menuOverlay').style.display='block';}
-function closeMenu(){document.getElementById('menuDrawer').classList.remove('open');document.getElementById('menuOverlay').style.display='none';}
+function saveAdmin(){try{localStorage.setItem('mk_admin',JSON.stringify(adminData));}catch(e){alert('Storage Full - Purani Pics Delete Karo');}}
+function openMenu(){let d=document.getElementById('menuDrawer');let o=document.getElementById('menuOverlay');if(d)d.classList.add('open');if(o){o.style.display='block';o.style.pointerEvents='auto';o.classList.add('show');}}
+function closeMenu(){let d=document.getElementById('menuDrawer');let o=document.getElementById('menuOverlay');if(d)d.classList.remove('open');if(o){o.style.display='none';o.style.pointerEvents='none';o.classList.remove('show');}}
 function goAdminPage(id,el){
-  document.querySelectorAll('.adminSec').forEach(s=>s.style.display='none');
+  document.querySelectorAll('.adminSec').forEach(function(s){s.style.display='none';});
   let sec=document.getElementById('a-'+id);
   if(sec) sec.style.display='block';
-  document.querySelectorAll('.menuItem').forEach(m=>m.classList.remove('active'));
+  document.querySelectorAll('.menuItem').forEach(function(m){m.classList.remove('active');});
   if(el) el.classList.add('active');
   closeMenu();
-  localStorage.setItem('mk_admin_last','a-'+id);
+  try{localStorage.setItem('mk_admin_last','a-'+id);}catch(e){}
   window.scrollTo(0,0);
 }
-function pickPic(key){let inp=document.getElementById('pic-'+key);if(inp) inp.click();}
+function pickPic(key){let inp=document.getElementById('pic-'+key);if(inp) inp.click();else alert('Pic Input Nahi Mila: '+key);}
 function previewPic(input,key){
   if(!input.files||!input.files[0]) return;
   let r=new FileReader();
   r.onload=function(e){
     adminData['pic_'+key]=e.target.result;saveAdmin();
-    let box=input.parentElement.querySelector('.picBox');
-    if(key==='logo'){document.getElementById('adminLogoBox').innerHTML='<img src="'+e.target.result+'">';}
+    if(key==='logo'){let lb=document.getElementById('adminLogoBox');if(lb)lb.innerHTML='<img src="'+e.target.result+'">';}
     alert('✅ Pic Lag Gayi - Gallery se - Save Ho Gayi');
   };
   r.readAsDataURL(input.files[0]);
 }
-function saveNotice(){adminData.notice=document.getElementById('noticeText').value;adminData.noticeShow=document.getElementById('noticeShow').checked;saveAdmin();document.getElementById('noticePreview').innerText='📢 '+(adminData.notice||'');alert('✅ Notice Save Ho Gaya');}
-function saveCircle(){adminData.circle={bal:document.getElementById('setCircleBal').value,earn:document.getElementById('setCircleEarn').value,wd:document.getElementById('setCircleWd').value};saveAdmin();alert('✅ Circle Save Ho Gaya');}
-function saveProfileControl(){adminData.profileLock=document.getElementById('adminProfileLock').checked;adminData.coverAllow=document.getElementById('adminCoverAllow').checked;adminData.dpAllow=document.getElementById('adminDPAllow').checked;adminData.refBase=document.getElementById('adminRefBase').value;saveAdmin();alert('✅ Profile Control Save Ho Gaya');}
+function saveNotice(){let t=document.getElementById('noticeText');let s=document.getElementById('noticeShow');if(!t){alert('Notice Box Nahi Mila');return;}adminData.notice=t.value;adminData.noticeShow=s?s.checked:true;saveAdmin();let p=document.getElementById('noticePreview');if(p)p.innerText='📢 '+(adminData.notice||'');alert('✅ Notice Save Ho Gaya');}
+function saveCircle(){let b=document.getElementById('setCircleBal');let e=document.getElementById('setCircleEarn');let w=document.getElementById('setCircleWd');adminData.circle={bal:b?b.value:'',earn:e?e.value:'',wd:w?w.value:''};saveAdmin();alert('✅ Circle Save Ho Gaya');}
+function saveProfileControl(){let l=document.getElementById('adminProfileLock');let c=document.getElementById('adminCoverAllow');let d=document.getElementById('adminDPAllow');let r=document.getElementById('adminRefBase');adminData.profileLock=l?l.checked:false;adminData.coverAllow=c?c.checked:true;adminData.dpAllow=d?d.checked:true;adminData.refBase=r?r.value:'';saveAdmin();alert('✅ Profile Control Save Ho Gaya');}
 function addPlan(){
-  let p={name:document.getElementById('planName').value,price:document.getElementById('planPrice').value,pkr:document.getElementById('planPKR').value,perDay:document.getElementById('planPerDay').value,perWeek:document.getElementById('planPerWeek').value,perMonth:document.getElementById('planPerMonth').value,direct:document.getElementById('planDirect').value,indirect:document.getElementById('planIndirect').value,levels:document.getElementById('planLevels').value,total:document.getElementById('planTotal').value,days:document.getElementById('planDays').value,pic:adminData.pic_plan||''};
-  if(!p.name||!p.price){alert('Plan Name + Price Zaroori Hai');return;}
-  adminPlans.push(p);localStorage.setItem('mk_admin_plans',JSON.stringify(adminPlans));loadPlansAdmin();alert('✅ Plan Add Ho Gaya - User ko Show Hoga');
+  let n=document.getElementById('planName');let pr=document.getElementById('planPrice');
+  if(!n||!n.value||!pr||!pr.value){alert('Plan Name + Price Zaroori Hai');return;}
+  let p={name:n.value,price:pr.value,pkr:document.getElementById('planPKR').value,perDay:document.getElementById('planPerDay').value,perWeek:document.getElementById('planPerWeek').value,perMonth:document.getElementById('planPerMonth').value,direct:document.getElementById('planDirect').value,indirect:document.getElementById('planIndirect').value,levels:document.getElementById('planLevels').value,total:document.getElementById('planTotal').value,days:document.getElementById('planDays').value,pic:adminData.pic_plan||''};
+  adminPlans.push(p);try{localStorage.setItem('mk_admin_plans',JSON.stringify(adminPlans));}catch(e){alert('Storage Full');return;}loadPlansAdmin();alert('✅ Plan Add Ho Gaya - User ko Show Hoga');
 }
-function loadPlansAdmin(){let h='';adminPlans.forEach((p,i)=>{h+='<div class="row"><b>'+p.name+'</b> - '+p.price+' USDT - '+p.perDay+'/Day <br><button class="btn btnR btnSmall" onclick="delPlan('+i+')">🗑️ Delete</button></div>';});document.getElementById('plansAdminList').innerHTML=h||'Koi Plan Nahi - Add Karo';}
+function loadPlansAdmin(){let el=document.getElementById('plansAdminList');if(!el)return;let h='';adminPlans.forEach(function(p,i){h+='<div class="row"><b>'+p.name+'</b> - '+p.price+' USDT - '+p.perDay+'/Day <br><button class="btn btnR btnSmall" onclick="delPlan('+i+')">🗑️ Delete</button></div>';});el.innerHTML=h||'Koi Plan Nahi - Add Karo';}
 function delPlan(i){if(confirm('Delete karna hai?')){adminPlans.splice(i,1);localStorage.setItem('mk_admin_plans',JSON.stringify(adminPlans));loadPlansAdmin();}}
 function addAd(){
-  let a={title:document.getElementById('adTitle').value,social:document.getElementById('adSocial').value,link:document.getElementById('adLink').value,reward:document.getElementById('adReward').value,seconds:document.getElementById('adSeconds').value,pic:adminData.pic_ad||''};
-  if(!a.title){alert('Ad Title Zaroori Hai');return;}
+  let t=document.getElementById('adTitle');if(!t||!t.value){alert('Ad Title Zaroori Hai');return;}
+  let a={title:t.value,social:document.getElementById('adSocial').value,link:document.getElementById('adLink').value,reward:document.getElementById('adReward').value,seconds:document.getElementById('adSeconds').value,pic:adminData.pic_ad||''};
   adminAds.push(a);localStorage.setItem('mk_admin_ads',JSON.stringify(adminAds));loadAdsAdmin();alert('✅ Ad Add Ho Gaya');
 }
-function loadAdsAdmin(){let h='';adminAds.forEach((a,i)=>{h+='<div class="row"><b>'+a.title+'</b> - '+a.social+' - '+a.reward+' USDT<br><button class="btn btnR btnSmall" onclick="delAd('+i+')">🗑️ Delete</button></div>';});document.getElementById('adsAdminList').innerHTML=h||'Koi Ad Nahi';}
+function loadAdsAdmin(){let el=document.getElementById('adsAdminList');if(!el)return;let h='';adminAds.forEach(function(a,i){h+='<div class="row"><b>'+a.title+'</b> - '+a.social+' - '+a.reward+' USDT<br><button class="btn btnR btnSmall" onclick="delAd('+i+')">🗑️ Delete</button></div>';});el.innerHTML=h||'Koi Ad Nahi';}
 function delAd(i){adminAds.splice(i,1);localStorage.setItem('mk_admin_ads',JSON.stringify(adminAds));loadAdsAdmin();}
 function addJob(){
-  let j={title:document.getElementById('jobTitle').value,detail:document.getElementById('jobDetail').value,salary:document.getElementById('jobSalary').value,pic:adminData.pic_job||''};
-  if(!j.title){alert('Job Title Zaroori Hai');return;}
+  let t=document.getElementById('jobTitle');if(!t||!t.value){alert('Job Title Zaroori Hai');return;}
+  let j={title:t.value,detail:document.getElementById('jobDetail').value,salary:document.getElementById('jobSalary').value,pic:adminData.pic_job||''};
   adminJobs.push(j);localStorage.setItem('mk_admin_jobs',JSON.stringify(adminJobs));loadJobsAdmin();alert('✅ Job Add Ho Gayi');
 }
-function loadJobsAdmin(){let h='';adminJobs.forEach((j,i)=>{h+='<div class="row"><b>'+j.title+'</b> - '+j.salary+' USDT<br><button class="btn btnR btnSmall" onclick="delJob('+i+')">🗑️ Delete</button></div>';});document.getElementById('jobsAdminList').innerHTML=h||'Koi Job Nahi';}
+function loadJobsAdmin(){let el=document.getElementById('jobsAdminList');if(!el)return;let h='';adminJobs.forEach(function(j,i){h+='<div class="row"><b>'+j.title+'</b> - '+j.salary+' USDT<br><button class="btn btnR btnSmall" onclick="delJob('+i+')">🗑️ Delete</button></div>';});el.innerHTML=h||'Koi Job Nahi';}
 function delJob(i){adminJobs.splice(i,1);localStorage.setItem('mk_admin_jobs',JSON.stringify(adminJobs));loadJobsAdmin();}function addProduct(){
-  let pr={name:document.getElementById('prodName').value,price:document.getElementById('prodPrice').value,pkr:document.getElementById('prodPKR').value,whole:document.getElementById('prodWhole').value,resell:document.getElementById('prodResell').value,cat:document.getElementById('prodCat').value,stock:document.getElementById('prodStock').value,detail:document.getElementById('prodDetail').value,delivery:document.getElementById('prodDelivery').value,pic1:adminData.pic_p1||'',pic2:adminData.pic_p2||'',pic3:adminData.pic_p3||''};
-  if(!pr.name){alert('Product Name Zaroori Hai');return;}
+  let n=document.getElementById('prodName');if(!n||!n.value){alert('Product Name Zaroori Hai');return;}
+  let pr={name:n.value,price:document.getElementById('prodPrice').value,pkr:document.getElementById('prodPKR').value,whole:document.getElementById('prodWhole').value,resell:document.getElementById('prodResell').value,cat:document.getElementById('prodCat').value,stock:document.getElementById('prodStock').value,detail:document.getElementById('prodDetail').value,delivery:document.getElementById('prodDelivery').value,pic1:adminData.pic_p1||'',pic2:adminData.pic_p2||'',pic3:adminData.pic_p3||''};
   pr.comm = (pr.resell && pr.whole) ? (Number(pr.resell)-Number(pr.whole)) : 0;
-  adminProds.push(pr);localStorage.setItem('mk_admin_prods',JSON.stringify(adminProds));loadProdsAdmin();alert('✅ Product Add Ho Gaya - Commission: '+pr.comm+' - User ko Show Hoga');
+  adminProds.push(pr);try{localStorage.setItem('mk_admin_prods',JSON.stringify(adminProds));}catch(e){alert('Storage Full - Pic Chhoti Karo');return;}loadProdsAdmin();alert('✅ Product Add Ho Gaya - Commission: '+pr.comm+' - User ko Show Hoga');
 }
-function loadProdsAdmin(){let h='';adminProds.forEach((p,i)=>{h+='<div class="row"><b>'+p.name+'</b> - '+p.pkr+' PKR - Wholesale '+p.whole+' -> Resell '+p.resell+' = Commission '+p.comm+'<br><button class="btn btnR btnSmall" onclick="delProd('+i+')">🗑️ Delete</button></div>';});document.getElementById('prodAdminList').innerHTML=h||'Koi Product Nahi - Add Karo';}
+function loadProdsAdmin(){let el=document.getElementById('prodAdminList');if(!el)return;let h='';adminProds.forEach(function(p,i){h+='<div class="row"><b>'+p.name+'</b> - '+p.pkr+' PKR - Wholesale '+p.whole+' -> Resell '+p.resell+' = Commission '+p.comm+'<br><button class="btn btnR btnSmall" onclick="delProd('+i+')">🗑️ Delete</button></div>';});el.innerHTML=h||'Koi Product Nahi - Add Karo';}
 function delProd(i){if(confirm('Delete karna hai?')){adminProds.splice(i,1);localStorage.setItem('mk_admin_prods',JSON.stringify(adminProds));loadProdsAdmin();}}
-function saveDepositSettings(){adminData.dep={easyNum:document.getElementById('depEasyNum').value,easyName:document.getElementById('depEasyName').value,ublNum:document.getElementById('depUBLNum').value,ublName:document.getElementById('depUBLName').value,rate:document.getElementById('depRate').value,min:document.getElementById('depMin').value};saveAdmin();alert('✅ Deposit Settings Save Ho Gayi');}
-function saveWithdrawSettings(){adminData.wd={min:document.getElementById('wdMin').value,max:document.getElementById('wdMax').value,rate:document.getElementById('wdRate').value,referReq:document.getElementById('wdReferReq').checked,referCount:document.getElementById('wdReferCount').value};saveAdmin();alert('✅ Withdraw Settings Save Ho Gayi - Refer Require: '+(adminData.wd.referReq?'ON - Refer Zaroori':'OFF - Refer Zaroori Nahi'));}
-function saveLevels(){adminData.levels={l1:document.getElementById('lvl1').value,l2:document.getElementById('lvl2').value,l3:document.getElementById('lvl3').value,l4:document.getElementById('lvl4').value,l5:document.getElementById('lvl5').value,total:document.getElementById('lvlTotal').value};saveAdmin();alert('✅ Levels Save Ho Gaye');}
-function saveReferral(){adminData.ref={base:document.getElementById('refBase').value,format:document.getElementById('refFormat').value,copyAllow:document.getElementById('refCopyAllow').checked};saveAdmin();alert('✅ Referral Save Ho Gaya');}
-function showPendingTab(t){document.getElementById('pendingDepList').style.display=t==='dep'?'block':'none';document.getElementById('pendingWdList').style.display=t==='wd'?'block':'none';document.getElementById('pendingOrderList').style.display=t==='orders'?'block':'none';}
-function loadTeam(){let h='';if(!adminUsers.length)h='Koi Team Member Nahi - User Join karega to Yahan Aayega';adminUsers.forEach(u=>{h+='<div class="row">👤 '+(u.name||'User')+'</div>';});let el=document.getElementById('teamAdminList');if(el)el.innerHTML=h;}
-function loadUsers(){let h='';if(!adminUsers.length)h='Koi User Nahi - User Register karega to Yahan Aayega';adminUsers.forEach((u,i)=>{h+='<div class="row"><b>'+(u.name||'User')+'</b><br>Balance: '+(u.balance||0)+' USDT<br><button class="btn btnO btnSmall" onclick="addBal('+i+')">➕ Balance Add</button> <button class="btn btnR btnSmall" onclick="banUser('+i+')">🚫 Ban</button></div>';});let el=document.getElementById('usersList');if(el)el.innerHTML=h;}
+function saveDepositSettings(){let e1=document.getElementById('depEasyNum');let e2=document.getElementById('depEasyName');let u1=document.getElementById('depUBLNum');let u2=document.getElementById('depUBLName');let r=document.getElementById('depRate');let m=document.getElementById('depMin');adminData.dep={easyNum:e1?e1.value:'',easyName:e2?e2.value:'',ublNum:u1?u1.value:'',ublName:u2?u2.value:'',rate:r?r.value:'',min:m?m.value:''};saveAdmin();alert('✅ Deposit Settings Save Ho Gayi');}
+function saveWithdrawSettings(){let mn=document.getElementById('wdMin');let mx=document.getElementById('wdMax');let r=document.getElementById('wdRate');let rq=document.getElementById('wdReferReq');let rc=document.getElementById('wdReferCount');adminData.wd={min:mn?mn.value:'',max:mx?mx.value:'',rate:r?r.value:'',referReq:rq?rq.checked:false,referCount:rc?rc.value:''};saveAdmin();alert('✅ Withdraw Settings Save Ho Gayi - Refer Require: '+(adminData.wd.referReq?'ON - Refer Zaroori':'OFF - Refer Zaroori Nahi'));}
+function saveLevels(){let a=document.getElementById('lvl1');let b=document.getElementById('lvl2');let c=document.getElementById('lvl3');let d=document.getElementById('lvl4');let e=document.getElementById('lvl5');let f=document.getElementById('lvlTotal');adminData.levels={l1:a?a.value:'',l2:b?b.value:'',l3:c?c.value:'',l4:d?d.value:'',l5:e?e.value:'',total:f?f.value:''};saveAdmin();alert('✅ Levels Save Ho Gaye');}
+function saveReferral(){let b=document.getElementById('refBase');let f=document.getElementById('refFormat');let c=document.getElementById('refCopyAllow');adminData.ref={base:b?b.value:'',format:f?f.value:'',copyAllow:c?c.checked:true};saveAdmin();alert('✅ Referral Save Ho Gaya');}
+function showPendingTab(t){let d=document.getElementById('pendingDepList');let w=document.getElementById('pendingWdList');let o=document.getElementById('pendingOrderList');if(d)d.style.display=t==='dep'?'block':'none';if(w)w.style.display=t==='wd'?'block':'none';if(o)o.style.display=t==='orders'?'block':'none';}
+function loadTeam(){let el=document.getElementById('teamAdminList');if(!el)return;let h='';if(!adminUsers.length)h='Koi Team Member Nahi - User Join karega to Yahan Aayega';adminUsers.forEach(function(u){h+='<div class="row">👤 '+(u.name||'User')+'</div>';});el.innerHTML=h;}
+function loadUsers(){let el=document.getElementById('usersList');if(!el)return;let h='';if(!adminUsers.length)h='Koi User Nahi - User Register karega to Yahan Aayega';adminUsers.forEach(function(u,i){h+='<div class="row"><b>'+(u.name||'User')+'</b><br>Balance: '+(u.balance||0)+' USDT<br><button class="btn btnO btnSmall" onclick="addBal('+i+')">➕ Balance Add</button> <button class="btn btnR btnSmall" onclick="banUser('+i+')">🚫 Ban</button></div>';});el.innerHTML=h;}
 function addBal(i){let a=prompt('Kitna Balance Add Karna Hai? USDT me');if(a){adminUsers[i].balance=(Number(adminUsers[i].balance||0)+Number(a));localStorage.setItem('mk_admin_users',JSON.stringify(adminUsers));loadUsers();alert('✅ Balance Add Ho Gaya');}}
 function banUser(i){if(confirm('Ban karna hai?')){adminUsers.splice(i,1);localStorage.setItem('mk_admin_users',JSON.stringify(adminUsers));loadUsers();}}
-function saveLogo(){adminData.logoShow=document.getElementById('logoShow').checked;saveAdmin();alert('✅ Logo Save Ho Gaya');}
-function previewTheme(){let t=document.getElementById('themeSelect').value;document.getElementById('themePreview').innerText='🎨 Theme Preview: '+t;}
-function saveTheme(){adminData.theme=document.getElementById('themeSelect').value;adminData.themePrimary=document.getElementById('themePrimary').value;adminData.themeSecondary=document.getElementById('themeSecondary').value;adminData.themeBg=document.getElementById('themeBg').value;saveAdmin();applyTheme();alert('✅ Theme Save Ho Gaya - User ka Theme Change Ho Gaya');}
+function saveLogo(){let s=document.getElementById('logoShow');adminData.logoShow=s?s.checked:true;saveAdmin();alert('✅ Logo Save Ho Gaya');}
+function previewTheme(){let t=document.getElementById('themeSelect');let p=document.getElementById('themePreview');if(t&&p)p.innerText='🎨 Theme Preview: '+t.value;}
+function saveTheme(){let t=document.getElementById('themeSelect');let p=document.getElementById('themePrimary');let s=document.getElementById('themeSecondary');let b=document.getElementById('themeBg');adminData.theme=t?t.value:'';adminData.themePrimary=p?p.value:'';adminData.themeSecondary=s?s.value:'';adminData.themeBg=b?b.value:'';saveAdmin();applyTheme();alert('✅ Theme Save Ho Gaya - User ka Theme Change Ho Gaya');}
 function applyTheme(){if(adminData.themeBg)document.body.style.background=adminData.themeBg;}
-function previewFont(){let s=document.getElementById('fontSizeSelect').value;let map={small:'12px',medium:'16px',large:'20px',xlarge:'24px'};document.getElementById('fontPreview').style.fontSize=map[s]||'16px';}
-function saveFont(){adminData.fontSize=document.getElementById('fontSizeSelect').value;adminData.fontCustom=document.getElementById('fontCustom').value;saveAdmin();let map={small:'12px',medium:'16px',large:'20px',xlarge:'24px'};document.body.style.fontSize=adminData.fontCustom?adminData.fontCustom+'px':(map[adminData.fontSize]||'16px');alert('✅ Font Size Save Ho Gaya');}
-function saveWhatsApp(){adminData.wa={show:document.getElementById('waShow').checked,number:document.getElementById('waNumber').value,msg:document.getElementById('waMsg').value,pos:document.getElementById('waPos').value,size:document.getElementById('waSize').value};saveAdmin();let wf=document.getElementById('waFloat');wf.style.display=adminData.wa.show?'flex':'none';wf.href='https://wa.me/'+adminData.wa.number+'?text='+encodeURIComponent(adminData.wa.msg);wf.style.right=adminData.wa.pos==='right'?'20px':'auto';wf.style.left=adminData.wa.pos==='left'?'20px':'auto';alert('✅ WhatsApp Save Ho Gaya');}
-function saveMenuSide(){let side=document.getElementById('menuSide').value;adminData.menuSide=side;adminData.menuStyle=document.getElementById('menuStyle').value;saveAdmin();let d=document.getElementById('menuDrawer');if(side==='left'){d.classList.add('left');}else{d.classList.remove('left');}alert('✅ Menu Side Save Ho Gaya - Menu Ab '+side+' par hai');}
-function saveRefresh(){adminData.refreshFix=document.getElementById('refreshFix').checked;adminData.autoRefresh=document.getElementById('autoRefresh').checked;saveAdmin();alert('✅ Refresh Fix Save Ho Gaya - Refresh par Back Nahi Jayega');}
-function saveAppInfo(){adminData.app={name:document.getElementById('appName').value,easy:document.getElementById('appEasy').value,ubl:document.getElementById('appUBL').value,holder:document.getElementById('appHolder').value};saveAdmin();alert('✅ App Info Save Ho Gaya');}
+function previewFont(){let s=document.getElementById('fontSizeSelect');let p=document.getElementById('fontPreview');if(!s||!p)return;let map={small:'12px',medium:'16px',large:'20px',xlarge:'24px'};p.style.fontSize=map[s.value]||'16px';}
+function saveFont(){let s=document.getElementById('fontSizeSelect');let c=document.getElementById('fontCustom');adminData.fontSize=s?s.value:'medium';adminData.fontCustom=c?c.value:'';saveAdmin();let map={small:'12px',medium:'16px',large:'20px',xlarge:'24px'};document.body.style.fontSize=adminData.fontCustom?adminData.fontCustom+'px':(map[adminData.fontSize]||'16px');alert('✅ Font Size Save Ho Gaya');}
+function saveWhatsApp(){let sh=document.getElementById('waShow');let nb=document.getElementById('waNumber');let mg=document.getElementById('waMsg');let ps=document.getElementById('waPos');let sz=document.getElementById('waSize');adminData.wa={show:sh?sh.checked:true,number:nb?nb.value:'',msg:mg?mg.value:'',pos:ps?ps.value:'right',size:sz?sz.value:'medium'};saveAdmin();let wf=document.getElementById('waFloat');if(wf){wf.style.display=adminData.wa.show?'flex':'none';wf.href='https://wa.me/'+adminData.wa.number+'?text='+encodeURIComponent(adminData.wa.msg);wf.style.right=adminData.wa.pos==='right'?'20px':'auto';wf.style.left=adminData.wa.pos==='left'?'20px':'auto';}alert('✅ WhatsApp Save Ho Gaya');}
+function saveMenuSide(){let side=document.getElementById('menuSide');let st=document.getElementById('menuStyle');adminData.menuSide=side?side.value:'right';adminData.menuStyle=st?st.value:'drawer';saveAdmin();let d=document.getElementById('menuDrawer');if(d){if(adminData.menuSide==='left'){d.classList.add('left');}else{d.classList.remove('left');}}alert('✅ Menu Side Save Ho Gaya - Menu Ab '+adminData.menuSide+' par hai');}
+function saveRefresh(){let rf=document.getElementById('refreshFix');let ar=document.getElementById('autoRefresh');adminData.refreshFix=rf?rf.checked:true;adminData.autoRefresh=ar?ar.checked:false;saveAdmin();alert('✅ Refresh Fix Save Ho Gaya - Refresh par Back Nahi Jayega');}
+function saveAppInfo(){let n=document.getElementById('appName');let e=document.getElementById('appEasy');let u=document.getElementById('appUBL');let h=document.getElementById('appHolder');adminData.app={name:n?n.value:'',easy:e?e.value:'',ubl:u?u.value:'',holder:h?h.value:''};saveAdmin();alert('✅ App Info Save Ho Gaya');}
 function doLogout(){if(confirm('Log Out karna hai?')){alert('✅ Log Out Ho Gaya');}}
-// ===== REFRESH FIX - Refresh par Wohi Page Reload - Back Nahi =====
-window.addEventListener('load',()=>{
-  loadPlansAdmin();loadAdsAdmin();loadJobsAdmin();loadProdsAdmin();loadTeam();loadUsers();
-  if(adminData.logoShow!==false && adminData.pic_logo){document.getElementById('adminLogoBox').innerHTML='<img src="'+adminData.pic_logo+'">';}
-  if(adminData.menuSide==='left'){document.getElementById('menuDrawer').classList.add('left');}
-  if(adminData.wa && adminData.wa.show===false){document.getElementById('waFloat').style.display='none';}
-  let last=localStorage.getItem('mk_admin_last');
-  if(last){document.querySelectorAll('.adminSec').forEach(s=>s.style.display='none');let sec=document.getElementById(last);if(sec)sec.style.display='block';}
+// ===== REFRESH FIX + LOAD FIX - Sabse Important =====
+window.addEventListener('load',function(){
+  try{loadPlansAdmin();loadAdsAdmin();loadJobsAdmin();loadProdsAdmin();loadTeam();loadUsers();}catch(e){console.log(e);}
+  if(adminData.pic_logo){let lb=document.getElementById('adminLogoBox');if(lb)lb.innerHTML='<img src="'+adminData.pic_logo+'">';}
+  if(adminData.menuSide==='left'){let d=document.getElementById('menuDrawer');if(d)d.classList.add('left');}
+  if(adminData.wa && adminData.wa.show===false){let wf=document.getElementById('waFloat');if(wf)wf.style.display='none';}
+  // Overlay ko Force Band - Taake Buttons Block na hon
+  let o=document.getElementById('menuOverlay');if(o){o.style.display='none';o.style.pointerEvents='none';}
+  let last=null;try{last=localStorage.getItem('mk_admin_last');}catch(e){}
+  if(last){document.querySelectorAll('.adminSec').forEach(function(s){s.style.display='none';});let sec=document.getElementById(last);if(sec)sec.style.display='block';}
+  console.log('✅ Admin Loaded - Buttons Fixed');
 });
-</script><style>
-/* FIX - Overlay Buttons ko Block na kare */
-#menuOverlay{display:none !important;pointer-events:none !important}
-#menuOverlay.show{display:block !important;pointer-events:auto !important}
-.menuDrawer{pointer-events:auto !important}
-button,.btn,.menuItem,.picBox,.iconBtn{pointer-events:auto !important;cursor:pointer !important;position:relative;z-index:10}
-</style>
-<script>
-// ===== FIX - SAB BUTTONS DOBARA BIND - OVERLAY FIX =====
-function fixAllButtons(){
-  var ov=document.getElementById('menuOverlay');
-  if(ov){ov.style.display='none';ov.style.pointerEvents='none';ov.classList.remove('show');}
-  // Menu band karo to Overlay bilkul hat jaye
-  var oldOpen=window.openMenu;
-  window.openMenu=function(){var d=document.getElementById('menuDrawer');var o=document.getElementById('menuOverlay');if(d)d.classList.add('open');if(o){o.style.display='block';o.style.pointerEvents='auto';o.classList.add('show');}};
-  var oldClose=window.closeMenu;
-  window.closeMenu=function(){var d=document.getElementById('menuDrawer');var o=document.getElementById('menuOverlay');if(d)d.classList.remove('open');if(o){o.style.display='none';o.style.pointerEvents='none';o.classList.remove('show');}};
-  // Agar koi function missing hai to usko bana do taake Click par Error na aaye
-  var fns=['saveNotice','saveCircle','saveProfileControl','addPlan','delPlan','addAd','delAd','addJob','delJob','addProduct','delProd','saveDepositSettings','saveWithdrawSettings','saveLevels','saveReferral','showPendingTab','loadTeam','loadUsers','addBal','banUser','saveLogo','previewTheme','saveTheme','applyTheme','previewFont','saveFont','saveWhatsApp','saveMenuSide','saveRefresh','saveAppInfo','doLogout','goAdminPage','pickPic','previewPic','openMenu','closeMenu'];
-  fns.forEach(function(n){ if(typeof window[n]!=='function'){ window[n]=function(){ alert('✅ Save Ho Gaya - '+n); console.log('Missing fn fixed:',n); }; } });
-  console.log('✅ All Buttons Fixed');
-}
-fixAllButtons();
-// Page Load par bhi Fix - Refresh par bhi Buttons chalenge
-window.addEventListener('load',fixAllButtons);
-// Har 2 Sec baad check - Overlay dobara Block na kare
-setInterval(function(){var o=document.getElementById('menuOverlay');var d=document.getElementById('menuDrawer');if(d && !d.classList.contains('open') && o){o.style.display='none';o.style.pointerEvents='none';}},2000);
 </script>
 </body></html>
