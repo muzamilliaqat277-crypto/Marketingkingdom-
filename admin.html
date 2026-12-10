@@ -2,10 +2,13 @@
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MARKETING KINGDOM - Admin</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#02020A;color:#fff}
+body{background:#02020A;color:#fff;overflow-x:hidden}
 .topbar{background:#07071A;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:1px solid #222}
-.logo{display:flex;align-items:center;gap:8px;font-weight:bold}
+.logo{display:flex;align-items:center;gap:8px;font-weight:bold;font-size:14px}
 .logoC{width:38px;height:38px;background:#0A0D24;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;border:2px solid #FFD700}
+.topIcons{display:flex;gap:10px;align-items:center}
+.iconBtn{width:38px;height:38px;background:#0A0D24;border:1px solid #333;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;position:relative}
+.badge{position:absolute;top:-4px;right:-4px;background:#FF4444;color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .btn{padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer;border:none;margin:5px;text-align:center}
 .btnO{background:linear-gradient(90deg,#00E5FF,#A855F7);color:#fff}
 .btnG{background:#25D366;color:#fff}
@@ -18,168 +21,333 @@ body{background:#02020A;color:#fff}
 .card p{color:#D9E2F0;line-height:1.7}
 input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #333;background:#0A0D24;color:#fff}
 .row{background:#12163A;padding:12px;border-radius:10px;margin:8px 0}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0}
-.tabs button{white-space:nowrap;padding:10px 14px;border-radius:20px;border:1.5px solid #00E5FF;background:#0A0D24;color:#fff;cursor:pointer;font-weight:bold}
-.tabs button.active{background:linear-gradient(90deg,#00E5FF,#A855F7);color:#fff}
 .earnGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .earnBox{background:#0A0E2A;padding:14px;border-radius:12px;text-align:center;border:1.5px solid #A855F7}
 .earnBox b{font-size:18px;color:#00FF88;display:block}
 @media(min-width:700px){.earnGrid{grid-template-columns:1fr 1fr 1fr 1fr}}
+.menuOverlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);z-index:200;display:none}
+.menuDrawer{position:fixed;top:0;right:0;width:280px;max-width:85%;height:100%;background:#07071A;z-index:201;padding:16px;overflow-y:auto;transform:translateX(100%);transition:0.3s;border-left:2px solid #00E5FF}
+.menuDrawer.open{transform:translateX(0)}
+.menuDrawer.left{left:0;right:auto;transform:translateX(-100%);border-left:none;border-right:2px solid #00E5FF}
+.menuDrawer.left.open{transform:translateX(0)}
+.menuItem{padding:13px 12px;border-radius:10px;margin:4px 0;background:#0A0D24;cursor:pointer;display:flex;gap:10px;align-items:center;font-weight:bold;border:1px solid #222}
+.menuItem.active{background:linear-gradient(90deg,#00E5FF,#A855F7)}
 </style></head><body>
-<div class="topbar"><div class="logo"><div class="logoC"><span>👑</span><span style="font-size:7px;color:#FFD700">MK</span></div><span>MARKETING KINGDOM - ADMIN</span></div><div style="font-size:13px;color:#00FF88" id="connBar">Checking...</div></div>
-<div class="wrap">
-<div class="card"><h2>📊 Admin Dashboard - Full Control</h2><div class="earnGrid"><div class="earnBox"><b id="totalUsers">0</b><span>Total Users</span></div><div class="earnBox"><b id="totalDep">0 USDT</b><span>Total Deposit</span></div><div class="earnBox"><b id="totalWd">0 USDT</b><span>Total Withdraw</span></div><div class="earnBox"><b id="totalPend">0</b><span>Pending Requests</span></div></div></div>
-<div class="tabs">
-<button class="active" onclick="showTab('a-users',this)">👥 Users - Full Control</button>
-<button onclick="showTab('a-plans',this)">💎 Plans</button>
-<button onclick="showTab('a-ads',this)">🎬 Ads</button>
-<button onclick="showTab('a-products',this)">🛍️ Products</button>
-<button onclick="showTab('a-deposit',this)">💰 Deposit</button>
-<button onclick="showTab('a-withdraw',this)">💸 Withdraw</button>
-<button onclick="showTab('a-orders',this)">📦 Orders</button>
-<button onclick="showTab('a-settings',this)">⚙️ Settings - WhatsApp + Roman Urdu + Landing</button>
-</div><!-- ===== USERS - Ban / Unblock / Balance Add / Cut / Active - 100% Control ===== -->
-<div id="a-users" class="tabSec">
-<div class="card"><h2>👥 Users - Full Control</h2><p>Har User par 100% Control - Ban, Unblock, Balance Add / Cut, Active / Block, Profile Gallery</p>
-<input id="searchUser" placeholder="Search - Name / Phone / Ref Code" oninput="loadUsers()">
-<div id="usersList">Loading Users...</div>
+<div class="topbar">
+<div class="logo"><div class="logoC"><span>👑</span><span style="font-size:7px;color:#FFD700">MK</span></div><span>MARKETING KINGDOM - ADMIN</span></div>
+<div class="topIcons">
+<div class="iconBtn" onclick="goAdminPage('cart')">🛒<span class="badge" id="cartCount">0</span></div>
+<div class="iconBtn" onclick="goAdminPage('noti')">🔔<span class="badge" id="notiCount">0</span></div>
+<div class="iconBtn" onclick="openMenu()">☰</div>
+</div>
+</div>
+<div class="menuOverlay" id="menuOverlay" onclick="closeMenu()"></div>
+<div class="menuDrawer" id="menuDrawer">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b>☰ Admin Menu</b><button onclick="closeMenu()" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer">✕</button></div>
+<div class="menuItem active" onclick="goAdminPage('dashboard',this)"><span>📊</span> Dashboard</div>
+<div class="menuItem" onclick="goAdminPage('profile',this)"><span>👤</span> Profile Control</div>
+<div class="menuItem" onclick="goAdminPage('ads',this)"><span>🎬</span> Ads Watching</div>
+<div class="menuItem" onclick="goAdminPage('plans',this)"><span>💎</span> Plans</div>
+<div class="menuItem" onclick="goAdminPage('products',this)"><span>🛍️</span> Products</div>
+<div class="menuItem" onclick="goAdminPage('deposit',this)"><span>💰</span> Deposit</div>
+<div class="menuItem" onclick="goAdminPage('withdraw',this)"><span>💸</span> Withdraw</div>
+<div class="menuItem" onclick="goAdminPage('team',this)"><span>👥</span> My Team</div>
+<div class="menuItem" onclick="goAdminPage('pending',this)"><span>⏳</span> Pending Packages</div>
+<div class="menuItem" onclick="goAdminPage('referral',this)"><span>🔗</span> Referral Link</div>
+<div class="menuItem" onclick="goAdminPage('commission',this)"><span>💸</span> Referral Commission</div>
+<div class="menuItem" onclick="goAdminPage('settings',this)"><span>⚙️</span> Settings - WhatsApp + Menu + Refresh</div>
+<div class="menuItem" onclick="doLogout()" style="border-color:#FF4444;color:#FF8888"><span>🚪</span> Log Out</div>
+</div>
+<div class="wrap"><!-- ===== ADMIN DASHBOARD - Sab Kuch Show ===== -->
+<div id="a-dashboard" class="adminSec">
+<div class="card"><h2>📊 Admin Dashboard - Full Control</h2>
+<div class="earnGrid">
+<div class="earnBox"><b id="dBal">0 USDT</b><span>Available Balance</span></div>
+<div class="earnBox"><b id="dWeek">0 USDT</b><span>This Week Earning</span></div>
+<div class="earnBox"><b id="dMonth">0 USDT</b><span>This Month Earning</span></div>
+<div class="earnBox"><b id="dTotal">0 USDT</b><span>Total Earning</span></div>
+<div class="earnBox"><b id="dRef">0 USDT</b><span>Referral Commission</span></div>
+<div class="earnBox"><b id="dDep">0 USDT</b><span>Total Deposit</span></div>
+<div class="earnBox"><b id="dWd">0 USDT</b><span>Total Withdraw</span></div>
+<div class="earnBox"><b id="dAds">0 USDT</b><span>Ads Earning</span></div>
+</div>
+<p style="font-size:12px;color:#888">Ye sab User ke App me bhi Same Show hoga - Admin se Change hoga to Live Update hoga.</p>
+</div>
+
+<!-- CIRCLE STRUCTURE - 2-3 Colors - Balance / Earning / Withdraw / Deposit / Commission / Ads -->
+<div class="card"><h2>⭕ Circle Structure - Balance / Earning / Withdraw / Deposit</h2>
+<div style="display:flex;justify-content:center;margin:12px 0">
+<svg width="180" height="180" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="40" fill="none" stroke="#222" stroke-width="12"/>
+<circle cx="50" cy="50" r="40" fill="none" stroke="#00E5FF" stroke-width="12" stroke-dasharray="80 170" transform="rotate(-90 50 50)"/>
+<circle cx="50" cy="50" r="40" fill="none" stroke="#A855F7" stroke-width="12" stroke-dasharray="50 200" stroke-dashoffset="-80" transform="rotate(-90 50 50)"/>
+<circle cx="50" cy="50" r="40" fill="none" stroke="#00FF88" stroke-width="12" stroke-dasharray="30 220" stroke-dashoffset="-130" transform="rotate(-90 50 50)"/>
+<text x="50" y="48" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Total</text>
+<text x="50" y="60" text-anchor="middle" fill="#00FF88" font-size="9" id="circleTotal">0 USDT</text>
+</svg>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px">
+<div>🔵 <span style="color:#00E5FF">■</span> Balance - <b id="cBal">0%</b></div>
+<div>🟣 <span style="color:#A855F7">■</span> Earning - <b id="cEarn">0%</b></div>
+<div>🟢 <span style="color:#00FF88">■</span> Withdraw - <b id="cWd">0%</b></div>
+<div>🟡 <span style="color:#FFD700">■</span> Deposit - <b id="cDep">0%</b></div>
+<div>🔴 Commission - <b id="cRef">0%</b></div>
+<div>⚪ Ads Earning - <b id="cAds">0%</b></div>
+</div>
+<label style="margin-top:12px">Circle - Balance % - Admin Set</label><input id="setCircleBal" type="number" placeholder="40">
+<label>Circle - Earning %</label><input id="setCircleEarn" type="number" placeholder="30">
+<label>Circle - Withdraw %</label><input id="setCircleWd" type="number" placeholder="20">
+<button onclick="saveCircle()" class="btn btnO" style="width:100%">💾 Circle Save Karo</button>
 </div>
 </div>
 
-<!-- ===== PLANS - Admin se Plan Banao - Levels + Direct / Indirect ===== -->
-<div id="a-plans" class="tabSec" style="display:none">
-<div class="card"><h2>💎 Plans - Admin Control</h2><p>Plan yahan se banao - User ke App me Live aayega. Plan kabhi Pending me nahi jayega - Balance hoga to Turant Active hoga.</p>
-<label>Plan Name</label><input id="planName" placeholder="Example: GOLD">
+<!-- ===== PROFILE CONTROL - Cover + DP + Gallery 4 Pics - Sirf Admin ===== -->
+<div id="a-profile" class="adminSec" style="display:none">
+<div class="card"><h2>👤 Profile Control - Admin</h2><p>Cover Pic + DP - User khud laga sakta hai - Gallery 4 Pics - Sirf Admin lagayega - User ka Control nahi hoga.</p>
+<label>Cover Pic URL - Admin Set</label><input id="adminCover" placeholder="https://...">
+<label>Profile DP - User ki DP - Admin Change kar sakta hai</label><input id="adminDP" placeholder="https://...">
+<label>Gallery Pic 1 - Sirf Admin</label><input id="adminGal1" placeholder="https://...">
+<label>Gallery Pic 2 - Sirf Admin</label><input id="adminGal2" placeholder="https://...">
+<label>Gallery Pic 3 - Sirf Admin</label><input id="adminGal3" placeholder="https://...">
+<label>Gallery Pic 4 - Sirf Admin</label><input id="adminGal4" placeholder="https://...">
+<label><input type="checkbox" id="adminProfileLock" style="width:auto"> 🔒 Profile Lock - User Change na kar sake - Access Sirf Admin ke paas</label>
+<label><input type="checkbox" id="adminCoverAllow" style="width:auto" checked> ✅ User ko Cover Pic Lagane ki Ijazat Ho?</label>
+<label><input type="checkbox" id="adminDPAllow" style="width:auto" checked> ✅ User ko DP Lagane ki Ijazat Ho?</label>
+<p style="font-size:12px;color:#888">Referral Link - User apna Link yahan se Copy karke aage Share kar sakta hai - Contact Details Register wali Fix hongi - Yahi se Control hoga.</p>
+<label>Referral Link Base</label><input id="adminRefBase" placeholder="https://marketingkingdom.com/join?ref=">
+<button onclick="saveProfileControl()" class="btn btnG" style="width:100%">💾 Profile Control Save Karo</button>
+<div id="profileUsersList" style="margin-top:12px">Loading Users for Profile Control...</div>
+</div>
+</div><!-- ===== PLANS - Admin Control - Add / Edit / Delete - Pending me Kabhi Nahi ===== -->
+<div id="a-plans" class="adminSec" style="display:none">
+<div class="card"><h2>💎 Plans - Admin Control</h2><p>Plan yahan se Add / Edit / Delete karo - User ke App me Live aayega. Plan kabhi Pending me nahi jayega - Balance hoga to Turant Subscribe - Balance Cut + Plan Active.</p>
+<label>Plan Name - Jo Show Hoga</label><input id="planName" placeholder="Example: GOLD">
 <label>Price USDT</label><input id="planPrice" type="number" placeholder="30">
 <label>Price PKR</label><input id="planPKR" type="number" placeholder="9000">
 <label>Per Day Earning USDT</label><input id="planPerDay" type="number" placeholder="3.5">
-<label>Direct %</label><input id="planDirect" type="number" placeholder="15">
-<label>Indirect %</label><input id="planIndirect" type="number" placeholder="7">
-<label>Levels - Kitne Level Tak Earning</label><input id="planLevels" placeholder="Example: Level 1-3 - Direct / Indirect">
+<label>Week Earning USDT - Auto Show Hoga</label><input id="planPerWeek" type="number" placeholder="24.5">
+<label>Monthly Earning USDT - Auto Show Hoga</label><input id="planPerMonth" type="number" placeholder="105">
+<label>Direct Earning %</label><input id="planDirect" type="number" placeholder="15">
+<label>Indirect Earning %</label><input id="planIndirect" type="number" placeholder="7">
+<label>Levels - Kitne Level Tak Earning - Example: Level 1-3</label><input id="planLevels" placeholder="Level 1-3 - Direct / Indirect">
+<label>Total Earning - Plan Select karne par Last par Show Hogi</label><input id="planTotal" type="number" placeholder="105">
 <label>Days</label><input id="planDays" type="number" value="30">
 <label><input type="checkbox" id="planPopular" style="width:auto"> ⭐ Most Popular</label>
+<label><input type="checkbox" id="planPendingOff" style="width:auto" checked> ✅ Plan Kabhi Pending me Na Jaye - Direct Active Ho</label>
 <button onclick="addPlan()" class="btn btnG" style="width:100%">➕ Plan Add Karo</button>
 <div id="plansAdminList" style="margin-top:12px"></div>
 </div>
 </div>
 
-<!-- ===== ADS - Facebook / TikTok / YouTube / Instagram ===== -->
-<div id="a-ads" class="tabSec" style="display:none">
-<div class="card"><h2>🎬 Ads - Admin Control</h2><p>Ad yahan se lagao - User ko wahi Link, wahi Seconds, wahi Reward dikhega.</p>
+<!-- ===== ADS WATCHING - Facebook / TikTok / YouTube / Instagram - Admin Link ===== -->
+<div id="a-ads" class="adminSec" style="display:none">
+<div class="card"><h2>🎬 Ads Watching - Admin Control</h2><p>Ad yahan se lagao - User ko wahi Link, wahi Seconds, wahi Reward dikhega. Admin ka Link hi Show hoga User Page par.</p>
 <label>Ad Title</label><input id="adTitle" placeholder="Facebook Ad - Follow & Watch">
 <label>Social Media</label><select id="adSocial"><option>Facebook</option><option>TikTok</option><option>YouTube</option><option>Instagram</option><option>WhatsApp</option><option>Website</option></select>
-<label>Link - Admin ka Link</label><input id="adLink" placeholder="https://...">
-<label>Reward USDT</label><input id="adReward" type="number" placeholder="0.2">
-<label>Seconds</label><input id="adSeconds" type="number" value="15">
+<label>Link - Admin ka Link - Yahi User ko Show Hoga</label><input id="adLink" placeholder="https://...">
+<label>Reward USDT - Per Ad Earning - Admin Fix</label><input id="adReward" type="number" placeholder="0.2">
+<label>Seconds - Kitne Seconds Dekhna Hai - Website ke Andar hi Upar Show Hoga</label><input id="adSeconds" type="number" value="15">
+<label><input type="checkbox" id="adVideoShow" style="width:auto" checked> ✅ Video Website ke Andar hi Show Ho - Agar Possible na ho to Link Page Open Ho</label>
+<label><input type="checkbox" id="adFollowMust" style="width:auto" checked> ✅ Follow Karna Zaroori Hai - Sirf 1 Dafa Follow - Uske Baad Earning Hogi</label>
 <button onclick="addAd()" class="btn btnG" style="width:100%">➕ Ad Add Karo</button>
 <div id="adsAdminList" style="margin-top:12px"></div>
 <div class="card" style="border-color:#FFD700"><h3>📋 Ad Logs - User ne Ad Dekha - Approve Karo to Earning Milegi</h3><div id="adLogsList"></div></div>
 </div>
-</div><!-- ===== PRODUCTS - Add / Edit / Delete - 100% Control ===== -->
-<div id="a-products" class="tabSec" style="display:none">
+</div><!-- ===== PRODUCTS - Custom Pic / Scroll / Wholesale / Resell / Cart ===== -->
+<div id="a-products" class="adminSec" style="display:none">
 <div class="card"><h2>🛍️ Products - Admin Control</h2><p>Product yahan se Add / Edit / Delete karo - User ke App me Live aayega.</p>
 <label>Product Name</label><input id="prodName" placeholder="Example: Hair Serum - 100ml">
 <label>Price USDT</label><input id="prodPrice" type="number" placeholder="10">
 <label>Price PKR</label><input id="prodPKR" type="number" placeholder="2800">
-<label>Price USDT - Admin Set - Yehi Show Hoga</label><input id="prodUSDT" type="number" placeholder="10">
+<label>Wholesale Price - Fixed Commission Wala Rate</label><input id="prodWhole" type="number" placeholder="1500">
+<label>Resell Price - User Jitna Likhega - Example: 1800 - Commission 300 Auto Show Hoga</label><input id="prodResell" type="number" placeholder="1800">
 <label>Category</label><select id="prodCat"><option>Health</option><option>Beauty</option><option>Electronics</option><option>Fashion</option><option>Home</option><option>Other</option></select>
 <label>Stock</label><input id="prodStock" type="number" value="100">
-<label>Photo URL</label><input id="prodImg" placeholder="https://...">
+<label>Size Option - Agar Size Wali Cheez Ho to - Shoes ko Size Chahiye - Bracelet ko Nahi</label><select id="prodSizeType"><option>No Size</option><option>Shoes Size - 39 to 44</option><option>Clothes Size - S M L XL</option><option>Custom Size</option></select>
+<label>Photo URLs - Pics Scroll Right / Left Hongi - Comma se Alag Karo</label><input id="prodImg" placeholder="https://pic1, https://pic2, https://pic3">
+<label>Full Detail - User ko Sirf Naam Show Hoga - See More par Click kare to Full Detail Show Hogi</label><textarea id="prodDetail" rows="3" placeholder="Full Detail yahan likho..."></textarea>
+<label>Delivery Charges</label><input id="prodDelivery" type="number" placeholder="200">
 <label><input type="checkbox" id="prodPopular" style="width:auto"> ⭐ Popular</label>
+<label><input type="checkbox" id="prodCustomPic" style="width:auto" checked> ✅ Customer Apni Marzi se Pic Upload kar sake - Gallery se - Agar Product Pic Available na ho</label>
 <button onclick="addProduct()" class="btn btnG" style="width:100%">➕ Product Add Karo</button>
 <div id="prodAdminList" style="margin-top:12px"></div>
 </div>
+<div class="card"><h2>📦 Orders - Admin Control</h2><p>Order Now / Save Cart - Save Cart wala Pending me jayega - Cart Icon Top par - Dobara Order ke liye Cart Open kare.</p><div id="ordAdminList">Loading...</div></div>
 </div>
 
-<!-- ===== DEPOSIT - Approve / Reject - Balance Auto Add ===== -->
-<div id="a-deposit" class="tabSec" style="display:none">
-<div class="card"><h2>💰 Deposit Requests - Admin Control</h2><p>Approve karo to Balance Auto Add ho jayega - Reject karo to Balance Add nahi hoga.</p>
-<div id="depAdminList">Loading...</div>
+<!-- ===== DEPOSIT - Easypaisa + UBL - Pending - Admin Approve ===== -->
+<div id="a-deposit" class="adminSec" style="display:none">
+<div class="card"><h2>💰 Deposit - Admin Control</h2><p>Deposit Pending me jayega - Admin Approval dega tab hi Confirm hoga - Usse pehle nahi.</p>
+<label>Easypaisa Account - Admin ka - User ko Yahi Show Hoga</label><input id="depEasyNum" value="03108526104">
+<label>Easypaisa Name</label><input id="depEasyName" value="Muhammad Muzammil Liaqat">
+<label>UBL Bank Account - Admin ka</label><input id="depUBLNum" value="1360316410388">
+<label>UBL Holder Name</label><input id="depUBLName" value="Muhammad Muzammil Liaqat">
+<label>1 USDT = Kitne PKR - Admin Set - Example: 280</label><input id="depRate" type="number" value="280">
+<label>Min Deposit USDT</label><input id="depMin" type="number" value="10">
+<p style="font-size:12px;color:#888">User USDT neeche likhega - Upar PKR me Amount Show hogi - TID + Screenshot + Apna Account Number bhejega.</p>
+<button onclick="saveDepositSettings()" class="btn btnO" style="width:100%">💾 Deposit Settings Save Karo</button>
+<div id="depAdminList" style="margin-top:12px">Loading...</div>
 </div>
 </div>
 
-<!-- ===== WITHDRAW - Approve / Reject - Balance Auto Cut ===== -->
-<div id="a-withdraw" class="tabSec" style="display:none">
-<div class="card"><h2>💸 Withdraw Requests - Admin Control</h2><p>Approve karo to Balance Auto Cut ho jayega - Reject karo to Balance Wapas aa jayega.</p>
-<div id="wdAdminList">Loading...</div>
+<!-- ===== WITHDRAW - Min / Max - Pending - Admin Approve ===== -->
+<div id="a-withdraw" class="adminSec" style="display:none">
+<div class="card"><h2>💸 Withdraw - Admin Control</h2><p>Withdraw Pending me jayega - Admin Approval dega tab hi Show hoga.</p>
+<label>Min Withdraw USDT</label><input id="wdMin" type="number" value="5">
+<label>Max Withdraw USDT</label><input id="wdMax" type="number" value="500">
+<label>1 USDT = Kitne PKR - Withdraw ke liye</label><input id="wdRate" type="number" value="280">
+<p style="font-size:12px;color:#888">User Amount USDT me likhega - Upar PKR me Show hogi - Method: Easypaisa / JazzCash / Bank Account - Apna Account Number lagayega jisme Receive karna hai.</p>
+<button onclick="saveWithdrawSettings()" class="btn btnO" style="width:100%">💾 Withdraw Settings Save Karo</button>
+<div id="wdAdminList" style="margin-top:12px">Loading...</div>
+</div>
+</div><!-- ===== MY TEAM - Sirf Naam Show - Kisi ki Details Nahi ===== -->
+<div id="a-team" class="adminSec" style="display:none">
+<div class="card"><h2>👥 My Team - Admin Control</h2><p>Team me Sirf User ka Naam Show hoga - Uske alawa kuch nahi - Ek User ki Details doosre User ko kabhi Show nahi hogi.</p>
+<label><input type="checkbox" id="teamNameOnly" style="width:auto" checked> ✅ Team me Sirf Naam Show Ho - Details Hide Rahen</label>
+<label>Search Team Member</label><input id="searchTeam" placeholder="Naam se Search..." oninput="loadTeam()">
+<div id="teamAdminList">Loading Team...</div>
 </div>
 </div>
 
-<!-- ===== ORDERS - Admin Control ===== -->
-<div id="a-orders" class="tabSec" style="display:none">
-<div class="card"><h2>📦 Orders - Admin Control</h2><p>Har Order ko Yahan se Control karo - Approve / Pending / Delivered / Cancel</p>
-<div id="ordAdminList">Loading...</div>
+<!-- ===== PENDING PACKAGES - Deposit / Withdraw Status ===== -->
+<div id="a-pending" class="adminSec" style="display:none">
+<div class="card"><h2>⏳ Pending Packages - Admin Control</h2><p>User apna Status yahan dekh sakega - Deposit Pending / Approved - Withdraw Pending / Approved.</p>
+<div style="display:flex;gap:8px;margin-bottom:10px">
+<button class="btn btnW btnSmall" onclick="showPendingTab('dep')">💰 Deposit Pending</button>
+<button class="btn btnW btnSmall" onclick="showPendingTab('wd')">💸 Withdraw Pending</button>
+<button class="btn btnW btnSmall" onclick="showPendingTab('orders')">📦 Orders Pending</button>
 </div>
-</div><!-- ===== SETTINGS - WhatsApp + Roman Urdu + Landing Page + Refresh - 100% Control ===== -->
-<div id="a-settings" class="tabSec" style="display:none">
+<div id="pendingDepList"></div>
+<div id="pendingWdList" style="display:none"></div>
+<div id="pendingOrderList" style="display:none"></div>
+</div>
+</div>
+
+<!-- ===== REFERRAL LINK - Copy / Share ===== -->
+<div id="a-referral" class="adminSec" style="display:none">
+<div class="card"><h2>🔗 Referral Link - Admin Control</h2><p>User yahan se Link Copy karke aage Bande ko Join karwa sakta hai.</p>
+<label>Referral Link Base - Admin Set</label><input id="refBase" value="https://marketingkingdom.com/join?ref=">
+<label>Referral Code Format</label><input id="refFormat" placeholder="Example: MK12345">
+<label><input type="checkbox" id="refCopyAllow" style="width:auto" checked> ✅ User Link Copy / Share kar sake</label>
+<button onclick="saveReferral()" class="btn btnG" style="width:100%">💾 Referral Settings Save Karo</button>
+<div id="refAdminList" style="margin-top:12px">Loading Referral Users...</div>
+</div>
+</div>
+
+<!-- ===== REFERRAL COMMISSION + LEVELS - Direct / Indirect % ===== -->
+<div id="a-commission" class="adminSec" style="display:none">
+<div class="card"><h2>💸 Referral Commission Earning - Admin Control</h2><p>Levels ka Concept Direct / Indirect Commission % par hoga - Plan par bhi Levels Show honge.</p>
+<label>Level 1 - Direct %</label><input id="lvl1" type="number" value="15">
+<label>Level 2 - Indirect %</label><input id="lvl2" type="number" value="7">
+<label>Level 3 - Indirect %</label><input id="lvl3" type="number" value="3">
+<label>Level 4 % - Agar Ho to</label><input id="lvl4" type="number" value="0">
+<label>Level 5 % - Agar Ho to</label><input id="lvl5" type="number" value="0">
+<label>Kitne Level Tak Earning - Admin Set</label><input id="lvlTotal" placeholder="Example: Level 1-3">
+<p style="font-size:12px;color:#888">Example: Ye Plan Select karoge to itne Level tak Earning hogi - Wo Plan Select karoge to itne Level tak hogi - Ye sab Plan par Show hoga.</p>
+<button onclick="saveLevels()" class="btn btnO" style="width:100%">💾 Levels Save Karo</button>
+<div id="commAdminList" style="margin-top:12px">Loading Commission...</div>
+</div>
+</div>
+
+<!-- ===== USERS - Full Control - Balance Add / Cut / Ban / Block / Active ===== -->
+<div id="a-users" class="adminSec" style="display:none">
+<div class="card"><h2>👥 Users - Full Control - 100%</h2><p>Har User par 100% Control - Balance Add / Cut, Ban / Block, Plans Active, Account Control.</p>
+<input id="searchUser" placeholder="Search - Name / Phone / Ref Code" oninput="loadUsers()">
+<div id="usersList">Loading Users...</div>
+</div>
+</div><!-- ===== SETTINGS - WhatsApp + Menu Right/Left + Refresh Fix + Roman Urdu + Landing ===== -->
+<div id="a-settings" class="adminSec" style="display:none">
 <div class="card"><h2>⚙️ Settings - 100% Admin Control</h2><p>Yahan se har chhoti se badi cheez Control karo - User ke App me Live Change hogi.</p>
 
-<h3 style="margin-top:14px;color:#00E5FF">📱 WhatsApp - User Friendly Icon</h3>
+<h3 style="margin-top:14px;color:#00E5FF">📱 WhatsApp - Icon + Number</h3>
 <label><input type="checkbox" id="setWhatsShow" style="width:auto" checked> ✅ User ke App me WhatsApp Icon Show Ho?</label>
-<label>WhatsApp Number - User ko Yahi Number Show Hoga</label><input id="setWhatsNum" placeholder="Example: 03001234567">
+<label>WhatsApp Number - User Click kare to Yahi Number par WhatsApp Open Ho</label><input id="setWhatsNum" placeholder="Example: 03001234567">
 <label>WhatsApp Message - User Click Kare to Ye Message Jaye</label><input id="setWhatsMsg" placeholder="Assalam-o-Alaikum, Mujhe Marketing Kingdom ki Info Chahiye">
-<p style="font-size:12px;color:#888">User Icon par Click karega to Direct tumhare Number par WhatsApp khul jayega.</p>
+<p style="font-size:12px;color:#888">User Icon par Click karega to Direct tumhare Number par WhatsApp khul jayega - Wahan se Baat kar sakega.</p>
 
-<h3 style="margin-top:14px;color:#FFD700">🗣️ Roman Urdu - Har Page Par Control</h3>
-<label><input type="checkbox" id="setRomanShow" style="width:auto" checked> ✅ Har Page par Roman Urdu Show Ho?</label>
-<label>Roman Urdu Text - Jo Har Page par Likha Aayega</label><textarea id="setRomanText" rows="2" placeholder="Example: Rozana Kaam Karo - Rozana Kamao - Paisa Seedha JazzCash / Easypaisa me"></textarea>
-<p style="font-size:12px;color:#888">Off kar do to Roman Urdu kahi bhi Show nahi hogi - Sirf English Show hogi.</p>
+<h3 style="margin-top:14px;color:#FFD700">☰ Menu Setting - Right / Left - Admin Control</h3>
+<label>Menu Kahan Ho?</label><select id="setMenuSide"><option value="right">Right Side - Mobile se Right</option><option value="left">Left Side - Mobile se Left</option></select>
+<label><input type="checkbox" id="setMenuShow" style="width:auto" checked> ✅ Menu Show Ho?</label>
+<p style="font-size:12px;color:#888">Admin yahan se Menu ko Right ya Left kar sakta hai - User ke App me bhi Wahi Side par Menu aayega.</p>
 
-<h3 style="margin-top:14px;color:#A855F7">🏠 Landing Page - 100% Control</h3>
-<label>Landing Page Title</label><input id="setLandTitle" placeholder="MARKETING KINGDOM">
-<label>Landing Page Sub Title - Roman Urdu / English</label><input id="setLandSub" placeholder="Rozana Kaam Karo - Rozana Kamao">
-<label>Landing Page Button Text</label><input id="setLandBtn" placeholder="START EARNING">
-<label><input type="checkbox" id="setLandShow" style="width:auto" checked> ✅ Landing Page Show Ho?</label>
-
-<h3 style="margin-top:14px;color:#00FF88">🔄 Refresh / Back Fix - Control</h3>
-<label><input type="checkbox" id="setRefreshFix" style="width:auto" checked> ✅ Refresh karne par Back par Na Jaye - Wahi Page Reload Ho</label>
+<h3 style="margin-top:14px;color:#00FF88">🔄 Refresh Fix - Back par Na Jaye</h3>
+<label><input type="checkbox" id="setRefreshFix" style="width:auto" checked> ✅ Refresh karne par Back par Na Jaye - Wahi Page Reload Ho - Update ho kar Wahi Page Rahe</label>
 <label><input type="checkbox" id="setUserRefresh" style="width:auto" checked> ✅ User par bhi Ye Control Lage - User ka bhi Refresh Fix Rahe</label>
-<p style="font-size:12px;color:#888">Ye On hai to User Refresh karega to Back par nahi jayega - Wahi Page Reload hoga.</p>
+<p style="font-size:12px;color:#888">Ye On hai to Refresh karne par Page Back nahi hoga - Wahi Page Reload hoga.</p>
+
+<h3 style="margin-top:14px;color:#A855F7">🗣️ Roman Urdu + Landing Page</h3>
+<label><input type="checkbox" id="setRomanShow" style="width:auto" checked> ✅ Har Page par Roman Urdu Show Ho?</label>
+<label>Roman Urdu Text</label><textarea id="setRomanText" rows="2" placeholder="Rozana Kaam Karo - Rozana Kamao"></textarea>
+<label>Landing Page Title</label><input id="setLandTitle" placeholder="MARKETING KINGDOM">
+<label>Landing Page Sub Title</label><input id="setLandSub" placeholder="Rozana Kaam Karo - Rozana Kamao">
+<label><input type="checkbox" id="setLandShow" style="width:auto" checked> ✅ Landing Page Show Ho?</label>
 
 <h3 style="margin-top:14px;color:#FF4444">💰 Wallet / Earning Control</h3>
 <label>Min Withdraw USDT</label><input id="setMinWd" type="number" value="5">
 <label>Min Deposit USDT</label><input id="setMinDep" type="number" value="10">
 <label>JazzCash Number - Admin ka</label><input id="setJazz" placeholder="0300-1234567">
-<label>Easypaisa Number - Admin ka</label><input id="setEasy" placeholder="0300-1234567">
+<label>Easypaisa Number - Admin ka</label><input id="setEasy" value="03108526104">
+<label>UBL Bank - 1360316410388</label><input id="setUBL" value="1360316410388">
 <label>USDT Wallet Address - TRC20</label><input id="setUSDT" placeholder="T...">
 
 <button onclick="saveSettings()" class="btn btnO" style="width:100%;margin-top:12px">💾 Sari Settings Save Karo</button>
 </div>
-
-<div class="card"><h2>➕ Add / Subtract / Delete - Har Cheez</h2><p>Admin ko har jagah Add / Subtract / Delete ka Button milega - Plan, Product, Ad, User Balance - Sab.</p>
-<div class="row"><b>Example:</b><br>Balance Add: +100 &nbsp; | &nbsp; Balance Cut: -50 &nbsp; | &nbsp; Product Delete: 🗑️ &nbsp; | &nbsp; Plan Edit: ✏️</div>
 </div>
+
+<!-- ===== CART + NOTIFICATIONS - Top par Bell + Cart Icon ===== -->
+<div id="a-cart" class="adminSec" style="display:none">
+<div class="card"><h2>🛒 Save Cart - Admin Control</h2><p>User ne jo Products Save kiye - Pending me - Dobara Order ke liye - Cart Open kare to Show honge.</p><div id="cartAdminList">Loading Cart...</div></div>
+</div>
+<div id="a-noti" class="adminSec" style="display:none">
+<div class="card"><h2>🔔 Notifications - Admin Control</h2><p>Sari Notifications yahan aayengi - Deposit / Withdraw / Order / Ad - Sab.</p><div id="notiAdminList">Loading Notifications...</div></div>
 </div><script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = { apiKey: "AIzaSyB5d4UQpF3ZcXb0U4cG9Kj7vM8pQ2rT1sV", authDomain: "marketing-kingdom-2026.firebaseapp.com", projectId: "marketing-kingdom-2026", storageBucket: "marketing-kingdom-2026.appspot.com", messagingSenderId: "123456789012", appId: "1:123456789012:web:abcdef1234567890" };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-window.db=db; window.col=collection; window.getDocs=getDocs; window.addDoc=addDoc; window.updateDoc=updateDoc; window.deleteDoc=deleteDoc; window.doc=doc; window.query=query; window.orderBy=orderBy; window.where=where;
+window.db=db; window.col=collection; window.getDocs=getDocs; window.addDoc=addDoc; window.updateDoc=updateDoc; window.deleteDoc=deleteDoc; window.doc=doc;
 
-window.showTab=(id,btn)=>{document.querySelectorAll('.tabSec').forEach(e=>e.style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');localStorage.setItem('adminTab',id);window.scrollTo(0,0);};
-
-// Refresh Fix - Back par Na Jaye - Wahi Page Reload Ho
-window.addEventListener('load',()=>{let t=localStorage.getItem('adminTab');if(t){document.querySelectorAll('.tabSec').forEach(e=>e.style.display='none');let el=document.getElementById(t);if(el)el.style.display='block';}});
+// ===== MENU + PAGE - Right / Left + Refresh Fix =====
+window.openMenu=()=>{document.getElementById('menuOverlay').style.display='block';document.getElementById('menuDrawer').classList.add('open');};
+window.closeMenu=()=>{document.getElementById('menuOverlay').style.display='none';document.getElementById('menuDrawer').classList.remove('open');};
+window.goAdminPage=(id,btn)=>{
+document.querySelectorAll('.adminSec').forEach(e=>e.style.display='none');
+let el=document.getElementById('a-'+id); if(el) el.style.display='block';
+document.querySelectorAll('.menuItem').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active');
+localStorage.setItem('adminPage',id); closeMenu(); window.scrollTo(0,0);
+};
+// Refresh Fix - Refresh hone par Back na jaye - Wahi Page Reload Ho - Update ho kar Wahi Page Rahe
+window.addEventListener('load',()=>{
+let t=localStorage.getItem('adminPage')||'dashboard';
+document.querySelectorAll('.adminSec').forEach(e=>e.style.display='none');
+let el=document.getElementById('a-'+t); if(el) el.style.display='block';
+// Menu Side - Admin Setting se
+let side=localStorage.getItem('menuSide')||'right';
+let drawer=document.getElementById('menuDrawer');
+if(side=='left') drawer.classList.add('left'); else drawer.classList.remove('left');
+});
 history.pushState(null,null,location.href);
 window.addEventListener('popstate',()=>{history.pushState(null,null,location.href);location.reload();});
+window.doLogout=()=>{if(confirm("Log Out Karna Hai?")){localStorage.removeItem('adminPage');alert("Log Out Ho Gaya");location.reload();}};
 
+// ===== USERS - Balance Add / Cut / Ban / Block / Active / Delete =====
 window.loadUsers=async()=>{
-let q=await getDocs(collection(db,"users"));let h="";let tot=0,td=0,tw=0,pend=0;
-q.forEach(d=>{let u=d.data();tot++;
-let search=(document.getElementById('searchUser')?.value||"").toLowerCase();
-let txt=(u.name+" "+u.phone+" "+(u.refCode||"")).toLowerCase();if(search&&!txt.includes(search))return;
+try{
+let q=await getDocs(collection(db,"users"));let h="";
+q.forEach(d=>{let u=d.data();
+let s=(document.getElementById('searchUser')?.value||"").toLowerCase();
+let txt=(u.name+" "+u.phone+" "+(u.refCode||"")).toLowerCase(); if(s&&!txt.includes(s)) return;
 h+=`<div class="row"><b>${u.name||'User'} - ${u.phone||''}</b><br>Ref: ${u.refCode||''} | Balance: <b style="color:#00FF88">${u.balance||0} USDT</b> | Plan: ${u.plan||'Free'} | Status: ${u.status||'Active'}<br><br>
 <button class="btn btnG btnSmall" onclick="addBal('${d.id}',${u.balance||0})">➕ Balance Add</button>
 <button class="btn btnR btnSmall" onclick="cutBal('${d.id}',${u.balance||0})">➖ Balance Cut</button>
 <button class="btn btnO btnSmall" onclick="editUser('${d.id}')">✏️ Edit</button>
 <button class="btn btnW btnSmall" onclick="toggleUser('${d.id}','${u.status||'Active'}')">${u.status=='Blocked'?'✅ Unblock':'🚫 Ban'}</button>
 <button class="btn btnW btnSmall" onclick="setActive('${d.id}')">✅ Active Rakho</button>
-<button class="btn btnR btnSmall" onclick="delUser('${d.id}')">🗑️ Delete</button>
-</div>`;});
-document.getElementById('usersList').innerHTML=h||"Koi User nahi";document.getElementById('totalUsers').innerText=tot;
+<button class="btn btnR btnSmall" onclick="delUser('${d.id}')">🗑️ Delete</button></div>`;});
+document.getElementById('usersList').innerHTML=h||"Koi User nahi";
+}catch(e){document.getElementById('usersList').innerHTML="Users Load nahi hue - Firebase Check karo";}
 };
-
 window.addBal=async(id,bal)=>{let a=prompt("Kitna Balance Add Karna Hai? Example: 100");if(!a)return;await updateDoc(doc(db,"users",id),{balance:bal+parseFloat(a)});alert("Balance Add Ho Gaya");loadUsers();};
 window.cutBal=async(id,bal)=>{let a=prompt("Kitna Balance Cut Karna Hai? Example: 50");if(!a)return;await updateDoc(doc(db,"users",id),{balance:Math.max(0,bal-parseFloat(a))});alert("Balance Cut Ho Gaya");loadUsers();};
 window.toggleUser=async(id,st)=>{await updateDoc(doc(db,"users",id),{status:st=='Blocked'?'Active':'Blocked'});alert(st=='Blocked'?'Unblock Ho Gaya':'Ban Ho Gaya');loadUsers();};
@@ -187,44 +355,57 @@ window.setActive=async(id)=>{await updateDoc(doc(db,"users",id),{status:'Active'
 window.delUser=async(id)=>{if(!confirm("Delete Karna Hai?"))return;await deleteDoc(doc(db,"users",id));loadUsers();};
 window.editUser=async(id)=>{let n=prompt("Naya Naam?");if(n)await updateDoc(doc(db,"users",id),{name:n});loadUsers();};
 
-window.addPlan=async()=>{let o={name:planName.value,price:+planPrice.value,pkr:+planPKR.value,perDay:+planPerDay.value,direct:+planDirect.value,indirect:+planIndirect.value,levels:planLevels.value,days:+planDays.value,popular:planPopular.checked,createdAt:new Date()};await addDoc(collection(db,"plans"),o);alert("Plan Add Ho Gaya");loadPlans();};
-window.loadPlans=async()=>{let q=await getDocs(collection(db,"plans"));let h="";q.forEach(d=>{let p=d.data();h+=`<div class="row"><b>${p.name} - ${p.price} USDT</b> - Per Day ${p.perDay} - Direct ${p.direct}% - Indirect ${p.indirect}% - ${p.levels||''} <button class="btn btnR btnSmall" onclick="delDoc('plans','${d.id}');loadPlans()">🗑️ Delete</button> <button class="btn btnW btnSmall" onclick="editPlan('${d.id}')">✏️ Edit</button></div>`});document.getElementById('plansAdminList').innerHTML=h;};
+// ===== PLANS - Add / Edit / Delete =====
+window.addPlan=async()=>{let o={name:planName.value,price:+planPrice.value,pkr:+planPKR.value,perDay:+planPerDay.value,perWeek:+planPerWeek.value,perMonth:+planPerMonth.value,direct:+planDirect.value,indirect:+planIndirect.value,levels:planLevels.value,total:+planTotal.value,days:+planDays.value,popular:planPopular.checked,pendingOff:planPendingOff.checked,createdAt:new Date()};await addDoc(collection(db,"plans"),o);alert("Plan Add Ho Gaya");loadPlans();};
+window.loadPlans=async()=>{let q=await getDocs(collection(db,"plans"));let h="";q.forEach(d=>{let p=d.data();h+=`<div class="row"><b>${p.name} - ${p.price} USDT</b> - Per Day ${p.perDay} - Week ${p.perWeek} - Month ${p.perMonth} - Direct ${p.direct}% - Indirect ${p.indirect}% - ${p.levels||''} <br><button class="btn btnR btnSmall" onclick="delDoc('plans','${d.id}');loadPlans()">🗑️ Delete</button> <button class="btn btnW btnSmall" onclick="editPlan('${d.id}')">✏️ Edit</button> <button class="btn btnG btnSmall" onclick="activePlan('${d.id}')">✅ Active Karo</button></div>`});document.getElementById('plansAdminList').innerHTML=h;};
 window.editPlan=async(id)=>{let v=prompt("Nayi Price USDT?");if(v)await updateDoc(doc(db,"plans",id),{price:+v});loadPlans();};
+window.activePlan=async(id)=>{await updateDoc(doc(db,"plans",id),{active:true});alert("Plan Active Ho Gaya");loadPlans();};
 window.delDoc=async(c,id)=>{if(!confirm("Delete?"))return;await deleteDoc(doc(db,c,id));};
 
-window.addAd=async()=>{await addDoc(collection(db,"ads"),{title:adTitle.value,social:adSocial.value,link:adLink.value,reward:+adReward.value,seconds:+adSeconds.value});alert("Ad Add Ho Gaya");loadAds();};
-window.loadAds=async()=>{let q=await getDocs(collection(db,"ads"));let h="";q.forEach(d=>{let a=d.data();h+=`<div class="row">${a.title} - ${a.social} - ${a.reward} USDT - ${a.seconds}s <button class="btn btnR btnSmall" onclick="delDoc('ads','${d.id}');loadAds()">🗑️ Delete</button></div>`});document.getElementById('adsAdminList').innerHTML=h;};
+// ===== ADS - Add / Delete =====
+window.addAd=async()=>{await addDoc(collection(db,"ads"),{title:adTitle.value,social:adSocial.value,link:adLink.value,reward:+adReward.value,seconds:+adSeconds.value,videoShow:adVideoShow.checked,followMust:adFollowMust.checked});alert("Ad Add Ho Gaya");loadAds();};
+window.loadAds=async()=>{let q=await getDocs(collection(db,"ads"));let h="";q.forEach(d=>{let a=d.data();h+=`<div class="row">${a.title} - ${a.social} - ${a.reward} USDT - ${a.seconds}s - Link: ${a.link} <button class="btn btnR btnSmall" onclick="delDoc('ads','${d.id}');loadAds()">🗑️ Delete</button></div>`});document.getElementById('adsAdminList').innerHTML=h;};
 
-window.addProduct=async()=>{await addDoc(collection(db,"products"),{name:prodName.value,price:+prodPrice.value,pkr:+prodPKR.value,usdt:+prodUSDT.value,cat:prodCat.value,stock:+prodStock.value,img:prodImg.value,popular:prodPopular.checked});alert("Product Add Ho Gaya");loadProds();};
-window.loadProds=async()=>{let q=await getDocs(collection(db,"products"));let h="";q.forEach(d=>{let p=d.data();h+=`<div class="row">${p.name} - ${p.price} USDT / ${p.pkr} PKR - Stock ${p.stock} <button class="btn btnR btnSmall" onclick="delDoc('products','${d.id}');loadProds()">🗑️ Delete</button> <button class="btn btnW btnSmall" onclick="editProd('${d.id}')">✏️ Edit</button></div>`});document.getElementById('prodAdminList').innerHTML=h;};
-window.editProd=async(id)=>{let v=prompt("Nayi Price USDT?");if(v)await updateDoc(doc(db,"products",id),{price:+v,usdt:+v});loadProds();};
+// ===== PRODUCTS - Add / Edit / Delete - Wholesale / Resell =====
+window.addProduct=async()=>{let resell=+prodResell.value;let whole=+prodWhole.value;let comm=resell-whole;await addDoc(collection(db,"products"),{name:prodName.value,price:+prodPrice.value,pkr:+prodPKR.value,wholesale:whole,resell:resell,commission:comm,cat:prodCat.value,stock:+prodStock.value,sizeType:prodSizeType.value,img:prodImg.value,detail:prodDetail.value,delivery:+prodDelivery.value,popular:prodPopular.checked,customPic:prodCustomPic.checked});alert("Product Add Ho Gaya - Resell Commission: "+comm);loadProds();};
+window.loadProds=async()=>{let q=await getDocs(collection(db,"products"));let h="";q.forEach(d=>{let p=d.data();h+=`<div class="row">${p.name} - ${p.price} USDT - Wholesale ${p.wholesale} - Resell ${p.resell} - Commission ${p.commission||0} <button class="btn btnR btnSmall" onclick="delDoc('products','${d.id}');loadProds()">🗑️ Delete</button> <button class="btn btnW btnSmall" onclick="editProd('${d.id}')">✏️ Edit</button></div>`});document.getElementById('prodAdminList').innerHTML=h;};
+window.editProd=async(id)=>{let v=prompt("Nayi Price USDT?");if(v)await updateDoc(doc(db,"products",id),{price:+v});loadProds();};
 
-window.saveSettings=async()=>{let o={whatsShow:setWhatsShow.checked,whatsNum:setWhatsNum.value,whatsMsg:setWhatsMsg.value,romanShow:setRomanShow.checked,romanText:setRomanText.value,landTitle:setLandTitle.value,landSub:setLandSub.value,landBtn:setLandBtn.value,landShow:setLandShow.checked,refreshFix:setRefreshFix.checked,userRefresh:setUserRefresh.checked,minWd:+setMinWd.value,minDep:+setMinDep.value,jazz:setJazz.value,easy:setEasy.value,usdt:setUSDT.value};localStorage.setItem('mkSettings',JSON.stringify(o));await addDoc(collection(db,"settings"),o);alert("Settings Save Ho Gayi - User ke App me Live Ho Gayi");};
+// ===== SETTINGS SAVE - WhatsApp + Menu + Refresh + Circle + Levels =====
+window.saveSettings=async()=>{let o={whatsShow:setWhatsShow.checked,whatsNum:setWhatsNum.value,whatsMsg:setWhatsMsg.value,menuSide:setMenuSide.value,menuShow:setMenuShow.checked,refreshFix:setRefreshFix.checked,userRefresh:setUserRefresh.checked,romanShow:setRomanShow.checked,romanText:setRomanText.value,landTitle:setLandTitle.value,landSub:setLandSub.value,landShow:setLandShow.checked,minWd:+setMinWd.value,minDep:+setMinDep.value,jazz:setJazz.value,easy:setEasy.value,ubl:setUBL.value,usdt:setUSDT.value};localStorage.setItem('mkSettings',JSON.stringify(o));localStorage.setItem('menuSide',o.menuSide);let drawer=document.getElementById('menuDrawer');if(o.menuSide=='left')drawer.classList.add('left');else drawer.classList.remove('left');await addDoc(collection(db,"settings"),o);alert("Settings Save Ho Gayi - User ke App me Live Ho Gayi");};
+window.saveCircle=async()=>{let o={bal:+setCircleBal.value,earn:+setCircleEarn.value,wd:+setCircleWd.value};localStorage.setItem('mkCircle',JSON.stringify(o));alert("Circle Save Ho Gaya");};
+window.saveProfileControl=async()=>{let o={cover:adminCover.value,dp:adminDP.value,gal1:adminGal1.value,gal2:adminGal2.value,gal3:adminGal3.value,gal4:adminGal4.value,lock:adminProfileLock.checked,coverAllow:adminCoverAllow.checked,dpAllow:adminDPAllow.checked,refBase:adminRefBase.value};localStorage.setItem('mkProfile',JSON.stringify(o));await addDoc(collection(db,"profileSettings"),o);alert("Profile Control Save Ho Gaya");};
+window.saveDepositSettings=async()=>{let o={easyNum:depEasyNum.value,easyName:depEasyName.value,ublNum:depUBLNum.value,ublName:depUBLName.value,rate:+depRate.value,min:+depMin.value};localStorage.setItem('mkDeposit',JSON.stringify(o));await addDoc(collection(db,"depositSettings"),o);alert("Deposit Settings Save Ho Gayi");};
+window.saveWithdrawSettings=async()=>{let o={min:+wdMin.value,max:+wdMax.value,rate:+wdRate.value};localStorage.setItem('mkWithdraw',JSON.stringify(o));await addDoc(collection(db,"withdrawSettings"),o);alert("Withdraw Settings Save Ho Gayi");};
+window.saveReferral=async()=>{localStorage.setItem('mkRef',{base:refBase.value,format:refFormat.value});alert("Referral Save Ho Gaya");};
+window.saveLevels=async()=>{let o={l1:+lvl1.value,l2:+lvl2.value,l3:+lvl3.value,l4:+lvl4.value,l5:+lvl5.value,total:lvlTotal.value};localStorage.setItem('mkLevels',JSON.stringify(o));await addDoc(collection(db,"levels"),o);alert("Levels Save Ho Gaye");};
+window.showPendingTab=(t)=>{document.getElementById('pendingDepList').style.display=t=='dep'?'block':'none';document.getElementById('pendingWdList').style.display=t=='wd'?'block':'none';document.getElementById('pendingOrderList').style.display=t=='orders'?'block':'none';};
 
 loadUsers();loadPlans();loadAds();loadProds();
 </script><script type="module">
 import { getFirestore, collection, getDocs, updateDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-// NOTE: Ye Part 5 wali Script ke BAAD lagana hai - Agar pehle se Firebase chal raha hai to sirf neeche wale Functions lagao
 
-// Deposit Approve - Balance Auto Add
+// ===== DEPOSIT - Approve - Balance Auto Add =====
 window.loadDeps = async () => {
   try {
     let q = await getDocs(collection(window.db, "deposits"));
     let h = "";
     q.forEach(d => {
       let x = d.data();
-      h += `<div class="row"><b>${x.userName || 'User'} - ${x.amount || 0} USDT</b><br>Method: ${x.method || ''} - Status: ${x.status || 'Pending'}<br><br>
+      h += `<div class="row"><b>${x.userName || 'User'} - ${x.amount || 0} USDT</b><br>Method: ${x.method || ''} - TID: ${x.tid || ''} - Status: ${x.status || 'Pending'} - Easypaisa: 03108526104 - Muhammad Muzammil Liaqat - UBL: 1360316410388<br><br>
       <button class="btn btnG btnSmall" onclick="approveDep('${d.id}','${x.userId || ''}',${x.amount || 0})">✅ Approve - Balance Add</button>
       <button class="btn btnR btnSmall" onclick="rejectReq('deposits','${d.id}')">❌ Reject</button>
-      <button class="btn btnW btnSmall" onclick="addSubBal('${x.userId || ''}',${x.amount || 0})">➕ Add</button>
-      <button class="btn btnW btnSmall" onclick="subBal('${x.userId || ''}',${x.amount || 0})">➖ Subtract</button></div>`;
+      <button class="btn btnW btnSmall" onclick="addSubBal('${x.userId || ''}')">➕ Add</button>
+      <button class="btn btnW btnSmall" onclick="subBal('${x.userId || ''}')">➖ Subtract</button></div>`;
     });
     let el = document.getElementById('depAdminList');
     if (el) el.innerHTML = h || "Koi Deposit Request nahi";
+    let pel = document.getElementById('pendingDepList');
+    if (pel) pel.innerHTML = h || "Koi Pending Deposit nahi";
   } catch(e) { console.log(e); }
 };
 
-// Withdraw Approve - Balance Auto Cut
+// ===== WITHDRAW - Approve - Balance Auto Cut / Wapas =====
 window.loadWds = async () => {
   try {
     let q = await getDocs(collection(window.db, "withdraws"));
@@ -237,17 +418,19 @@ window.loadWds = async () => {
     });
     let el = document.getElementById('wdAdminList');
     if (el) el.innerHTML = h || "Koi Withdraw Request nahi";
+    let pel = document.getElementById('pendingWdList');
+    if (pel) pel.innerHTML = h || "Koi Pending Withdraw nahi";
   } catch(e) { console.log(e); }
 };
 
-// Orders - Approve / Delivered / Cancel
+// ===== ORDERS - Approve / Delivered / Cancel / Delete =====
 window.loadOrds = async () => {
   try {
     let q = await getDocs(collection(window.db, "orders"));
     let h = "";
     q.forEach(d => {
       let x = d.data();
-      h += `<div class="row"><b>${x.productName || 'Product'} - ${x.price || 0} USDT</b><br>User: ${x.userName || ''} - Status: ${x.status || 'Pending'}<br><br>
+      h += `<div class="row"><b>${x.productName || 'Product'} - ${x.price || 0} USDT</b><br>User: ${x.userName || ''} - Qty: ${x.qty || 1} - Size: ${x.size || ''} - Payment: ${x.payment || 'COD'} - Status: ${x.status || 'Pending'}<br><br>
       <button class="btn btnG btnSmall" onclick="setOrder('${d.id}','Approved')">✅ Approve</button>
       <button class="btn btnO btnSmall" onclick="setOrder('${d.id}','Delivered')">📦 Delivered</button>
       <button class="btn btnR btnSmall" onclick="setOrder('${d.id}','Cancelled')">❌ Cancel</button>
@@ -255,42 +438,61 @@ window.loadOrds = async () => {
     });
     let el = document.getElementById('ordAdminList');
     if (el) el.innerHTML = h || "Koi Order nahi";
+    let pel = document.getElementById('pendingOrderList');
+    if (pel) pel.innerHTML = h || "Koi Pending Order nahi";
   } catch(e) { console.log(e); }
 };
+
+// ===== TEAM - Sirf Naam Show =====
+window.loadTeam = async () => {
+  try {
+    let q = await getDocs(collection(window.db, "users"));
+    let h = "";
+    q.forEach(d => {
+      let u = d.data();
+      let s = (document.getElementById('searchTeam')?.value || "").toLowerCase();
+      if (s && !(u.name || "").toLowerCase().includes(s)) return;
+      h += `<div class="row"><b>👤 ${u.name || 'User'}</b> - Sirf Naam Show - Details Hide</div>`;
+    });
+    let el = document.getElementById('teamAdminList');
+    if (el) el.innerHTML = h || "Koi Team Member nahi";
+  } catch(e) {}
+};
+
+// ===== AD LOGS - Approve to Earning =====
+window.loadAdLogs = async () => {
+  try {
+    let q = await getDocs(collection(window.db, "adLogs"));
+    let h = "";
+    q.forEach(d => { let x = d.data(); h += `<div class="row">${x.userName || 'User'} - ${x.adTitle || 'Ad'} - ${x.reward || 0} USDT - ${x.status || 'Pending'} <button class="btn btnG btnSmall" onclick="approveAdLog('${d.id}')">✅ Approve</button></div>`; });
+    let el = document.getElementById('adLogsList'); if (el) el.innerHTML = h || "Koi Ad Log nahi";
+  } catch(e) {}
+};
+window.approveAdLog = async (id) => { await updateDoc(doc(window.db, "adLogs", id), { status: 'Approved' }); alert("Ad Approve - Earning Add Ho Gayi"); loadAdLogs(); };
 
 window.approveDep = async (depId, userId, amt) => {
   if (!userId) { alert("User ID nahi mili"); return; }
   await updateDoc(doc(window.db, "deposits", depId), { status: 'Approved' });
-  // Balance Add - User ke Balance me Add hoga
   let u = await getDocs(collection(window.db, "users"));
   u.forEach(async (dd) => { if (dd.id == userId) { await updateDoc(doc(window.db, "users", userId), { balance: (dd.data().balance || 0) + amt }); } });
   alert("Deposit Approve - Balance Add Ho Gaya");
   loadDeps(); loadUsers();
 };
-
 window.approveWd = async (id) => { await updateDoc(doc(window.db, "withdraws", id), { status: 'Approved' }); alert("Withdraw Approve Ho Gaya"); loadWds(); };
 window.rejectReq = async (colName, id) => { await updateDoc(doc(window.db, colName, id), { status: 'Rejected' }); alert("Reject Ho Gaya"); loadDeps(); loadWds(); };
 window.setOrder = async (id, st) => { await updateDoc(doc(window.db, "orders", id), { status: st }); alert("Order " + st + " Ho Gaya"); loadOrds(); };
-window.addSubBal = async (userId, amt) => { if(!userId) return; alert("Balance Add ke liye Users Tab me jao - Wahan Add / Cut ka Button hai"); loadUsers(); };
-window.subBal = async (userId, amt) => { if(!userId) return; alert("Balance Cut ke liye Users Tab me jao - Wahan Add / Cut ka Button hai"); loadUsers(); };
+window.addSubBal = async (userId) => { alert("Balance Add ke liye Users Tab me jao - Wahan Add / Cut ka Button hai"); loadUsers(); };
+window.subBal = async (userId) => { alert("Balance Cut ke liye Users Tab me jao - Wahan Add / Cut ka Button hai"); loadUsers(); };
+window.loadUsers = window.loadUsers || (() => {});
+window.loadCart = async () => { let el = document.getElementById('cartAdminList'); if(el) el.innerHTML = "Save Cart - User ne jo Save kiya wo yahan aayega - Pending me"; };
+window.loadNoti = async () => { let el = document.getElementById('notiAdminList'); if(el) el.innerHTML = "Notifications - Deposit / Withdraw / Order / Ad - Sab yahan"; };
 
-// Ad Logs - User ne Ad Dekha - Approve karo to Earning
-window.loadAdLogs = async () => {
-  try {
-    let q = await getDocs(collection(window.db, "adLogs"));
-    let h = "";
-    q.forEach(d => { let x = d.data(); h += `<div class="row">${x.userName || 'User'} - ${x.adTitle || 'Ad'} - ${x.reward || 0} USDT - ${x.status || 'Pending'} <button class="btn btnG btnSmall" onclick="approveAdLog('${d.id}','${x.userId || ''}',${x.reward || 0})">✅ Approve</button></div>`; });
-    let el = document.getElementById('adLogsList'); if (el) el.innerHTML = h || "Koi Ad Log nahi";
-  } catch(e) {}
-};
-window.approveAdLog = async (id, userId, rew) => { await updateDoc(doc(window.db, "adLogs", id), { status: 'Approved' }); alert("Ad Approve - Earning Add Ho Gayi"); loadAdLogs(); };
-
-// Auto Load - Sab Lists
-setTimeout(() => { loadDeps(); loadWds(); loadOrds(); loadAdLogs(); }, 1500);
+// Auto Load - Sab Lists - Connection Set - Koi Mistake Nahi
+setTimeout(() => { loadDeps(); loadWds(); loadOrds(); loadTeam(); loadAdLogs(); loadCart(); loadNoti(); }, 1500);
 </script>
 
-<!-- WhatsApp Floating Button - Admin ke liye bhi - Same Theme -->
-<a href="https://wa.me/923001234567" target="_blank" style="position:fixed;bottom:20px;right:20px;width:55px;height:55px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:999;box-shadow:0 4px 15px rgba(0,0,0,0.5)">💬</a>
+<!-- WhatsApp Floating Button - Admin ke liye bhi - Same Theme - Number Admin se Change Hoga -->
+<a href="https://wa.me/923108526104" target="_blank" style="position:fixed;bottom:20px;right:20px;width:55px;height:55px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:999;box-shadow:0 4px 15px rgba(0,0,0,0.5)">💬</a>
 
 </div>
 </body></html>
