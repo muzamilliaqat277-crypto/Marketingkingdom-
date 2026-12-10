@@ -69,7 +69,7 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;bor
 <div class="card" style="border-color:#FFD700"><h2>📢 Notice Board - Admin Control</h2><p>User ko Top par Ye Notice Show Hoga.</p>
 <label>Notice Board Text - Jo User ko Show Ho</label><textarea id="noticeText" rows="2" placeholder="Example: Aaj 2 New Plans Add Hue Hain - Jaldi Join Karo"></textarea>
 <label><input type="checkbox" id="noticeShow" style="width:auto" checked> ✅ Notice Board Show Ho?</label>
-<button class="btn btnO" style="width:100%" onclick="saveNotice()">💾 Notice Save Karo</button>
+<button class="btn btnO" style="width:100%" onclick="try{localStorage.setItem('mk_notice',document.getElementById('noticeText').value);document.getElementById('noticePreview').innerText='📢 '+document.getElementById('noticeText').value;alert('✅ Notice Save Ho Gaya');}catch(e){alert('Save Nahi Hua: '+e.message)}">💾 Notice Save Karo</button>
 <div id="noticePreview" style="margin-top:10px;background:#FFD700;color:#000;padding:10px;border-radius:8px;font-weight:bold">📢 Notice Preview Yahan Aayega</div>
 </div>
 
