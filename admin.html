@@ -1,451 +1,55 @@
-<!-- ===== ایڈمن - پارٹ 1 / 8 - Admin Panel - Same File Me ===== -->
-
-<!-- Admin Login - Sirf Aapke Liye -->
-<div id="adminLoginFIX" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#05060F;z-index:500;padding:20px">
-<h1 style="text-align:center;color:#FFD700">🔐 Admin Login</h1>
-<div class="section" style="max-width:400px;margin:20px auto"><p>Admin Password:</p><input id="adminPassFIX" type="password" placeholder="Admin Password Likho"><button class="btn" onclick="adminLoginFIX()">✅ Admin Login Karo</button><p style="color:#888;font-size:13px">Password: admin123 - Baad me badal sakte ho</p><button class="btn2" onclick="closeAdminFIX()">❌ Wapas User Par Jao</button></div>
+<!DOCTYPE html>< lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>ADMIN - MARKETING KINGDOM - FINAL ROUND</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial;padding-bottom:80px}
+.topbar{position:sticky;top:0;z-index:100;background:#0A0D25;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #FFD700;height:62px}
+.menuBtn{background:none;border:none;color:#FFD700;font-size:28px;cursor:pointer}.logo{font-size:30px}.centerBox{flex:1;text-align:center;overflow:hidden}.centerBox b{font-size:15px;white-space:nowrap}.centerBox b span:first-child{color:#FFD700}.centerBox b span:last-child{color:#fff}
+.iconBtn{background:#12163A;border:2px solid #A855F7;width:38px;height:38px;border-radius:50%;color:#fff;font-size:17px;cursor:pointer}
+.menu{position:fixed;top:0;left:-280px;width:260px;height:100%;background:#0A0D25;z-index:200;transition:0.3s;padding:15px;border-right:2px solid #FFD700;overflow-y:auto}.menu.open{left:0}.menu h3{text-align:center;color:#FFD700}.menu a{display:block;padding:12px;border-bottom:1px solid #222;color:#fff;text-decoration:none;cursor:pointer}.menu a.logout{color:#FF4444;font-weight:900;border-top:2px solid #FF4444;margin-top:10px}
+.page{display:none}.page.active{display:block}
+.dashGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px}.dashCard{background:#0A0D25;border:2px solid #00E5FF;border-radius:16px;padding:14px}.dashCard:nth-child(2n){border-color:#A855F7}.dashCard p{color:#C9A0C9;margin:0}.dashCard h2{margin:6px 0;color:#00E5FF}.dashCard span{color:#00FF88}
+.profitBox{background:#0A0D25;border:2px solid #00FF88;border-radius:16px;padding:14px;margin:12px}
+.section{background:#0A0D25;border:2px solid #222;border-radius:16px;padding:14px;margin:12px}
+.pBtn{background:linear-gradient(90deg,#FFD700,#FF8C00);border:none;color:#000;padding:13px;border-radius:10px;width:100%;font-weight:900;cursor:pointer;margin-top:10px}.pInput{width:100%;padding:12px;margin-top:8px;background:#12163A;border:1px solid #333;color:#fff;border-radius:10px}
+.placeholder{background:#0A0D25;border:2px dashed #FFD700;border-radius:16px;padding:30px;margin:12px;text-align:center;color:#FFD700;font-weight:900;line-height:28px}
+.planCard{background:#0A0D25;border:2px solid #00E5FF;border-radius:20px;padding:18px;margin:12px}.planCard.off{border-color:#555;opacity:0.6}
+.planTop{display:flex;justify-content:space-between;align-items:center}.planTop h2{margin:0;font-size:22px}.badge{background:#00E5FF;color:#000;padding:6px 14px;border-radius:20px;font-weight:900;font-size:13px}
+.planPrice{font-size:30px;color:#00E5FF;font-weight:900;margin:12px 0}.planPrice span{font-size:16px;color:#888}
+.planRow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #222;color:#D8A8D8}.planRow b{color:#fff}
+.miniBtn{background:#12163A;border:1px solid #00E5FF;color:#00E5FF;padding:5px 10px;border-radius:8px;font-weight:900;cursor:pointer;margin-left:6px}
+.ctrlRow{display:flex;gap:8px;margin-top:12px}.ctrlRow button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:900;cursor:pointer}
+.btnEdit{background:#FFD700;color:#000}.btnOn{background:#00FF88;color:#000}.btnOff{background:#555;color:#fff}.btnDel{background:#FF4444;color:#fff}
+.subBtn{background:linear-gradient(90deg,#00E5FF,#A855F7);border:none;color:#fff;padding:14px;border-radius:12px;width:100%;font-weight:900;font-size:16px;cursor:pointer;margin-top:14px}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#0A0D25;border-top:2px solid #222;display:flex;justify-content:space-around;padding:8px 0;z-index:100}.navBtn{background:none;border:none;color:#888;font-size:13px;text-align:center}.navBtn.active{color:#FFD700}.navBtn span{font-size:28px;display:block}
+</style></head><>
+<div class="topbar"><button class="menuBtn" onclick="toggleMenu()">☰</button><span class="logo">🦅</span><div class="centerBox"><b><span>ADMIN -</span> <span>MARKETING KINGDOM</span></b></div><span>🔔</span><button class="iconBtn">🛒</button><button class="iconBtn">👤</button></div>
+<div class="menu" id="adminMenu"><h3>👑 ADMIN PANEL</h3><a onclick="openPage('dashboard')">📊 Dashboard</a><a onclick="openPage('plans')">📦 Plan</a><a onclick="openPage('products')">🛍️ Products</a><a onclick="openPage('deposit')">💰 Deposit</a><a onclick="openPage('withdraw')">💸 Withdraw</a><a onclick="openPage('team')">👥 My Team</a><a onclick="openPage('pending')">⏳ Pending Packages</a><a onclick="openPage('referral')">🔗 Referral</a><a onclick="openPage('notifications')">🔔 Notifications</a><a onclick="openPage('cart')">🛒 Cart - Card</a><a class="logout">🚪 Logout</a></div>
+<div id="p-dashboard" class="page active">
+<div class="section"><h3>🎛️ Dashboard Control - User Me Update Hoga</h3><input class="pInput" id="cBal" type="number" placeholder="Total Balance $"><input class="pInput" id="cToday" type="number" placeholder="Today Earning $"><input class="pInput" id="cAds" type="number" placeholder="Ads Earning $"><input class="pInput" id="cProd" type="number" placeholder="Products Earning $"><input class="pInput" id="cDep" type="number" placeholder="Total Deposit $"><input class="pInput" id="cWith" type="number" placeholder="Total Withdraw $"><input class="pInput" id="cRef" type="number" placeholder="Referral Earning $"><input class="pInput" id="cTotal" type="number" placeholder="Total Earning $"><button class="pBtn" onclick="saveDash()">Save Dashboard ✅</button></div>
+<div class="dashGrid"><div class="dashCard"><p>Total Balance</p><h2>$<span id="aBal">0.00</span></h2><span>Live ↑</span></div><div class="dashCard"><p>Today Earning</p><h2>$<span>0.00</span></h2><span>Live ↑</span></div><div class="dashCard"><p>Ads Earning</p><h2>$<span>0.00</span></h2><span>Live ↑</span></div><div class="dashCard"><p>Products Earning</p><h2>$<span>0.00</span></h2><span>Live ↑</span></div><div class="dashCard"><p>Total Deposit</p><h2>$<span>0.00</span></h2><span>Live ↑</span></div><div class="dashCard"><p>Total Withdraw</p><h2>$<span>0.00</span></h2><span>Live ↑</span></div><div class="dashCard"><p>Referral Earning</p><h2>$<span>0.00</span></h2><span>Live ↑</span></div><div class="dashCard"><p>Total Earning</p><h2>$<span>0.00</span></h2><span>Live ↑</span></div></div>
+<div class="profitBox"><div style="display:flex;justify-content:space-between"><h2 style="margin:0">Profit Withdrawal</h2><span style="color:#00FF88">▲ +$0.00</span></div></div>
 </div>
-
-<!-- Admin Top Bar - Tool Bar Fix + Logo Center + Card Upar -->
-<div id="adminTopFIX" style="display:none;position:sticky;top:0;z-index:100;background:#0A0D1F;padding:10px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #FFD700;height:62px">
-<button onclick="toggleAdminMenuFIX()" style="background:none;border:none;color:#FFD700;font-size:28px">☰</button>
-<div style="position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;text-align:center"><span style="font-size:30px">🦅</span><b style="font-size:17px;line-height:1.1"><span style="color:#FFD700">ADMIN</span><br><span style="color:#FF00AA">KINGDOM</span></b></div>
-<div style="display:flex;gap:6px"><span style="font-size:26px" onclick="openAdminPageFIX('notifications')">🔔</span><button onclick="closeAdminFIX()" style="background:#12163A;border:2px solid #FF4444;width:40px;height:40px;border-radius:50%;color:#fff">❌</button></div>
-</div>
-
-<!-- Admin Menu -->
-<div id="adminMenuFIX" class="menu" style="border-right:2px solid #FFD700">
-<h3 style="text-align:center;color:#FFD700">🦅 ADMIN KINGDOM</h3>
-<a onclick="openAdminPageFIX('dashboard')">📊 Admin Dashboard</a>
-<a onclick="openAdminPageFIX('logo')">🎨 Logo + Name + Notice</a>
-<a onclick="openAdminPageFIX('users')">👥 Users Control</a>
-<a onclick="openAdminPageFIX('gallery')">📸 Gallery + CEO</a>
-<a onclick="openAdminPageFIX('plans')">📦 Plans Control</a>
-<a onclick="openAdminPageFIX('ads')">📺 Ads Control</a>
-<a onclick="openAdminPageFIX('products')">🛍️ Products Control</a>
-<a onclick="openAdminPageFIX('orders')">📦 Orders Approval</a>
-<a onclick="openAdminPageFIX('deposit')">💰 Deposit Approval</a>
-<a onclick="openAdminPageFIX('withdraw')">💸 Withdraw Approval</a>
-<a onclick="openAdminPageFIX('pending')">⏳ Pending Control</a>
-<a onclick="openAdminPageFIX('team')">👥 Team Control</a>
-<a onclick="openAdminPageFIX('referral')">🔗 Referral + Levels</a>
-<a onclick="openAdminPageFIX('rate')">💱 Rate / Min / Max / Accounts</a>
-<a onclick="openAdminPageFIX('support')">💬 Support + WhatsApp</a>
-<a onclick="openAdminPageFIX('settings')">⚙️ Settings</a>
-<a onclick="openAdminPageFIX('notifications')">🔔 Notifications</a>
-<a onclick="closeAdminFIX()" style="color:#FF4444">🚪 Admin Band Karo - User Par Jao</a>
-</div>
-
-<!-- Admin Dashboard -->
-<div id="a-dashboard" class="adminSec" style="display:none">
-<h1 style="text-align:center;color:#FFD700">📊 Admin Dashboard</h1>
-<div class="dashGrid">
-<div class="dashCard" style="border-color:#FFD700"><p>Total Users</p><h2><span id="adminTotalUsersFIX">0</span></h2><span>Live ↑</span></div>
-<div class="dashCard" style="border-color:#00FF88"><p>Total Deposit</p><h2>$<span id="adminTotalDepFIX">0.00</span></h2><span>Live ↑</span></div>
-<div class="dashCard" style="border-color:#FF4444"><p>Total Withdraw</p><h2>$<span id="adminTotalWithFIX">0.00</span></h2><span>Live ↓</span></div>
-<div class="dashCard" style="border-color:#00E5FF"><p>Total Orders</p><h2><span id="adminTotalOrdFIX">0</span></h2><span>Live ↑</span></div>
-<div class="dashCard"><p>Pending Deposits</p><h2><span id="adminPendDepFIX">0</span></h2><span>Live ↑</span></div>
-<div class="dashCard"><p>Pending Withdraws</p><h2><span id="adminPendWithFIX">0</span></h2><span>Live ↑</span></div>
-<div class="dashCard"><p>Total Plans</p><h2><span id="adminTotalPlansFIX">0</span></h2><span>Live ↑</span></div>
-<div class="dashCard"><p>Total Ads</p><h2><span id="adminTotalAdsFIX">0</span></h2><span>Live ↑</span></div>
-</div>
-<div class="section" style="border-color:#00FF88"><h2>✅ Connection - Admin to User - 100% Pakka</h2><p>Ye Admin aur User ek hi file me hain, isliye jo bhi yahan update karoge, wohi User par aayega - Koi issue nahi hoga</p><button class="btn" onclick="syncAdminToUserFIX()">🔄 Abhi User Ko Update Bhejo</button></div>
-</div>
-
-<style>.adminSec{display:none}.adminSec.active{display:block}</style>
+<div id="p-plans" class="page"><div class="section"><h3 style="margin:0">📦 Plan - Full Control</h3><input class="pInput" id="planName" value="Starter Plan"><input class="pInput" id="planBadge" value="BASIC"><input class="pInput" id="planPrice" type="number" value="50"><input class="pInput" id="planPerDay" type="number" value="2.00"><input class="pInput" id="planPerWeek" type="number" value="14"><input class="pInput" id="planPerMonth" type="number" value="60"><input class="pInput" id="planPerYear" type="number" value="720"><input class="pInput" id="planDirect" type="number" value="10"><input class="pInput" id="planL1" type="number" value="5"><input class="pInput" id="planL2" type="number" value="3"><input class="pInput" id="planL3" type="number" value="2"><input class="pInput" id="planValidity" type="number" value="365"><input class="pInput" id="planAds" type="number" value="10"><button class="pBtn" onclick="savePlan()">Save Plan ✅ - User Me Update</button></div><div id="adminPlansList"></div></div>
+<div id="p-products" class="page"><div class="placeholder">🛍️ Products Page<br><br>Yahan Page Aayega - Baad Me Add Karenge</div></div>
+<div id="p-deposit" class="page"><div class="placeholder">💰 Deposit Page<br><br>Yahan Page Aayega - Baad Me Add Karenge</div></div>
+<div id="p-withdraw" class="page"><div class="placeholder">💸 Withdraw Page<br><br>Yahan Page Aayega - Baad Me Add Karenge</div></div>
+<div id="p-team" class="page"><div class="placeholder">👥 My Team Page<br><br>Yahan Page Aayega - Baad Me Add Karenge</div></div>
+<div id="p-pending" class="page"><div class="placeholder">⏳ Pending Page<br><br>Yahan Page Aayega - Baad Me Add Karenge</div></div>
+<div id="p-referral" class="page"><div class="placeholder">🔗 Referral Page<br><br>Yahan Page Aayega - Baad Me Add Karenge</div></div>
+<div id="p-notifications" class="page"><div class="placeholder">🔔 Notifications Page<br><br>Yahan Page Aayega - Baad Me Add Karenge</div></div>
+<div id="p-cart" class="page"><div class="placeholder">🛒 Cart Page<br><br>Yahan Page Aayega - Baad Me Add Karenge</div></div>
+<div class="bottomNav"><button class="navBtn active" id="btn-home" onclick="openPage('dashboard')"><span>🏠</span>Home</button><button class="navBtn" onclick="openPage('products')"><span>🛍️</span>Products</button><button class="navBtn" onclick="openPage('pending')"><span>📦</span>Orders</button><button class="navBtn"><span>👤</span>Profile</button></div>
 <script>
-function openAdminFIX(){ document.getElementById('adminLoginFIX').style.display='block'; }
-function closeAdminFIX(){
-  document.getElementById('adminLoginFIX').style.display='none';
-  document.getElementById('adminTopFIX').style.display='none';
-  document.getElementById('adminMenuFIX').classList.remove('open');
-  document.querySelectorAll('.adminSec').forEach(function(s){ s.classList.remove('active'); s.style.display='none'; });
-  // User wapas show karo
-  document.querySelectorAll('.userSec').forEach(function(s){ s.classList.remove('active'); });
-  document.getElementById('u-dashboard').classList.add('active');
-  document.querySelector('.topbar').style.display='flex';
-  window.scrollTo(0,0);
-}
-function adminLoginFIX(){
-  var p=document.getElementById('adminPassFIX').value;
-  var saved=localStorage.getItem('mk_admin_pass')||'admin123';
-  if(p!==saved){ alert('❌ Password Galat Hai'); return; }
-  document.getElementById('adminLoginFIX').style.display='none';
-  document.getElementById('adminTopFIX').style.display='flex';
-  document.querySelector('.topbar').style.display='none';
-  document.querySelectorAll('.userSec').forEach(function(s){ s.classList.remove('active'); });
-  openAdminPageFIX('dashboard');
-  alert('✅ Admin Login Ho Gaya - Ab jo update karoge, wohi User par jayega');
-}
-function toggleAdminMenuFIX(){ document.getElementById('adminMenuFIX').classList.toggle('open'); }
-function openAdminPageFIX(page){
-  document.getElementById('adminMenuFIX').classList.remove('open');
-  document.querySelectorAll('.adminSec').forEach(function(s){ s.classList.remove('active'); s.style.display='none'; });
-  var el=document.getElementById('a-'+page); if(el){ el.classList.add('active'); el.style.display='block'; }
-  window.scrollTo(0,0); try{ loadAdminAllFIX(); }catch(e){}
-}
-function syncAdminToUserFIX(){
-  localStorage.setItem('mk_last_update', Date.now());
-  alert('✅ Sync Ho Gaya - User par sab update ho gaya - User page Refresh karo, sab aa jayega');
-  try{ loadUserAllFIX(); loadAdminAllFIX(); }catch(e){}
-}
-function loadAdminAllFIX(){
-  try{
-    var deps=JSON.parse(localStorage.getItem('mk_deposits')||'[]'); var wds=JSON.parse(localStorage.getItem('mk_withdraws')||'[]'); var ords=JSON.parse(localStorage.getItem('shop_orders')||'[]'); var plans=JSON.parse(localStorage.getItem('mk_plans')||'[]'); var ads=JSON.parse(localStorage.getItem('mk_ads')||'[]');
-    var totDep=0; deps.forEach(function(d){ if(d.status==='Approved') totDep+=parseFloat(d.usdt||0); });
-    var totWith=0; wds.forEach(function(w){ if(w.status==='Approved') totWith+=parseFloat(w.usdt||0); });
-    document.getElementById('adminTotalDepFIX').innerText=totDep; document.getElementById('adminTotalWithFIX').innerText=totWith;
-    document.getElementById('adminTotalOrdFIX').innerText=ords.length;
-    document.getElementById('adminTotalPlansFIX').innerText=plans.length;
-    document.getElementById('adminTotalAdsFIX').innerText=ads.length;
-    document.getElementById('adminPendDepFIX').innerText=deps.filter(function(d){ return d.status==='Pending'; }).length;
-    document.getElementById('adminPendWithFIX').innerText=wds.filter(function(w){ return w.status==='Pending'; }).length;
-    document.getElementById('adminTotalUsersFIX').innerText=localStorage.getItem('mk_total_users')||'1';
-  }catch(e){}
-}
-// Admin kholne ke liye - User Menu me Admin button
-try{
-  var mmA=document.getElementById('userMenuFIX');
-  if(mmA && !mmA.innerHTML.includes('Admin Panel')){
-    mmA.innerHTML+='<a onclick="openAdminFIX()" style="color:#FFD700;border:2px solid #FFD700;margin-top:10px">🔐 Admin Panel</a>';
-  }
-}catch(e){}
-</script><!-- ===== ایڈمن - پارٹ 2 / 8 - Logo + Users + Gallery + CEO ===== -->
-
-<!-- Logo + Name + Notice -->
-<div id="a-logo" class="adminSec" style="display:none">
-<h1 style="text-align:center;color:#FFD700">🎨 Logo + Name + Notice</h1>
-<div class="section"><h2>Logo - Emoji / Text</h2><input id="logoInputFIX" placeholder="🦅 - Logo Emoji"><button class="btn" onclick="saveLogoFIX()">✅ Logo Save Karo - User par update hoga</button></div>
-<div class="section"><h2>App Name</h2><input id="appNameInputFIX" placeholder="MARKETING KINGDOM"><button class="btn" onclick="saveAppNameFIX()">✅ Name Save Karo</button></div>
-<div class="section"><h2>📢 Notice Board - User ke Dashboard par aayega</h2><textarea id="noticeInputFIX" placeholder="Notice likho - User ke Dashboard par show hoga"></textarea><button class="btn" onclick="saveNoticeFIX()">✅ Notice Bhejo</button></div>
-</div>
-
-<!-- Users Control -->
-<div id="a-users" class="adminSec" style="display:none">
-<h1 style="text-align:center;color:#FFD700">👥 Users Control</h1>
-<div class="section"><h2>👤 User - Balance Control</h2>
-<p>User ka Naam: <b id="adminUserNameFIX">User Name</b></p>
-<p>Current Balance: $<span id="adminUserBalFIX">0.00</span></p>
-<input id="userBalInputFIX" type="number" placeholder="Naya Balance Likho - Jese 1000">
-<button class="btn" onclick="saveUserBalFIX()">✅ Balance Save Karo - User par update hoga</button>
-<p style="color:#888">Balance badlo ge to User ke Dashboard par wahi aayega</p></div>
-<div class="section"><h2>🚫 User Block / Unblock</h2><button class="btn2" onclick="blockUserFIX()">🚫 User Block Karo</button> <button class="btn" onclick="unblockUserFIX()">✅ User Unblock Karo</button><p>Status: <b id="userBlockStatusFIX" style="color:#00FF88">Active Hai</b></p></div>
-<div class="section"><h2>➕ Total Users - Manual</h2><input id="totalUsersInputFIX" type="number" placeholder="Total Users - Jese 100"><button class="btn" onclick="saveTotalUsersFIX()">✅ Total Users Save Karo</button></div>
-</div>
-
-<!-- Gallery + CEO -->
-<div id="a-gallery" class="adminSec" style="display:none">
-<h1 style="text-align:center;color:#FFD700">📸 Gallery + CEO</h1>
-<div class="section"><h2>📸 Gallery - 4 Pics - User ke Profile par aayengi</h2><input id="galleryUrlFIX" placeholder="Photo ka Link Paste Karo"><button class="btn" onclick="addGalleryFIX()">✅ Photo Add Karo</button><div id="adminGalleryListFIX">Loading...</div></div>
-<div class="section"><h2>👨‍💼 CEO - User ke Profile par aayega</h2><input id="ceoNameInputFIX" placeholder="CEO ka Naam"><input id="ceoMsgInputFIX" placeholder="CEO ka Message"><button class="btn" onclick="saveCeoFIX()">✅ CEO Save Karo</button></div>
-</div>
-
-<script>
-function saveLogoFIX(){ localStorage.setItem('mk_logo',document.getElementById('logoInputFIX').value); alert('✅ Logo Save Ho Gaya - User par update ho gaya'); syncAdminToUserFIX(); }
-function saveAppNameFIX(){ localStorage.setItem('mk_top_name',document.getElementById('appNameInputFIX').value); alert('✅ Name Save Ho Gaya'); syncAdminToUserFIX(); }
-function saveNoticeFIX(){ localStorage.setItem('mk_notice',document.getElementById('noticeInputFIX').value); alert('✅ Notice Bhej Diya - User ke Dashboard par aa gaya'); syncAdminToUserFIX(); }
-function saveUserBalFIX(){ var v=document.getElementById('userBalInputFIX').value; if(!v){ alert('Balance likho'); return; } localStorage.setItem('mk_user_balance',v); alert('✅ Balance Save Ho Gaya - User ka Balance $'+v+' ho gaya'); loadAdminAllFIX(); syncAdminToUserFIX(); }
-function blockUserFIX(){ localStorage.setItem('mk_user_blocked','yes'); document.getElementById('userBlockStatusFIX').innerText='Blocked Hai'; document.getElementById('userBlockStatusFIX').style.color='#FF4444'; alert('🚫 User Block Ho Gaya'); }
-function unblockUserFIX(){ localStorage.setItem('mk_user_blocked','no'); document.getElementById('userBlockStatusFIX').innerText='Active Hai'; document.getElementById('userBlockStatusFIX').style.color='#00FF88'; alert('✅ User Unblock Ho Gaya'); }
-function saveTotalUsersFIX(){ localStorage.setItem('mk_total_users',document.getElementById('totalUsersInputFIX').value); alert('✅ Total Users Save Ho Gaye'); loadAdminAllFIX(); }
-function addGalleryFIX(){ var u=document.getElementById('galleryUrlFIX').value; if(!u){ alert('Photo ka Link likho'); return; } var g=JSON.parse(localStorage.getItem('admin_gallery')||'[]'); g.push(u); localStorage.setItem('admin_gallery',JSON.stringify(g)); alert('✅ Photo Add Ho Gayi - User ke Profile par aayegi'); loadAdminGalleryFIX(); syncAdminToUserFIX(); }
-function loadAdminGalleryFIX(){ var box=document.getElementById('adminGalleryListFIX'); var g=JSON.parse(localStorage.getItem('admin_gallery')||'[]'); if(g.length===0){ box.innerHTML='Abhi koi Photo nahi hai'; return; } var h=''; g.forEach(function(url,i){ h+='<div style="display:flex;gap:8px;align-items:center;margin-top:8px"><img src="'+url+'" style="width:60px;height:60px;object-fit:cover;border-radius:8px"><span>Photo '+(i+1)+'</span><button onclick="delGalleryFIX('+i+')" style="background:#FF4444;border:none;color:#fff;padding:6px;border-radius:6px">❌</button></div>'; }); box.innerHTML=h; }
-function delGalleryFIX(i){ var g=JSON.parse(localStorage.getItem('admin_gallery')||'[]'); g.splice(i,1); localStorage.setItem('admin_gallery',JSON.stringify(g)); loadAdminGalleryFIX(); }
-function saveCeoFIX(){ localStorage.setItem('mk_ceo_name',document.getElementById('ceoNameInputFIX').value); localStorage.setItem('mk_ceo_msg',document.getElementById('ceoMsgInputFIX').value); alert('✅ CEO Save Ho Gaya - User ke Profile par aa gaya'); syncAdminToUserFIX(); }
-function loadAdminUsersFIX(){ try{ document.getElementById('adminUserNameFIX').innerText=localStorage.getItem('mk_user_name')||'User Name'; document.getElementById('adminUserBalFIX').innerText=localStorage.getItem('mk_user_balance')||'0.00'; }catch(e){} try{ loadAdminGalleryFIX(); }catch(e){} }
-var oldAdminLoad1=loadAdminAllFIX;
-loadAdminAllFIX=function(){ try{ oldAdminLoad1(); }catch(e){} try{ loadAdminUsersFIX(); }catch(e){} };
-</script><!-- ===== ایڈمن - پارٹ 3 / 8 - Plans + Ads ===== -->
-
-<!-- Plans Control -->
-<div id="a-plans" class="adminSec" style="display:none">
-<h1 style="text-align:center;color:#FFD700">📦 Plans Control</h1>
-<div class="section"><h2>➕ Plan Add Karo - User par show hoga - Pending Nahi Jayega</h2>
-<input id="planNameFIX" placeholder="Plan ka Naam - Jese VIP 1">
-<input id="planPriceFIX" type="number" placeholder="Price $ - Jese 50">
-<input id="planDailyFIX" type="number" placeholder="Daily Earning $ - Jese 5">
-<input id="planDaysFIX" type="number" placeholder="Days - Jese 30">
-<input id="planDescFIX" placeholder="Plan ki Detail">
-<button class="btn" onclick="addPlanFIX()">✅ Plan Add Karo - User par aa jayega</button></div>
-<div id="adminPlansListFIX">Loading Plans...</div>
-</div>
-
-<!-- Ads Control - Social Media -->
-<div id="a-ads" class="adminSec" style="display:none">
-<h1 style="text-align:center;color:#FFD700">📺 Ads Control - Social Media</h1>
-<div class="section"><h2>➕ Ad Add Karo - User ke Ads par aayega</h2>
-<input id="adTitleFIX" placeholder="Ad ka Title - Jese New Product Ad">
-<select id="adPlatformFIX"><option value="facebook">📘 Facebook</option><option value="tiktok">🎵 TikTok</option><option value="youtube">▶️ YouTube</option><option value="instagram">📸 Instagram</option></select>
-<input id="adLinkFIX" placeholder="Ad ka Link - Facebook / TikTok / YouTube / Instagram ka Link">
-<input id="adEarnFIX" type="number" placeholder="Earning per Ad $ - Jese 1">
-<input id="adDurationFIX" type="number" placeholder="Duration Sec - Jese 30">
-<button class="btn" onclick="addAdFIX()">✅ Ad Add Karo - User par aa jayega</button></div>
-<div id="adminAdsListFIX">Loading Ads...</div>
-</div>
-
-<script>
-function addPlanFIX(){
-  var name=document.getElementById('planNameFIX').value; var price=document.getElementById('planPriceFIX').value; var daily=document.getElementById('planDailyFIX').value; var days=document.getElementById('planDaysFIX').value; var desc=document.getElementById('planDescFIX').value;
-  if(!name||!price){ alert('Plan ka Naam aur Price likho'); return; }
-  var plans=JSON.parse(localStorage.getItem('mk_plans')||'[]'); plans.push({name:name,price:price,daily:daily||0,days:days||0,desc:desc||''}); localStorage.setItem('mk_plans',JSON.stringify(plans));
-  alert('✅ Plan Add Ho Gaya - User ke Plans par aa gaya - Pending me nahi jayega, Direct Active hoga'); loadAdminPlansFIX(); syncAdminToUserFIX();
-}
-function loadAdminPlansFIX(){ var box=document.getElementById('adminPlansListFIX'); var plans=JSON.parse(localStorage.getItem('mk_plans')||'[]'); if(plans.length===0){ box.innerHTML='<div class="section">Abhi koi Plan nahi hai</div>'; return; } var h=''; plans.forEach(function(p,i){ h+='<div class="section"><h2>'+p.name+'</h2><p>Price $'+p.price+' | Daily $'+p.daily+' | Days '+p.days+'</p><button class="btn2" onclick="delPlanFIX('+i+')">❌ Delete</button></div>'; }); box.innerHTML=h; }
-function delPlanFIX(i){ var plans=JSON.parse(localStorage.getItem('mk_plans')||'[]'); plans.splice(i,1); localStorage.setItem('mk_plans',JSON.stringify(plans)); loadAdminPlansFIX(); syncAdminToUserFIX(); }
-function addAdFIX(){
-  var title=document.getElementById('adTitleFIX').value; var platform=document.getElementById('adPlatformFIX').value; var link=document.getElementById('adLinkFIX').value; var earn=document.getElementById('adEarnFIX').value; var dur=document.getElementById('adDurationFIX').value;
-  if(!title||!link){ alert('Title aur Link likho'); return; }
-  var ads=JSON.parse(localStorage.getItem('mk_ads')||'[]'); ads.push({title:title,platform:platform,link:link,earn:earn||1,duration:dur||30}); localStorage.setItem('mk_ads',JSON.stringify(ads));
-  alert('✅ Ad Add Ho Gaya - User ke Ads par aa gaya - Click karega to '+platform+' khulega'); loadAdminAdsFIX(); syncAdminToUserFIX();
-}
-function loadAdminAdsFIX(){ var box=document.getElementById('adminAdsListFIX'); var ads=JSON.parse(localStorage.getItem('mk_ads')||'[]'); if(ads.length===0){ box.innerHTML='<div class="section">Abhi koi Ad nahi hai</div>'; return; } var h=''; ads.forEach(function(a,i){ h+='<div class="section"><h2>'+a.title+'</h2><p>Platform: '+a.platform+' | Earning $'+a.earn+' | Link: '+a.link+'</p><button class="btn2" onclick="delAdFIX('+i+')">❌ Delete</button></div>'; }); box.innerHTML=h; }
-function delAdFIX(i){ var ads=JSON.parse(localStorage.getItem('mk_ads')||'[]'); ads.splice(i,1); localStorage.setItem('mk_ads',JSON.stringify(ads)); loadAdminAdsFIX(); syncAdminToUserFIX(); }
-var oldAdminLoad2=loadAdminAllFIX;
-loadAdminAllFIX=function(){ try{ oldAdminLoad2(); }catch(e){} try{ loadAdminPlansFIX(); loadAdminAdsFIX(); }catch(e){} };
-</script><!-- ===== ایڈمن - پارٹ 4 / 8 - Products + Orders ===== -->
-
-<!-- Products Control -->
-<div id="a-products" class="adminSec" style="display:none">
-<h1 style="text-align:center;color:#FFD700">🛍️ Products Control</h1>
-<div class="section"><h2>➕ Product Add Karo - User ke Products par aayega</h2>
-<input id="prodNameFIX" placeholder="Product ka Naam">
-<input id="prodPriceFIX" type="number" placeholder="Price $ - Jese 20">
-<input id="prodImgFIX" placeholder="Product Photo ka Link">
-<input id="prodDescFIX" placeholder="Product ki Detail">
-<button class="btn" onclick="addProductFIX()">✅ Product Add Karo</button></div>
-<div id="adminProductsListFIX">Loading Products...</div>
-</div>
-
-<!-- Orders Approval -->
-<div id="a-orders" class="adminSec" style="display:none">
-<h1 style="text-align:center;color:#FFD700">📦 Orders Approval</h1>
-<p style="text-align:center;color:#888">User ka Order yahan aayega - Aap Approve karo ge tab hi Confirm hoga</p>
-<div id="adminOrdersListFIX">Loading Orders...</div>
-</div>
-
-<script>
-function addProductFIX(){
-  var name=document.getElementById('prodNameFIX').value; var price=document.getElementById('prodPriceFIX').value; var img=document.getElementById('prodImgFIX').value; var desc=document.getElementById('prodDescFIX').value;
-  if(!name||!price){ alert('Naam aur Price likho'); return; }
-  var prods=JSON.parse(localStorage.getItem('shop_products')||'[]'); prods.push({name:name,price:price,img:img||'',desc:desc||''}); localStorage.setItem('shop_products',JSON.stringify(prods));
-  alert('✅ Product Add Ho Gaya - User ke Products par aa gaya'); loadAdminProductsFIX(); syncAdminToUserFIX();
-}
-function loadAdminProductsFIX(){ var box=document.getElementById('adminProductsListFIX'); var prods=JSON.parse(localStorage.getItem('shop_products')||'[]'); if(prods.length===0){ box.innerHTML='<div class="section">Abhi koi Product nahi hai</div>'; return; } var h=''; prods.forEach(function(p,i){ h+='<div class="section"><h2>'+p.name+'</h2><p>Price $'+p.price+'</p>'+(p.img?'<img src="'+p.img+'" style="width:100%;height:120px;object-fit:cover;border-radius:10px">':'')+'<button class="btn2" onclick="delProductFIX('+i+')">❌ Delete</button></div>'; }); box.innerHTML=h; }
-function delProductFIX(i){ var prods=JSON.parse(localStorage.getItem('shop_products')||'[]'); prods.splice(i,1); localStorage.setItem('shop_products',JSON.stringify(prods)); loadAdminProductsFIX(); syncAdminToUserFIX(); }
-function loadAdminOrdersFIX(){
-  var box=document.getElementById('adminOrdersListFIX'); var ords=JSON.parse(localStorage.getItem('shop_orders')||'[]');
-  if(ords.length===0){ box.innerHTML='<div class="section">Abhi koi Order nahi hai</div>'; return; }
-  var h=''; ords.forEach(function(o,i){ h+='<div class="section"><h2>'+(o.product||'Product')+' - $'+(o.price||0)+'</h2><p>Status: <b style="color:#FFD700">'+(o.status||'Pending')+'</b> | Date: '+(o.date||'')+'</p>'+((o.status||'Pending')==='Pending'?'<button class="btn" onclick="approveOrderFIX('+i+')">✅ Approve Karo</button> <button class="btn2" onclick="rejectOrderFIX('+i+')">❌ Reject Karo</button>':'')+'</div>'; });
-  box.innerHTML=h;
-}
-function approveOrderFIX(i){ var ords=JSON.parse(localStorage.getItem('shop_orders')||'[]'); ords[i].status='Approved'; localStorage.setItem('shop_orders',JSON.stringify(ords)); alert('✅ Order Approve Ho Gaya'); loadAdminOrdersFIX(); }
-function rejectOrderFIX(i){ var ords=JSON.parse(localStorage.getItem('shop_orders')||'[]'); ords[i].status='Rejected'; localStorage.setItem('shop_orders',JSON.stringify(ords)); alert('❌ Order Reject Ho Gaya'); loadAdminOrdersFIX(); }
-var oldAdminLoad3=loadAdminAllFIX;
-loadAdminAllFIX=function(){ try{ oldAdminLoad3(); }catch(e){} try{ loadAdminProductsFIX(); loadAdminOrdersFIX(); }catch(e){} };
-</script><!-- ===== ایڈمن - پارٹ 5 / 8 - Deposit + Withdraw + Pending ===== -->
-
-<!-- Deposit Approval -->
-<div id="a-deposit" class="adminSec" style="display:none">
-<h1 style="text-align:center;color:#FFD700">💰 Deposit Approval</h1>
-<p style="text-align:center;color:#888">User ka Deposit yahan aayega - Aap Approve karo ge tab hi Confirm hoga</p>
-<div id="adminDepFIX">Loading Deposits...</div>
-</div>
-
-<!-- Withdraw Approval -->
-<div id="a-withdraw" class="adminSec" style="display:none">
-<h1 style="text-align:center;color:#FFD700">💸 Withdraw Approval</h1>
-<p style="text-align:center;color:#888">User ka Withdraw yahan aayega - Aap Approve karo ge tab hi Confirm hoga</p>
-<div id="adminWithFIX">Loading Withdraws...</div>
-</div>
-
-<!-- Pending Control -->
-<div id="a-pending" class="adminSec" style="display:none">
-<h1 style="text-align:center;color:#FFD700">⏳ Pending Control - Sab Kuch</h1>
-<div class="section"><h2>Pending Deposits</h2><div id="adminPendDepListFIX">Loading...</div></div>
-<div class="section"><h2>Pending Withdraws</h2><div id="adminPendWithListFIX">Loading...</div></div>
-<div class="section"><h2>Pending Orders</h2><div id="adminPendOrdListFIX">Loading...</div></div>
-<p style="color:#888;font-size:13px">Note: Plan Pending me nahi jayega - Plan Direct Active hoga, isliye yahan Plan nahi aayega</p>
-</div>
-
-<script>
-function loadAdminDepFIX(){
-  var box=document.getElementById('adminDepFIX'); var deps=JSON.parse(localStorage.getItem('mk_deposits')||'[]');
-  if(deps.length===0){ box.innerHTML='<div class="section">Abhi koi Deposit nahi hai</div>'; return; }
-  var h=''; deps.forEach(function(d,i){ h+='<div class="section"><h2>Deposit $'+d.usdt+' - '+d.pkr+' PKR</h2><p>TID: '+(d.tid||'-')+' | My Acc: '+(d.myAcc||'-')+' | Date: '+(d.date||'')+'</p><p>Status: <b style="color:#FFD700">'+d.status+'</b></p>'+(d.status==='Pending'?'<button class="btn" onclick="approveDepFIX('+i+')">✅ Approve Karo - Balance Add Hoga</button> <button class="btn2" onclick="rejectDepFIX('+i+')">❌ Reject Karo</button>':'')+'</div>'; });
-  box.innerHTML=h;
-}
-function approveDepFIX(i){
-  var deps=JSON.parse(localStorage.getItem('mk_deposits')||'[]'); deps[i].status='Approved'; localStorage.setItem('mk_deposits',JSON.stringify(deps));
-  var bal=parseFloat(localStorage.getItem('mk_user_balance')||'0'); bal+=parseFloat(deps[i].usdt||0); localStorage.setItem('mk_user_balance',bal);
-  var td=parseFloat(localStorage.getItem('mk_total_dep')||'0'); td+=parseFloat(deps[i].usdt||0); localStorage.setItem('mk_total_dep',td);
-  alert('✅ Deposit Approve Ho Gaya - User ka Balance $'+bal+' ho gaya'); loadAdminDepFIX(); loadAdminAllFIX(); syncAdminToUserFIX();
-}
-function rejectDepFIX(i){ var deps=JSON.parse(localStorage.getItem('mk_deposits')||'[]'); deps[i].status='Rejected'; localStorage.setItem('mk_deposits',JSON.stringify(deps)); alert('❌ Deposit Reject Ho Gaya'); loadAdminDepFIX(); }
-function loadAdminWithFIX(){
-  var box=document.getElementById('adminWithFIX'); var wds=JSON.parse(localStorage.getItem('mk_withdraws')||'[]');
-  if(wds.length===0){ box.innerHTML='<div class="section">Abhi koi Withdraw nahi hai</div>'; return; }
-  var h=''; wds.forEach(function(w,i){ h+='<div class="section"><h2>Withdraw $'+w.usdt+' - '+w.pkr+' PKR</h2><p>Method: '+(w.method||'-')+' | Acc: '+(w.acc||'-')+' | Date: '+(w.date||'')+'</p><p>Status: <b style="color:#FFD700">'+w.status+'</b></p>'+(w.status==='Pending'?'<button class="btn" onclick="approveWithFIX('+i+')">✅ Approve Karo - Balance Cut Hoga</button> <button class="btn2" onclick="rejectWithFIX('+i+')">❌ Reject Karo</button>':'')+'</div>'; });
-  box.innerHTML=h;
-}
-function approveWithFIX(i){
-  var wds=JSON.parse(localStorage.getItem('mk_withdraws')||'[]'); wds[i].status='Approved'; localStorage.setItem('mk_withdraws',JSON.stringify(wds));
-  var bal=parseFloat(localStorage.getItem('mk_user_balance')||'0'); bal-=parseFloat(wds[i].usdt||0); if(bal<0) bal=0; localStorage.setItem('mk_user_balance',bal);
-  var tw=parseFloat(localStorage.getItem('mk_total_with')||'0'); tw+=parseFloat(wds[i].usdt||0); localStorage.setItem('mk_total_with',tw);
-  alert('✅ Withdraw Approve Ho Gaya - Balance $'+bal+' reh gaya'); loadAdminWithFIX(); loadAdminAllFIX(); syncAdminToUserFIX();
-}
-function rejectWithFIX(i){ var wds=JSON.parse(localStorage.getItem('mk_withdraws')||'[]'); wds[i].status='Rejected'; localStorage.setItem('mk_withdraws',JSON.stringify(wds)); alert('❌ Withdraw Reject Ho Gaya'); loadAdminWithFIX(); }
-function loadAdminPendingFIX(){
-  var deps=JSON.parse(localStorage.getItem('mk_deposits')||'[]'); var wds=JSON.parse(localStorage.getItem('mk_withdraws')||'[]'); var ords=JSON.parse(localStorage.getItem('shop_orders')||'[]');
-  var dh=''; deps.filter(function(d){ return d.status==='Pending'; }).forEach(function(d){ dh+='<p>Deposit $'+d.usdt+' - Pending</p>'; });
-  document.getElementById('adminPendDepListFIX').innerHTML=dh||'Koi Pending Deposit nahi hai';
-  var wh=''; wds.filter(function(w){ return w.status==='Pending'; }).forEach(function(w){ wh+='<p>Withdraw $'+w.usdt+' - Pending</p>'; });
-  document.getElementById('adminPendWithListFIX').innerHTML=wh||'Koi Pending Withdraw nahi hai';
-  var oh=''; ords.filter(function(o){ return (o.status||'Pending')==='Pending'; }).forEach(function(o){ oh+='<p>'+o.product+' - Pending</p>'; });
-  document.getElementById('adminPendOrdListFIX').innerHTML=oh||'Koi Pending Order nahi hai';
-}
-var oldAdminLoad4=loadAdminAllFIX;
-loadAdminAllFIX=function(){ try{ oldAdminLoad4(); }catch(e){} try{ loadAdminDepFIX(); loadAdminWithFIX(); loadAdminPendingFIX(); }catch(e){} };
-</script><!-- ===== ایڈمن - پارٹ 6 / 8 - Team + Referral + Levels + Rate ===== -->
-
-<!-- Team Control -->
-<div id="a-team" class="adminSec" style="display:none">
-<h1 style="text-align:center;color:#FFD700">👥 Team Control</h1>
-<p style="text-align:center;color:#888">Team me sirf Naam show hoga - Details kabhi show nahi hogi</p>
-<div class="section"><h2>➕ Team Member Add Karo - Sirf Naam</h2><input id="teamNameFIX" placeholder="Member ka Naam - Sirf Naam"><button class="btn" onclick="addTeamFIX()">✅ Member Add Karo</button></div>
-<div id="adminTeamFIX">Loading Team...</div>
-</div>
-
-<!-- Referral + Levels -->
-<div id="a-referral" class="adminSec" style="display:none">
-<h1 style="text-align:center;color:#FFD700">🔗 Referral + Levels Control</h1>
-<div class="section"><h2>➕ Level Add Karo</h2>
-<input id="levelDirectInputFIX" type="number" placeholder="Direct % - Jese 10">
-<input id="levelIndirectInputFIX" type="number" placeholder="Indirect % - Jese 5">
-<input id="levelDescInputFIX" placeholder="Level ki Detail">
-<button class="btn" onclick="addLevelFIX()">✅ Level Add Karo - User par show hoga</button></div>
-<div id="adminLevelsFIX">Loading Levels...</div>
-<div class="section"><h2>Referral Commission - Total</h2><p>Referral Commission Rate: <input id="refRateFIX" type="number" placeholder="Jese 10%"></p><button class="btn2" onclick="saveRefRateFIX()">✅ Referral Rate Save Karo</button></div>
-<div class="section"><h2>Referral Link - User ka</h2><p>User ka Referral Code: <input id="refCodeInputFIX" placeholder="MK123456"></p><button class="btn2" onclick="saveRefCodeFIX()">✅ Referral Code Save Karo</button></div>
-</div>
-
-<!-- Rate / Min / Max / Accounts -->
-<div id="a-rate" class="adminSec" style="display:none">
-<h1 style="text-align:center;color:#FFD700">💱 Rate / Min / Max / Accounts</h1>
-<div class="section"><h2>USDT Rate</h2><input id="rateInputFIX" type="number" placeholder="1 USDT = Kitne PKR - Jese 280"><button class="btn" onclick="saveRateFIX()">✅ Rate Save Karo - User ke Deposit / Withdraw me wahi aayega</button></div>
-<div class="section"><h2>Withdraw Min / Max</h2><input id="minInputFIX" type="number" placeholder="Min Withdraw $ - Jese 10"><input id="maxInputFIX" type="number" placeholder="Max Withdraw $ - Jese 1000"><button class="btn" onclick="saveMinMaxFIX()">✅ Min / Max Save Karo</button></div>
-<div class="section"><h2>Admin Accounts - Deposit Page Par Show Honge</h2>
-<p>Easypaisa Number:</p><input id="easyNumFIX" placeholder="03108526104" value="03108526104">
-<p>Easypaisa Name:</p><input id="easyNameFIX" placeholder="Mohammad Muzammil Liaqat" value="Mohammad Muzammil Liaqat">
-<p>UBL Account Number:</p><input id="ublNumFIX" placeholder="1360316410388" value="1360316410388">
-<p>UBL Holder Name:</p><input id="ublNameFIX" placeholder="Mohammad Muzammil Liaqat" value="Mohammad Muzammil Liaqat">
-<button class="btn" onclick="saveAccountsFIX()">✅ Accounts Save Karo</button></div>
-</div>
-
-<script>
-function addTeamFIX(){ var n=document.getElementById('teamNameFIX').value; if(!n){ alert('Naam likho'); return; } var team=JSON.parse(localStorage.getItem('mk_team')||'[]'); team.push({name:n}); localStorage.setItem('mk_team',JSON.stringify(team)); alert('✅ Team Member Add Ho Gaya - Sirf Naam show hoga'); loadAdminTeamFIX(); syncAdminToUserFIX(); }
-function loadAdminTeamFIX(){ var box=document.getElementById('adminTeamFIX'); var team=JSON.parse(localStorage.getItem('mk_team')||'[]'); if(team.length===0){ box.innerHTML='<div class="section">Abhi koi Team Member nahi hai</div>'; return; } var h=''; team.forEach(function(m,i){ h+='<div class="section"><b>'+(m.name||'Member')+'</b> <button class="btn2" style="width:auto" onclick="delTeamFIX('+i+')">❌ Delete</button></div>'; }); box.innerHTML=h; }
-function delTeamFIX(i){ var team=JSON.parse(localStorage.getItem('mk_team')||'[]'); team.splice(i,1); localStorage.setItem('mk_team',JSON.stringify(team)); loadAdminTeamFIX(); syncAdminToUserFIX(); }
-function addLevelFIX(){ var levels=JSON.parse(localStorage.getItem('mk_levels')||'[]'); levels.push({direct:document.getElementById('levelDirectInputFIX').value||0,indirect:document.getElementById('levelIndirectInputFIX').value||0,desc:document.getElementById('levelDescInputFIX').value||''}); localStorage.setItem('mk_levels',JSON.stringify(levels)); alert('✅ Level Add Ho Gaya'); loadAdminLevelsFIX(); syncAdminToUserFIX(); }
-function loadAdminLevelsFIX(){ var box=document.getElementById('adminLevelsFIX'); var levels=JSON.parse(localStorage.getItem('mk_levels')||'[]'); if(levels.length===0){ box.innerHTML='<div class="section">Abhi koi Level nahi hai</div>'; return; } var h=''; levels.forEach(function(l,i){ h+='<div class="section"><h2>Level '+(i+1)+'</h2><p>Direct '+l.direct+'% | Indirect '+l.indirect+'%</p><button class="btn2" onclick="delLevelFIX('+i+')">❌ Delete</button></div>'; }); box.innerHTML=h; }
-function delLevelFIX(i){ var levels=JSON.parse(localStorage.getItem('mk_levels')||'[]'); levels.splice(i,1); localStorage.setItem('mk_levels',JSON.stringify(levels)); loadAdminLevelsFIX(); syncAdminToUserFIX(); }
-function saveRefRateFIX(){ localStorage.setItem('mk_ref_rate',document.getElementById('refRateFIX').value); alert('✅ Referral Rate Save Ho Gaya'); syncAdminToUserFIX(); }
-function saveRefCodeFIX(){ localStorage.setItem('mk_my_ref_code',document.getElementById('refCodeInputFIX').value); alert('✅ Referral Code Save Ho Gaya'); syncAdminToUserFIX(); }
-function saveRateFIX(){ localStorage.setItem('mk_usdt_rate',document.getElementById('rateInputFIX').value); alert('✅ Rate Save Ho Gaya'); syncAdminToUserFIX(); }
-function saveMinMaxFIX(){ localStorage.setItem('mk_with_min',document.getElementById('minInputFIX').value); localStorage.setItem('mk_with_max',document.getElementById('maxInputFIX').value); alert('✅ Min / Max Save Ho Gaye'); syncAdminToUserFIX(); }
-function saveAccountsFIX(){
-  var accs=[{type:'easypaisa',label:'Easypaisa',number:document.getElementById('easyNumFIX').value,name:document.getElementById('easyNameFIX').value},{type:'ubl',label:'UBL Bank',number:document.getElementById('ublNumFIX').value,name:document.getElementById('ublNameFIX').value}];
-  localStorage.setItem('mk_admin_accounts',JSON.stringify(accs)); alert('✅ Accounts Save Ho Gaye - User ke Deposit page par show honge'); syncAdminToUserFIX();
-}
-var oldAdminLoad5=loadAdminAllFIX;
-loadAdminAllFIX=function(){ try{ oldAdminLoad5(); }catch(e){} try{ loadAdminTeamFIX(); loadAdminLevelsFIX(); }catch(e){} };
-</script><!-- ===== ایڈمن - پارٹ 7 / 8 - Support + Settings ===== -->
-
-<!-- Support + WhatsApp -->
-<div id="a-support" class="adminSec" style="display:none">
-<h1 style="text-align:center;color:#FFD700">💬 Support + WhatsApp</h1>
-<div class="section"><h2>WhatsApp Number - User ke Support me show hoga</h2><input id="waNumFIX" placeholder="WhatsApp Number - Jese 923108526104"><button class="btn" onclick="saveWaFIX()">✅ WhatsApp Save Karo</button></div>
-<div class="section"><h2>User ke Messages</h2><div id="adminSupportMsgsFIX">Koi message nahi hai</div></div>
-<div class="section"><h2>Notification Bhejo - User ko</h2><textarea id="notifTextFIX" placeholder="Notification likho - User ke Bell par jayegi"></textarea><button class="btn" onclick="sendNotifFIX()">✅ Notification Bhejo</button></div>
-</div>
-
-<!-- Settings -->
-<div id="a-settings" class="adminSec" style="display:none">
-<h1 style="text-align:center;color:#FFD700">⚙️ Settings</h1>
-<div class="section"><h2>App Settings - Sab Yahan Se</h2>
-<p>App Name:</p><input id="appNameFIX" placeholder="MARKETING KINGDOM">
-<p>Currency:</p><select id="currFIX"><option>USDT</option><option>PKR</option><option>USD</option></select>
-<p>Admin Password Badlo:</p><input id="adminNewPassFIX" placeholder="Naya Admin Password">
-<button class="btn" onclick="saveAppSettingsFIX()">✅ Settings Save Karo</button></div>
-<div class="section"><h2>⚠️ Danger - Data Reset</h2><button class="btn2" onclick="resetAllFIX()" style="border-color:#FF4444;color:#FF4444">🗑️ Sara Data Reset Karo</button></div>
-</div>
-
-<!-- Notifications -->
-<div id="a-notifications" class="adminSec" style="display:none">
-<h1 style="text-align:center;color:#FFD700">🔔 Notifications</h1>
-<div id="adminNotifFIX">Loading...</div>
-</div>
-
-<script>
-function saveWaFIX(){ var v=document.getElementById('waNumFIX').value; if(!v){ alert('Number likho'); return; } localStorage.setItem('mk_wa_num',v); alert('✅ WhatsApp Save Ho Gaya - User ke Support me show hoga'); syncAdminToUserFIX(); }
-function sendNotifFIX(){ var t=document.getElementById('notifTextFIX').value; if(!t){ alert('Notification likho'); return; } var ns=JSON.parse(localStorage.getItem('mk_notifications')||'[]'); ns.push(t); localStorage.setItem('mk_notifications',JSON.stringify(ns)); alert('✅ Notification Bhej Di - User ke Bell par aa gayi'); document.getElementById('notifTextFIX').value=''; loadAdminNotifFIX(); syncAdminToUserFIX(); }
-function loadAdminNotifFIX(){ var box=document.getElementById('adminNotifFIX'); var ns=JSON.parse(localStorage.getItem('mk_notifications')||'[]'); if(ns.length===0){ box.innerHTML='<div class="section">Koi Notification nahi hai</div>'; return; } var h=''; ns.forEach(function(n){ h+='<div class="section">'+n+'</div>'; }); box.innerHTML=h; }
-function loadSupportMsgsFIX(){ var box=document.getElementById('adminSupportMsgsFIX'); var msgs=JSON.parse(localStorage.getItem('mk_support_msgs')||'[]'); if(msgs.length===0){ box.innerHTML='Koi message nahi hai'; return; } var h=''; msgs.forEach(function(m){ h+='<div style="border-bottom:1px solid #222;padding:8px 0">'+m.msg+'<br><small style="color:#888">'+m.date+'</small></div>'; }); box.innerHTML=h; }
-function saveAppSettingsFIX(){
-  localStorage.setItem('mk_top_name',document.getElementById('appNameFIX').value);
-  localStorage.setItem('mk_currency',document.getElementById('currFIX').value);
-  var np=document.getElementById('adminNewPassFIX').value; if(np){ localStorage.setItem('mk_admin_pass',np); alert('✅ Admin Password Badal Gaya - Naya Password: '+np); }
-  else { alert('✅ Settings Save Ho Gayi'); }
-  syncAdminToUserFIX();
-}
-function resetAllFIX(){ if(!confirm('Kya aap sara data delete karna chahte ho? Ye wapas nahi aayega!')) return; ['mk_plans','mk_ads','shop_products','shop_orders','mk_deposits','mk_withdraws','mk_team','mk_levels','mk_notifications'].forEach(function(k){ localStorage.removeItem(k); }); alert('✅ Data Reset Ho Gaya'); location.reload(); }
-var oldAdminLoad6=loadAdminAllFIX;
-loadAdminAllFIX=function(){ try{ oldAdminLoad6(); }catch(e){} try{ loadAdminNotifFIX(); loadSupportMsgsFIX(); }catch(e){} };
-</script><!-- ===== ایڈمن - پارٹ 8 / 8 - Final Closing ===== -->
-
-<!-- Final Check - Admin -->
-<div id="a-final" class="adminSec" style="display:none"><h1 style="text-align:center;color:#FFD700">✅ Final Check - Admin</h1><p style="text-align:center;color:#888">Saare connections set hain ya nahi - Yahan se check karo</p>
-<div class="section" style="border-color:#00FF88"><h2>✅ All Connections Check - Admin to User</h2><div id="adminConnCheckFIX">Loading...</div><button class="btn" onclick="checkAdminConnectionsFIX()">🔄 Connection Check Karo</button></div>
-<div class="section"><h2>🔄 Refresh</h2><p>Refresh karne se jis page par ho, wahi khulega</p><button class="btn2" onclick="alert('✅ Refresh Fix Hai')">✅ Refresh Fix Check Karo</button></div>
-</div>
-<script>
-function checkAdminConnectionsFIX(){
-  var checks=[
-    ['Tool Bar - Fix + Card Upar - Admin + User', true],
-    ['Logo - Center Me', true],
-    ['Dashboard - 8 Details - Live', true],
-    ['Logo + Name + Notice - User par', localStorage.getItem('mk_notice')!==null],
-    ['Users Control - Balance / Block', true],
-    ['Profile Gallery - 4 Pics', localStorage.getItem('admin_gallery')!==null],
-    ['CEO - User par', localStorage.getItem('mk_ceo_name')!==null],
-    ['Plans - User par - Pending Nahi - Direct Active', localStorage.getItem('mk_plans')!==null],
-    ['Ads - Facebook / TikTok / YouTube / Instagram Link', localStorage.getItem('mk_ads')!==null],
-    ['Ads Earning - Per Ad Control', localStorage.getItem('mk_ads')!==null],
-    ['Products - User par', localStorage.getItem('shop_products')!==null],
-    ['Orders - Approve / Reject', localStorage.getItem('shop_orders')!==null],
-    ['Deposit - Approval', localStorage.getItem('mk_deposits')!==null],
-    ['Withdraw - Approval', localStorage.getItem('mk_withdraws')!==null],
-    ['Team - Sirf Naam', localStorage.getItem('mk_team')!==null],
-    ['Referral + Levels + Referral Link + Commission', localStorage.getItem('mk_levels')!==null],
-    ['Rate - USDT', localStorage.getItem('mk_usdt_rate')!==null],
-    ['Min / Max', localStorage.getItem('mk_with_min')!==null],
-    ['Accounts - Easypaisa 03108526104 + UBL 1360316410388', localStorage.getItem('mk_admin_accounts')!==null],
-    ['WhatsApp + Support', localStorage.getItem('mk_wa_num')!==null],
-    ['Notifications', true],
-    ['Back Button - Nahi Jayega', true],
-    ['Connection - 1 File = No Issue - 100% Pakka', true]
-  ];
-  var h=''; checks.forEach(function(c){ h+='<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #222;font-size:14px"><span>'+c[0]+'</span><b style="color:#00FF88">✅ Connected</b></div>'; });
-  h+='<p style="color:#00FF88;margin-top:10px;font-weight:800">✅ Saare Connections Set Hain - Admin se User tak sab update hoga - Koi Issue Nahi Hoga</p>';
-  document.getElementById('adminConnCheckFIX').innerHTML=h;
-}
-try{ var mmA2=document.getElementById('adminMenuFIX'); if(mmA2 && !mmA2.innerHTML.includes('Final Check')){ mmA2.innerHTML+='<a onclick="openAdminPageFIX(\'final\')">✅ Final Check</a>'; } }catch(e){}
-var oldOpenA2=openAdminPageFIX;
-openAdminPageFIX=function(page){
-  if(page==='final'){ document.getElementById('adminMenuFIX').classList.remove('open'); document.querySelectorAll('.adminSec').forEach(function(s){ s.classList.remove('active'); s.style.display='none'; }); document.getElementById('a-final').classList.add('active'); document.getElementById('a-final').style.display='block'; window.scrollTo(0,0); checkAdminConnectionsFIX(); return; }
-  oldOpenA2(page);
-};
-try{ loadAdminAllFIX(); }catch(e){}
+let editIndex=-1;
+function toggleMenu(){document.getElementById('adminMenu').classList.toggle('open')}
+function openPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p-'+n).classList.add('active');document.getElementById('adminMenu').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
+function getPlans(){return JSON.parse(localStorage.getItem('MK_PLANS_V2')||'[]')}
+function setPlans(a){localStorage.setItem('MK_PLANS_V2',JSON.stringify(a));loadPlans()}
+function saveDash(){let d={bal:document.getElementById('cBal').value,today:document.getElementById('cToday').value,ads:document.getElementById('cAds').value,prod:document.getElementById('cProd').value,dep:document.getElementById('cDep').value,with:document.getElementById('cWith').value,ref:document.getElementById('cRef').value,total:document.getElementById('cTotal').value};localStorage.setItem('MK_DASH',JSON.stringify(d));localStorage.setItem('MK_USER_BAL',d.bal);alert('Dashboard Update ✅ - User Me Bhi Update');}
+function savePlan(){let a=getPlans();let obj={name:document.getElementById('planName').value,badge:document.getElementById('planBadge').value,price:document.getElementById('planPrice').value,day:document.getElementById('planPerDay').value,week:document.getElementById('planPerWeek').value,month:document.getElementById('planPerMonth').value,year:document.getElementById('planPerYear').value,direct:document.getElementById('planDirect').value,l1:document.getElementById('planL1').value,l2:document.getElementById('planL2').value,l3:document.getElementById('planL3').value,validity:document.getElementById('planValidity').value,ads:document.getElementById('planAds').value,active:true};if(editIndex>=0){obj.active=a[editIndex].active;a[editIndex]=obj;alert('Plan Update ✅');}else{a.push(obj);alert('Plan Save ✅ - User Me Aa Gaya');}editIndex=-1;setPlans(a);}
+function editSingle(i,f,l){let a=getPlans();let v=prompt(l+' - Nayi Value - Old: '+a[i][f],a[i][f]);if(v!==null&&v!==''){a[i][f]=v;setPlans(a);alert(l+' Update ✅');}}
+function editPlan(i){let p=getPlans()[i];editIndex=i;document.getElementById('planName').value=p.name;document.getElementById('planBadge').value=p.badge;document.getElementById('planPrice').value=p.price;document.getElementById('planPerDay').value=p.day;document.getElementById('planPerWeek').value=p.week;document.getElementById('planPerMonth').value=p.month;document.getElementById('planPerYear').value=p.year;document.getElementById('planDirect').value=p.direct;document.getElementById('planL1').value=p.l1;document.getElementById('planL2').value=p.l2;document.getElementById('planL3').value=p.l3;document.getElementById('planValidity').value=p.validity;document.getElementById('planAds').value=p.ads;window.scrollTo({top:0,behavior:'smooth'});}
+function toggleActive(i){let a=getPlans();a[i].active=!a[i].active;setPlans(a);}
+function delPlan(i){if(confirm('Delete Karna Hai?')){let a=getPlans();a.splice(i,1);setPlans(a);}}
+function loadPlans(){let a=getPlans();document.getElementById('adminPlansList').innerHTML=a.map((p,i)=>`<div class="planCard ${p.active?'':'off'}"><div class="planTop"><h2>${p.name} ${p.active?'🟢':'🔴 OFF'}</h2><span class="badge">${p.badge}</span></div><div class="planPrice">$${p.price} <span>/ One Time</span> <button class="miniBtn" onclick="editSingle(${i},'price','Price $')">Edit</button></div><div class="planRow">💰 Per Day <b>$${p.day}</b> <button class="miniBtn" onclick="editSingle(${i},'day','Per Day $')">Edit</button></div><div class="planRow">📅 Per Week <b>$${p.week}</b> <button class="miniBtn" onclick="editSingle(${i},'week','Per Week $')">Edit</button></div><div class="planRow">📅 Per Month <b>$${p.month}</b> <button class="miniBtn" onclick="editSingle(${i},'month','Per Month $')">Edit</button></div><div class="planRow">🗓️ Per Year <b>$${p.year}</b> <button class="miniBtn" onclick="editSingle(${i},'year','Per Year $')">Edit</button></div><div class="planRow">👤 Direct <b>${p.direct}%</b> <button class="miniBtn" onclick="editSingle(${i},'direct','Direct %')">Edit</button></div><div class="planRow">👥 L1 <b>${p.l1}%</b> <button class="miniBtn" onclick="editSingle(${i},'l1','L1 %')">Edit</button></div><div class="planRow">👥 L2 <b>${p.l2}%</b> <button class="miniBtn" onclick="editSingle(${i},'l2','L2 %')">Edit</button></div><div class="planRow">👥 L3 <b>${p.l3}%</b> <button class="miniBtn" onclick="editSingle(${i},'l3','L3 %')">Edit</button></div><div class="planRow">⏰ Validity <b>${p.validity} Days</b> <button class="miniBtn" onclick="editSingle(${i},'validity','Validity')">Edit</button></div><div class="planRow">🎁 Ads <b>${p.ads} / Day</b> <button class="miniBtn" onclick="editSingle(${i},'ads','Ads')">Edit</button></div><button class="subBtn">Subscribe - ${p.name} - $${p.price}</button><div class="ctrlRow"><button class="btnEdit" onclick="editPlan(${i})">✏️ Full Edit</button><button class="${p.active?'btnOff':'btnOn'}" onclick="toggleActive(${i})">${p.active?'⏸️ OFF':'▶️ ON'}</button><button class="btnDel" onclick="delPlan(${i})">🗑️ Delete</button></div></div>`).join('');}
+loadPlans();
 </script>
-
-</body>
-</html>
