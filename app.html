@@ -1,4 +1,4 @@
-<!DOCTYPE html>< lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>USER - MARKETING KINGDOM - FINAL ROUND</title>
+<!DOCTYPE html><html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>USER - MARKETING KINGDOM - FINAL ROUND</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial;padding-bottom:80px}
 .topbar{position:sticky;top:0;z-index:100;background:#0A0D25;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #00E5FF;height:62px}
@@ -18,7 +18,7 @@
 .adsBox{background:#0A0D25;border:2px solid #FFD700;border-radius:16px;padding:14px;margin:12px;text-align:center}
 .adsBtn{background:linear-gradient(90deg,#FFD700,#FF8C00);border:none;color:#000;padding:14px;border-radius:12px;width:100%;font-weight:900;font-size:16px;cursor:pointer;margin-top:10px}.adsBtn:disabled{background:#555;color:#888}
 .bottomNav{position:fixed;bottom:0;left:0;right:0;background:#0A0D25;border-top:2px solid #222;display:flex;justify-content:space-around;padding:8px 0;z-index:100}.navBtn{background:none;border:none;color:#888;font-size:13px;text-align:center}.navBtn.active{color:#FFD700}.navBtn span{font-size:28px;display:block}
-</style></head><>
+</style></head><body>
 <div class="topbar"><button class="menuBtn" onclick="toggleMenu()">☰</button><span class="logo">🦅</span><div class="centerBox"><b><span>MARKETING</span> <span>KINGDOM</span></b></div><span>🔔</span><button class="iconBtn">🛒</button><button class="iconBtn">👤</button></div>
 <div class="menu" id="userMenu"><h3>🦅 MARKETING KINGDOM</h3><a onclick="openPage('dashboard')">📊 Dashboard</a><a onclick="openPage('plans')">📦 Plan</a><a onclick="openPage('products')">🛍️ Products</a><a onclick="openPage('deposit')">💰 Deposit</a><a onclick="openPage('withdraw')">💸 Withdraw</a><a onclick="openPage('team')">👥 My Team</a><a onclick="openPage('pending')">⏳ Pending Packages</a><a onclick="openPage('referral')">🔗 Referral</a><a onclick="openPage('notifications')">🔔 Notifications</a><a onclick="openPage('cart')">🛒 Cart - Card</a><a class="logout">🚪 Logout</a></div>
 <div id="p-dashboard" class="page active">
@@ -49,3 +49,4 @@ let my=JSON.parse(localStorage.getItem('MK_MY_PLAN')||'null');if(my){document.ge
 let plans=JSON.parse(localStorage.getItem('MK_PLANS_V2')||'[]').filter(p=>p.active!==false);if(plans.length>0){document.getElementById('userPlansEmpty').style.display='none';document.getElementById('userPlansList').innerHTML=plans.map((p,i)=>`<div class="planCard"><div class="planTop"><h2>${p.name}</h2><span class="badge">${p.badge}</span></div><div class="planPrice">$${p.price} <span>/ One Time</span></div><div class="planRow">💰 Per Day <b>$${p.day} / Day</b></div><div class="planRow">📅 Per Week <b>$${p.week} / Week</b></div><div class="planRow">📅 Per Month <b>$${p.month} / Month</b></div><div class="planRow">🗓️ Per Year <b>$${p.year} / Year</b></div><div class="planRow">👤 Direct <b>${p.direct}%</b></div><div class="planRow">👥 L1 <b>${p.l1}%</b></div><div class="planRow">👥 L2 <b>${p.l2}%</b></div><div class="planRow">👥 L3 <b>${p.l3}%</b></div><div class="planRow">⏰ Validity <b>${p.validity} Days</b></div><div class="planRow">🎁 Ads <b>${p.ads} / Day</b></div><button class="subBtn" onclick="subscribePlan(${i})">Subscribe - ${p.name} - $${p.price}</button></div>`).join('');}}
 loadUser();
 </script>
+</body></html>
