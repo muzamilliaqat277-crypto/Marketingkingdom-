@@ -1,125 +1,96 @@
-<!DOCTYPE html><html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>MARKETING KINGDOM - FINAL FIX - 1 FILE</title>
+<!DOCTYPE html><html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>ADMIN - MARKETING KINGDOM - FULL CONTROL</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial;padding-bottom:80px}
 .topbar{position:sticky;top:0;z-index:100;background:#0A0D25;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #FFD700;height:62px}
-.menuBtn{background:none;border:none;color:#FFD700;font-size:28px;cursor:pointer}.logo{font-size:30px}.centerBox{flex:1;text-align:center}.centerBox b{font-size:15px}
+.menuBtn{background:none;border:none;color:#FFD700;font-size:28px;cursor:pointer}.logo{font-size:30px}.centerBox{flex:1;text-align:center}.centerBox b{font-size:15px}.centerBox b span:first-child{color:#FFD700}.centerBox b span:last-child{color:#fff}
 .iconBtn{background:#12163A;border:2px solid #A855F7;width:38px;height:38px;border-radius:50%;color:#fff;font-size:17px;cursor:pointer}
 .menu{position:fixed;top:0;left:-280px;width:260px;height:100%;background:#0A0D25;z-index:200;transition:0.3s;padding:15px;border-right:2px solid #FFD700;overflow-y:auto}.menu.open{left:0}.menu h3{text-align:center;color:#FFD700}.menu a{display:block;padding:12px;border-bottom:1px solid #222;color:#fff;text-decoration:none;cursor:pointer}
 .page{display:none}.page.active{display:block}
-.dashGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px}.dashCard{background:#0A0D25;border:2px solid #00E5FF;border-radius:16px;padding:14px}.dashCard p{color:#C9A0C9;margin:0}.dashCard h2{margin:6px 0;color:#00E5FF}
+.dashGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px}.dashCard{background:#0A0D25;border:2px solid #00E5FF;border-radius:16px;padding:14px}.dashCard:nth-child(2n){border-color:#A855F7}.dashCard p{color:#C9A0C9;margin:0}.dashCard h2{margin:6px 0;color:#00E5FF}.dashCard span{color:#00FF88}
+.profitBox{background:#0A0D25;border:2px solid #00FF88;border-radius:16px;padding:14px;margin:12px}
 .section{background:#0A0D25;border:2px solid #222;border-radius:16px;padding:14px;margin:12px}
 .pBtn{background:linear-gradient(90deg,#FFD700,#FF8C00);border:none;color:#000;padding:13px;border-radius:10px;width:100%;font-weight:900;cursor:pointer;margin-top:10px}.pInput{width:100%;padding:12px;margin-top:8px;background:#12163A;border:1px solid #333;color:#fff;border-radius:10px}
 .planCard{background:#0A0D25;border:2px solid #00E5FF;border-radius:20px;padding:18px;margin:12px}.planCard.off{border-color:#555;opacity:0.6}
-.planTop{display:flex;justify-content:space-between;align-items:center}.planTop h2{margin:0;font-size:22px}.badge{background:#00E5FF;color:#000;padding:6px 14px;border-radius:20px;font-weight:900;font-size:13px}
+.planTop{display:flex;justify-content:space-between;align-items:center}.planTop h2{margin:0}.badge{background:#00E5FF;color:#000;padding:6px 14px;border-radius:20px;font-weight:900;font-size:13px}
 .planPrice{font-size:30px;color:#00E5FF;font-weight:900;margin:12px 0}.planPrice span{font-size:16px;color:#888}
 .planRow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #222;color:#D8A8D8}.planRow b{color:#fff}
-.miniBtn{background:#12163A;border:1px solid #00E5FF;color:#00E5FF;padding:5px 10px;border-radius:8px;font-weight:900;cursor:pointer}
+.miniBtn{background:#12163A;border:1px solid #FFD700;color:#FFD700;padding:5px 10px;border-radius:8px;font-weight:900;cursor:pointer}
 .ctrlRow{display:flex;gap:8px;margin-top:12px}.ctrlRow button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:900;cursor:pointer}
 .btnEdit{background:#FFD700;color:#000}.btnOn{background:#00FF88;color:#000}.btnOff{background:#555;color:#fff}.btnDel{background:#FF4444;color:#fff}
 .subBtn{background:linear-gradient(90deg,#00E5FF,#A855F7);border:none;color:#fff;padding:14px;border-radius:12px;width:100%;font-weight:900;font-size:16px;cursor:pointer;margin-top:14px}
-.switchBtn{background:#FFD700;color:#000;border:none;padding:8px 14px;border-radius:20px;font-weight:900;cursor:pointer}
-.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#0A0D25;border-top:2px solid #222;display:flex;justify-content:space-around;padding:8px 0;z-index:100}.navBtn{background:none;border:none;color:#888;font-size:13px;text-align:center}.navBtn.active{color:#FFD700}.navBtn span{font-size:28px;display:block}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#0A0D25;border-top:2px solid #222;display:flex;justify-content:space-around;padding:8px 0}.navBtn{background:none;border:none;color:#888;font-size:13px;text-align:center}.navBtn span{font-size:28px;display:block}
+.placeholder{background:#0A0D25;border:2px dashed #FFD700;border-radius:16px;padding:30px;margin:12px;text-align:center;color:#FFD700;font-weight:900}
 </style></head><body>
 
-<div class="topbar"><button class="menuBtn" onclick="toggleMenu()">☰</button><span class="logo">🦅</span><div class="centerBox"><b id="topTitle">ADMIN - MARKETING KINGDOM</b></div><button class="switchBtn" onclick="switchMode()">🔄 <span id="modeBtn">User Dekho</span></button><button class="iconBtn">👤</button></div>
+<div class="topbar"><button class="menuBtn" onclick="toggleMenu()">☰</button><span class="logo">🦅</span><div class="centerBox"><b><span>ADMIN -</span> <span>MARKETING KINGDOM</span></b></div><span>🔔</span><button class="iconBtn">🛒</button><button class="iconBtn">👤</button></div>
 
-<div class="menu" id="mainMenu"><h3 id="menuTitle">👑 ADMIN PANEL</h3><a onclick="openPage('dashboard')">📊 Dashboard</a><a onclick="openPage('plans')">📦 Plan</a><a onclick="openPage('products')">🛍️ Products</a><a onclick="openPage('deposit')">💰 Deposit</a><a onclick="openPage('withdraw')">💸 Withdraw</a><a onclick="openPage('team')">👥 My Team</a><a onclick="openPage('pending')">⏳ Pending</a><a onclick="openPage('referral')">🔗 Referral</a><a onclick="openPage('notifications')">🔔 Notifications</a><a onclick="openPage('cart')">🛒 Cart</a></div>
+<div class="menu" id="adminMenu"><h3>👑 ADMIN PANEL</h3><a onclick="openPage('dashboard')">📊 Dashboard</a><a onclick="openPage('plans')">📦 Plan</a><a onclick="openPage('products')">🛍️ Products</a><a onclick="openPage('deposit')">💰 Deposit</a><a onclick="openPage('withdraw')">💸 Withdraw</a><a onclick="openPage('team')">👥 My Team</a><a onclick="openPage('pending')">⏳ Pending Packages</a><a onclick="openPage('referral')">🔗 Referral</a><a onclick="openPage('notifications')">🔔 Notifications</a><a onclick="openPage('cart')">🛒 Cart - Card</a><a class="logout">🚪 Logout</a></div>
 
-<!-- DASHBOARD -->
+<!-- DASHBOARD PAGE - SIRF DASHBOARD - YAHAN BAND HOTA HAI - IS KE BAAD PLAN NAHI HAI -->
 <div id="p-dashboard" class="page active">
-<!-- ADMIN CONTROL - SIRF ADMIN MODE ME DIKHE GA -->
-<div id="adminDashCtrl" class="section"><h3>🎛️ Dashboard Control - Admin</h3><input class="pInput" id="cBal" type="number" placeholder="Total Balance $"><button class="pBtn" onclick="saveDash()">Save Dashboard ✅ - Refresh Ke Baad Bhi Rahe Ga</button></div>
-<div class="dashGrid"><div class="dashCard"><p>Total Balance</p><h2>$<span id="uBal">0.00</span></h2><span>Live ↑</span></div><div class="dashCard"><p>Today Earning</p><h2>$<span>0.00</span></h2><span>Live ↑</span></div><div class="dashCard"><p>Ads Earning</p><h2>$<span>0.00</span></h2><span>Live ↑</span></div><div class="dashCard"><p>Products Earning</p><h2>$<span>0.00</span></h2><span>Live ↑</span></div></div>
-<div id="myPlanBox" class="section" style="display:none;border-color:#00FF88"></div>
-<div id="adsBox" class="section" style="display:none;border-color:#FFD700;text-align:center"><h3>🎁 Daily Ads</h3><p id="adsInfo"></p><button id="watchBtn" class="pBtn" onclick="watchAd()">▶️ Watch Ad</button><p id="adsCount"></p></div>
+<div class="dashGrid">
+<div class="dashCard"><p>Total Balance</p><h2>$<span id="dBal">0.00</span></h2><span>Live ↑</span></div>
+<div class="dashCard"><p>Today Earning</p><h2>$<span id="dToday">0.00</span></h2><span>Live ↑</span></div>
+<div class="dashCard"><p>Ads Earning</p><h2>$<span id="dAds">0.00</span></h2><span>Live ↑</span></div>
+<div class="dashCard"><p>Products Earning</p><h2>$<span id="dProd">0.00</span></h2><span>Live ↑</span></div>
+<div class="dashCard"><p>Total Deposit</p><h2>$<span id="dDep">0.00</span></h2><span>Live ↑</span></div>
+<div class="dashCard"><p>Total Withdraw</p><h2>$<span id="dWith">0.00</span></h2><span>Live ↑</span></div>
+<div class="dashCard"><p>Referral Earning</p><h2>$<span id="dRef">0.00</span></h2><span>Live ↑</span></div>
+<div class="dashCard"><p>Total Earning</p><h2>$<span id="dTotal">0.00</span></h2><span>Live ↑</span></div>
 </div>
+<div class="profitBox"><div style="display:flex;justify-content:space-between"><h2 style="margin:0">Profit Withdrawal</h2><span style="color:#00FF88">▲ +$<span id="dProfit">0.00</span></span></div></div>
+<div class="section"><h3 style="margin:0">🎛️ Dashboard Full Control - Admin Se - User Par Jayega</h3><input class="pInput" id="cBal" type="number" placeholder="Total Balance"><input class="pInput" id="cToday" type="number" placeholder="Today Earning"><input class="pInput" id="cAds" type="number" placeholder="Ads Earning"><input class="pInput" id="cProd" type="number" placeholder="Products Earning"><input class="pInput" id="cDep" type="number" placeholder="Total Deposit"><input class="pInput" id="cWith" type="number" placeholder="Total Withdraw"><input class="pInput" id="cRef" type="number" placeholder="Referral Earning"><input class="pInput" id="cTotal" type="number" placeholder="Total Earning"><button class="pBtn" onclick="saveDash()">Save Dashboard ✅ - User Par Jayega</button></div>
+</div>
+<!-- DASHBOARD YAHAN BAND -->
 
-<!-- PLANS - 1 HI PAGE - ADMIN ME FORM + USER ME CARD - DONO ISI SE -->
+<!-- PLAN PAGE - ALAG PAGE - SIRF PLAN - DASHBOARD KE NEECHE NAHI -->
 <div id="p-plans" class="page">
-<div id="adminPlanForm" class="section"><h3>📦 Plan - Full Control - Admin</h3>
+<div class="section"><h3 style="margin:0">📦 Plan Full Control - Admin Se - User Par Jayega</h3>
 <input class="pInput" id="planName" placeholder="Plan Name"><input class="pInput" id="planBadge" placeholder="Badge"><input class="pInput" id="planPrice" type="number" placeholder="Price $"><input class="pInput" id="planPerDay" type="number" placeholder="Per Day $"><input class="pInput" id="planPerWeek" type="number" placeholder="Per Week $"><input class="pInput" id="planPerMonth" type="number" placeholder="Per Month $"><input class="pInput" id="planPerYear" type="number" placeholder="Per Year $"><input class="pInput" id="planDirect" type="number" placeholder="Direct %"><input class="pInput" id="planL1" type="number" placeholder="L1 %"><input class="pInput" id="planL2" type="number" placeholder="L2 %"><input class="pInput" id="planL3" type="number" placeholder="L3 %"><input class="pInput" id="planValidity" type="number" placeholder="Validity Days"><input class="pInput" id="planAds" type="number" placeholder="Daily Ads">
-<button class="pBtn" onclick="savePlan()">Save Plan ✅ - Refresh Ke Baad Bhi Rahe Ga</button></div>
-<div id="plansList"></div>
-<div id="plansEmpty" class="section" style="text-align:center;color:#FFD700">📦 Abhi Koi Plan Nahi - Admin Plan Add Kare Ga To Yahan Aayega</div>
+<button class="pBtn" onclick="savePlan()">Save Plan ✅ - User Par Jayega</button></div>
+<div id="adminPlansList"></div>
 </div>
+<!-- PLAN YAHAN BAND -->
 
-<div id="p-products" class="page"><div class="section" style="text-align:center">🛍️ Products - Baad Me</div></div>
-<div id="p-deposit" class="page"><div class="section" style="text-align:center">💰 Deposit - Baad Me</div></div>
-<div id="p-withdraw" class="page"><div class="section" style="text-align:center">💸 Withdraw - Baad Me</div></div>
-<div id="p-team" class="page"><div class="section" style="text-align:center">👥 Team - Baad Me</div></div>
-<div id="p-pending" class="page"><div class="section" style="text-align:center">⏳ Pending - Baad Me</div></div>
-<div id="p-referral" class="page"><div class="section" style="text-align:center">🔗 Referral - Baad Me</div></div>
-<div id="p-notifications" class="page"><div class="section" style="text-align:center">🔔 Notifications - Baad Me</div></div>
-<div id="p-cart" class="page"><div class="section" style="text-align:center">🛒 Cart - Baad Me</div></div>
+<div id="p-products" class="page"><div class="placeholder">🛍️ Products Page<br><br>Yahan Page Aayega - Baad Me</div></div>
+<div id="p-deposit" class="page"><div class="placeholder">💰 Deposit Page<br><br>Yahan Page Aayega - Baad Me</div></div>
+<div id="p-withdraw" class="page"><div class="placeholder">💸 Withdraw Page<br><br>Yahan Page Aayega - Baad Me</div></div>
+<div id="p-team" class="page"><div class="placeholder">👥 Team Page<br><br>Yahan Page Aayega - Baad Me</div></div>
+<div id="p-pending" class="page"><div class="placeholder">⏳ Pending Page<br><br>Yahan Page Aayega - Baad Me</div></div>
+<div id="p-referral" class="page"><div class="placeholder">🔗 Referral Page<br><br>Yahan Page Aayega - Baad Me</div></div>
+<div id="p-notifications" class="page"><div class="placeholder">🔔 Notifications Page<br><br>Yahan Page Aayega - Baad Me</div></div>
+<div id="p-cart" class="page"><div class="placeholder">🛒 Cart Page<br><br>Yahan Page Aayega - Baad Me</div></div>
 
-<div class="bottomNav"><button class="navBtn active" onclick="openPage('dashboard')"><span>🏠</span>Home</button><button class="navBtn" onclick="openPage('plans')"><span>📦</span>Plans</button><button class="navBtn" onclick="openPage('products')"><span>🛍️</span>Products</button><button class="navBtn"><span>👤</span>Profile</button></div>
+<div class="bottomNav"><button class="navBtn" onclick="openPage('dashboard')"><span>🏠</span>Home</button><button class="navBtn" onclick="openPage('plans')"><span>📦</span>Plans</button><button class="navBtn" onclick="openPage('products')"><span>🛍️</span>Products</button><button class="navBtn"><span>👤</span>Profile</button></div>
 
 <script>
-// MODE - ADMIN / USER - 1 HI FILE - IS LIYE REFRESH PAR DATA NAHI JAYEGA
-let mode = localStorage.getItem('MK_MODE') || 'admin';
-let editIndex = -1;
-function toggleMenu(){document.getElementById('mainMenu').classList.toggle('open')}
-function openPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p-'+n).classList.add('active');document.getElementById('mainMenu').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
-function switchMode(){mode = (mode=='admin'?'user':'admin'); localStorage.setItem('MK_MODE',mode); applyMode(); alert('Mode Change: '+mode.toUpperCase()+' - Refresh Karo - Sab Kuch Rahe Ga');}
-function applyMode(){
-  let isAdmin = (mode=='admin');
-  document.getElementById('topTitle').innerText = isAdmin ? 'ADMIN - MARKETING KINGDOM' : 'MARKETING KINGDOM';
-  document.getElementById('menuTitle').innerText = isAdmin ? '👑 ADMIN PANEL' : '🦅 MARKETING KINGDOM';
-  document.getElementById('modeBtn').innerText = isAdmin ? 'User Dekho' : 'Admin Dekho';
-  document.getElementById('adminDashCtrl').style.display = isAdmin ? 'block' : 'none';
-  document.getElementById('adminPlanForm').style.display = isAdmin ? 'block' : 'none';
-  loadAll();
+// FULL CONTROL - 1 HI KEY - MK_FINAL_V1 - ADMIN + USER DONO ISI SE PADHENGE - TO UPDATE USER PAR JAYEGA
+let DATA = JSON.parse(localStorage.getItem('MK_FINAL_V1')||'null') || {
+  dash:{bal:0,today:0,ads:0,prod:0,dep:0,with:0,ref:0,total:0},
+  plans:[{name:"Starter Plan",badge:"BASIC",price:50,day:2.00,week:14,month:60,year:720,direct:10,l1:5,l2:3,l3:2,validity:365,ads:10,active:true}]
+};
+let editIndex=-1;
+function saveData(){localStorage.setItem('MK_FINAL_V1',JSON.stringify(DATA));}
+function toggleMenu(){document.getElementById('adminMenu').classList.toggle('open')}
+// PAGE ALAG SE KHULE GA - SAB PAGES BAND - SIRF 1 KHULE GA - NEECHE NAHI AAYEGA
+function openPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p-'+n).classList.add('active');
+  document.getElementById('adminMenu').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-function getPlans(){try{return JSON.parse(localStorage.getItem('MK_PLANS_V2')||'[]')}catch(e){return []}}
-function setPlans(a){localStorage.setItem('MK_PLANS_V2',JSON.stringify(a)); loadAll();}
-function getBal(){return parseFloat(localStorage.getItem('MK_USER_BAL')||'0')}
-function setBal(v){localStorage.setItem('MK_USER_BAL',v.toFixed(2)); document.getElementById('uBal').innerText=v.toFixed(2);}
-function saveDash(){let v=document.getElementById('cBal').value; if(v===''){alert('Balance Likho');return;} setBal(parseFloat(v)); alert('Dashboard Save ✅ - Refresh Karo - Rahe Ga');}
-function savePlan(){
-  let a=getPlans();
-  let obj={name:document.getElementById('planName').value||'Starter Plan',badge:document.getElementById('planBadge').value||'BASIC',price:document.getElementById('planPrice').value||'50',day:document.getElementById('planPerDay').value||'2',week:document.getElementById('planPerWeek').value||'14',month:document.getElementById('planPerMonth').value||'60',year:document.getElementById('planPerYear').value||'720',direct:document.getElementById('planDirect').value||'10',l1:document.getElementById('planL1').value||'5',l2:document.getElementById('planL2').value||'3',l3:document.getElementById('planL3').value||'2',validity:document.getElementById('planValidity').value||'365',ads:document.getElementById('planAds').value||'10',active:true};
-  if(editIndex>=0){obj.active=a[editIndex].active; a[editIndex]=obj; alert('Plan Update ✅ - Refresh Ke Baad Bhi Rahe Ga');}
-  else{a.push(obj); alert('Plan Save ✅ - Refresh Karo - Rahe Ga');}
-  editIndex=-1; setPlans(a);
-}
-function editSingle(i,f,l){let a=getPlans(); let v=prompt(l+' - Nayi Value - Old: '+a[i][f],a[i][f]); if(v!==null&&v!==''){a[i][f]=v; setPlans(a); alert(l+' Update ✅');}}
-function editPlan(i){let p=getPlans()[i]; editIndex=i; document.getElementById('planName').value=p.name; document.getElementById('planBadge').value=p.badge; document.getElementById('planPrice').value=p.price; document.getElementById('planPerDay').value=p.day; document.getElementById('planPerWeek').value=p.week; document.getElementById('planPerMonth').value=p.month; document.getElementById('planPerYear').value=p.year; document.getElementById('planDirect').value=p.direct; document.getElementById('planL1').value=p.l1; document.getElementById('planL2').value=p.l2; document.getElementById('planL3').value=p.l3; document.getElementById('planValidity').value=p.validity; document.getElementById('planAds').value=p.ads; openPage('plans');}
-function toggleActive(i){let a=getPlans(); a[i].active=!a[i].active; setPlans(a);}
-function delPlan(i){if(confirm('Delete?')){let a=getPlans(); a.splice(i,1); setPlans(a);}}
-function subscribePlan(i){
-  let plans=getPlans().filter(p=>p.active!==false); let p=plans[i]; let price=parseFloat(p.price||0); let bal=getBal();
-  if(bal<price){alert('❌ Balance Nahi Hai! Balance: $'+bal.toFixed(2)+' Plan: $'+price+' Pehle Dashboard Me Balance Add Karo (Admin Se)'); return;}
-  if(!confirm('Subscribe? '+p.name+' Price $'+price+' Balance se Cut hoga - No Approval')) return;
-  setBal(bal-price); let my={name:p.name,badge:p.badge,price:p.price,day:parseFloat(p.day||0),validity:parseInt(p.validity||365),ads:parseInt(p.ads||10),adsWatchedToday:0,lastAdDate:new Date().toDateString(),totalEarned:0}; localStorage.setItem('MK_MY_PLAN',JSON.stringify(my)); alert('✅ Subscribe Ho Gaya! Balance Cut - Plan Active'); loadAll(); openPage('dashboard');
-}
-function watchAd(){
-  let my=JSON.parse(localStorage.getItem('MK_MY_PLAN')||'null'); if(!my){alert('Pehle Plan Subscribe Karo');return;}
-  let today=new Date().toDateString(); if(my.lastAdDate!==today){my.adsWatchedToday=0; my.lastAdDate=today;}
-  if(my.adsWatchedToday>=my.ads){alert('Aaj ke Ads Khatam');return;}
-  let perAd=my.day/my.ads; my.adsWatchedToday++; my.totalEarned=(my.totalEarned||0)+perAd; localStorage.setItem('MK_MY_PLAN',JSON.stringify(my)); setBal(getBal()+perAd); alert('✅ Ad Done! Earning $'+perAd.toFixed(2)); loadAll();
-}
+function saveDash(){DATA.dash={bal:document.getElementById('cBal').value||0,today:document.getElementById('cToday').value||0,ads:document.getElementById('cAds').value||0,prod:document.getElementById('cProd').value||0,dep:document.getElementById('cDep').value||0,with:document.getElementById('cWith').value||0,ref:document.getElementById('cRef').value||0,total:document.getElementById('cTotal').value||0}; saveData(); loadAll();}
+function savePlan(){let obj={name:document.getElementById('planName').value||'Starter Plan',badge:document.getElementById('planBadge').value||'BASIC',price:document.getElementById('planPrice').value||50,day:document.getElementById('planPerDay').value||2,week:document.getElementById('planPerWeek').value||14,month:document.getElementById('planPerMonth').value||60,year:document.getElementById('planPerYear').value||720,direct:document.getElementById('planDirect').value||10,l1:document.getElementById('planL1').value||5,l2:document.getElementById('planL2').value||3,l3:document.getElementById('planL3').value||2,validity:document.getElementById('planValidity').value||365,ads:document.getElementById('planAds').value||10,active:true}; if(editIndex>=0){obj.active=DATA.plans[editIndex].active; DATA.plans[editIndex]=obj;} else{DATA.plans.push(obj);} editIndex=-1; saveData(); loadAll();}
+function editSingle(i,f,l){let v=prompt(l+' - Nayi Value:',DATA.plans[i][f]); if(v!==null&&v!==''){DATA.plans[i][f]=v; saveData(); loadAll();}}
+function editPlan(i){let p=DATA.plans[i]; editIndex=i; document.getElementById('planName').value=p.name; document.getElementById('planBadge').value=p.badge; document.getElementById('planPrice').value=p.price; document.getElementById('planPerDay').value=p.day; document.getElementById('planPerWeek').value=p.week; document.getElementById('planPerMonth').value=p.month; document.getElementById('planPerYear').value=p.year; document.getElementById('planDirect').value=p.direct; document.getElementById('planL1').value=p.l1; document.getElementById('planL2').value=p.l2; document.getElementById('planL3').value=p.l3; document.getElementById('planValidity').value=p.validity; document.getElementById('planAds').value=p.ads; openPage('plans');}
+function toggleActive(i){DATA.plans[i].active=!DATA.plans[i].active; saveData(); loadAll();}
+function delPlan(i){DATA.plans.splice(i,1); saveData(); loadAll();}
 function loadAll(){
-  // BALANCE - REFRESH KE BAAD BHI YAHIN SE AAYEGA - MK_USER_BAL SE
-  document.getElementById('uBal').innerText=getBal().toFixed(2);
-  document.getElementById('cBal').value=getBal().toFixed(2);
-  // MY PLAN
-  let my=JSON.parse(localStorage.getItem('MK_MY_PLAN')||'null');
-  if(my){document.getElementById('myPlanBox').style.display='block'; document.getElementById('myPlanBox').innerHTML=`<h3>✅ My Active Plan - ${my.name}</h3><p>Per Day $${my.day} | Ads ${my.ads}/Day | Earning $${(my.totalEarned||0).toFixed(2)}</p>`; document.getElementById('adsBox').style.display='block'; document.getElementById('adsInfo').innerText='1 Ad = $'+(my.day/my.ads).toFixed(2); document.getElementById('adsCount').innerText='Aaj: '+(my.adsWatchedToday||0)+'/'+my.ads;}
-  else{document.getElementById('myPlanBox').style.display='none'; document.getElementById('adsBox').style.display='none';}
-  // PLANS LIST
-  let a=getPlans(); let isAdmin=(mode=='admin');
-  let show = isAdmin ? a : a.filter(p=>p.active!==false);
-  document.getElementById('plansEmpty').style.display = show.length? 'none':'block';
-  document.getElementById('plansList').innerHTML=show.map((p,idx)=>{
-    let realIdx=a.indexOf(p);
-    return `<div class="planCard ${p.active?'':'off'}"><div class="planTop"><h2>${p.name} ${p.active?'🟢':'🔴 OFF'}</h2><span class="badge">${p.badge}</span></div><div class="planPrice">$${p.price} <span>/ One Time</span> ${isAdmin?`<button class="miniBtn" onclick="editSingle(${realIdx},'price','Price $')">Edit</button>`:''}</div>
-    <div class="planRow">💰 Per Day <b>$${p.day}</b> ${isAdmin?`<button class="miniBtn" onclick="editSingle(${realIdx},'day','Per Day')">Edit</button>`:''}</div>
-    <div class="planRow">📅 Per Week <b>$${p.week}</b></div><div class="planRow">📅 Per Month <b>$${p.month}</b></div><div class="planRow">🗓️ Per Year <b>$${p.year}</b></div>
-    <div class="planRow">👤 Direct <b>${p.direct}%</b></div><div class="planRow">👥 L1 <b>${p.l1}%</b></div><div class="planRow">👥 L2 <b>${p.l2}%</b></div><div class="planRow">👥 L3 <b>${p.l3}%</b></div>
-    <div class="planRow">⏰ Validity <b>${p.validity} Days</b></div><div class="planRow">🎁 Ads <b>${p.ads} / Day</b></div>
-    ${isAdmin?`<div class="ctrlRow"><button class="btnEdit" onclick="editPlan(${realIdx})">✏️ Full Edit</button><button class="${p.active?'btnOff':'btnOn'}" onclick="toggleActive(${realIdx})">${p.active?'⏸️ OFF':'▶️ ON'}</button><button class="btnDel" onclick="delPlan(${realIdx})">🗑️ Delete</button></div>`:`<button class="subBtn" onclick="subscribePlan(${idx})">Subscribe - ${p.name} - $${p.price}</button>`}
-    </div>`}).join('');
+  let d=DATA.dash;
+  document.getElementById('dBal').innerText=d.bal; document.getElementById('dToday').innerText=d.today; document.getElementById('dAds').innerText=d.ads; document.getElementById('dProd').innerText=d.prod; document.getElementById('dDep').innerText=d.dep; document.getElementById('dWith').innerText=d.with; document.getElementById('dRef').innerText=d.ref; document.getElementById('dTotal').innerText=d.total; document.getElementById('dProfit').innerText=d.total;
+  document.getElementById('cBal').value=d.bal; document.getElementById('cToday').value=d.today; document.getElementById('cAds').value=d.ads; document.getElementById('cProd').value=d.prod; document.getElementById('cDep').value=d.dep; document.getElementById('cWith').value=d.with; document.getElementById('cRef').value=d.ref; document.getElementById('cTotal').value=d.total;
+  document.getElementById('adminPlansList').innerHTML=DATA.plans.map((p,i)=>`<div class="planCard ${p.active?'':'off'}"><div class="planTop"><h2>${p.name} ${p.active?'🟢':'🔴 OFF'}</h2><span class="badge">${p.badge}</span></div><div class="planPrice">$${p.price} <span>/ One Time</span> <button class="miniBtn" onclick="editSingle(${i},'price','Price $')">Edit</button></div><div class="planRow">💰 Per Day <b>$${p.day}</b> <button class="miniBtn" onclick="editSingle(${i},'day','Per Day')">Edit</button></div><div class="planRow">📅 Per Week <b>$${p.week}</b></div><div class="planRow">📅 Per Month <b>$${p.month}</b></div><div class="planRow">🗓️ Per Year <b>$${p.year}</b></div><div class="planRow">👤 Direct <b>${p.direct}%</b> <button class="miniBtn" onclick="editSingle(${i},'direct','Direct')">Edit</button></div><div class="planRow">👥 L1 <b>${p.l1}%</b></div><div class="planRow">👥 L2 <b>${p.l2}%</b></div><div class="planRow">👥 L3 <b>${p.l3}%</b></div><div class="planRow">⏰ Validity <b>${p.validity} Days</b></div><div class="planRow">🎁 Ads <b>${p.ads} / Day</b></div><button class="subBtn">Subscribe - ${p.name} - $${p.price}</button><div class="ctrlRow"><button class="btnEdit" onclick="editPlan(${i})">✏️ Full Edit</button><button class="${p.active?'btnOff':'btnOn'}" onclick="toggleActive(${i})">${p.active?'⏸️ OFF':'▶️ ON'}</button><button class="btnDel" onclick="delPlan(${i})">🗑️ Delete</button></div></div>`).join('');
 }
-applyMode();
+loadAll();
 </script>
 </body></html>
