@@ -25,15 +25,54 @@
 <div class="menuOverlay" id="menuOverlay" onclick="closeMenu()"></div>
 <div class="menu" id="userMenu"><h3>🦅 MARKETING KINGDOM</h3><a onclick="openPage('dashboard')">🏠 Dashboard</a><a onclick="openPage('plans')">📦 Plans</a><a onclick="openPage('ads')">🎁 Ads Watching - Earning</a><a onclick="openPage('products')">🛍️ Products</a><a onclick="openPage('deposit')">💰 Deposit</a><a onclick="openPage('withdraw')">💸 Withdraw</a><a onclick="openPage('pending')">⏳ Pending</a><a onclick="openPage('team')">👥 My Team</a><a onclick="openPage('referral')">🔗 Referral</a><a onclick="openPage('referralEarn')">💰 Referral Earning</a><a onclick="openPage('notifications')">🔔 Notifications</a><a onclick="openPage('cart')">🛒 Cart</a><a onclick="openPage('profile')">👤 Profile</a><a>🚪 Logout</a></div>
 
-<!-- ADS WATCHING - FIX WALA - BLANK NAHI - ADMIN LINKS SE -->
+<!-- USER KI FINAL COPY - ADS WATCHING - PLAN WALI EARNING -->
 <div id="p-ads" class="page">
-<div class="pageBox" style="text-align:center"><h2>🎁 Ads Watching - Daily Earning</h2><p>Admin ne Links lagaye hain - Link kholo - Ad dekho - Earning lo</p><p style="color:#00FF88;font-weight:900">Aaj Ads: <span id="adsTodayCount">0</span> / <span id="adsTotalCount">10</span> | Per Ad: $<span id="adsPerEarn">0.20</span></p><p style="color:#888;font-size:12px">1. Link par Click karo - 2. Ad / Page khulega - 3. Wapas aa kar Watch Complete dabao - 4. Earning Dashboard me</p></div>
-<div class="adsCard"><h2 style="color:#1877F2">📘 Facebook Ad</h2><p>Link: <span id="fbLinkTxt" style="color:#00E5FF">Admin ne abhi Link nahi lagaya</span></p><p>Commission: $<span class="adComm">0.20</span> / Ad</p><button class="adsBtn" onclick="openAdLink('FB')">🔗 Facebook Link Kholo - Ad Dekho</button><button class="watchBtn2" onclick="completeAd('Facebook')">✅ Watch Complete - Earning Lo</button></div>
-<div class="adsCard"><h2>🎵 TikTok Ad</h2><p>Link: <span id="ttLinkTxt" style="color:#00E5FF">Admin ne abhi Link nahi lagaya</span></p><p>Commission: $<span class="adComm">0.20</span> / Ad</p><button class="adsBtn" onclick="openAdLink('TT')">🔗 TikTok Link Kholo - Ad Dekho</button><button class="watchBtn2" onclick="completeAd('TikTok')">✅ Watch Complete - Earning Lo</button></div>
-<div class="adsCard"><h2 style="color:#E1306C">📸 Instagram Ad</h2><p>Link: <span id="igLinkTxt" style="color:#00E5FF">Admin ne abhi Link nahi lagaya</span></p><p>Commission: $<span class="adComm">0.20</span> / Ad</p><button class="adsBtn" onclick="openAdLink('IG')">🔗 Instagram Link Kholo - Ad Dekho</button><button class="watchBtn2" onclick="completeAd('Instagram')">✅ Watch Complete - Earning Lo</button></div>
-<div class="adsCard"><h2 style="color:#FF0000">▶️ YouTube Ad</h2><p>Link: <span id="ytLinkTxt" style="color:#00E5FF">Admin ne abhi Link nahi lagaya</span></p><p>Commission: $<span class="adComm">0.20</span> / Ad</p><button class="adsBtn" onclick="openAdLink('YT')">🔗 YouTube Link Kholo - Ad Dekho</button><button class="watchBtn2" onclick="completeAd('YouTube')">✅ Watch Complete - Earning Lo</button></div>
-<div class="pageBox"><p id="adsMsg" style="color:#00FF88;font-weight:900;text-align:center"></p><p style="color:#888;font-size:12px;text-align:center">Earning Dashboard > Ads Earning me bhi Show hogi</p></div>
+<div class="pageBox" style="text-align:center">
+<h2>🎁 Ads Watching</h2>
+<p>Plan: <b id="adsPlanName">-</b> | Per Ad: $<span id="adsPerEarn">0.00</span></p>
+<p style="color:#00FF88;font-weight:900">Aaj Ads: <span id="adsTodayCount">0</span> / <span id="adsTotalCount">10</span></p>
 </div>
+<div class="adsCard"><h2 style="color:#1877F2">📘 Facebook Ad</h2><p>Commission: $<span class="adComm">0.00</span> / Ad</p><button class="adsBtn" onclick="openAdLink('FB')">🔗 Facebook Link Kholo</button><button class="watchBtn2" onclick="completeAd('Facebook')">✅ Watch Complete</button></div>
+<div class="adsCard"><h2>🎵 TikTok Ad</h2><p>Commission: $<span class="adComm">0.00</span> / Ad</p><button class="adsBtn" onclick="openAdLink('TT')">🔗 TikTok Link Kholo</button><button class="watchBtn2" onclick="completeAd('TikTok')">✅ Watch Complete</button></div>
+<div class="adsCard"><h2 style="color:#E1306C">📸 Instagram Ad</h2><p>Commission: $<span class="adComm">0.00</span> / Ad</p><button class="adsBtn" onclick="openAdLink('IG')">🔗 Instagram Link Kholo</button><button class="watchBtn2" onclick="completeAd('Instagram')">✅ Watch Complete</button></div>
+<div class="adsCard"><h2 style="color:#FF0000">▶️ YouTube Ad</h2><p>Commission: $<span class="adComm">0.00</span> / Ad</p><button class="adsBtn" onclick="openAdLink('YT')">🔗 YouTube Link Kholo</button><button class="watchBtn2" onclick="completeAd('YouTube')">✅ Watch Complete</button></div>
+<div class="pageBox"><p id="adsMsg" style="color:#00FF88;font-weight:900;text-align:center"></p></div>
+</div>
+<script>
+function getFinalEarn(){
+  let d = JSON.parse(localStorage.getItem('MK_FINAL_V1')||'{}');
+  let p = d.myPlan || {};
+  let earnObj = JSON.parse(localStorage.getItem('MK_PLAN_EARN')||'{}');
+  let name = p.name || p.plan || p.title || '';
+  let perAd = parseFloat(earnObj[name] || p.perAd || p.commission || 0);
+  if(perAd === 0){
+    let perDay = parseFloat(p.day || p.perDay || 0);
+    let maxAds = parseInt(p.ads || p.maxAds || 10);
+    if(perDay > 0) perAd = perDay / maxAds;
+  }
+  return { name: name, perAd: perAd, active: p.active === true };
+}
+setInterval(function(){
+  window.openAdLink = function(type){
+    let e = getFinalEarn();
+    if(!e.active){ alert('🔒 Pehle Plan Subscribe Karo - Bina Plan ke Link nahi khulega'); return false; }
+    let s = JSON.parse(localStorage.getItem('MK_SETTINGS_V1')||'{}');
+    let link = s['link_'+type] || '';
+    if(!link){ alert('Admin ne abhi Link nahi lagaya'); return false; }
+    window.open(link, '_blank');
+  };
+  window.completeAd = function(platform){
+    let e = getFinalEarn();
+    if(!e.active){ alert('🔒 Pehle Plan Subscribe Karo - Bina Plan ke Earning nahi milegi'); return false; }
+    document.querySelectorAll('.adComm').forEach(el=> el.innerText = e.perAd.toFixed(2));
+    let a = document.getElementById('adsPerEarn'); if(a) a.innerText = e.perAd.toFixed(2);
+    let n = document.getElementById('adsPlanName'); if(n) n.innerText = e.name;
+    let m = document.getElementById('adsMsg'); if(m) m.innerText = '✅ ' + platform + ' Complete - Earning $' + e.perAd.toFixed(2) + ' - Plan: ' + e.name;
+    alert('✅ ' + platform + ' Complete - Earning $' + e.perAd.toFixed(2) + ' - Plan: ' + e.name);
+  };
+}, 500);
+</script>
+<!-- USER KI FINAL COPY - KHATAM -->
 <!-- USER FINAL FIX PART 1 KHATAM - PART 2 ME NOTICE BOARD HOGA - PART 2 YAHAN SE JORNA --><!-- USER WALI - FINAL FIX - PART 2 - DASHBOARD + NOTICE BOARD + PLANS + PROFILE - PART 1 KE NEECHE JORO -->
 <div id="p-dashboard" class="page active">
 <!-- NOTICE BOARD - DASHBOARD ME SAB SE UPAR - ADMIN SE CONTROL -->
