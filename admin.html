@@ -185,107 +185,12 @@ function renderSettingsForm(){let s=getSettings();let set=(id,v)=>{let el=docume
 function saveSettings(){let s=getSettings();s.currency=document.getElementById('setCurrency').value;s.pvValue=parseFloat(document.getElementById('setPVValue').value)||150;s.tax=parseFloat(document.getElementById('setTax').value)||10;s.holder=document.getElementById('setHolder').value;s.easy=document.getElementById('setEasy').value;s.bank=document.getElementById('setBank').value;localStorage.setItem('mk_settings',JSON.stringify(s));document.getElementById('settingsTick').style.display='block';}
 if(localStorage.getItem('mk_admin')==='1'){document.getElementById('loginWrap').style.display='none';document.getElementById('adminWrap').style.display='block';loadAdmin();restorePage();}
 setInterval(()=>{if(document.getElementById('adminWrap').style.display==='block'){renderOfferCurrent();}},1000);
-
-// === FINAL FIX - LANGUAGE + BUTTONS - Is Ko Sab Se Neeche Paste Karo ===
 (function(){
-  // 1. Agar LANG pehle se hai - to usi ko rakho - naya mat banao
-  if(typeof LANG === 'undefined'){ window.LANG = {ur:{},en:{}}; }
-
-  // 2. Language Fix - Sab data-t wale badlenge - sirf menu nahi
-  window.changeLang = function(code){
-    try{
-      window.currentLang = code;
-      localStorage.setItem('mk_lang', code);
-      var d = (window.LANG[code] || window.LANG['ur'] || {});
-      // Sab data-t wale elements
-      document.querySelectorAll('[data-t]').forEach(function(el){
-        var k = el.getAttribute('data-t');
-        if(d[k]) el.innerText = d[k];
-      });
-      // Select ke option wale bhi
-      document.querySelectorAll('option[data-t]').forEach(function(el){
-        var k = el.getAttribute('data-t');
-        if(d[k]) el.innerText = d[k];
-      });
-      // Direction - Urdu / Arabic wale RTL - English wale LTR
-      if(code==='ur'||code==='ar'||code==='fa'||code==='ps'||code==='sd'){
-        document.documentElement.dir='rtl';
-      }else{
-        document.documentElement.dir='ltr';
-      }
-      // Agar render wale function hain - to unko bhi chalao - taake product / plan bhi badlen
-      if(typeof renderPlans === 'function'){ try{ renderPlans(); }catch(e){} }
-      if(typeof renderProducts === 'function'){ try{ renderProducts(); }catch(e){} }
-      // Dobara data-t lagao - kyunki render ne naya HTML bana diya
-      setTimeout(function(){
-        document.querySelectorAll('[data-t]').forEach(function(el){
-          var k = el.getAttribute('data-t');
-          if(d[k]) el.innerText = d[k];
-        });
-      },50);
-      // Lang select ki value bhi sahi rakho
-      var sel = document.getElementById('langSelect');
-      if(sel) sel.value = code;
-    }catch(e){ console.log('Lang Fix Error', e); }
-  };
-
-  // 3. Buttons Fix - Agar openPage pehle se toota hua hai - to naya wala lagao
-  window._oldOpenPage = window.openPage;
-  window.openPage = function(id){
-    try{
-      // History save karo - back ke liye
-      if(window.currentPage && window.currentPage!==id){
-        if(!window.pageHistory) window.pageHistory=[];
-        window.pageHistory.push(window.currentPage);
-        if(window.currentPage.indexOf('dash')>=0 || id.indexOf('dash')>=0){
-          localStorage.setItem('mk_pageHistory', JSON.stringify(window.pageHistory));
-        } else {
-          localStorage.setItem('mk_adminHistory', JSON.stringify(window.pageHistory));
-        }
-      }
-      window.currentPage = id;
-      localStorage.setItem('mk_lastPage', id);
-      localStorage.setItem('mk_adminLastPage', id);
-      document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
-      var el = document.getElementById(id);
-      if(el) el.classList.add('active');
-      window.scrollTo(0,0);
-      if(typeof loadUserData === 'function'){ try{ loadUserData(); }catch(e){} }
-      if(typeof loadAdmin === 'function'){ try{ loadAdmin(); }catch(e){} }
-      if(typeof renderProducts === 'function'){ try{ renderProducts(); }catch(e){} }
-      if(typeof updateBell === 'function'){ try{ updateBell(); }catch(e){} }
-      if(typeof renderPending === 'function'){ try{ renderPending(); }catch(e){} }
-    }catch(e){ console.log('OpenPage Fix Error', e); }
-  };
-
-  // 4. Back Fix - Sirf 1 page peeche - Home par nahi
-  window.goBack = function(){
-    try{
-      if(window.pageHistory && window.pageHistory.length>0){
-        var prev = window.pageHistory.pop();
-        window.currentPage = prev;
-        localStorage.setItem('mk_lastPage', prev);
-        localStorage.setItem('mk_adminLastPage', prev);
-        document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
-        var el = document.getElementById(prev);
-        if(el) el.classList.add('active');
-        window.scrollTo(0,0);
-        if(typeof loadUserData === 'function'){ try{ loadUserData(); }catch(e){} }
-        if(typeof loadAdmin === 'function'){ try{ loadAdmin(); }catch(e){} }
-      }else{
-        window.openPage('dashPage');
-      }
-    }catch(e){ window.openPage('dashPage'); }
-  };
-
-  // 5. Page load par - sahi language lagao - jo save thi
-  var saved = localStorage.getItem('mk_lang') || 'ur';
-  var sel2 = document.getElementById('langSelect');
-  if(sel2) sel2.value = saved;
-  // Thoda ruk kar lagao - taake upar wali script load ho jaye
-  setTimeout(function(){ window.changeLang(saved); },200);
-
-  console.log('✅ FIX LAG GAYA - Language + Buttons');
+  function apply(code){
+    document.documentElement.dir = (code==='ur') ? 'rtl' : 'ltr';
+    localStorage.setItem('mk_lang', code);
+  }
+  window.changeLang = apply;
 })();
 </script>
 </body>
