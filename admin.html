@@ -1,180 +1,292 @@
-<!-- ADMIN WALI - FINAL - PART 1 - START SE - HEAD + LOGIN + SETTINGS - SAB FIX -->
-<!DOCTYPE html><html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>ADMIN - MARKETING KINGDOM</title>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARKETING KINGDOM - ADMIN</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial;padding-bottom:80px}
-.topbar{position:sticky;top:0;z-index:100;background:#0A0D25;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #00E5FF;height:62px}
-.menuBtn{background:none;border:none;color:#00E5FF;font-size:28px;cursor:pointer}.logo{font-size:30px}.centerBox{flex:1;text-align:center}.centerBox b{font-size:15px}.centerBox b span:first-child{color:#00E5FF}.centerBox b span:last-child{color:#A855F7}
-.iconBtn{background:#12163A;border:2px solid #A855F7;width:38px;height:38px;border-radius:50%;color:#fff;font-size:17px;cursor:pointer}
-.menu{position:fixed;top:0;left:-280px;width:260px;height:100%;background:#0A0D25;z-index:200;transition:0.3s;padding:15px;border-right:2px solid #00E5FF;overflow-y:auto}.menu.open{left:0}.menu h3{text-align:center;color:#00E5FF}.menu a{display:block;padding:12px;border-bottom:1px solid #222;color:#fff;text-decoration:none;cursor:pointer}
-.menuOverlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:150;display:none}.menuOverlay.show{display:block}
-.page{display:none}.page.active{display:block}
-.pageBox,.planCard,.prodCard,.adsCard{background:#0A0D25;border:2px solid #00E5FF;border-radius:16px;padding:14px;margin:12px}
-.inp{width:100%;background:#000;border:1px solid #444;color:#fff;border-radius:12px;padding:13px;margin-top:8px;font-size:15px;outline:none}
-.btn{width:100%;border:none;border-radius:12px;padding:15px;font-size:18px;font-weight:900;cursor:pointer;margin-top:10px}.btnY{background:#FFD700;color:#000}.btnG{background:#00E676;color:#000}.btnR{background:#FF4444;color:#fff}
-.subBtn{background:linear-gradient(90deg,#00E5FF,#A855F7);border:none;color:#fff;padding:14px;border-radius:12px;width:100%;font-weight:900;font-size:16px;cursor:pointer;margin-top:14px}
-</style></head><body>
-<!-- ADMIN LOGIN - HEAD WALI - NUMBER + PASSWORD FIX -->
-<div id="adminLoginPage" style="position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px">
-<div style="background:#0A0D25;border:2px solid #00E5FF;border-radius:20px;padding:24px;width:100%;max-width:380px;text-align:center">
-<h2 style="margin:0">🦅 ADMIN LOGIN</h2><p style="color:#888">MARKETING KINGDOM - Sirf Admin</p>
-<p style="text-align:left">📱 Admin Number</p><input id="adminLoginNum" placeholder="03108526104" style="width:100%;background:#000;border:1px solid #444;color:#fff;border-radius:12px;padding:13px">
-<p style="text-align:left">🔒 Admin Password</p><input id="adminLoginPass" type="password" placeholder="Password likho" style="width:100%;background:#000;border:1px solid #444;color:#fff;border-radius:12px;padding:13px">
-<button onclick="checkAdminLogin()" style="width:100%;background:linear-gradient(90deg,#00E5FF,#A855F7);border:none;color:#fff;padding:14px;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer;margin-top:14px">Login - Admin Panel Kholo</button>
-<p id="adminLoginMsg" style="color:#FF4444;font-weight:900"></p>
-</div>
-</div>
-<div class="topbar"><button class="menuBtn" onclick="toggleMenu()">☰</button><span class="logo">🦅</span><div class="centerBox"><b><span>ADMIN</span> <span>KINGDOM</span></b></div><button class="iconBtn" onclick="openPage('adminProfile')">👤</button></div>
-<div class="menuOverlay" id="menuOverlay" onclick="closeMenu()"></div>
-<div class="menu" id="userMenu"><h3>🦅 ADMIN PANEL</h3><a onclick="openPage('dashboard')">📊 Dashboard - Admin</a><a onclick="openPage('adminProfile')">👤 Admin Profile - Meri Details</a><a onclick="openPage('plans')">📦 Plans - Control</a><a onclick="openPage('ads')">🎁 Ads Watching - Professional - Control</a><a onclick="openPage('products')">🛍️ Products - Control</a><a onclick="openPage('settings')">⚙️ Settings - Accounts / Rate / Levels / Referral / Language</a><a onclick="openPage('deposit')">💰 Deposit - Approve</a><a onclick="openPage('withdraw')">💸 Withdraw - Approve</a><a onclick="openPage('usersSearch')">🔍 Users Search - Balance / Block</a><a onclick="openPage('users')">👥 Users - Quick</a><a onclick="openPage('orders')">📦 Orders</a><a onclick="logoutUser()">🚪 Logout - Admin</a></div>
-
-<!-- ADMIN PROFILE - HEAD WALI - SETTING KE SAATH -->
-<div id="p-adminProfile" class="page active">
-<div class="pageBox"><h2>👤 Admin Profile - Meri Profile - Setting</h2><p>Website: <b style="color:#00E5FF">https://www.marketingkingdom.online/</b></p></div>
-<div class="pageBox" style="text-align:left">
-<p>Admin Full Name</p><input class="inp" id="admName" value="Muhammad Muzamil Liaqat">
-<p>Admin Phone - Login Number</p><input class="inp" id="admPhone" value="03108526104">
-<p>Admin Password</p><input class="inp" id="admPass" type="password" value="Muzamil@117">
-<button class="btn btnY" onclick="toggleAdmPass()">👁️ Password Dekho / Chupao</button>
-<p>Admin EasyPaisa Number</p><input class="inp" id="admEasy" value="03108526104">
-<p>Admin UBL Account</p><input class="inp" id="admUbl" value="1360316410388">
-<p>Admin Email</p><input class="inp" id="admEmail" placeholder="Admin Email">
-<button class="btn btnG" onclick="saveAdminProfile()">Save Admin Profile - Setting Save Hogi</button>
-<p id="admSaveMsg" style="color:#00FF88;font-weight:900"></p>
-</div>
-<div class="pageBox" style="text-align:left"><h3>🌐 Language Setting - Admin se</h3>
-<select class="inp" id="langSelect"><option value="ur">Urdu - اردو</option><option value="en">English</option><option value="roman">Roman Urdu</option></select>
-<button class="btn btnY" onclick="saveLanguage()">Save Language - Setting</button><p id="langMsg" style="color:#00FF88;font-weight:900"></p></div>
-<div class="pageBox" style="text-align:left"><h3>⚙️ Main Setting - Quick</h3>
-<p>USDT Rate - 1 USDT = Kitne PKR</p><input class="inp" id="rateInput" type="number" value="278"><button class="btn btnG" onclick="saveRate()">Save Rate</button>
-<p>Notice Board</p><input class="inp" id="noticeInput" placeholder="Notice likho - USER Dashboard par aayega"><button class="btn btnY" onclick="saveNotice()">Save Notice</button><p id="noticeSaveMsg" style="color:#00FF88;font-weight:900"></p>
-</div>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#070707;color:#fff}
+header{background:#0f0f0f;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:2px solid #d4af37;position:sticky;top:0;z-index:100}
+.brand{color:#d4af37;font-weight:900;font-size:20px}.brand span{color:#fff}
+select{padding:10px;border-radius:8px;border:1px solid #d4af37;background:#1a1a1a;color:#fff;width:100%}
+.page{display:none;padding-bottom:80px}.page.active{display:block}
+.card{margin:16px;padding:18px;background:#141414;border:1px solid #333;border-radius:14px;line-height:1.7}.card h2,.card h3{color:#d4af37}.card p{color:#ccc}
+.card input,.card select,.card textarea{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ccc}.card label{color:#d4af37;font-size:12px;font-weight:700}
+.btnGold{background:linear-gradient(90deg,#d4af37,#f5d76e);color:#000;padding:14px;border:none;border-radius:12px;font-weight:900;width:100%;cursor:pointer}
+.btnWhite{background:#fff;color:#000;padding:12px;border:none;border-radius:12px;font-weight:800;width:100%;cursor:pointer;margin-top:10px}
+.btnRed{background:#ff3b30;color:#fff;padding:10px 14px;border:none;border-radius:10px;font-weight:800;cursor:pointer}
+.btnGreen{background:#25D366;color:#fff;padding:10px 14px;border:none;border-radius:10px;font-weight:800;cursor:pointer}
+.back{background:#333;color:#fff;padding:10px 16px;border:none;border-radius:8px;cursor:pointer;margin:16px 16px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.box{background:#1a1a1a;border:1px solid #333;padding:16px;border-radius:12px;text-align:center}.box h3{color:#d4af37}
+.menu2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}.item{background:#1a1a1a;padding:16px;border-radius:12px;text-align:center;border:1px solid #333;cursor:pointer}
+.logout{background:#ff3b30;color:#fff;padding:10px 16px;border:none;border-radius:10px;font-weight:800;cursor:pointer}
+.payBox{background:#1a1a1a;padding:12px;border-radius:10px}
+.tickBox{background:#25D366;color:#fff;padding:14px;border-radius:12px;text-align:center;font-weight:900;display:none;margin:10px 0}
+.calcBox{background:#000;border:1px solid #d4af37;border-radius:12px;padding:12px;margin-top:12px;font-size:13px}
+.longSelect{width:100%;padding:14px;background:#1a1a1a;color:#fff;border:2px solid #d4af37;border-radius:12px;font-size:15px}
+.adminBox{border:2px dashed #d4af37;border-radius:14px;padding:14px;margin:12px 0;background:#111}
+</style>
+</head>
+<body>
+<div id="loginWrap" style="padding:20px;max-width:480px;margin:0 auto">
+<div style="text-align:center;padding:20px"><h1 style="color:#d4af37">MARKETING KINGDOM</h1><p>ADMIN - صرف ایڈمن</p></div>
+<div class="card"><h2>ایڈمن لاگ ان</h2><label>ایڈمن نمبر</label><input id="aMobile" placeholder="03108526104"><label>ایڈمن پاس ورڈ</label><input id="aPass" type="password" placeholder="پاس ورڈ"><button class="btnGold" onclick="adminLogin()">ایڈمن لاگ ان</button><p id="aMsg" style="color:#ff3b30;margin-top:10px"></p><p style="font-size:12px;color:#888">نمبر: 03108526104 - پاس ورڈ: تمہارا والا - کسی اور کو نہیں پتا ہوگا</p></div>
 </div>
 
-<div id="p-dashboard" class="page">
-<div class="pageBox"><h2>📊 Admin Dashboard - Full Control - Setting</h2><p>Jo yahan lagao ge - wohi USER par jayega</p></div>
-<div class="pageBox" style="text-align:left;border-color:#FFD700"><h3>📢 Notice Board - Setting</h3><input class="inp" id="noticeInput2" placeholder="Notice likho"><button class="btn btnY" onclick="saveNotice2()">Save Notice - USER Dashboard par Update Hoga</button><p style="color:#888;font-size:12px">Purana Notice: <span id="noticeOld"></span></p></div>
-<div class="pageBox"><h3>📊 Fear & Greed - Setting</h3><input class="inp" id="fearInput" type="number" value="50"><button class="btn btnY" onclick="saveFear()">Save Fear</button></div>
-<div class="pageBox"><h3>🎁 Ads - Quick Setting</h3><p>Per Ad Earning: $<span id="dashAdEarn">0.20</span></p><button class="btn btnY" onclick="openPage('ads')">🎁 Ads Control Kholo</button></div>
-</div>
-<!-- ADMIN FINAL - PART 1 - HEAD + SETTING - KHATAM - PART 2 YAHAN SE JORNA --><!-- ADMIN WALI - FINAL - PART 2 - PLANS + ADS PROFESSIONAL + PRODUCTS + SETTINGS - PART 1 KE NEECHE JORO -->
-<div id="p-plans" class="page">
-<div class="pageBox"><h2>📦 Plans - Add / Edit / Delete - Setting</h2><p>Plan kabhi Pending me nahi jayega - Balance Cut hoga - Direct Subscribe hoga</p></div>
-<div class="pageBox">
-<input class="inp" id="plName" placeholder="Plan Name - Ex: Starter Plan">
-<input class="inp" id="plBadge" placeholder="Badge - Ex: BASIC">
-<input class="inp" id="plPrice" type="number" placeholder="Price $ - Ex: 50">
-<input class="inp" id="plDay" type="number" placeholder="Per Day $ - Ex: 2">
-<input class="inp" id="plWeek" type="number" placeholder="Per Week $ - Ex: 14">
-<input class="inp" id="plMonth" type="number" placeholder="Per Month $ - Ex: 60">
-<input class="inp" id="plYear" type="number" placeholder="Per Year $ - Ex: 720">
-<input class="inp" id="plDirect" type="number" placeholder="Direct % - Ex: 10">
-<input class="inp" id="plL1" type="number" placeholder="L1 % - Ex: 5">
-<input class="inp" id="plL2" type="number" placeholder="L2 % - Ex: 3">
-<input class="inp" id="plL3" type="number" placeholder="L3 % - Ex: 2">
-<input class="inp" id="plValidity" type="number" placeholder="Validity Days - Ex: 365">
-<input class="inp" id="plAds" type="number" placeholder="Ads / Day - Ex: 10">
-<button class="btn btnG" onclick="addPlan()">➕ Plan Add Karo - USER par Show Hoga</button>
-</div>
-<div id="adminPlansList"></div>
-</div>
+<div id="adminWrap" style="display:none">
+<header><div class="brand">MARKETING <span>KINGDOM</span> - <span>ایڈمن</span></div><div style="display:flex;gap:8px;align-items:center"><select id="langSelect" onchange="changeLang(this.value)" style="width:110px"><option value="ur">اردو</option><option value="en">English</option><option value="ar">العربية</option><option value="zh">中文</option><option value="tr">Türkçe</option><option value="fa">فارسی</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="ps">پښتو</option><option value="pa">ਪੰਜਾਬੀ</option><option value="sd">سنڌي</option><option value="fr">Français</option></select><button class="logout" onclick="adminLogout()">لاگ آؤٹ</button></div></header>
 
-<!-- ADS PROFESSIONAL - SETTING KE SAATH - PENDING APPROVE SIRF ADMIN -->
-<div id="p-ads" class="page">
-<div style="background:linear-gradient(90deg,#00E5FF,#A855F7);border-radius:20px;padding:20px;margin:12px;text-align:center">
-<h2 style="margin:0">🎁 ADS WATCHING - PROFESSIONAL</h2><p style="margin:6px 0 0">Admin Control - User ko Yahan se Earning Milegi</p>
-<p style="font-weight:900">Total Ads Today: <span id="adsTotalToday">0</span> | Pending Approve: <span id="adsPendingCount">0</span> | Approved: <span id="adsApprovedCount">0</span></p>
+<div class="page active" id="dashPage"><div style="padding:16px"><div style="display:flex;justify-content:space-between"><b>👑 ایڈمن ڈیش بورڈ — سب کنٹرول میرا ہے</b><span>ایڈمن: محمد مزمل لیاقت</span></div>
+<div class="grid"><div class="box"><small>کل یوزرز</small><h3 id="totalUsers">0</h3></div><div class="box"><small>کل آرڈرز</small><h3 id="totalOrders">0</h3></div><div class="box"><small>پینڈنگ ڈیپازٹ</small><h3 id="totalDeps">0</h3></div><div class="box"><small>پینڈنگ وڈرا</small><h3 id="totalWiths">0</h3></div></div>
+<div class="menu2">
+<div class="item" onclick="openPage('usersPage')">👥<br>یوزرز</div>
+<div class="item" onclick="openPage('ordersPage')">📦<br>آرڈرز</div>
+<div class="item" onclick="openPage('depositPage')">💵<br>ڈیپازٹ</div>
+<div class="item" onclick="openPage('withdrawPage')">💰<br>وڈرا</div>
+<div class="item" onclick="openPage('productsPage')">🛒<br>پروڈکٹس</div>
+<div class="item" onclick="openPage('plansPage')">👑<br>پلانز + پروڈکٹ %</div>
+<div class="item" onclick="openPage('pagesPage')">📄<br>پیجز کنٹرول</div>
+<div class="item" onclick="openPage('menuPage')">🧭<br>مینو کنٹرول</div>
+<div class="item" onclick="openPage('boxesPage')">📦<br>نیا باکس بناؤ</div>
+<div class="item" onclick="openPage('newPagePage')">➕<br>نیا پیج بناؤ</div>
+<div class="item" onclick="openPage('ceoPage')">👔<br>سی ای او</div>
+<div class="item" onclick="openPage('teamPage')">👥<br>ٹیم</div>
+<div class="item" onclick="openPage('contactPage')">📞<br>رابطہ</div>
+<div class="item" onclick="openPage('offerPage')">🎁<br>آفر + فری ڈیلیوری</div>
+<div class="item" onclick="openPage('notifPage')">🔔<br>نوٹیفکیشن</div>
+<div class="item" onclick="openPage('settingsPage')">⚙️<br>سیٹنگز</div>
 </div>
-<div class="pageBox" style="text-align:left"><h3>📘 Facebook - Professional</h3><input class="inp" id="adFB" placeholder="https://facebook.com/..."><input class="inp" id="adFBComm" type="number" value="0.20" placeholder="Per Ad Commission $"><input class="inp" id="adFBLimit" type="number" value="10" placeholder="Kitne Ads / Day"><button class="btn btnG" onclick="saveOneAd('FB')">Save Facebook - Professional</button></div>
-<div class="pageBox" style="text-align:left"><h3>🎵 TikTok - Professional</h3><input class="inp" id="adTT" placeholder="https://tiktok.com/..."><input class="inp" id="adTTComm" type="number" value="0.20"><input class="inp" id="adTTLimit" type="number" value="10" placeholder="Kitne Ads / Day"><button class="btn btnG" onclick="saveOneAd('TT')">Save TikTok - Professional</button></div>
-<div class="pageBox" style="text-align:left"><h3>📸 Instagram - Professional</h3><input class="inp" id="adIG" placeholder="https://instagram.com/..."><input class="inp" id="adIGComm" type="number" value="0.20"><input class="inp" id="adIGLimit" type="number" value="10" placeholder="Kitne Ads / Day"><button class="btn btnG" onclick="saveOneAd('IG')">Save Instagram - Professional</button></div>
-<div class="pageBox" style="text-align:left"><h3>▶️ YouTube - Professional</h3><input class="inp" id="adYT" placeholder="https://youtube.com/..."><input class="inp" id="adYTComm" type="number" value="0.20"><input class="inp" id="adYTLimit" type="number" value="10" placeholder="Kitne Ads / Day"><button class="btn btnG" onclick="saveOneAd('YT')">Save YouTube - Professional</button></div>
-<div class="pageBox" style="text-align:left;border-color:#FFD700"><h3>⏳ Ads Pending - Approve - SIRF ADMIN KA KAAM</h3><p>User ne Ad dekha - Yahan Pending me aayega - Tum Approve karoge - Tabhi Earning milegi - Auto nahi milegi</p><div id="adsPendingList"></div><div id="adsPendingEmpty">⏳ Koi Ads Pending Nahi</div></div>
-<div class="pageBox" style="text-align:left"><h3>💰 Global Setting - Sab Ads ke Liye</h3><p>Per Ad Earning $</p><input class="inp" id="adEarn" type="number" value="0.20"><p>Max Ads / Day</p><input class="inp" id="adMax" type="number" value="10"><button class="btn btnY" onclick="saveAdsLinks()">Save All Ads - Professional - Setting</button><p id="adsSaveMsg" style="color:#00FF88;font-weight:900"></p></div>
-<div class="pageBox"><h3>👀 Preview - USER ko Aise Dikhenga</h3><p>Facebook: <span id="prevFB" style="color:#00E5FF">No Link</span></p><p>TikTok: <span id="prevTT" style="color:#00E5FF">No Link</span></p><p>Instagram: <span id="prevIG" style="color:#00E5FF">No Link</span></p><p>YouTube: <span id="prevYT" style="color:#00E5FF">No Link</span></p><p>Per Ad: $<span id="prevEarn">0.20</span></p></div>
-</div>
+<div class="card"><h3>📦 میرے بنائے ہوئے باکس — ڈیش بورڈ پر دکھیں گے</h3><div id="customBoxesDash"></div><p style="font-size:12px;color:#888">نیا باکس بناؤ گے — تو یہاں بھی دکھے گا — اور یوزر کے ڈیش بورڈ پر بھی — تمہارے کنٹرول سے</p></div>
+</div></div>
+<div class="page" id="usersPage"><button class="back" onclick="goBack()">← واپس ڈیش بورڈ</button><div class="card"><h2>👥 یوزرز — سب کنٹرول</h2><p>تلاش: <input id="userSearch" placeholder="نام یا موبائل لکھو" oninput="renderUsers()"></p><p>کل یوزرز: <b id="usersCount">0</b></p></div><div id="usersList"></div></div>
 
-<div id="p-products" class="page">
-<div class="pageBox"><h2>🛍️ Products - Setting</h2><p>Yahan Product banao - USER par wahi Product aayega</p></div>
-<div class="pageBox">
-<input class="inp" id="prName" placeholder="Product Name"><input class="inp" id="prCat" placeholder="Category"><input class="inp" id="prSelling" type="number" placeholder="Selling Price PKR - Ex: 1800"><input class="inp" id="prWholesale" type="number" placeholder="Wholesale Price PKR - Ex: 1500"><input class="inp" id="prDelivery" type="number" placeholder="Delivery Charges PKR - Ex: 250"><input class="inp" id="prSize" placeholder="Size - Ex: M / L / 42"><input class="inp" id="prColor" placeholder="Color"><input class="inp" id="prStock" type="number" placeholder="Stock - Ex: 100"><input class="inp" id="prPics" placeholder="Pics Link - , se alag karke"><input class="inp" id="prResale" placeholder="Resale Yes / No">
-<button class="btn btnG" onclick="addProduct()">➕ Product Add Karo</button>
-</div>
-<div id="adminProdList"></div>
-</div>
+<div class="page" id="ordersPage"><button class="back" onclick="goBack()">← واپس ڈیش بورڈ</button><div class="card"><h2>📦 آرڈرز — سب کنٹرول</h2><p>آرڈر کی حیثیت بدلو — پینڈنگ → ڈیلیورڈ — تو ہی کمائی ملے گی — ورنہ 0</p><select id="orderFilter" class="longSelect" onchange="renderOrders()"><option value="All">تمام آرڈرز — سب دکھاؤ</option><option value="Pending">صرف پینڈنگ</option><option value="Delivered">صرف ڈیلیورڈ</option></select></div><div id="ordersList"></div></div>
 
-<div id="p-settings" class="page">
-<div class="pageBox"><h2>⚙️ Settings - Sab Control Yahan - Setting</h2><p>Website: <b style="color:#00E5FF">https://www.marketingkingdom.online/</b></p></div>
-<div class="pageBox" style="text-align:left"><h3>🔗 Referral Base Link - WWW Wala - Setting</h3><input class="inp" id="refBase" value="https://www.marketingkingdom.online/?ref="><button class="btn btnY" onclick="saveRefBase()">Save Referral Base</button></div>
-<div class="pageBox" style="text-align:left"><h3>🌐 Language Setting</h3><select class="inp" id="langSelect2"><option value="ur">Urdu - اردو</option><option value="en">English</option><option value="roman">Roman Urdu</option></select><button class="btn btnY" onclick="saveLanguage2()">Save Language - Setting</button></div>
-<div class="pageBox" style="text-align:left"><h3>💰 Mere Accounts - Setting</h3>
-<p>EasyPaisa Name</p><input class="inp" id="stEasyName" value="Muhammad Muzamil Liaqat"><p>EasyPaisa Number</p><input class="inp" id="stEasyNum" value="03108526104"><p>JazzCash Name</p><input class="inp" id="stJazzName" placeholder="JazzCash Name"><p>JazzCash Number</p><input class="inp" id="stJazzNum" placeholder="JazzCash Number"><p>UBL Name</p><input class="inp" id="stUblName" value="Muhammad Muzamil Liaqat"><p>UBL Number</p><input class="inp" id="stUblNum" value="1360316410388"><button class="btn btnG" onclick="saveSettings()">Save Accounts - Setting</button></div>
-<div class="pageBox" style="text-align:left"><h3>🖼️ Profile - 4 Admin Pics - Setting</h3><input class="inp" id="adminPic1" placeholder="Admin Pic 1 Link"><input class="inp" id="adminPic2" placeholder="Admin Pic 2 Link"><input class="inp" id="adminPic3" placeholder="Admin Pic 3 Link"><input class="inp" id="adminPic4" placeholder="Admin Pic 4 Link"><button class="btn btnG" onclick="saveAdminPics()">Save 4 Pics</button></div>
-<div class="pageBox" style="text-align:left"><h3>👥 Levels - Setting</h3><p>Direct %</p><input class="inp" id="lvDirect" value="10"><p>L1 %</p><input class="inp" id="lvL1" value="5"><p>L2 %</p><input class="inp" id="lvL2" value="3"><p>L3 %</p><input class="inp" id="lvL3" value="2"><button class="btn btnY" onclick="saveLevels()">Save Levels - Setting</button></div>
-</div>
+<div class="page" id="depositPage"><button class="back" onclick="goBack()">← واپس ڈیش بورڈ</button><div class="card"><h2>💵 ڈیپازٹ — سب کنٹرول</h2><p>اپروو کرو گے — تو یوزر کا بیلنس بڑھے گا — ریجیکٹ کرو گے — تو بیلنس نہیں بڑھے گا</p></div><div id="depositList"></div></div>
 
-<div id="p-usersSearch" class="page">
-<div class="pageBox"><h2>🔍 Users Search - Setting - Full Control</h2><p>Name / Phone / ID likho - Wohi User niklega</p><input class="inp" id="userSearchInput" placeholder="🔍 Search - Name / Phone / USER ID" oninput="searchUsers()"><button class="btn btnY" onclick="searchUsers()">Search Karo</button></div>
-<div id="usersSearchList"></div><div id="usersSearchEmpty" class="pageBox">👥 Koi User Nahi Mila</div>
-<div class="pageBox" style="text-align:left"><h3>➕ Naya User Add Karo</h3><input class="inp" id="newUserName" placeholder="User Name"><input class="inp" id="newUserPhone" placeholder="User Phone"><input class="inp" id="newUserBal" type="number" placeholder="Starting Balance $"><button class="btn btnG" onclick="addNewUser()">➕ User Add Karo</button></div>
-</div>
+<div class="page" id="withdrawPage"><button class="back" onclick="goBack()">← واپس ڈیش بورڈ</button><div class="card"><h2>💰 وڈرا — سب کنٹرول</h2><p>اپروو کرو گے — تو یوزر کا وڈرا ہو جائے گا — ریجیکٹ کرو گے — تو پیسے واپس ہو جائیں گے</p></div><div id="withdrawList"></div></div>
 
-<div id="p-deposit" class="page"><div class="pageBox"><h2>💰 Deposit - Approve - Setting - SIRF ADMIN</h2><p>USER ne Deposit kiya - Yahan Approve karo - Tabhi Balance Badhega</p></div><div id="adminDepList"></div><div id="adminDepEmpty" class="pageBox">💰 Koi Deposit Pending Nahi</div></div>
-<div id="p-withdraw" class="page"><div class="pageBox"><h2>💸 Withdraw - Approve - Setting - SIRF ADMIN</h2><p>USER ne Withdraw kiya - Yahan Approve karo - Tabhi Paisa Bhejna</p></div><div id="adminWithList"></div><div id="adminWithEmpty" class="pageBox">💸 Koi Withdraw Pending Nahi</div></div>
-<div id="p-users" class="page"><div class="pageBox"><h2>👥 Users - Quick - Setting</h2><input class="inp" id="userBalAdd" type="number" placeholder="Balance Add Karo $"><button class="btn btnG" onclick="adminAddBalance()">➕ Balance Add</button><button class="btn btnR" onclick="adminBlockUser()">🚫 User Block / Unblock</button><button class="btn btnY" onclick="openPage('usersSearch')">🔍 Users Search Kholo</button><p id="userMsg" style="color:#00FF88;font-weight:900"></p></div><div class="pageBox"><h3>📦 Orders</h3><div id="adminOrderList"></div><div id="adminOrderEmpty">📦 Koi Order Nahi</div></div></div>
-<div id="p-orders" class="page"><div class="pageBox"><h2>📦 All Orders</h2><div id="adminOrderList2"></div></div></div>
-<!-- ADMIN FINAL PART 2 KHATAM - PART 3 ME SCRIPT - SETTING + LOGIN - PART 2 KE NEECHE JORNA --><!-- ADMIN WALI - FINAL - PART 3 - SCRIPT - LOGIN + SETTING + ADS PENDING + SAB CONNECT - PART 2 KE NEECHE JORO -->
+<div class="page" id="productsPage"><button class="back" onclick="goBack()">← واپس ڈیش بورڈ</button><div class="card"><h2>🛒 پروڈکٹس — سب کنٹرول</h2><label>پروڈکٹ کا نام — اردو</label><input id="pNameUr" placeholder="عود اللیل"><label>پروڈکٹ کا نام — English</label><input id="pNameEn" placeholder="Oud Al Layl"><label>قیمت</label><input id="pPrice" placeholder="1350" type="number"><label>پی وی</label><input id="pPV" placeholder="0.5" type="number"><label>تصویر لنک 1</label><input id="pImg1" placeholder="https://..."><label>تصویر لنک 2</label><input id="pImg2" placeholder="https://..."><label>تصویر لنک 3</label><input id="pImg3" placeholder="https://..."><label>اسٹور</label><select id="pStore" class="longSelect"><option>Pakistan</option><option>China</option></select><label>کہاں سے ہے؟</label><select id="pOrigin" class="longSelect"><option>Pakistan</option><option>China</option></select><button class="btnGold" onclick="addProduct()">پروڈکٹ شامل کرو</button><div id="prodTick" class="tickBox">✅ پروڈکٹ شامل ہو گیا</div></div><div id="productsList"></div></div>
+
+<div class="page" id="plansPage"><button class="back" onclick="goBack()">← واپس ڈیش بورڈ</button><div class="card"><h2>👑 پلانز + پروڈکٹ % — سب کنٹرول — ایڈمن سے</h2><p style="color:#ff9800">یہی فیصد یوزر کو پلان پر دکھے گی — اور کمائی بھی اسی فیصد پر ہوگی — جیسا تم لکھو گے — ویسی ہی کمائی ہوگی</p><p style="color:#25D366">مشورہ — پروڈکٹ کل 18% سے زیادہ نہ رکھو — لیول 1: 10% — لیول 2: 5% — لیول 3: 3%</p></div>
+<div class="card"><h3>مفت یوزر — قیمت 0</h3><label>پلان لیول 1 %</label><input id="freeL1" type="number" value="0"><label>پلان لیول 2 %</label><input id="freeL2" type="number" value="0"><label>پلان لیول 3 %</label><input id="freeL3" type="number" value="0"><label>پروڈکٹ لیول 1 %</label><input id="freePL1" type="number" value="0"><label>پروڈکٹ لیول 2 %</label><input id="freePL2" type="number" value="0"><label>پروڈکٹ لیول 3 %</label><input id="freePL3" type="number" value="0"></div>
+<div class="card"><h3>اپنا پلان — قیمت</h3><input id="myplanPrice" type="number" value="3000"><label>پلان لیول 1 %</label><input id="myplanL1" type="number" value="8"><label>پلان لیول 2 %</label><input id="myplanL2" type="number" value="4"><label>پلان لیول 3 %</label><input id="myplanL3" type="number" value="2"><label>پروڈکٹ لیول 1 %</label><input id="myplanPL1" type="number" value="8"><label>پروڈکٹ لیول 2 %</label><input id="myplanPL2" type="number" value="4"><label>پروڈکٹ لیول 3 %</label><input id="myplanPL3" type="number" value="2"></div>
+<div class="card"><h3>پرائم یوزر — قیمت</h3><input id="primePrice" type="number" value="5000"><label>پلان لیول 1 %</label><input id="primeL1" type="number" value="10"><label>پلان لیول 2 %</label><input id="primeL2" type="number" value="5"><label>پلان لیول 3 %</label><input id="primeL3" type="number" value="3"><label>پلان لیول 4 %</label><input id="primeL4" type="number" value="1"><label>پروڈکٹ لیول 1 %</label><input id="primePL1" type="number" value="10"><label>پروڈکٹ لیول 2 %</label><input id="primePL2" type="number" value="5"><label>پروڈکٹ لیول 3 %</label><input id="primePL3" type="number" value="3"><label>پروڈکٹ لیول 4 %</label><input id="primePL4" type="number" value="1"></div>
+<div class="card"><h3>گولڈ یوزر — قیمت</h3><input id="goldPrice" type="number" value="15000"><label>پلان لیول 1 %</label><input id="goldL1" type="number" value="15"><label>پلان لیول 2 %</label><input id="goldL2" type="number" value="8"><label>پلان لیول 3 %</label><input id="goldL3" type="number" value="5"><label>پلان لیول 4 %</label><input id="goldL4" type="number" value="3"><label>پلان لیول 5 %</label><input id="goldL5" type="number" value="2"><label>پروڈکٹ لیول 1 %</label><input id="goldPL1" type="number" value="15"><label>پروڈکٹ لیول 2 %</label><input id="goldPL2" type="number" value="8"><label>پروڈکٹ لیول 3 %</label><input id="goldPL3" type="number" value="5"><label>پروڈکٹ لیول 4 %</label><input id="goldPL4" type="number" value="3"><label>پروڈکٹ لیول 5 %</label><input id="goldPL5" type="number" value="2"></div>
+<div class="card"><button class="btnGold" onclick="savePlans()">پلانز محفوظ کرو — یوزر میں خود بدل جائے گا</button><div id="plansTick" class="tickBox">✅ پلانز محفوظ ہو گئے</div><p id="plansMsg" style="color:#25D366"></p></div>
+</div>
+<div class="page" id="pagesPage"><button class="back" onclick="goBack()">← واپس ڈیش بورڈ</button><div class="card"><h2>📄 پیجز کنٹرول — ہر پیج پر میرا کنٹرول</h2><p>ہر پیج کا نام بدلو — ٹیکسٹ بدلو — پیج چھپاؤ — دکھاؤ — سب یہاں سے</p></div>
+<div class="card"><h3>ہوم پیج — لینڈنگ ٹائٹل</h3><label>لینڈنگ ٹائٹل</label><input id="setLandingTitle" placeholder="مارکیٹنگ کنگڈم میں خوش آمدید"><label>نوٹس ٹیکسٹ</label><input id="setNoticeText" placeholder="پریمیم پروڈکٹس — کمائی صرف ڈیلیوری کے بعد"><label>بینر تصویر لنک</label><input id="setBannerPic" placeholder="https://... بینر لنک"><button class="btnGold" onclick="saveHomePage()">ہوم پیج محفوظ کرو</button></div>
+<div class="card"><h3>ہمارے بارے میں پیج</h3><label>بارے میں ٹیکسٹ</label><textarea id="setAboutText" rows="3" placeholder="مارکیٹنگ کنگڈم — لاہور۔"></textarea><button class="btnGold" onclick="saveAboutPage()">بارے میں محفوظ کرو</button></div>
+<div class="card"><h3>فوٹر ٹیکسٹ</h3><label>فوٹر</label><input id="setFooterText" placeholder="مارکیٹنگ کنگڈم — لاہور — واٹس ایپ 03108526104"><button class="btnGold" onclick="saveFooter()">فوٹر محفوظ کرو</button></div>
+<div id="pagesList"></div><div id="pagesTick" class="tickBox">✅ پیج محفوظ ہو گیا</div></div>
+
+<div class="page" id="menuPage"><button class="back" onclick="goBack()">← واپس ڈیش بورڈ</button><div class="card"><h2>🧭 مینو کنٹرول — اوپر والا مینو — سب کنٹرول</h2><p>مینو کا نام بدلو — مینو چھپاؤ — مینو دکھاؤ — ترتیب بدلو</p><p style="font-size:12px;color:#888">مثال — کانٹیکٹ کا نام بدل کر — رابطہ کرو — کر دو — تو ہوم پر بھی وہی دکھے گا</p></div>
+<div class="card"><h3>مینو لسٹ — ہر مینو پر کنٹرول</h3><div id="menuList"></div><label>نیا مینو نام — اردو</label><input id="newMenuNameUr" placeholder="نیا مینو — اردو"><label>نیا مینو نام — English</label><input id="newMenuNameEn" placeholder="New Menu - English"><label>نیا مینو کس پیج پر جائے گا؟</label><select id="newMenuTarget" class="longSelect"><option value="homePage">ہوم پیج</option><option value="mallPage">مال پیج</option><option value="dealsPage">ڈیلز پیج</option><option value="planPage">پلانز پیج</option><option value="ceoPage">سی ای او پیج</option><option value="teamPage">ٹیم پیج</option><option value="aboutPage">بارے میں پیج</option><option value="contactPage">رابطہ پیج</option><option value="custom">کسٹم پیج — نیا والا</option></select><button class="btnGold" onclick="addMenu()">نیا مینو شامل کرو</button></div></div>
+
+<div class="page" id="boxesPage"><button class="back" onclick="goBack()">← واپس ڈیش بورڈ</button><div class="card"><h2>📦 نیا باکس بناؤ — پیج پر یا ڈیش بورڈ پر — سب کنٹرول</h2><p>نیا باکس بناؤ گے — تو وہ ہوم پر بھی دکھے گا — اور یوزر ڈیش بورڈ پر بھی — تمہاری مرضی سے</p><label>باکس کا ٹائٹل — اردو</label><input id="boxTitleUr" placeholder="نیا باکس — مثال: آج کی آفر"><label>باکس کا ٹائٹل — English</label><input id="boxTitleEn" placeholder="New Box - Example: Today Offer"><label>باکس کا ٹیکسٹ</label><textarea id="boxText" rows="3" placeholder="باکس میں کیا لکھنا ہے؟"></textarea><label>باکس کی تصویر لنک — خالی بھی چلے گا</label><input id="boxImg" placeholder="https://... تصویر لنک"><label>باکس کہاں دکھے گا؟</label><select id="boxWhere" class="longSelect"><option value="home">ہوم پیج پر</option><option value="dashboard">یوزر ڈیش بورڈ پر</option><option value="both">دونوں پر — ہوم + ڈیش بورڈ</option><option value="admin">صرف ایڈمن ڈیش بورڈ پر</option></select><label>باکس کا رنگ</label><select id="boxColor" class="longSelect"><option value="gold">گولڈ — سنہری</option><option value="green">گرین — سبز</option><option value="red">ریڈ — لال</option><option value="blue">بلیو — نیلا</option><option value="white">وائٹ — سفید</option></select><button class="btnGold" onclick="addBox()">نیا باکس بناؤ</button><div id="boxTick" class="tickBox">✅ باکس بن گیا</div></div><div class="card"><h3>میرے بنائے ہوئے باکس</h3><div id="boxesList"></div></div></div>
+
+<div class="page" id="newPagePage"><button class="back" onclick="goBack()">← واپس ڈیش بورڈ</button><div class="card"><h2>➕ نیا پیج بناؤ — سب کنٹرول</h2><p>نیا پیج بناؤ گے — تو وہ مینو میں بھی آ جائے گا — اور ہوم پر بھی کھلے گا</p><label>نیا پیج کا نام — اردو</label><input id="newPageNameUr" placeholder="نیا پیج — مثال: انعامات"><label>نیا پیج کا نام — English</label><input id="newPageNameEn" placeholder="New Page - Example: Rewards"><label>نیا پیج کا ٹائٹل</label><input id="newPageTitle" placeholder="پیج کا ٹائٹل"><label>نیا پیج کا ٹیکسٹ</label><textarea id="newPageText" rows="4" placeholder="پیج میں کیا لکھنا ہے؟"></textarea><label>نیا پیج کی تصویر لنک — خالی بھی چلے گا</label><input id="newPageImg" placeholder="https://... تصویر لنک"><button class="btnGold" onclick="addNewPage()">نیا پیج بناؤ</button><div id="newPageTick" class="tickBox">✅ نیا پیج بن گیا</div></div><div class="card"><h3>میرے بنائے ہوئے پیجز</h3><div id="newPagesList"></div></div></div>
+
+<div class="page" id="ceoPage"><button class="back" onclick="goBack()">← واپس ڈیش بورڈ</button><div class="card"><h2>👔 سی ای او پیج — سب کنٹرول</h2><label>سی ای او کا نام</label><input id="setCeoName" placeholder="محمد مزمل لیاقت"><label>سی ای او ٹیکسٹ</label><textarea id="setCeoText" rows="3" placeholder="مارکیٹنگ کنگڈم میں خوش آمدید۔"></textarea><label>سی ای او تصویر لنک</label><input id="setCeoPic" placeholder="https://... سی ای او تصویر"><button class="btnGold" onclick="saveCeo()">سی ای او محفوظ کرو</button></div><div class="card"><h3>سی ای او پیج چھپانا / دکھانا</h3><label>سی ای او پیج</label><select id="ceoVisible" class="longSelect"><option value="show">دکھاؤ — ہوم پر دکھے گا</option><option value="hide">چھپاؤ — ہوم پر نہیں دکھے گا</option></select><button class="btnGold" onclick="saveCeoVisible()">محفوظ کرو</button></div></div>
+
+<div class="page" id="teamPage"><button class="back" onclick="goBack()">← واپس ڈیش بورڈ</button><div class="card"><h2>👥 ٹیم پیج — سب کنٹرول</h2><label>ٹیم ممبر کا نام</label><input id="teamName" placeholder="ٹیم ممبر کا نام"><label>ٹیم ممبر کا رینک</label><input id="teamRank" placeholder="رینک — مثال: منیجر"><label>ٹیم ممبر کی تصویر لنک</label><input id="teamPic" placeholder="https://... تصویر لنک"><button class="btnGold" onclick="addTeamMember()">ٹیم ممبر شامل کرو</button></div><div id="teamListAdmin"></div></div>
+
+<div class="page" id="contactPage"><button class="back" onclick="goBack()">← واپس ڈیش بورڈ</button><div class="card"><h2>📞 رابطہ پیج — سب کنٹرول</h2><label>واٹس ایپ نمبر</label><input id="setWhatsapp" placeholder="03108526104"><label>شہر</label><input id="setCity" placeholder="لاہور"><label>رابطہ ٹیکسٹ</label><textarea id="setContactText" rows="3" placeholder="رابطہ ٹیکسٹ"></textarea><button class="btnGold" onclick="saveContact()">رابطہ محفوظ کرو</button></div><div class="card"><h3>رابطہ پیج چھپانا / دکھانا</h3><label>رابطہ پیج</label><select id="contactVisible" class="longSelect"><option value="show">دکھاؤ</option><option value="hide">چھپاؤ</option></select><button class="btnGold" onclick="saveContactVisible()">محفوظ کرو</button></div></div>
+
+<div class="page" id="offerPage"><button class="back" onclick="goBack()">← واپس ڈیش بورڈ</button><div class="card"><h2>🎁 آفر + فری ڈیلیوری — سب کنٹرول — گنتی والی</h2><p>فری ڈیلیوری کی گنتی — تم جو ٹائم لگاؤ گے — وہی چلے گی — لاگ ان سے نہیں رکے گی</p><label>آفر کا ٹائٹل</label><input id="offerTitle" placeholder="فری ڈیلیوری — چین آرڈرز پر"><label>آفر کہاں پر؟</label><select id="offerStore" class="longSelect"><option value="China">چین آرڈرز</option><option value="Pakistan">پاکستان آرڈرز</option><option value="All">تمام آرڈرز</option></select><label>آفر کتنے گھنٹے؟</label><input id="offerHours" type="number" value="2"><label>آفر کتنے منٹ؟</label><input id="offerMins" type="number" value="46"><label>آفر کتنے سیکنڈ؟</label><input id="offerSecs" type="number" value="57"><button class="btnGold" onclick="saveOffer()">آفر لگاؤ — گنتی شروع</button><button class="btnWhite" onclick="removeOffer()">آفر ہٹاؤ — گنتی بند</button><div id="offerTick" class="tickBox">✅ آفر لگ گئی</div><p id="offerMsg" style="color:#25D366"></p></div><div class="card"><h3>موجودہ آفر</h3><p id="currentOffer">کوئی آفر نہیں</p></div></div>
+
+<div class="page" id="notifPage"><button class="back" onclick="goBack()">← واپس ڈیش بورڈ</button><div class="card"><h2>🔔 نوٹیفکیشن — سب کو بھیجو</h2><label>نوٹیفکیشن ٹیکسٹ</label><textarea id="notifText" rows="3" placeholder="نوٹیفکیشن میں کیا لکھنا ہے؟"></textarea><label>کس کو بھیجنا ہے؟</label><select id="notifTo" class="longSelect"><option value="all">سب یوزرز کو</option><option value="single">ایک یوزر کو — نیچے موبائل لکھو</option></select><label>ایک یوزر کا موبائل — اگر ایک کو بھیجنا ہے</label><input id="notifMobile" placeholder="03xx-xxxxxxx"><button class="btnGold" onclick="sendNotif()">نوٹیفکیشن بھیجو</button></div><div id="notifListAdmin"></div></div>
+
+<div class="page" id="settingsPage"><button class="back" onclick="goBack()">← واپس ڈیش بورڈ</button><div class="card"><h2>⚙️ سیٹنگز — سب کنٹرول</h2><label>کرنسی</label><select id="setCurrency" class="longSelect"><option>PKR</option><option>USD</option><option>CNY</option></select><label>1 پی وی = کتنی PKR؟</label><input id="setPVValue" type="number" value="150"><label>ٹیکس % — وڈرا پر</label><input id="setTax" type="number" value="10"><label>ہولڈر نام</label><input id="setHolder" placeholder="محمد مزمل لیاقت"><label>ایزی پیسہ نمبر</label><input id="setEasy" placeholder="03108526104"><label>بینک اکاؤنٹ</label><input id="setBank" placeholder="UBL - 1360316410388"><button class="btnGold" onclick="saveSettings()">سیٹنگز محفوظ کرو</button><div id="settingsTick" class="tickBox">✅ سیٹنگز محفوظ ہو گئیں</div></div></div>
+</div>
 <script>
-function toggleMenu(){let m=document.getElementById('userMenu');let o=document.getElementById('menuOverlay');let open=m.classList.contains('open');if(open){closeMenu();}else{m.classList.add('open');o.classList.add('show');}}
-function closeMenu(){document.getElementById('userMenu').classList.remove('open');document.getElementById('menuOverlay').classList.remove('show');}
-function openPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let pg=document.getElementById('p-'+n);if(pg)pg.classList.add('active');closeMenu();window.scrollTo({top:0,behavior:'smooth'});if(n==='plans')loadAdminPlans();if(n==='products')loadAdminProds();if(n==='deposit')loadAdminDeps();if(n==='withdraw')loadAdminWiths();if(n==='users')loadAdminOrders();if(n==='orders')loadAdminOrders2();if(n==='settings')loadSettings();if(n==='ads'){loadAdsPreview();loadAdsPending();}if(n==='dashboard')loadNoticeOld();if(n==='adminProfile')loadAdminProfile();if(n==='usersSearch')searchUsers();}
-// ===== ADMIN LOGIN - NUMBER 03108526104 + PASSWORD Muzamil@117 - FIX =====
-function checkAdminLogin(){let num=document.getElementById('adminLoginNum').value.trim();let pass=document.getElementById('adminLoginPass').value;if(num==='03108526104' && pass==='Muzamil@117'){localStorage.setItem('MK_ADMIN_LOGGED_IN','1');document.getElementById('adminLoginPage').style.display='none';alert('✅ Welcome Admin - Login Ho Gaya');}else{document.getElementById('adminLoginMsg').innerText='❌ Wrong Number ya Password - Dobara likho';alert('❌ Wrong Number ya Password');}}
-if(localStorage.getItem('MK_ADMIN_LOGGED_IN')==='1'){let lp=document.getElementById('adminLoginPage');if(lp)lp.style.display='none';}
-function logoutUser(){if(!confirm('Kya aap Admin Logout karna chahte ho?'))return;localStorage.removeItem('MK_ADMIN_LOGGED_IN');sessionStorage.clear();alert('✅ Admin Logout Ho Gaya - Dobara Login Karo');location.reload();}
-function getData(){return JSON.parse(localStorage.getItem('MK_FINAL_V1')||'null')||{dash:{bal:0,today:0,ads:0,prod:0,dep:0,with:0,ref:0,total:0,sell:0,fear:50},plans:[]};}
-function saveData(d){localStorage.setItem('MK_FINAL_V1',JSON.stringify(d));}
-function saveAdminProfile(){let d={name:document.getElementById('admName').value, phone:document.getElementById('admPhone').value, pass:document.getElementById('admPass').value, easy:document.getElementById('admEasy').value, ubl:document.getElementById('admUbl').value, email:document.getElementById('admEmail').value};localStorage.setItem('MK_ADMIN_PROFILE',JSON.stringify(d));if(document.getElementById('admSaveMsg'))document.getElementById('admSaveMsg').innerText='✅ Admin Profile Save Ho Gayi - Setting Save Hogi';alert('✅ Admin Profile Save Ho Gayi');}
-function loadAdminProfile(){let d=JSON.parse(localStorage.getItem('MK_ADMIN_PROFILE')||'{}');if(d.name)document.getElementById('admName').value=d.name;if(d.phone)document.getElementById('admPhone').value=d.phone;if(d.pass)document.getElementById('admPass').value=d.pass;if(d.easy)document.getElementById('admEasy').value=d.easy;if(d.ubl)document.getElementById('admUbl').value=d.ubl;if(d.email)document.getElementById('admEmail').value=d.email;}
-function toggleAdmPass(){let p=document.getElementById('admPass');p.type=p.type==='password'?'text':'password';}
-function saveLanguage(){let l=document.getElementById('langSelect').value;localStorage.setItem('MK_LANG',l);if(document.getElementById('langMsg'))document.getElementById('langMsg').innerText='✅ Language Save Ho Gayi - '+l;alert('✅ Language Save Ho Gayi - '+l);}
-function saveLanguage2(){let l=document.getElementById('langSelect2').value;localStorage.setItem('MK_LANG',l);alert('✅ Language Save Ho Gayi - '+l);}
-function saveNotice(){let t=document.getElementById('noticeInput').value;if(!t){alert('Pehle Notice likho');return;}localStorage.setItem('MK_NOTICE',t);localStorage.setItem('MK_NOTICE_DATE',new Date().toLocaleString());if(document.getElementById('noticeSaveMsg'))document.getElementById('noticeSaveMsg').innerText='✅ Notice Save Ho Gaya - USER Dashboard par aa gaya';alert('✅ Notice Save Ho Gaya');loadNoticeOld();}
-function saveNotice2(){let t=document.getElementById('noticeInput2').value;if(!t){alert('Pehle Notice likho');return;}localStorage.setItem('MK_NOTICE',t);localStorage.setItem('MK_NOTICE_DATE',new Date().toLocaleString());alert('✅ Notice Save Ho Gaya');}
-function loadNoticeOld(){let n=localStorage.getItem('MK_NOTICE')||'';if(document.getElementById('noticeOld'))document.getElementById('noticeOld').innerText=n||'Koi Notice nahi';}
-function getUsersList(){try{return JSON.parse(localStorage.getItem('MK_USERS_LIST')||'[]');}catch(e){return [];}}
-function addNewUser(){let n=document.getElementById('newUserName').value;let ph=document.getElementById('newUserPhone').value;let b=document.getElementById('newUserBal').value||0;if(!n){alert('Pehle User Name likho');return;}let list=getUsersList();list.push({id:'USER'+Math.floor(1000+Math.random()*9000),name:n,phone:ph,bal:parseFloat(b),blocked:false});localStorage.setItem('MK_USERS_LIST',JSON.stringify(list));alert('✅ User Add Ho Gaya - '+n);searchUsers();}
-function searchUsers(){let q=(document.getElementById('userSearchInput').value||'').toLowerCase();let list=getUsersList();let f=list.filter(u=>!q||u.name.toLowerCase().includes(q)||(u.phone||'').includes(q)||(u.id||'').toLowerCase().includes(q));let box=document.getElementById('usersSearchList');if(!box)return;if(f.length===0){box.innerHTML='';document.getElementById('usersSearchEmpty').style.display='block';return;}document.getElementById('usersSearchEmpty').style.display='none';box.innerHTML=f.map((u,i)=>{let real=list.indexOf(u);return `<div class="pageBox" style="text-align:left"><h3>👤 ${u.name} - ${u.id}</h3><p>Phone: ${u.phone} | Balance: $${u.bal} | Status: ${u.blocked?'🚫 Blocked':'✅ Active'}</p><input class="inp" id="bal_${real}" type="number" placeholder="Balance Add Karo $"><button class="btn btnG" onclick="addBalToUser(${real})">➕ Balance Add - Is User ko</button><button class="btn btnR" onclick="blockOneUser(${real})">${u.blocked?'✅ Unblock Karo':'🚫 Block Karo - Is User ko'}</button></div>`;}).join('');}
-function addBalToUser(i){let amt=parseFloat(document.getElementById('bal_'+i).value||0);if(!amt){alert('Pehle Amount likho');return;}let list=getUsersList();list[i].bal=(list[i].bal||0)+amt;localStorage.setItem('MK_USERS_LIST',JSON.stringify(list));alert('✅ Balance Add Ho Gaya - '+list[i].name+' ko $'+amt);searchUsers();}
-function blockOneUser(i){let list=getUsersList();list[i].blocked=!list[i].blocked;localStorage.setItem('MK_USERS_LIST',JSON.stringify(list));alert(list[i].blocked?'🚫 Block Ho Gaya - '+list[i].name:'✅ Unblock Ho Gaya - '+list[i].name);searchUsers();}
-function saveRefBase(){let v=document.getElementById('refBase').value||'https://www.marketingkingdom.online/?ref=';let s=JSON.parse(localStorage.getItem('MK_SETTINGS_V1')||'{}');s.refBase=v;localStorage.setItem('MK_SETTINGS_V1',JSON.stringify(s));alert('✅ Referral Base Save Ho Gaya - '+v);}
-function saveRate(){let r=document.getElementById('rateInput').value||278;let s=JSON.parse(localStorage.getItem('MK_SETTINGS_V1')||'{}');s.rate=r;localStorage.setItem('MK_SETTINGS_V1',JSON.stringify(s));let rs=document.getElementById('rateShow');if(rs)rs.innerText=r;alert('✅ Rate Save Ho Gaya - '+r);}
-function saveFear(){let f=document.getElementById('fearInput').value||50;let d=getData();d.dash.fear=parseInt(f);saveData(d);alert('✅ Fear Save Ho Gaya - '+f);}
-function addPlan(){let p={name:document.getElementById('plName').value, badge:document.getElementById('plBadge').value||'BASIC', price:parseFloat(document.getElementById('plPrice').value||0), day:parseFloat(document.getElementById('plDay').value||0), week:parseFloat(document.getElementById('plWeek').value||0), month:parseFloat(document.getElementById('plMonth').value||0), year:parseFloat(document.getElementById('plYear').value||0), direct:parseFloat(document.getElementById('plDirect').value||0), l1:parseFloat(document.getElementById('plL1').value||0), l2:parseFloat(document.getElementById('plL2').value||0), l3:parseFloat(document.getElementById('plL3').value||0), validity:parseInt(document.getElementById('plValidity').value||365), ads:parseInt(document.getElementById('plAds').value||10), active:true};if(!p.name){alert('Pehle Plan Name Likho');return;}let d=getData();d.plans.push(p);saveData(d);alert('✅ Plan Add Ho Gaya');loadAdminPlans();}
-function loadAdminPlans(){let d=getData();let box=document.getElementById('adminPlansList');if(!box)return;box.innerHTML=d.plans.map((p,i)=>`<div class="planCard"><h3>${p.name} - ${p.badge}</h3><p>Price $${p.price} | Per Day $${p.day} | Ads ${p.ads}/Day | Validity ${p.validity} Days</p><p>Direct ${p.direct}% | L1 ${p.l1}% | L2 ${p.l2}% | L3 ${p.l3}%</p><button class="btn btnR" onclick="delPlan(${i})">Delete Plan</button></div>`).join('');}
-function delPlan(i){let d=getData();d.plans.splice(i,1);saveData(d);loadAdminPlans();}
-function addProduct(){let p={name:document.getElementById('prName').value, cat:document.getElementById('prCat').value, selling:document.getElementById('prSelling').value, wholesale:document.getElementById('prWholesale').value, deliveryCharge:document.getElementById('prDelivery').value||250, size:document.getElementById('prSize').value, color:document.getElementById('prColor').value, stock:document.getElementById('prStock').value, pics:(document.getElementById('prPics').value||'').split(',').map(x=>x.trim()).filter(x=>x), resale:document.getElementById('prResale').value||'Yes', delivery:'Available', details:[], active:true};if(!p.name){alert('Pehle Product Name Likho');return;}let list=JSON.parse(localStorage.getItem('MK_PRODUCTS_V1')||'[]');list.push(p);localStorage.setItem('MK_PRODUCTS_V1',JSON.stringify(list));alert('✅ Product Add Ho Gaya');loadAdminProds();}
-function loadAdminProds(){let list=JSON.parse(localStorage.getItem('MK_PRODUCTS_V1')||'[]');let box=document.getElementById('adminProdList');if(!box)return;box.innerHTML=list.map((s,i)=>`<div class="prodCard"><h3>${s.name}</h3><p>Selling ${s.selling} PKR | Wholesale ${s.wholesale} PKR | Stock ${s.stock}</p><button class="btn btnR" onclick="delProd(${i})">Delete Product</button></div>`).join('');}
-function delProd(i){let list=JSON.parse(localStorage.getItem('MK_PRODUCTS_V1')||'[]');list.splice(i,1);localStorage.setItem('MK_PRODUCTS_V1',JSON.stringify(list));loadAdminProds();}
-function saveSettings(){let s=JSON.parse(localStorage.getItem('MK_SETTINGS_V1')||'{}');s.easyName=document.getElementById('stEasyName').value;s.easyNum=document.getElementById('stEasyNum').value;s.jazzName=document.getElementById('stJazzName').value;s.jazzNum=document.getElementById('stJazzNum').value;s.ublName=document.getElementById('stUblName').value;s.ublNum=document.getElementById('stUblNum').value;localStorage.setItem('MK_SETTINGS_V1',JSON.stringify(s));alert('✅ Accounts Save Ho Gaye');}
-function loadSettings(){let s=JSON.parse(localStorage.getItem('MK_SETTINGS_V1')||'{}');if(s.easyName)document.getElementById('stEasyName').value=s.easyName;if(s.easyNum)document.getElementById('stEasyNum').value=s.easyNum;if(s.jazzName)document.getElementById('stJazzName').value=s.jazzName;if(s.jazzNum)document.getElementById('stJazzNum').value=s.jazzNum;if(s.ublName)document.getElementById('stUblName').value=s.ublName;if(s.ublNum)document.getElementById('stUblNum').value=s.ublNum;if(s.adFB)document.getElementById('adFB').value=s.adFB;if(s.adIG)document.getElementById('adIG').value=s.adIG;if(s.adTT)document.getElementById('adTT').value=s.adTT;if(s.adYT)document.getElementById('adYT').value=s.adYT;if(s.adEarn)document.getElementById('adEarn').value=s.adEarn;if(s.rate)document.getElementById('rateInput').value=s.rate;if(s.refBase)document.getElementById('refBase').value=s.refBase;loadAdsPreview();}
-function saveOneAd(t){let s=JSON.parse(localStorage.getItem('MK_SETTINGS_V1')||'{}');if(t==='FB'){s.adFB=document.getElementById('adFB').value;s.adFBComm=document.getElementById('adFBComm').value;}if(t==='TT'){s.adTT=document.getElementById('adTT').value;s.adTTComm=document.getElementById('adTTComm').value;}if(t==='IG'){s.adIG=document.getElementById('adIG').value;s.adIGComm=document.getElementById('adIGComm').value;}if(t==='YT'){s.adYT=document.getElementById('adYT').value;s.adYTComm=document.getElementById('adYTComm').value;}localStorage.setItem('MK_SETTINGS_V1',JSON.stringify(s));alert('✅ Ad Save Ho Gaya');loadAdsPreview();}
-function saveAdsLinks(){let s=JSON.parse(localStorage.getItem('MK_SETTINGS_V1')||'{}');s.adFB=document.getElementById('adFB').value;s.adIG=document.getElementById('adIG').value;s.adTT=document.getElementById('adTT').value;s.adYT=document.getElementById('adYT').value;s.adEarn=document.getElementById('adEarn').value;s.adMax=document.getElementById('adMax').value;localStorage.setItem('MK_SETTINGS_V1',JSON.stringify(s));if(document.getElementById('adsSaveMsg'))document.getElementById('adsSaveMsg').innerText='✅ Ads Save Ho Gaye';alert('✅ Ads Links Save Ho Gaye');loadAdsPreview();}
-function loadAdsPreview(){let s=JSON.parse(localStorage.getItem('MK_SETTINGS_V1')||'{}');if(document.getElementById('prevFB'))document.getElementById('prevFB').innerText=s.adFB||'No Link';if(document.getElementById('prevTT'))document.getElementById('prevTT').innerText=s.adTT||'No Link';if(document.getElementById('prevIG'))document.getElementById('prevIG').innerText=s.adIG||'No Link';if(document.getElementById('prevYT'))document.getElementById('prevYT').innerText=s.adYT||'No Link';if(document.getElementById('prevEarn'))document.getElementById('prevEarn').innerText=s.adEarn||'0.20';if(document.getElementById('dashAdEarn'))document.getElementById('dashAdEarn').innerText=s.adEarn||'0.20';}
-function loadAdsPending(){let list=JSON.parse(localStorage.getItem('MK_ADS_PENDING')||'[]');let box=document.getElementById('adsPendingList');if(!box)return;if(list.length===0){box.innerHTML='';document.getElementById('adsPendingEmpty').style.display='block';if(document.getElementById('adsPendingCount'))document.getElementById('adsPendingCount').innerText='0';return;}document.getElementById('adsPendingEmpty').style.display='none';if(document.getElementById('adsPendingCount'))document.getElementById('adsPendingCount').innerText=list.filter(x=>x.status==='Pending').length;box.innerHTML=list.map((x,i)=>`<div class="pageBox" style="text-align:left">👤 ${x.user} - ${x.platform} - $${x.earn} - ${x.date}<br>Status: <b>${x.status}</b><br><button class="btn btnG" onclick="approveAdPending(${i})">✅ Approve - Earning Do</button><button class="btn btnR" onclick="rejectAdPending(${i})">❌ Reject</button></div>`).join('');}
-function approveAdPending(i){let list=JSON.parse(localStorage.getItem('MK_ADS_PENDING')||'[]');let x=list[i];x.status='Approved';localStorage.setItem('MK_ADS_PENDING',JSON.stringify(list));let d=getData();d.dash.bal=(parseFloat(d.dash.bal||0)+parseFloat(x.earn||0)).toFixed(2);d.dash.ads=(parseFloat(d.dash.ads||0)+parseFloat(x.earn||0)).toFixed(2);saveData(d);alert('✅ Ad Approved - USER ko $'+x.earn+' Mil Gaya');loadAdsPending();}
-function rejectAdPending(i){let list=JSON.parse(localStorage.getItem('MK_ADS_PENDING')||'[]');list[i].status='Rejected';localStorage.setItem('MK_ADS_PENDING',JSON.stringify(list));alert('❌ Ad Reject Ho Gaya');loadAdsPending();}
-function saveAdminPics(){let pics=[document.getElementById('adminPic1').value,document.getElementById('adminPic2').value,document.getElementById('adminPic3').value,document.getElementById('adminPic4').value];localStorage.setItem('MK_ADMIN_PICS',JSON.stringify(pics));alert('✅ 4 Pics Save Ho Gayi');}
-function saveLevels(){let s=JSON.parse(localStorage.getItem('MK_SETTINGS_V1')||'{}');s.lvDirect=document.getElementById('lvDirect').value;s.lvL1=document.getElementById('lvL1').value;s.lvL2=document.getElementById('lvL2').value;s.lvL3=document.getElementById('lvL3').value;localStorage.setItem('MK_SETTINGS_V1',JSON.stringify(s));alert('✅ Levels Save Ho Gaye');}
-function loadAdminDeps(){let list=JSON.parse(localStorage.getItem('MK_DEPOSITS')||'[]');let box=document.getElementById('adminDepList');if(!box)return;if(list.length===0){box.innerHTML='';document.getElementById('adminDepEmpty').style.display='block';return;}document.getElementById('adminDepEmpty').style.display='none';box.innerHTML=list.map((x,i)=>`<div class="pageBox" style="text-align:left">💰 ${x.pkr} PKR = ${x.usdt} USDT<br>Acc: ${x.acc} | TID: ${x.tid} | ${x.date}<br>Status: <b>${x.status}</b><br><button class="btn btnG" onclick="approveDep(${i})">✅ Approve - Balance Me Add Hoga</button><button class="btn btnR" onclick="rejectDep(${i})">❌ Reject</button></div>`).join('');}
-function approveDep(i){let list=JSON.parse(localStorage.getItem('MK_DEPOSITS')||'[]');let x=list[i];x.status='Approved';localStorage.setItem('MK_DEPOSITS',JSON.stringify(list));let d=getData();d.dash.bal=(parseFloat(d.dash.bal||0)+parseFloat(x.usdt||0)).toFixed(2);d.dash.dep=(parseFloat(d.dash.dep||0)+parseFloat(x.usdt||0)).toFixed(2);d.dash.total=(parseFloat(d.dash.total||0)+parseFloat(x.usdt||0)).toFixed(2);saveData(d);alert('✅ Deposit Approved');loadAdminDeps();}
-function rejectDep(i){let list=JSON.parse(localStorage.getItem('MK_DEPOSITS')||'[]');list[i].status='Rejected';localStorage.setItem('MK_DEPOSITS',JSON.stringify(list));loadAdminDeps();}
-function loadAdminWiths(){let list=JSON.parse(localStorage.getItem('MK_WITHDRAWS')||'[]');let box=document.getElementById('adminWithList');if(!box)return;if(list.length===0){box.innerHTML='';document.getElementById('adminWithEmpty').style.display='block';return;}document.getElementById('adminWithEmpty').style.display='none';box.innerHTML=list.map((x,i)=>`<div class="pageBox" style="text-align:left">💸 ${x.usdt} USDT = ${x.pkr} PKR<br>${x.method} - ${x.acc} | ${x.date}<br>Status: <b>${x.status}</b><br><button class="btn btnG" onclick="approveWith(${i})">✅ Approve - Paisa Bhejo</button><button class="btn btnR" onclick="rejectWith(${i})">❌ Reject</button></div>`).join('');}
-function approveWith(i){let list=JSON.parse(localStorage.getItem('MK_WITHDRAWS')||'[]');let x=list[i];x.status='Approved';localStorage.setItem('MK_WITHDRAWS',JSON.stringify(list));let d=getData();d.dash.bal=(parseFloat(d.dash.bal||0)-parseFloat(x.usdt||0)).toFixed(2);d.dash.with=(parseFloat(d.dash.with||0)+parseFloat(x.usdt||0)).toFixed(2);saveData(d);alert('✅ Withdraw Approved');loadAdminWiths();}
-function rejectWith(i){let list=JSON.parse(localStorage.getItem('MK_WITHDRAWS')||'[]');list[i].status='Rejected';localStorage.setItem('MK_WITHDRAWS',JSON.stringify(list));loadAdminWiths();}
-function adminAddBalance(){let amt=parseFloat(document.getElementById('userBalAdd').value||0);if(!amt){alert('Pehle Amount Likho');return;}let d=getData();d.dash.bal=(parseFloat(d.dash.bal||0)+amt).toFixed(2);saveData(d);document.getElementById('userMsg').innerText='✅ Balance Add Ho Gaya - $'+amt;alert('✅ Balance Add Ho Gaya - $'+amt);}
-function adminBlockUser(){let b=localStorage.getItem('MK_BLOCKED')==='1';localStorage.setItem('MK_BLOCKED',b?'0':'1');alert(b?'✅ User Unblock Ho Gaya':'🚫 User Block Ho Gaya');}
-function loadAdminOrders(){let o=JSON.parse(localStorage.getItem('MK_ORDERS')||'[]');let box=document.getElementById('adminOrderList');if(!box)return;if(o.length===0){box.innerHTML='';document.getElementById('adminOrderEmpty').innerText='📦 Koi Order Nahi';return;}document.getElementById('adminOrderEmpty').innerText='';box.innerHTML=o.map(x=>`<div class="pageBox" style="text-align:left">🛍️ ${x.name}<br>Customer: ${x.customer} | ${x.date} | ${x.status}</div>`).join('');}
-  function loadAdminOrders2(){let o=JSON.parse(localStorage.getItem('MK_ORDERS')||'[]');let box=document.getElementById('adminOrderList2');if(!box)return;box.innerHTML=o.map(x=>`<div class="pageBox" style="text-align:left">🛍️ ${x.name} - ${x.customer} - ${x.date} - ${x.status}</div>`).join('');}
-loadAdminPlans();loadAdminProds();loadAdminDeps();loadAdminWiths();loadAdminOrders();loadSettings();loadNoticeOld();loadAdsPreview();loadAdminProfile();searchUsers();loadAdsPending();
+let currentLang='ur',pageHistory=['dashPage'],currentPage='dashPage',processing=false;
+let ADMIN_MOBILE='03108526104',ADMIN_PASS='Muzamil@001';
+function changeLang(code){currentLang=code;localStorage.setItem('mk_lang',code);document.documentElement.dir=(code==='ur'||code==='ar'||code==='fa'||code==='ps'||code==='sd')?'rtl':'ltr';}
+function adminLogin(){let m=document.getElementById('aMobile').value.trim();let p=document.getElementById('aPass').value;if(m===ADMIN_MOBILE&&p===ADMIN_PASS){document.getElementById('loginWrap').style.display='none';document.getElementById('adminWrap').style.display='block';localStorage.setItem('mk_admin','1');loadAdmin();}else{document.getElementById('aMsg').innerText='نمبر یا پاس ورڈ غلط ہے';}}
+function adminLogout(){localStorage.removeItem('mk_admin');localStorage.removeItem('mk_adminLastPage');localStorage.removeItem('mk_adminHistory');window.location.reload();}
+function openPage(id){if(currentPage&&currentPage!==id){pageHistory.push(currentPage);}currentPage=id;localStorage.setItem('mk_adminLastPage',id);localStorage.setItem('mk_adminHistory',JSON.stringify(pageHistory));document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);loadAdmin();}
+function goBack(){if(pageHistory.length>0){let prev=pageHistory.pop();currentPage=prev;localStorage.setItem('mk_adminLastPage',prev);localStorage.setItem('mk_adminHistory',JSON.stringify(pageHistory));document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(prev).classList.add('active');window.scrollTo(0,0);loadAdmin();}else{openPage('dashPage');}}
+function restorePage(){let last=localStorage.getItem('mk_adminLastPage')||'dashPage';let hist=JSON.parse(localStorage.getItem('mk_adminHistory')||'[]');if(hist.length)pageHistory=hist;currentPage=last;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let el=document.getElementById(last);if(el)el.classList.add('active');}
+function getSettings(){return JSON.parse(localStorage.getItem('mk_settings')||'{}');}
+function getCurrency(){return getSettings().currency||'PKR';}
+function getPVValue(){return getSettings().pvValue||150;}
+function getTax(){return getSettings().tax||10;}
+function fmt(a){return getCurrency()+' '+a;}
+function getPlans(){let s=getSettings();return s.plansV2||{free:{name:'مفت یوزر',price:0,levels:[0,0,0],productLevels:[0,0,0]},myplan:{name:'اپنا پلان',price:3000,levels:[8,4,2],productLevels:[8,4,2]},prime:{name:'پرائم یوزر',price:5000,levels:[10,5,3,1],productLevels:[10,5,3,1]},gold:{name:'گولڈ یوزر',price:15000,levels:[15,8,5,3,2],productLevels:[15,8,5,3,2]}};}
+function getUsers(){return JSON.parse(localStorage.getItem('mk_users')||'[]');}
+function saveUsers(u){localStorage.setItem('mk_users',JSON.stringify(u));}
+function getOrders(){return JSON.parse(localStorage.getItem('mk_orders')||'[]');}
+function saveOrders(o){localStorage.setItem('mk_orders',JSON.stringify(o));}
+function getDeposits(){return JSON.parse(localStorage.getItem('mk_deposits')||'[]');}
+function saveDeposits(d){localStorage.setItem('mk_deposits',JSON.stringify(d));}
+function getWithdraws(){return JSON.parse(localStorage.getItem('mk_withdraws')||'[]');}
+function saveWithdraws(w){localStorage.setItem('mk_withdraws',JSON.stringify(w));}
+function getNotifs(){return JSON.parse(localStorage.getItem('mk_notifs')||'[]');}
+function saveNotifs(n){localStorage.setItem('mk_notifs',JSON.stringify(n));}
+function addNotif(text,type,toMobile){let n=getNotifs();n.unshift({text:text,type:type,date:new Date().toLocaleString(),read:false,toMobile:toMobile||''});saveNotifs(n);}
+function loadAdmin(){let users=getUsers();let orders=getOrders();let deps=getDeposits();let withs=getWithdraws();document.getElementById('totalUsers').innerText=users.length;document.getElementById('totalOrders').innerText=orders.length;document.getElementById('totalDeps').innerText=deps.filter(d=>d.status==='Pending').length;document.getElementById('totalWiths').innerText=withs.filter(w=>w.status==='Pending').length;renderUsers();renderOrders();renderDeposits();renderWithdraws();renderProductsAdmin();renderPlansForm();renderMenuAdmin();renderBoxesAdmin();renderNewPagesAdmin();renderTeamAdmin();renderOfferCurrent();renderNotifAdmin();renderSettingsForm();renderCustomBoxesDash();renderPagesForm();}
+function renderUsers(){let q=(document.getElementById('userSearch')?document.getElementById('userSearch').value.toLowerCase():'');let users=getUsers();let filtered=users.filter(u=>(u.name||'').toLowerCase().includes(q)||(u.mobile||'').includes(q));document.getElementById('usersCount').innerText=filtered.length;document.getElementById('usersList').innerHTML=filtered.map((u,idx)=>{let realIdx=users.findIndex(x=>x.mobile===u.mobile);return `<div class="card"><b>${u.name} - ${u.mobile}</b><br>ID: ${u.id} | I-Code: ${u.icode||'-'} | Plan: ${u.pkg} - ${u.planStatus}<br>Balance: ${fmt(u.balance||0)} | PV: ${u.pv||0} | Created: ${u.createdAtStr||'-'} | Last Login: ${u.lastLoginStr||'-'} | Plan Taken: ${u.planTakenStr||'-'} | Plan Expiry: ${u.planExpiryStr||'-'}<br><button class="btnGreen" onclick="toggleBlock(${realIdx})">${u.blocked?'Unblock':'Block'}</button> <button class="btnRed" onclick="deleteUser(${realIdx})">Delete</button> <button class="btnWhite" style="width:auto;padding:10px 14px" onclick="makeActive(${realIdx})">Plan Active Karo</button></div>`;}).join('')||'<div class="card"><p>No User</p></div>';}
+function toggleBlock(idx){let users=getUsers();users[idx].blocked=!users[idx].blocked;saveUsers(users);loadAdmin();}
+function deleteUser(idx){if(!confirm('Delete This User?'))return;let users=getUsers();users.splice(idx,1);saveUsers(users);loadAdmin();}
+function makeActive(idx){let users=getUsers();users[idx].planStatus='Active';let now=Date.now();users[idx].planTakenAt=now;users[idx].planTakenStr=new Date(now).toLocaleString();users[idx].planExpiryAt=now+(30*24*3600*1000);users[idx].planExpiryStr=new Date(users[idx].planExpiryAt).toLocaleString();saveUsers(users);loadAdmin();}
+function renderOrders(){let f=document.getElementById('orderFilter')?document.getElementById('orderFilter').value:'All';let orders=getOrders();let filtered=f==='All'?orders:orders.filter(o=>o.status===f);document.getElementById('ordersList').innerHTML=filtered.map((o,idx)=>{let realIdx=orders.findIndex(x=>x.id===o.id);return `<div class="card"><b>${o.product} - ${o.id}</b><br>Customer: ${o.customer} - ${o.mobile} - ${o.city}<br>User Mobile: ${o.userMobile} | PV: ${o.pv} | Base: ${fmt(o.base)} | %: ${o.percent}% | Earning: ${fmt(o.earn)} | Status: ${o.status}<br>Date: ${o.date}<br>${o.proof?('Proof: '+o.proof+'<br>'):''}<label>Proof / Note</label><input id="proof-${realIdx}" placeholder="Proof - Example: Delivered - TCS 123"><button class="btnGreen" onclick="markDelivered(${realIdx})">✅ Delivered - Earning Do</button> <button class="btnRed" onclick="markRejected(${realIdx})">❌ Reject - Earning 0</button></div>`;}).join('')||'<div class="card"><p>No Order</p></div>';}
+function markDelivered(idx){let orders=getOrders();let o=orders[idx];if(o.status==='Delivered'){alert('Already Delivered');return;}let proofEl=document.getElementById('proof-'+idx);let proof=proofEl?proofEl.value.trim():'';o.status='Delivered';o.proof=proof||'Delivered By Admin';o.earningGiven=true;saveOrders(orders);let users=getUsers();let ui=users.findIndex(x=>x.mobile===o.userMobile);if(ui>=0){users[ui].balance=(users[ui].balance||0)+o.earn;users[ui].comm=(users[ui].comm||0)+o.earn;users[ui].pv=(users[ui].pv||0)+o.pv;saveUsers(users);addNotif('Order Delivered: '+o.product+' - Earning Added: '+fmt(o.earn)+' - Proof: '+o.proof,'order',o.userMobile);}let uplineChain=getUplineChain(o.userMobile,5);let plans=getPlans();uplineChain.forEach((up,levelIdx)=>{if(!up)return;let upUser=users.find(x=>x.mobile===up.mobile);if(!upUser||upUser.planStatus!=='Active')return;let upKey=upUser.pkg==='گولڈ یوزر'?'gold':upUser.pkg==='پرائم یوزر'?'prime':upUser.pkg==='اپنا پلان'?'myplan':'free';let pl=plans[upKey].productLevels||plans[upKey].levels;let pct=pl[levelIdx]||0;if(pct<=0)return;let amt=Math.round(o.base*pct/100*100)/100;if(amt<=0)return;let ple=JSON.parse(localStorage.getItem('mk_productLevelEarnings')||'[]');ple.push({toMobile:up.mobile,toName:up.name,fromMobile:o.userMobile,product:o.product,base:o.base,percent:pct,amount:amt,level:levelIdx+1,date:new Date().toLocaleString()});localStorage.setItem('mk_productLevelEarnings',JSON.stringify(ple));let uu=users.findIndex(x=>x.mobile===up.mobile);users[uu].balance=(users[uu].balance||0)+amt;users[uu].comm=(users[uu].comm||0)+amt;saveUsers(users);addNotif('Product Level Earning: '+o.product+' - Level '+(levelIdx+1)+' - Base '+fmt(o.base)+' - % '+pct+'% - Got: '+fmt(amt),'earning',up.mobile);});loadAdmin();alert('✅ Delivered - Earning EXACT As Plan Written - '+fmt(o.earn));}
+function markRejected(idx){let orders=getOrders();orders[idx].status='Rejected';saveOrders(orders);loadAdmin();}
+function getUplineChain(startMobile,maxLevels){let users=getUsers();let chain=[];let cur=users.find(x=>x.mobile===startMobile);for(let i=0;i<maxLevels;i++){if(!cur||!cur.uplineIcode)break;let up=users.find(x=>x.icode===cur.uplineIcode||x.id===cur.uplineIcode);if(!up||up.mobile===cur.mobile)break;chain.push(up);cur=up;}return chain;}
+function renderDeposits(){let deps=getDeposits();document.getElementById('depositList').innerHTML=deps.map((d,idx)=>`<div class="card"><b>${d.name} - ${d.mobile}</b><br>Amount: ${fmt(d.amount)} | TX: ${d.tx} | Sender: ${d.sender} | Method: ${d.method} | Status: ${d.status}<br>Date: ${d.date}<br>${d.status==='Pending'?`<button class="btnGreen" onclick="approveDeposit(${idx})">✅ Approve - Balance Barhao</button> <button class="btnRed" onclick="rejectDeposit(${idx})">❌ Reject</button>`:''}</div>`).join('')||'<div class="card"><p>No Deposit</p></div>';}
+function approveDeposit(idx){let deps=getDeposits();let d=deps[idx];if(d.status!=='Pending')return;deps[idx].status='Approved';saveDeposits(deps);let users=getUsers();let ui=users.findIndex(x=>x.mobile===d.mobile);if(ui>=0){users[ui].balance=(users[ui].balance||0)+parseFloat(d.amount);saveUsers(users);}addNotif('Deposit Approved: '+fmt(d.amount)+' - Balance Added','deposit',d.mobile);loadAdmin();}
+function rejectDeposit(idx){let deps=getDeposits();deps[idx].status='Rejected';saveDeposits(deps);addNotif('Deposit Rejected: '+fmt(deps[idx].amount),'deposit',deps[idx].mobile);loadAdmin();}
+function renderWithdraws(){let withs=getWithdraws();document.getElementById('withdrawList').innerHTML=withs.map((w,idx)=>`<div class="card"><b>${w.userName} - ${w.mobile}</b><br>Amount: ${fmt(w.amount)} | Acc: ${w.acc} | Name: ${w.name} | Status: ${w.status}<br>Date: ${w.date}<br>${w.status==='Pending'?`<button class="btnGreen" onclick="approveWithdraw(${idx})">✅ Approve - Paisa Bhej Diya</button> <button class="btnRed" onclick="rejectWithdraw(${idx})">❌ Reject - Paisa Wapas</button>`:''}</div>`).join('')||'<div class="card"><p>No Withdraw</p></div>';}
+function approveWithdraw(idx){let withs=getWithdraws();withs[idx].status='Approved';saveWithdraws(withs);addNotif('Withdraw Approved: '+fmt(withs[idx].amount),'withdraw',withs[idx].mobile);loadAdmin();}
+function rejectWithdraw(idx){let withs=getWithdraws();withs[idx].status='Rejected';saveWithdraws(withs);addNotif('Withdraw Rejected: '+fmt(withs[idx].amount)+' - Paisa Wapas','withdraw',withs[idx].mobile);loadAdmin();}
+                     </script>
+<script>
+function addProduct(){let nameUr=document.getElementById('pNameUr').value.trim();let nameEn=document.getElementById('pNameEn').value.trim()||nameUr;let price=parseFloat(document.getElementById('pPrice').value)||0;let pv=parseFloat(document.getElementById('pPV').value)||0;let img1=document.getElementById('pImg1').value.trim();let img2=document.getElementById('pImg2').value.trim();let img3=document.getElementById('pImg3').value.trim();if(!nameUr||!price){alert('Name + Price Likho');return;}let pics=[img1,img2,img3].filter(x=>x);if(!pics.length)pics=['https://via.placeholder.com/600x400?text=Product'];let prods=JSON.parse(localStorage.getItem('mk_products')||'[]');prods.push({name:nameUr,name_ur:nameUr,name_en:nameEn,price:price,pv:pv,store:document.getElementById('pStore').value,origin:document.getElementById('pOrigin').value,img:pics[0],pics:pics});localStorage.setItem('mk_products',JSON.stringify(prods));document.getElementById('prodTick').style.display='block';loadAdmin();}
+function renderProductsAdmin(){let prods=JSON.parse(localStorage.getItem('mk_products')||'[]');let demo=[{name:'عود اللیل',price:1350,pv:0.5}];let all=[...demo,...prods];document.getElementById('productsList').innerHTML=all.map((p,idx)=>`<div class="card"><b>${p.name} - ${fmt(p.price)} - PV ${p.pv}</b><br><button class="btnRed" onclick="deleteProduct(${idx})">Delete</button></div>`).join('');}
+function deleteProduct(idx){let prods=JSON.parse(localStorage.getItem('mk_products')||'[]');if(idx===0){alert('Demo Product - Delete Nahi Hoga');return;}prods.splice(idx-1,1);localStorage.setItem('mk_products',JSON.stringify(prods));loadAdmin();}
+function renderPlansForm(){let plans=getPlans();let set=(id,v)=>{let el=document.getElementById(id);if(el)el.value=v;};set('freeL1',plans.free.levels[0]||0);set('freeL2',plans.free.levels[1]||0);set('freeL3',plans.free.levels[2]||0);set('freePL1',(plans.free.productLevels||plans.free.levels)[0]||0);set('freePL2',(plans.free.productLevels||plans.free.levels)[1]||0);set('freePL3',(plans.free.productLevels||plans.free.levels)[2]||0);set('myplanPrice',plans.myplan.price);set('myplanL1',plans.myplan.levels[0]||0);set('myplanL2',plans.myplan.levels[1]||0);set('myplanL3',plans.myplan.levels[2]||0);set('myplanPL1',(plans.myplan.productLevels||plans.myplan.levels)[0]||0);set('myplanPL2',(plans.myplan.productLevels||plans.myplan.levels)[1]||0);set('myplanPL3',(plans.myplan.productLevels||plans.myplan.levels)[2]||0);set('primePrice',plans.prime.price);set('primeL1',plans.prime.levels[0]||0);set('primeL2',plans.prime.levels[1]||0);set('primeL3',plans.prime.levels[2]||0);set('primeL4',plans.prime.levels[3]||0);set('primePL1',(plans.prime.productLevels||plans.prime.levels)[0]||0);set('primePL2',(plans.prime.productLevels||plans.prime.levels)[1]||0);set('primePL3',(plans.prime.productLevels||plans.prime.levels)[2]||0);set('primePL4',(plans.prime.productLevels||plans.prime.levels)[3]||0);set('goldPrice',plans.gold.price);set('goldL1',plans.gold.levels[0]||0);set('goldL2',plans.gold.levels[1]||0);set('goldL3',plans.gold.levels[2]||0);set('goldL4',plans.gold.levels[3]||0);set('goldL5',plans.gold.levels[4]||0);set('goldPL1',(plans.gold.productLevels||plans.gold.levels)[0]||0);set('goldPL2',(plans.gold.productLevels||plans.gold.levels)[1]||0);set('goldPL3',(plans.gold.productLevels||plans.gold.levels)[2]||0);set('goldPL4',(plans.gold.productLevels||plans.gold.levels)[3]||0);set('goldPL5',(plans.gold.productLevels||plans.gold.levels)[4]||0);}
+function savePlans(){let gv=(id)=>parseFloat(document.getElementById(id).value)||0;let s=getSettings();s.plansV2={free:{name:'مفت یوزر',price:0,levels:[gv('freeL1'),gv('freeL2'),gv('freeL3')],productLevels:[gv('freePL1'),gv('freePL2'),gv('freePL3')]},myplan:{name:'اپنا پلان',price:gv('myplanPrice'),levels:[gv('myplanL1'),gv('myplanL2'),gv('myplanL3')],productLevels:[gv('myplanPL1'),gv('myplanPL2'),gv('myplanPL3')]},prime:{name:'پرائم یوزر',price:gv('primePrice'),levels:[gv('primeL1'),gv('primeL2'),gv('primeL3'),gv('primeL4')],productLevels:[gv('primePL1'),gv('primePL2'),gv('primePL3'),gv('primePL4')]},gold:{name:'گولڈ یوزر',price:gv('goldPrice'),levels:[gv('goldL1'),gv('goldL2'),gv('goldL3'),gv('goldL4'),gv('goldL5')],productLevels:[gv('goldPL1'),gv('goldPL2'),gv('goldPL3'),gv('goldPL4'),gv('goldPL5')]}};localStorage.setItem('mk_settings',JSON.stringify(s));document.getElementById('plansTick').style.display='block';document.getElementById('plansMsg').innerText='✅ Plans Saved - User Me Khud Badal Jayega - Earning Bhi Isi % Par Hogi';}
+function renderPagesForm(){let t=localStorage.getItem('landingTitle');if(t)document.getElementById('setLandingTitle').value=t;let n=localStorage.getItem('noticeText');if(n)document.getElementById('setNoticeText').value=n;let b=localStorage.getItem('landingBannerPic');if(b)document.getElementById('setBannerPic').value=b;let a=localStorage.getItem('aboutText');if(a)document.getElementById('setAboutText').value=a;let f=localStorage.getItem('footerText');if(f)document.getElementById('setFooterText').value=f;}
+function saveHomePage(){localStorage.setItem('landingTitle',document.getElementById('setLandingTitle').value);localStorage.setItem('noticeText',document.getElementById('setNoticeText').value);localStorage.setItem('landingBannerPic',document.getElementById('setBannerPic').value);document.getElementById('pagesTick').style.display='block';}
+function saveAboutPage(){localStorage.setItem('aboutText',document.getElementById('setAboutText').value);document.getElementById('pagesTick').style.display='block';}
+function saveFooter(){localStorage.setItem('footerText',document.getElementById('setFooterText').value);document.getElementById('pagesTick').style.display='block';}
+function getMenuItems(){return JSON.parse(localStorage.getItem('mk_menu')||'[{"id":"homePage","name_ur":"🏠 ہوم","name_en":"🏠 Home","visible":true},{"id":"mallPage","name_ur":"🛒 مال","name_en":"🛒 Mall","visible":true},{"id":"dealsPage","name_ur":"🔥 ڈیلز","name_en":"🔥 Deals","visible":true},{"id":"planPage","name_ur":"👑 پلانز","name_en":"👑 Plans","visible":true},{"id":"ceoPage","name_ur":"👔 سی ای او","name_en":"👔 CEO","visible":true},{"id":"teamPage","name_ur":"👥 ٹیم","name_en":"👥 Team","visible":true},{"id":"aboutPage","name_ur":"ℹ️ ہمارے بارے میں","name_en":"ℹ️ About","visible":true},{"id":"contactPage","name_ur":"📞 رابطہ","name_en":"📞 Contact","visible":true}]');}
+function renderMenuAdmin(){let menu=getMenuItems();document.getElementById('menuList').innerHTML=menu.map((m,idx)=>`<div class="adminBox"><b>${m.name_ur} / ${m.name_en}</b> - Target: ${m.id} - ${m.visible?'Show':'Hide'}<br><label>Urdu Naam</label><input id="menuUr-${idx}" value="${m.name_ur}"><label>English Naam</label><input id="menuEn-${idx}" value="${m.name_en}"><label>Show / Hide</label><select id="menuVis-${idx}" class="longSelect"><option value="true" ${m.visible?'selected':''}>Show - Dikhao</option><option value="false" ${!m.visible?'selected':''}>Hide - Chupao</option></select><button class="btnGold" onclick="saveOneMenu(${idx})">Is Menu Ko Save Karo</button> <button class="btnRed" onclick="deleteMenu(${idx})">Delete Menu</button></div>`).join('');}
+function saveOneMenu(idx){let menu=getMenuItems();menu[idx].name_ur=document.getElementById('menuUr-'+idx).value;menu[idx].name_en=document.getElementById('menuEn-'+idx).value;menu[idx].visible=document.getElementById('menuVis-'+idx).value==='true';localStorage.setItem('mk_menu',JSON.stringify(menu));loadAdmin();alert('✅ Menu Saved');}
+function deleteMenu(idx){let menu=getMenuItems();menu.splice(idx,1);localStorage.setItem('mk_menu',JSON.stringify(menu));loadAdmin();}
+function addMenu(){let ur=document.getElementById('newMenuNameUr').value.trim();let en=document.getElementById('newMenuNameEn').value.trim()||ur;let target=document.getElementById('newMenuTarget').value;if(!ur){alert('Menu Naam Likho');return;}let menu=getMenuItems();menu.push({id:target,name_ur:ur,name_en:en,visible:true});localStorage.setItem('mk_menu',JSON.stringify(menu));loadAdmin();alert('✅ New Menu Added');}
+function getBoxes(){return JSON.parse(localStorage.getItem('mk_boxes')||'[]');}
+function renderBoxesAdmin(){let boxes=getBoxes();document.getElementById('boxesList').innerHTML=boxes.map((b,idx)=>`<div class="adminBox"><b>${b.titleUr} / ${b.titleEn}</b><br>${b.text}<br>Where: ${b.where} | Color: ${b.color}<br><button class="btnRed" onclick="deleteBox(${idx})">Delete Box</button></div>`).join('')||'<p>No Box Yet</p>';}
+function renderCustomBoxesDash(){let boxes=getBoxes();document.getElementById('customBoxesDash').innerHTML=boxes.map(b=>`<div class="adminBox"><b>${b.titleUr}</b><br>${b.text}</div>`).join('')||'<p>No Box Yet</p>';}
+function addBox(){let tUr=document.getElementById('boxTitleUr').value.trim();let tEn=document.getElementById('boxTitleEn').value.trim()||tUr;let txt=document.getElementById('boxText').value.trim();if(!tUr||!txt){alert('Title + Text Likho');return;}let boxes=getBoxes();boxes.push({titleUr:tUr,titleEn:tEn,text:txt,img:document.getElementById('boxImg').value,where:document.getElementById('boxWhere').value,color:document.getElementById('boxColor').value});localStorage.setItem('mk_boxes',JSON.stringify(boxes));document.getElementById('boxTick').style.display='block';loadAdmin();}
+function deleteBox(idx){let boxes=getBoxes();boxes.splice(idx,1);localStorage.setItem('mk_boxes',JSON.stringify(boxes));loadAdmin();}
+function getNewPages(){return JSON.parse(localStorage.getItem('mk_newPages')||'[]');}
+function renderNewPagesAdmin(){let pages=getNewPages();document.getElementById('newPagesList').innerHTML=pages.map((p,idx)=>`<div class="adminBox"><b>${p.nameUr} / ${p.nameEn}</b><br>${p.title}<br>${p.text}<br><button class="btnRed" onclick="deleteNewPage(${idx})">Delete Page</button></div>`).join('')||'<p>No New Page Yet</p>';}
+function addNewPage(){let nUr=document.getElementById('newPageNameUr').value.trim();let nEn=document.getElementById('newPageNameEn').value.trim()||nUr;let title=document.getElementById('newPageTitle').value.trim();let txt=document.getElementById('newPageText').value.trim();if(!nUr||!txt){alert('Page Naam + Text Likho');return;}let pages=getNewPages();pages.push({nameUr:nUr,nameEn:nEn,title:title,text:txt,img:document.getElementById('newPageImg').value});localStorage.setItem('mk_newPages',JSON.stringify(pages));document.getElementById('newPageTick').style.display='block';let menu=getMenuItems();menu.push({id:'custom-'+(pages.length-1),name_ur:nUr,name_en:nEn,visible:true});localStorage.setItem('mk_menu',JSON.stringify(menu));loadAdmin();alert('✅ New Page Ban Gaya - Menu Me Bhi Aa Gaya');}
+function deleteNewPage(idx){let pages=getNewPages();pages.splice(idx,1);localStorage.setItem('mk_newPages',JSON.stringify(pages));loadAdmin();}
 </script>
-</body></html>
+  <script>
+function saveCeo(){localStorage.setItem('ceoName',document.getElementById('setCeoName').value);localStorage.setItem('ceoText',document.getElementById('setCeoText').value);localStorage.setItem('ceoPic',document.getElementById('setCeoPic').value);alert('✅ CEO Saved');}
+function saveCeoVisible(){let v=document.getElementById('ceoVisible').value;let menu=getMenuItems();let idx=menu.findIndex(m=>m.id==='ceoPage');if(idx>=0){menu[idx].visible=(v==='show');localStorage.setItem('mk_menu',JSON.stringify(menu));}alert('✅ CEO Page - '+(v==='show'?'Show':'Hide'));}
+function getTeam(){return JSON.parse(localStorage.getItem('mk_team')||'[{"name":"محمد مزمل لیاقت","rank":"سی ای او - بانی","pic":""}]');}
+function renderTeamAdmin(){let team=getTeam();document.getElementById('teamListAdmin').innerHTML=team.map((m,idx)=>`<div class="card"><b>${m.name} - ${m.rank}</b><br><button class="btnRed" onclick="deleteTeam(${idx})">Delete</button></div>`).join('');}
+function addTeamMember(){let n=document.getElementById('teamName').value.trim();let r=document.getElementById('teamRank').value.trim();if(!n){alert('Team Naam Likho');return;}let team=getTeam();team.push({name:n,rank:r,pic:document.getElementById('teamPic').value});localStorage.setItem('mk_team',JSON.stringify(team));loadAdmin();alert('✅ Team Member Added');}
+function deleteTeam(idx){let team=getTeam();team.splice(idx,1);localStorage.setItem('mk_team',JSON.stringify(team));loadAdmin();}
+function saveContact(){localStorage.setItem('contactWhatsapp',document.getElementById('setWhatsapp').value);localStorage.setItem('contactCity',document.getElementById('setCity').value);localStorage.setItem('contactText',document.getElementById('setContactText').value);alert('✅ Contact Saved');}
+function saveContactVisible(){let v=document.getElementById('contactVisible').value;let menu=getMenuItems();let idx=menu.findIndex(m=>m.id==='contactPage');if(idx>=0){menu[idx].visible=(v==='show');localStorage.setItem('mk_menu',JSON.stringify(menu));}alert('✅ Contact Page - '+(v==='show'?'Show':'Hide'));}
+function saveOffer(){let title=document.getElementById('offerTitle').value.trim()||'فری ڈیلیوری — چین آرڈرز پر';let store=document.getElementById('offerStore').value;let h=parseFloat(document.getElementById('offerHours').value)||0;let m=parseFloat(document.getElementById('offerMins').value)||0;let s=parseFloat(document.getElementById('offerSecs').value)||0;let end=Date.now()+((h*3600)+(m*60)+s)*1000;let offer={title:title,end:end,store:store};localStorage.setItem('mk_freeDelivery',JSON.stringify(offer));localStorage.setItem('mk_offer',JSON.stringify(offer));document.getElementById('offerTick').style.display='block';document.getElementById('offerMsg').innerText='✅ Offer Lag Gayi - Ginti Chal Rahi Hai - Login Se Nahi Rukegi - Time: '+h+'h '+m+'m '+s+'s';renderOfferCurrent();}
+function removeOffer(){localStorage.removeItem('mk_freeDelivery');localStorage.removeItem('mk_offer');document.getElementById('offerMsg').innerText='Offer Hata Di - Ginti Band';renderOfferCurrent();}
+function renderOfferCurrent(){let offer=JSON.parse(localStorage.getItem('mk_freeDelivery')||'null');let el=document.getElementById('currentOffer');if(!el)return;if(!offer){el.innerText='Koi Offer Nahi';return;}let left=offer.end-Date.now();if(left<=0){el.innerText='Offer Khatam Ho Gayi';return;}let h=Math.floor(left/3600000);let m=Math.floor((left%3600000)/60000);let s=Math.floor((left%60000)/1000);el.innerText=offer.title+' - Store: '+offer.store+' - Bacha Time: '+h+':'+m+':'+s;}
+function sendNotif(){let txt=document.getElementById('notifText').value.trim();if(!txt){alert('Notif Text Likho');return;}let to=document.getElementById('notifTo').value;if(to==='all'){let users=getUsers();users.forEach(u=>addNotif(txt,'admin',u.mobile));alert('✅ Notif Sab Ko Bhej Di');}else{let mob=document.getElementById('notifMobile').value.trim();if(!mob){alert('Mobile Likho');return;}addNotif(txt,'admin',mob);alert('✅ Notif 1 User Ko Bhej Di');}loadAdmin();}
+function renderNotifAdmin(){let notifs=getNotifs();document.getElementById('notifListAdmin').innerHTML=notifs.slice(0,20).map(n=>`<div class="card"><b>${n.type} - To: ${n.toMobile||'All'}</b><br>${n.text}<br><small>${n.date} - Read: ${n.read?'Yes':'No'}</small></div>`).join('')||'<div class="card"><p>No Notif</p></div>';}
+function renderSettingsForm(){let s=getSettings();let set=(id,v)=>{let el=document.getElementById(id);if(el)el.value=v;};set('setCurrency',s.currency||'PKR');set('setPVValue',s.pvValue||150);set('setTax',s.tax||10);set('setHolder',s.holder||'محمد مزمل لیاقت');set('setEasy',s.easy||'03108526104');set('setBank',s.bank||'UBL - 1360316410388');}
+function saveSettings(){let s=getSettings();s.currency=document.getElementById('setCurrency').value;s.pvValue=parseFloat(document.getElementById('setPVValue').value)||150;s.tax=parseFloat(document.getElementById('setTax').value)||10;s.holder=document.getElementById('setHolder').value;s.easy=document.getElementById('setEasy').value;s.bank=document.getElementById('setBank').value;localStorage.setItem('mk_settings',JSON.stringify(s));document.getElementById('settingsTick').style.display='block';}
+if(localStorage.getItem('mk_admin')==='1'){document.getElementById('loginWrap').style.display='none';document.getElementById('adminWrap').style.display='block';loadAdmin();restorePage();}
+setInterval(()=>{if(document.getElementById('adminWrap').style.display==='block'){renderOfferCurrent();}},1000);
+
+// === FINAL FIX - LANGUAGE + BUTTONS - Is Ko Sab Se Neeche Paste Karo ===
+(function(){
+  // 1. Agar LANG pehle se hai - to usi ko rakho - naya mat banao
+  if(typeof LANG === 'undefined'){ window.LANG = {ur:{},en:{}}; }
+
+  // 2. Language Fix - Sab data-t wale badlenge - sirf menu nahi
+  window.changeLang = function(code){
+    try{
+      window.currentLang = code;
+      localStorage.setItem('mk_lang', code);
+      var d = (window.LANG[code] || window.LANG['ur'] || {});
+      // Sab data-t wale elements
+      document.querySelectorAll('[data-t]').forEach(function(el){
+        var k = el.getAttribute('data-t');
+        if(d[k]) el.innerText = d[k];
+      });
+      // Select ke option wale bhi
+      document.querySelectorAll('option[data-t]').forEach(function(el){
+        var k = el.getAttribute('data-t');
+        if(d[k]) el.innerText = d[k];
+      });
+      // Direction - Urdu / Arabic wale RTL - English wale LTR
+      if(code==='ur'||code==='ar'||code==='fa'||code==='ps'||code==='sd'){
+        document.documentElement.dir='rtl';
+      }else{
+        document.documentElement.dir='ltr';
+      }
+      // Agar render wale function hain - to unko bhi chalao - taake product / plan bhi badlen
+      if(typeof renderPlans === 'function'){ try{ renderPlans(); }catch(e){} }
+      if(typeof renderProducts === 'function'){ try{ renderProducts(); }catch(e){} }
+      // Dobara data-t lagao - kyunki render ne naya HTML bana diya
+      setTimeout(function(){
+        document.querySelectorAll('[data-t]').forEach(function(el){
+          var k = el.getAttribute('data-t');
+          if(d[k]) el.innerText = d[k];
+        });
+      },50);
+      // Lang select ki value bhi sahi rakho
+      var sel = document.getElementById('langSelect');
+      if(sel) sel.value = code;
+    }catch(e){ console.log('Lang Fix Error', e); }
+  };
+
+  // 3. Buttons Fix - Agar openPage pehle se toota hua hai - to naya wala lagao
+  window._oldOpenPage = window.openPage;
+  window.openPage = function(id){
+    try{
+      // History save karo - back ke liye
+      if(window.currentPage && window.currentPage!==id){
+        if(!window.pageHistory) window.pageHistory=[];
+        window.pageHistory.push(window.currentPage);
+        if(window.currentPage.indexOf('dash')>=0 || id.indexOf('dash')>=0){
+          localStorage.setItem('mk_pageHistory', JSON.stringify(window.pageHistory));
+        } else {
+          localStorage.setItem('mk_adminHistory', JSON.stringify(window.pageHistory));
+        }
+      }
+      window.currentPage = id;
+      localStorage.setItem('mk_lastPage', id);
+      localStorage.setItem('mk_adminLastPage', id);
+      document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+      var el = document.getElementById(id);
+      if(el) el.classList.add('active');
+      window.scrollTo(0,0);
+      if(typeof loadUserData === 'function'){ try{ loadUserData(); }catch(e){} }
+      if(typeof loadAdmin === 'function'){ try{ loadAdmin(); }catch(e){} }
+      if(typeof renderProducts === 'function'){ try{ renderProducts(); }catch(e){} }
+      if(typeof updateBell === 'function'){ try{ updateBell(); }catch(e){} }
+      if(typeof renderPending === 'function'){ try{ renderPending(); }catch(e){} }
+    }catch(e){ console.log('OpenPage Fix Error', e); }
+  };
+
+  // 4. Back Fix - Sirf 1 page peeche - Home par nahi
+  window.goBack = function(){
+    try{
+      if(window.pageHistory && window.pageHistory.length>0){
+        var prev = window.pageHistory.pop();
+        window.currentPage = prev;
+        localStorage.setItem('mk_lastPage', prev);
+        localStorage.setItem('mk_adminLastPage', prev);
+        document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+        var el = document.getElementById(prev);
+        if(el) el.classList.add('active');
+        window.scrollTo(0,0);
+        if(typeof loadUserData === 'function'){ try{ loadUserData(); }catch(e){} }
+        if(typeof loadAdmin === 'function'){ try{ loadAdmin(); }catch(e){} }
+      }else{
+        window.openPage('dashPage');
+      }
+    }catch(e){ window.openPage('dashPage'); }
+  };
+
+  // 5. Page load par - sahi language lagao - jo save thi
+  var saved = localStorage.getItem('mk_lang') || 'ur';
+  var sel2 = document.getElementById('langSelect');
+  if(sel2) sel2.value = saved;
+  // Thoda ruk kar lagao - taake upar wali script load ho jaye
+  setTimeout(function(){ window.changeLang(saved); },200);
+
+  console.log('✅ FIX LAG GAYA - Language + Buttons');
+})();
+</script>
+</body>
+</html>
