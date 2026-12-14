@@ -115,4 +115,35 @@ function prevPic(){currentGalleryIndex=(currentGalleryIndex-1+currentGalleryPics
 function closeGallery(){document.getElementById('galleryModal').style.display='none';}
 function loadData(){renderPlans();renderTeam();let s=getSettings();let mc=document.getElementById('mallCurrency');if(mc)mc.innerText=getCurrency();let b=localStorage.getItem('landingBannerPic');if(b)document.getElementById('landingBanner').src=b;let c=localStorage.getItem('ceoPic');if(c)document.getElementById('ceoShowImg').src=c;calcBase();startFreeDeliveryTimer();let savedLang=localStorage.getItem('mk_lang')||'ur';document.getElementById('langSelect').value=savedLang;if(savedLang!==currentLang)changeLang(savedLang);else {changeLang(savedLang);} }
 loadData();renderProducts();
-</script>
+</script>.
+  <button onclick="adminLogin()" style="background:#000;color:#fff;padding:8px;border:none;border-radius:8px;font-size:10px;opacity:0.3">Admin</button>
+  <script>
+// ایڈمن لاک - صرف ایڈمن کو ڈیلیٹ دکھے گا
+let isAdmin = localStorage.getItem('mk_is_admin') === 'yes';
+function adminLogin(){
+  let p = prompt('ایڈمن پاس ورڈ ڈالیں');
+  if(p === '1234'){ localStorage.setItem('mk_is_admin','yes'); alert('✅ ایڈمن لاگ ان ہو گیا - اب ڈیلیٹ بٹن دکھے گا'); location.reload(); }
+  else{ alert('❌ غلط پاس ورڈ'); }
+}
+function addDeleteButtons(){
+  if(!isAdmin) return; // عام کسٹمر کو کچھ نہیں دکھے گا
+  document.querySelectorAll('#plansList .planCardPro').forEach((card)=>{
+    if(card.querySelector('.delBtn')) return;
+    let b=document.createElement('button');
+    b.className='delBtn'; b.innerText='🗑️ Delete This Plan - Admin Only';
+    b.style.cssText='background:#ff3b30;color:#fff;padding:12px;border:none;border-radius:10px;font-weight:900;width:100%;margin-top:10px;cursor:pointer';
+    b.onclick=()=>{ if(confirm('ڈیلیٹ کرنا ہے؟')){ card.remove(); alert('✅ پلان ڈیلیٹ ہو گیا'); } };
+    card.appendChild(b);
+  });
+  document.querySelectorAll('#homeProducts .prod').forEach((card)=>{
+    if(card.querySelector('.delBtn')) return;
+    let b=document.createElement('button');
+    b.className='delBtn'; b.innerText='🗑️ Delete Product - Admin Only';
+    b.style.cssText='background:#ff3b30;color:#fff;padding:10px;border:none;border-radius:10px;font-weight:900;width:90%;margin:8px;cursor:pointer';
+    b.onclick=()=>{ if(confirm('ڈیلیٹ کرنا ہے؟')){ card.remove(); alert('✅ پروڈکٹ ڈیلیٹ ہو گیا'); } };
+    card.appendChild(b);
+  });
+}
+setInterval(addDeleteButtons, 1000);
+      </script>
+  
