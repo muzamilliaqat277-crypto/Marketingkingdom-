@@ -1,231 +1,92 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marketing Kingdom - Premium</title>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>User Dashboard - MARKETING KINGDOM</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#070707;color:#fff;font-family:Arial}
-.top{position:sticky;top:0;background:linear-gradient(90deg,#0a0a0a,#1a1500);padding:14px;display:flex;justify-content:space-between;align-items:center;z-index:99;border-bottom:2px solid #d4af37}
-.logo{color:#f5d76e;font-weight:900;font-size:19px;letter-spacing:1px}
-.card{background:linear-gradient(180deg,#161616,#0d0d0d);border:1px solid #2a2400;border-radius:18px;padding:16px;margin:12px;box-shadow:0 4px 20px rgba(0,0,0,.5)}
-.notice{background:linear-gradient(90deg,#d4af37,#fff2a8);color:#000;padding:13px;border-radius:14px;margin:12px;font-weight:800}
-.rankCard{background:linear-gradient(135deg,#1a1a00,#0f0f0f);border:1.5px solid #d4af37;border-radius:18px;padding:16px;margin:12px;text-align:center}
-.progress{height:10px;background:#2a2a2a;border-radius:20px;overflow:hidden;margin-top:10px}.progress div{height:100%;background:linear-gradient(90deg,#d4af37,#fff2a8);width:20%}
-.btnGold{background:linear-gradient(180deg,#ffe97a,#d4af37);color:#000;padding:14px;border:none;border-radius:14px;font-weight:900;width:100%;margin-top:10px;cursor:pointer}
-.btnWhite{background:#fff;color:#000;padding:12px;border:none;border-radius:14px;font-weight:900;width:100%;margin-top:10px;cursor:pointer}
-input,select{width:100%;padding:13px;margin:7px 0;border-radius:13px;border:1px solid #333;background:#1e1e1e;color:#fff}
-.page{display:none;padding-bottom:95px}.page.active{display:block}
-.prod{background:#fff;color:#000;border-radius:18px;padding:12px;margin:12px;text-align:center}
-.prod img{width:100%;height:210px;object-fit:cover;border-radius:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px}
-.grid button{background:linear-gradient(180deg,#1e1e1e,#121212);color:#fff;border:1px solid #333;padding:15px;border-radius:15px;cursor:pointer;font-weight:800}
-.tick{display:none;background:#0f2a1a;color:#25D366;padding:10px;border-radius:10px;margin-top:10px;text-align:center}
-.badge{background:linear-gradient(90deg,#d4af37,#ffe97a);color:#000;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:900;display:inline-block}
-.coverBox{position:relative}.coverImg{width:100%;height:170px;object-fit:cover;border-radius:16px}.dpImg{width:95px;height:95px;border-radius:50%;object-fit:cover;border:3px solid #d4af37;background:#333}
-.earnBox{background:#1e1e1e;border:1px solid #333;border-radius:13px;padding:12px;margin-top:10px;font-size:13px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#070707;color:#fff}
+header{background:#0f0f0f;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:2px solid #d4af37;position:sticky;top:0;z-index:100}
+.brand{color:#d4af37;font-weight:900;font-size:18px}.brand span{color:#fff}
+select{padding:8px;border-radius:8px;border:1px solid #d4af37;background:#1a1a1a;color:#fff}
+.page{display:none;padding-bottom:80px}.page.active{display:block}
+.card{margin:16px;padding:18px;background:#141414;border:1px solid #333;border-radius:14px;line-height:1.7}.card h2,.card h3{color:#d4af37}.card p{color:#ccc}
+.card input,.card select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ccc}
+.btnGold{background:linear-gradient(90deg,#d4af37,#f5d76e);color:#000;padding:14px;border:none;border-radius:12px;font-weight:900;width:100%;cursor:pointer}
+.btnWhite{background:#fff;color:#000;padding:12px;border:none;border-radius:12px;font-weight:800;width:100%;cursor:pointer;margin-top:10px}
+.prodGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}.prod{background:#fff;color:#000;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:12px}.prod img{width:100%;height:150px;object-fit:cover;cursor:pointer;background:#eee}.prod h3{color:#000}
+.menuPro{display:flex;gap:10px;padding:12px;overflow:auto;background:#111;white-space:nowrap}.menuPro a{background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:10px 14px;color:#ddd;text-decoration:none;font-size:13px;cursor:pointer}.menuPro a.active{background:linear-gradient(90deg,#d4af37,#f5d76e);color:#000;font-weight:900}
+.planCardPro{background:#111;border:1px solid #333;border-radius:18px;padding:20px;margin:16px;position:relative}.planCardPro.gold{border:2px solid #d4af37}.badge{position:absolute;top:0;right:0;background:#d4af37;color:#000;padding:6px 14px;border-bottom-left-radius:14px;font-size:11px;font-weight:900}
+.planRow{display:flex;justify-content:space-between;padding:7px 0;font-size:14px;border-bottom:1px dashed #333}.planRow b{color:#fff}.planRow span{color:#d4af37;font-weight:800}
+.notice{background:linear-gradient(90deg,#d4af37,#f5d76e);color:#000;margin:16px;padding:14px;border-radius:12px}
 </style></head>
 <body>
-<div class="top"><span class="logo">👑 MARKETING KINGDOM</span><select id="langSelect" onchange="changeLang(this.value)" style="width:130px;margin:0;padding:8px"><option value="en">English</option><option value="ur">Urdu</option><option value="ar">Arabic</option><option value="zh">Chinese</option><option value="tr">Turkish</option><option value="fa">Persian</option><option value="hi">Hindi</option><option value="bn">Bengali</option><option value="ps">Pashto</option><option value="pa">Punjabi</option><option value="sd">Sindhi</option><option value="fr">French</option></select></div>
+<header><div class="brand">MARKETING <span>KINGDOM</span></div><div><select id="langSelect" onchange="changeLang(this.value)"><option value="en" selected>English</option><option value="ur">Urdu</option><option value="ar">Arabic</option><option value="zh">Chinese</option><option value="tr">Turkish</option><option value="fa">Persian</option><option value="hi">Hindi</option><option value="bn">Bengali</option><option value="ps">Pashto</option><option value="pa">Punjabi</option><option value="sd">Sindhi</option><option value="fr">French</option></select></div></header>
+<div style="text-align:center;padding:8px;background:#111;color:#d4af37;font-weight:900">🇵🇰 Pakistan Store</div>
+<div class="menuPro"><a id="m-home" class="active" onclick="openPage('homePage','m-home')">🏠 Home</a><a id="m-mall" onclick="openPage('mallPage','m-mall')">🛒 Mall</a><a id="m-plans" onclick="openPage('planPage','m-plans')">👑 Plans</a><a id="m-wallet" onclick="openPage('walletPage','m-wallet')">💰 Wallet</a><a id="m-team" onclick="openPage('teamPage','m-team')">👥 My Team</a><a id="m-orders" onclick="openPage('ordersPage','m-orders')">📦 Orders</a><a id="m-rewards" onclick="openPage('rewardsPage','m-rewards')">🎁 Rewards</a><a id="m-profile" onclick="openPage('profilePage','m-profile')">👤 Profile</a></div>
 
-<div class="page active" id="dashPage">
-<div class="notice">📢 <span id="noticeText">Welcome To Marketing Kingdom</span></div>
-<div class="rankCard"><div>🏆 <b id="dashRank">Rank: Bronze</b> | BV: <b id="dashBV">0 BV</b></div><div style="color:#f5d76e;font-weight:900" id="dashBonus">Rank Bonus: PKR 500</div><div style="font-size:12px;color:#aaa;margin-top:6px" id="dashNext">Next: Silver - Need 500 BV - Bonus: PKR 2000</div><div class="progress"><div id="bvBar"></div></div><div style="font-size:11px;color:#aaa;margin-top:5px">Rank BV Par Depend Karega - BV Barhne Se Rank Barhega</div></div>
-<div class="card"><h2 id="dashName">Welcome</h2><p id="dashInfo"></p><p>Balance: <b id="dashBalance">PKR 0</b></p><p>Total BV: <b id="dashBV2">0 BV</b></p><p>Plan: <b id="dashPlan">Free</b></p><div class="earnBox">💰 Team Earning: <b id="dashTeamEarn">PKR 0</b><br>🛍️ Product Earning: <b id="dashProdEarn">PKR 0</b><br>🏆 Rank Bonus: <b id="dashRankEarn">PKR 0</b><br>🎁 Reward: <b id="dashReward">No Reward Yet</b></div></div>
-<div class="grid"><button onclick="openPage('plansPage')">👑 Plans</button><button onclick="openPage('depositPage')">💰 Deposit</button><button onclick="openPage('withdrawPage')">🏦 Withdraw</button><button onclick="openPage('earningPage')">📈 Earning</button><button onclick="openPage('mallPage')">🛍️ Mall</button><button onclick="openPage('rewardPage')">🎁 Rewards</button><button onclick="openPage('myOrdersPage')">📦 My Orders</button><button onclick="openPage('pendingPage')">⏳ Pending</button><button onclick="openPage('teamPage')">👥 My Team</button><button onclick="openPage('profilePage')">👤 Profile</button></div></div>
-<div class="page" id="mallPage"><button class="btnWhite" onclick="openPage('dashPage')">← Back</button><div id="mallProducts"></div></div>
-<div class="page" id="plansPage"><button class="btnWhite" onclick="openPage('dashPage')">← Back</button><div style="margin:12px;font-size:12px;color:#aaa">Har Plan Par Team + Product + BV + Rank Bonus Sab Likha Hoga</div><div id="plansList"></div></div>
+<div class="page active" id="homePage">
+<div class="card"><h2 id="welcomeUser">Welcome</h2><p>Balance: <b id="uBalance" style="color:#d4af37">PKR 0</b> | BV: <b id="uBV" style="color:#d4af37">0 BV</b> | Rank: <b id="uRank" style="color:#d4af37">Bronze</b> | Plan: <b id="uPlan" style="color:#d4af37">Free</b></p><p id="referralInfo" style="color:#25D366;font-weight:800">Referral By: -</p><p>My I-Code: <b id="myIcode" style="color:#d4af37">-</b> | My Link: <b id="myLink" style="color:#fff;font-size:11px">-</b></p><button class="btnGold" onclick="copyLink()">Copy My Link</button></div>
 
-<div class="page" id="depositPage"><button class="btnWhite" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>💰 Deposit - Admin Account</h3>
-<label>Payment Method</label>
-<select id="depMethod" onchange="showDepMethod()"><option value="easypaisa">EasyPaisa - Admin</option><option value="ubl">UBL Bank - Admin</option></select>
-<div id="depEasyBox" style="background:#fff;color:#000;padding:14px;border-radius:12px;margin-top:10px"><b>EasyPaisa - Admin</b><br>Holder: Muhammad Muzammil Liaqat<br>Number: 03108526104</div>
-<div id="depUblBox" style="display:none;background:#fff;color:#000;padding:14px;border-radius:12px;margin-top:10px"><b>UBL Bank - Admin</b><br>Holder: Muhammad Muzammil Liaqat<br>Account: 1360316410388</div>
-<input id="depAmount" placeholder="Amount - Min 500"><input id="depTx" placeholder="Transaction ID *"><input id="depSender" placeholder="Sender Name *">
-<button class="btnGold" onclick="sendDeposit(this)">Send Deposit</button><div id="depTick" class="tick">✅ Deposit Sent - Pending</div></div></div>
-
-<div class="page" id="withdrawPage"><button class="btnWhite" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>🏦 Withdraw - Your Own Account</h3>
-<p style="font-size:12px;color:#aaa">Admin Account Yahan Nahi Aayega - Apna Account Likhen</p>
-<label>Amount</label><select id="wAmount" onchange="calcWithdrawTax()"><option value="">Select Amount</option><option value="500">500</option><option value="1000">1000</option><option value="5000">5000</option><option value="10000">10000</option></select>
-<label>Your Method</label><select id="wMethod"><option value="easypaisa">EasyPaisa - Your Number</option><option value="jazzcash">JazzCash - Your Number</option><option value="bank">Bank - Your Account</option></select>
-<input id="wAcc" placeholder="Your Account / Mobile Number *"><input id="wName" placeholder="Your Holder Name *">
-<div id="taxBox" style="background:#fff;color:#000;padding:12px;border-radius:10px;margin-top:10px">Withdraw: -<br>Tax 5%: -<br><b>You Will Receive: -</b></div>
-<button class="btnGold" onclick="tryWithdraw(this)">Send Withdraw</button><div id="withTick" class="tick">✅ Withdraw Sent - Pending</div></div></div>
-
-<div class="page" id="rewardPage"><button class="btnWhite" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>🎁 Rewards / Gifts - Alag Page</h3><p style="font-size:12px;color:#aaa">Extra Reward Jo Admin Dega Wo Yahan Show Hoga</p><div id="rewardList">No Reward Yet</div></div><div class="card"><h3>🏆 Rank Rewards</h3><div id="rankRewardList"></div></div></div>
-
-<div class="page" id="earningPage"><button class="btnWhite" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>📈 Total Earning - Sab Alag Alag</h3><p>Team Earning: <b id="earnTeam">PKR 0</b></p><p>Product Earning: <b id="earnProd">PKR 0</b></p><p>Rank Bonus: <b id="earnRank">PKR 0</b></p><p>Reward: <b id="earnReward">PKR 0</b></p><p>Total: <b id="earningDetails">PKR 0</b></p><p style="font-size:12px;color:#aaa">Earning After Delivered Only</p></div><div class="card"><h3>Earning History</h3><div id="earningHistory">No Earning Yet</div></div></div>
-
-<div class="page" id="myOrdersPage"><button class="btnWhite" onclick="openPage('dashPage')">← Back</button><div id="myOrdersList"></div></div>
-<div class="page" id="pendingPage"><button class="btnWhite" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>⏳ Pending</h3><p style="font-size:12px;color:#aaa">Deposit / Withdraw / Order Only</p></div><div id="pendingList"></div></div>
-<div class="page" id="teamPage"><button class="btnWhite" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>👥 My Team - BV Ke Sath</h3><p id="teamInfo">Total: 0</p><p id="teamBV">Team BV: 0 BV</p><div id="teamLevels"></div><div id="teamList"></div></div></div>
-
-<div class="page" id="profilePage"><button class="btnWhite" onclick="openPage('dashPage')">← Back</button>
-<div class="card"><div class="coverBox"><img id="coverShow" class="coverImg" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80"><br><button class="btnGold" onclick="document.getElementById('coverInput').click()">📷 Change Cover</button><input type="file" id="coverInput" accept="image/*" style="display:none" onchange="uploadPic(event,'profileCoverPic')"></div>
-<div style="text-align:center;margin-top:-40px;position:relative"><img id="dpShow" class="dpImg" src=""><br><button class="btnGold" style="width:auto;padding:8px 16px" onclick="document.getElementById('dpInput').click()">📷 Change DP</button><input type="file" id="dpInput" accept="image/*" style="display:none" onchange="uploadPic(event,'dpPic')"></div>
-<div style="text-align:center"><h2 id="profileName">User</h2><p id="profileMeta"></p><p id="profileBV">Total BV: 0 BV</p></div>
-<label>Name</label><input id="editName" placeholder="Name"><label>City</label><input id="editCity" placeholder="City"><label>Bio</label><input id="editBio" placeholder="Bio"><label>Mobile</label><input id="editMobile" disabled><button class="btnGold" onclick="saveProfile(this)">Save Profile</button><div id="profileTick" class="tick">✅ Profile Saved</div></div>
-<div class="card"><h3>🔗 Referral Link</h3><div id="refLink" style="background:#fff;color:#000;padding:12px;border-radius:10px;word-break:break-all">https://marketingkingdom.online/?ref=MK1001</div><button class="btnGold" onclick="copyRef()">Copy Link</button></div>
-<div class="card"><h3>🏆 My Rank - BV Par</h3><p id="profileRank">Rank: Bronze - Bonus: PKR 500</p><p id="profileRankBV" style="font-size:12px;color:#aaa">Your BV: 0 BV - Next: Silver - Need 500 BV</p></div></div>
-
-<div class="page" id="orderPage"><button class="btnWhite" onclick="openPage('mallPage')">← Back</button><div class="card"><h3 id="orderProduct">Order</h3><p id="orderDetails" style="background:#fff;color:#000;padding:12px;border-radius:10px"></p><p id="orderBV" style="background:#fff2a8;color:#000;padding:10px;border-radius:10px;font-weight:900">BV: -</p>
-<label>Quantity</label><div style="display:flex;gap:10px"><button onclick="changeQty(-1)" style="padding:12px 20px;border-radius:10px;border:none;background:#d4af37;font-weight:900">-</button><input id="oQty" value="1" readonly style="text-align:center"><button onclick="changeQty(1)" style="padding:12px 20px;border-radius:10px;border:none;background:#d4af37;font-weight:900">+</button></div>
-<input id="oName" placeholder="Full Name *"><input id="oMobile" placeholder="Mobile 03xx *"><input id="oAddress" placeholder="Full Address *"><input id="oCity" placeholder="City *">
-<label>Shipping</label><select id="oShip" onchange="updateOrderTotal()"><option>Standard - 200</option><option>Fast - 400</option><option>Same City - 150</option></select>
-<label>Payment</label><select id="oPay"><option>EasyPaisa - 03108526104</option><option>UBL Bank - 1360316410388</option><option>Cash On Delivery</option></select>
-<input id="oTx" placeholder="Transaction ID"><div id="orderTotal" style="background:#fff;color:#000;padding:12px;border-radius:10px;margin-top:10px">Total: -</div>
-<button class="btnGold" onclick="placeOrder(this)">Confirm Order</button><div id="orderTick" class="tick">✅ Order Sent - Pending</div></div></div>
-
-<div style="position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #333;z-index:99">
-<button onclick="openPage('dashPage')" style="background:none;border:none;color:#fff;font-weight:900">🏠 Home</button>
-<button onclick="openPage('mallPage')" style="background:none;border:none;color:#f5d76e;font-weight:900">🛍️ Mall</button>
-<button onclick="openPage('rewardPage')" style="background:none;border:none;color:#fff;font-weight:900">🎁 Rewards</button>
-<button onclick="openPage('profilePage')" style="background:none;border:none;color:#fff;font-weight:900">👤 Profile</button>
+<div class="notice" id="userNoticeBoard" style="padding:0;overflow:hidden">
+<img id="noticeImg" src="" style="width:100%;height:180px;object-fit:cover;display:none">
+<div style="padding:14px"><b id="noticeTitle">Notice</b><br><span id="noticeText">Premium Products - Earning After Delivery Only</span><br><a id="noticeLinkBtn" href="#" style="display:none;background:#000;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:800;display:inline-block;margin-top:10px">View Offer →</a></div>
 </div>
+
+<div class="card"><h3>Earning - After Delivery Only</h3><p>Team Earning: <b id="earnTeam">PKR 0</b> | Product Earning: <b id="earnProduct">PKR 0</b> | Rank Bonus: <b id="earnRank">PKR 0</b></p><p style="font-size:12px;color:#aaa">Earning = New Joiner Plan % - Not Your Plan % - Product Earning = Base x Your %</p></div>
+<div style="display:flex;gap:12px;padding:0 16px"><div onclick="filterByOrigin('Pakistan')" style="flex:1;background:#fff;border-radius:16px;padding:14px;display:flex;align-items:center;gap:10px;cursor:pointer"><span style="font-size:28px">🇵🇰</span><b style="color:#1a237e">From Pakistan</b></div><div onclick="filterByOrigin('China')" style="flex:1;background:linear-gradient(90deg,#ff6b5e,#ff8a7a);border-radius:16px;padding:14px;display:flex;align-items:center;gap:10px;cursor:pointer"><span style="font-size:28px">🇨🇳</span><b style="color:#fff">From China</b></div></div>
+<div style="text-align:center;margin-top:10px"><button onclick="filterByOrigin('All')" style="background:#000;color:#fff;padding:10px 20px;border:none;border-radius:20px;font-weight:800;cursor:pointer">🔄 All Products</button><p id="originFilterText" style="color:#d4af37;margin-top:8px">Showing: All</p></div>
+<h3 style="padding:16px;color:#d4af37">🛒 All Products - For You</h3><div id="homeProducts" class="prodGrid"></div></div>
+
+<div class="page" id="mallPage"><div class="card"><h2>Mall</h2><p>Currency: <b>PKR</b> | Only Your Products Show Here</p></div><div id="mallProducts" class="prodGrid"></div></div>
+<div class="page" id="planPage"><div class="card"><h2>Plans</h2><p style="color:#ff9800"><b>Fixed:</b> Earning = New Joiner Plan % - Not Your Plan % - Free = 0 - Product Earning = Base x Your % - After Delivered Only</p></div><div id="plansList"></div></div>
+<div class="page" id="walletPage"><div class="card"><h2>Wallet</h2><p>Balance: <b id="wBalance">PKR 0</b></p><label>Deposit Amount</label><input id="depAmount" type="number" placeholder="500"><label>Transaction ID</label><input id="depTx" placeholder="Tx ID"><button class="btnGold" onclick="doDeposit()">Deposit Request</button><label>Withdraw Amount</label><input id="withAmount" type="number" placeholder="500"><label>Account - EasyPaisa / JazzCash / Bank</label><input id="withAccount" placeholder="Account Number"><button class="btnWhite" onclick="doWithdraw()">Withdraw Request</button><p id="walletMsg" style="color:#25D366"></p></div><div id="walletHistory"></div></div>
+<div class="page" id="teamPage"><div class="card"><h2>👥 My Team - Only My Link Users Show</h2><p>Team Shows Only Name + Rank - No Number</p></div><div id="myTeamList" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px"></div></div>
+<div class="page" id="ordersPage"><div class="card"><h2>📦 My Orders</h2></div><div id="myOrdersList"></div></div>
+<div class="page" id="rewardsPage"><div class="card"><h2>🎁 My Rewards</h2></div><div id="myRewardsList"></div></div>
+<div class="page" id="profilePage"><div class="card"><h2>👤 Profile</h2><p>Name: <b id="pName">-</b></p><p>Mobile: <b id="pMobile">-</b></p><p>I-Code: <b id="pIcode">-</b></p><p>Referral By: <b id="pReferral">-</b></p><p>Rank: <b id="pRank">-</b></p><p>Total BV: <b id="pBV">-</b></p><button class="btnWhite" onclick="doLogout()">Logout</button></div></div>
+
+<div id="productModal" style="display:none;position:fixed;bottom:0;left:0;width:100%;max-height:92%;background:#fff;color:#000;z-index:9999;border-radius:20px 20px 0 0;overflow:auto;padding:16px;padding-bottom:30px">
+<button style="float:right;background:#eee;border:none;padding:8px 14px;border-radius:50%;font-weight:900;cursor:pointer" onclick="closeProductModal()">✖</button>
+<img id="pmImg" style="width:100%;height:300px;object-fit:cover;border-radius:14px;background:#eee" src="">
+<h2 id="pmName" style="color:#000;margin-top:10px">Product</h2>
+<p id="pmOrigin" style="color:#666;font-size:13px">🇵🇰 From Pakistan</p>
+<h2 id="pmPrice" style="color:#f57224;margin:8px 0">PKR 0</h2>
+<p id="pmBV" style="color:#333">BV: 0 | PV: 0</p>
+<p id="pmDetails" style="color:#666;margin:10px 0">Details</p>
+<div style="display:flex;gap:8px;overflow:auto;margin:10px 0" id="pmThumbs"></div>
+<label style="color:#000">Quantity - Qty</label><div style="display:flex;gap:10px;align-items:center;margin:8px 0"><button onclick="changeQty(-1)" style="padding:10px 16px;font-size:18px;border:1px solid #ccc;background:#fff;border-radius:8px;cursor:pointer">-</button><b id="pmQty" style="font-size:18px">1</b><button onclick="changeQty(1)" style="padding:10px 16px;font-size:18px;border:1px solid #ccc;background:#fff;border-radius:8px;cursor:pointer">+</button></div>
+<label style="color:#000">Delivery Address</label><input id="orderAddress" placeholder="Full Address - City" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;margin:8px 0">
+<button class="btnGold" onclick="placeOrder()">🛒 Place Order</button>
+<p style="font-size:12px;color:#888;margin-top:8px;text-align:center">Earning After Delivery Only</p>
+</div>
+<a style="position:fixed;bottom:16px;right:16px;background:#25D366;color:#fff;padding:12px 16px;border-radius:50px;text-decoration:none;font-weight:800;z-index:999" href="https://wa.me/923108526104">WhatsApp</a>
+
 <script>
-// REFERRAL AUTO
-function getRefFromLink(){ let p=new URLSearchParams(window.location.search); let r=p.get('ref'); if(r){ localStorage.setItem('mk_join_ref',r); return r; } return localStorage.getItem('mk_join_ref')||''; }
-let JOIN_REF=getRefFromLink();
-let currentUser=JSON.parse(localStorage.getItem('mk_current')||'null');
-if(!currentUser){ currentUser={name:'Test User',id:'MK-1001',icode:'MK1001',mobile:'03000000000',pkg:'Free',planStatus:'Active',balance:5000,rank:'Bronze',totalBV:0,teamEarn:0,prodEarn:0,rankEarn:0,referrer:JOIN_REF||''}; localStorage.setItem('mk_current',JSON.stringify(currentUser)); }
-let selectedProduct=null, processing=false;
-let WITHDRAW_TAX = 5; // Admin Se Change Hoga
-// PLANS - FINAL - Total 18% Se Upar Nahi - Har Plan Par Sab Kuch Likha Hoga
-let PLANS={ free:{name:'Free',price:0,team:[0,0,0],product:[0,0,0],bv:0}, myplan:{name:'My Plan',price:3000,team:[8,4,2],product:[8,4,2],bv:50}, prime:{name:'Prime',price:5000,team:[10,5,3],product:[10,5,3],bv:100}, gold:{name:'Gold',price:15000,team:[15,8,5],product:[15,8,5],bv:250} };
-// RANKS - SIRF BV PAR - PV KHATAM
-let RANKS=[
- {name:'Bronze',bv:0,bonus:500,reward:'No Gift'},
- {name:'Silver',bv:500,bonus:2000,reward:'Watch Gift'},
- {name:'Gold',bv:2000,bonus:5000,reward:'Perfume Gift'},
- {name:'Diamond',bv:6000,bonus:15000,reward:'Mobile Gift'},
- {name:'Platinum',bv:15000,bonus:30000,reward:'Bike / Cash Gift'}
-];
-// PRODUCTS - BV - PV NAHI
-let PRODUCTS=[
- {name:'Oud Al Lail',price:1350,bv:50,base:75,details:'Original Oud - Long Lasting - 100ml - Premium Quality',img:'https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&q=80'},
- {name:'Beauty Serum',price:1299,bv:80,base:330,details:'Glowing Skin - Vitamin C - 30ml - Daily Use',img:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=80'},
- {name:'Face Powder',price:899,bv:40,base:270,details:'Oil Control - Natural Look - All Skin Types',img:'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500&q=80'}
-];
-let LANG={ en:{}, ur:{}, ar:{}, zh:{}, tr:{}, fa:{}, hi:{}, bn:{}, ps:{}, pa:{}, sd:{}, fr:{} };
-let currentLang=localStorage.getItem('mk_lang')||'en';
-function changeLang(c){ currentLang=c; localStorage.setItem('mk_lang',c); document.getElementById('langSelect').value=c; document.documentElement.dir=(c==='ur'||c==='ar'||c==='fa'||c==='ps'||c==='sd')?'rtl':'ltr'; loadUserData(); }
-function showDepMethod(){ let m=document.getElementById('depMethod').value; document.getElementById('depEasyBox').style.display=m==='easypaisa'?'block':'none'; document.getElementById('depUblBox').style.display=m==='ubl'?'block':'none'; }
-function getRankInfo(rankName){ let idx=RANKS.findIndex(r=>r.name===rankName); if(idx<0) idx=0; return {current:RANKS[idx], next:RANKS[idx+1]||null, idx:idx}; }
-function calcWithdrawTax(){ let amt=parseInt(document.getElementById('wAmount').value)||0; let tax=Math.round(amt*WITHDRAW_TAX/100); document.getElementById('taxBox').innerHTML='Withdraw: PKR '+amt+'<br>Tax '+WITHDRAW_TAX+'%: - PKR '+tax+'<br><b>You Will Receive: PKR '+(amt-tax)+'</b>'; }
-  function openPage(id){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); window.scrollTo(0,0); loadUserData(); }
-function saveUser(){ localStorage.setItem('mk_current', JSON.stringify(currentUser)); }
-function checkRankUpgrade(){
- let bv=currentUser.totalBV||0; let newRank='Bronze';
- for(let r of RANKS){ if(bv>=r.bv) newRank=r.name; }
- if(newRank!==currentUser.rank){ let old=currentUser.rank; currentUser.rank=newRank; let b=RANKS.find(r=>r.name===newRank).bonus; currentUser.rankEarn=(currentUser.rankEarn||0)+b; currentUser.balance+=b; saveUser(); alert('🏆 Rank Upgrade: '+old+' -> '+newRank+' - Bonus PKR '+b+' + Gift: '+RANKS.find(r=>r.name===newRank).reward); }
-}
-function loadUserData(){
- if(!currentUser) return; checkRankUpgrade();
- let rk=getRankInfo(currentUser.rank||'Bronze');
- let bv=currentUser.totalBV||0;
- document.getElementById('dashName').innerText='Welcome, '+currentUser.name;
- document.getElementById('dashInfo').innerText='ID: '+currentUser.id+' | Referrer: '+(currentUser.referrer||JOIN_REF||'-');
- document.getElementById('dashBalance').innerText='PKR '+(currentUser.balance||0);
- document.getElementById('dashPlan').innerText=currentUser.pkg;
- document.getElementById('dashBV').innerText=bv+' BV'; document.getElementById('dashBV2').innerText=bv+' BV';
- document.getElementById('dashRank').innerText='Rank: '+rk.current.name;
- document.getElementById('dashBonus').innerText='Rank Bonus: PKR '+rk.current.bonus;
- document.getElementById('dashNext').innerText=rk.next ? 'Next: '+rk.next.name+' - Need '+rk.next.bv+' BV - Bonus: PKR '+rk.next.bonus+' - Gift: '+rk.next.reward : 'Top Rank - Platinum - Max Bonus';
- document.getElementById('bvBar').style.width=Math.min(100, rk.next ? (bv/rk.next.bv*100) : 100)+'%';
- document.getElementById('dashTeamEarn').innerText='PKR '+(currentUser.teamEarn||0);
- document.getElementById('dashProdEarn').innerText='PKR '+(currentUser.prodEarn||0);
- document.getElementById('dashRankEarn').innerText='PKR '+(currentUser.rankEarn||0);
- document.getElementById('profileName').innerText=currentUser.name;
- document.getElementById('profileMeta').innerText='ID: '+currentUser.id+' | Mobile: '+currentUser.mobile;
- document.getElementById('profileBV').innerText='Total BV: '+bv+' BV';
- document.getElementById('profileRank').innerText='Rank: '+rk.current.name+' - Bonus: PKR '+rk.current.bonus+' - Gift: '+rk.current.reward;
- document.getElementById('profileRankBV').innerText='Your BV: '+bv+' BV - '+(rk.next?'Next: '+rk.next.name+' - Need '+rk.next.bv+' BV':'Top Rank');
- document.getElementById('refLink').innerText='https://marketingkingdom.online/?ref='+currentUser.icode;
- document.getElementById('editName').value=currentUser.name; document.getElementById('editMobile').value=currentUser.mobile;
- let dp=localStorage.getItem('dpPic'); if(dp) document.getElementById('dpShow').src=dp;
- let cov=localStorage.getItem('profileCoverPic'); if(cov) document.getElementById('coverShow').src=cov;
- let notice=localStorage.getItem('mk_notice')||'Welcome To Marketing Kingdom'; document.getElementById('noticeText').innerText=notice;
- renderPlans(); renderProducts(); renderPending(); renderRewards();
- let orders=JSON.parse(localStorage.getItem('mk_orders')||'[]').filter(o=>o.mobile===currentUser.mobile);
- document.getElementById('myOrdersList').innerHTML=orders.map(o=>'<div class="card"><b>'+o.product+'</b> x '+o.qty+' - PKR '+o.total+' - BV: '+o.bv+'<br>Status: '+o.status+'</div>').join('')||'No Orders';
- let team=JSON.parse(localStorage.getItem('mk_users')||'[]').filter(x=>x.referrer===currentUser.icode);
- document.getElementById('teamInfo').innerText='Total: '+team.length;
- document.getElementById('teamBV').innerText='Team BV: '+(team.reduce((s,t)=>s+(t.totalBV||0),0))+' BV';
- document.getElementById('teamList').innerHTML=team.map(t=>'<div class="card"><b>'+t.name+'</b> - '+t.pkg+' - BV: '+(t.totalBV||0)+'</div>').join('')||'No Team Yet';
- let earns=JSON.parse(localStorage.getItem('mk_earnings')||'[]').filter(e=>e.mobile===currentUser.mobile);
- let tot=earns.reduce((s,e)=>s+(e.amount||0),0);
- document.getElementById('earningDetails').innerText='PKR '+tot;
- document.getElementById('earnTeam').innerText='PKR '+(currentUser.teamEarn||0); document.getElementById('earnProd').innerText='PKR '+(currentUser.prodEarn||0); document.getElementById('earnRank').innerText='PKR '+(currentUser.rankEarn||0);
- document.getElementById('earningHistory').innerHTML=earns.map(e=>'<div>'+e.desc+' - PKR '+e.amount+'</div>').join('')||'No Earning Yet';
- let myKey=currentUser.pkg==='My Plan'?'myplan':currentUser.pkg==='Prime'?'prime':currentUser.pkg==='Gold'?'gold':'free';
- let pl=PLANS[myKey];
- document.getElementById('teamLevels').innerHTML='Your Plan: '+currentUser.pkg+'<br>Team: L1 '+pl.team[0]+'% | L2 '+pl.team[1]+'% | L3 '+pl.team[2]+'%<br>Product: L1 '+pl.product[0]+'% | L2 '+pl.product[1]+'% | L3 '+pl.product[2]+'%<br>Plan BV: '+pl.bv+' BV';
-}
-// PLAN CARD - PROFESSIONAL - SAB KUCH LIKHA HOGA
-function renderPlans(){
- let html='';
- for(let k in PLANS){
-  let p=PLANS[k]; let active=currentUser.pkg===p.name;
-  html+='<div class="card"><span class="badge">'+p.name+'</span><h3 style="margin:8px 0">'+p.name+'</h3><div style="font-size:26px;font-weight:900">PKR '+p.price+'</div>'
-  +'<div class="earnBox"><b>👥 Team Earning</b><br>L1 '+p.team[0]+'% | L2 '+p.team[1]+'% | L3 '+p.team[2]+'%</div>'
-  +'<div class="earnBox"><b>🛍️ Product Earning</b><br>L1 '+p.product[0]+'% | L2 '+p.product[1]+'% | L3 '+p.product[2]+'%</div>'
-  +'<div class="earnBox"><b>📊 BV</b><br>Plan BV: '+p.bv+' BV - Is Plan Se BV Milega, BV Se Rank Barhega</div>'
-  +'<div class="earnBox"><b>🏆 Rank Bonus</b><br>Bronze PKR 500 | Silver PKR 2000 | Gold PKR 5000 | Diamond PKR 15000 | Platinum PKR 30000<br><span style="font-size:11px;color:#aaa">Rank BV Par Depend Karega</span></div>'
-  +(active?'<p style="color:#25D366;font-weight:900">✅ ACTIVE</p>':'<button class="btnGold" onclick="requestPlan(\''+p.name+'\','+p.price+')">Subscribe</button>')+'</div>';
- }
- document.getElementById('plansList').innerHTML=html;
- document.getElementById('rankRewardList').innerHTML=RANKS.map(r=>'<div style="background:#1e1e1e;padding:12px;border-radius:12px;margin-top:8px"><b>'+r.name+'</b> - Need '+r.bv+' BV<br>Bonus: PKR '+r.bonus+' | Gift: '+r.reward+'</div>').join('');
-}
-function requestPlan(name,price){
- if(currentUser.pkg===name){ alert('Already Active'); return; }
- if(price>0 && (currentUser.balance||0)<price){ alert('Balance Low - Deposit First'); return; }
- if(!confirm('Change Plan To '+name+' ?')) return;
- if(price>0) currentUser.balance-=price;
- currentUser.pkg=name; currentUser.planStatus='Active';
- let k=name==='My Plan'?'myplan':name==='Prime'?'prime':name==='Gold'?'gold':'free';
- currentUser.totalBV=(currentUser.totalBV||0)+PLANS[k].bv;
- saveUser(); loadUserData(); alert('✅ Plan Active - '+name+' - BV Added: '+PLANS[k].bv+' BV');
-}
-function renderProducts(){ document.getElementById('mallProducts').innerHTML=PRODUCTS.map((p,i)=>'<div class="prod"><img src="'+p.img+'"><h3>'+p.name+'</h3><p style="font-size:12px;color:#555">'+p.details+'</p><p>PKR '+p.price+' | <b>BV: '+p.bv+' BV</b></p><button class="btnGold" onclick="selectProduct('+i+')">Order Now</button></div>').join(''); }
-function renderRewards(){ let rw=JSON.parse(localStorage.getItem('mk_rewards')||'[]').filter(r=>r.mobile===currentUser.mobile); document.getElementById('rewardList').innerHTML=rw.map(r=>'<div style="background:#1e1e1e;padding:12px;border-radius:12px;margin-top:8px">🎁 '+r.title+' - '+r.status+'</div>').join('')||'No Reward Yet'; document.getElementById('dashReward').innerText=rw.length?rw[0].title:'No Reward Yet'; document.getElementById('earnReward').innerText='PKR 0'; }
-function selectProduct(i){ selectedProduct=PRODUCTS[i]; document.getElementById('orderProduct').innerText=selectedProduct.name+' - PKR '+selectedProduct.price; document.getElementById('orderDetails').innerText=selectedProduct.details; document.getElementById('orderBV').innerText='BV: '+selectedProduct.bv+' BV - Is Order Se BV Milega'; document.getElementById('oQty').value='1'; updateOrderTotal(); openPage('orderPage'); }
-function changeQty(n){ let v=parseInt(document.getElementById('oQty').value)||1; v+=n; if(v<1)v=1; if(v>10)v=10; document.getElementById('oQty').value=v; updateOrderTotal(); }
-function updateOrderTotal(){ if(!selectedProduct) return; let q=parseInt(document.getElementById('oQty').value)||1; let s=document.getElementById('oShip').value; let ship=s.includes('Fast')?400:s.includes('Same')?150:200; document.getElementById('orderTotal').innerText='Total: PKR '+(selectedProduct.price*q+ship)+' | Total BV: '+(selectedProduct.bv*q)+' BV'; document.getElementById('orderBV').innerText='BV: '+(selectedProduct.bv*q)+' BV'; }
-function uploadPic(e,key){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){ try{ localStorage.setItem(key,r.result); loadUserData(); }catch(err){ alert('Pic Too Big - Use Small Pic'); } }; r.readAsDataURL(f); }
-  function sendDeposit(btn){
- let amt=parseInt(document.getElementById('depAmount').value)||0; let tx=document.getElementById('depTx').value.trim(); let sn=document.getElementById('depSender').value.trim();
- if(amt<500){ alert('Minimum Deposit PKR 500'); return; }
- if(!tx || !sn){ alert('Transaction ID & Sender Name Zaroori Hai'); return; }
- let deps=JSON.parse(localStorage.getItem('mk_deposits')||'[]'); deps.push({amount:amt,tx:tx,sender:sn,mobile:currentUser.mobile,method:document.getElementById('depMethod').value,status:'Pending',date:new Date().toLocaleString()}); localStorage.setItem('mk_deposits',JSON.stringify(deps));
- document.getElementById('depTick').style.display='block'; btn.disabled=true; btn.innerText='Sent'; setTimeout(()=>{ document.getElementById('depTick').style.display='none'; btn.disabled=false; btn.innerText='Send Deposit'; },3000);
- renderPending();
-}
-function tryWithdraw(btn){
- let amt=document.getElementById('wAmount').value; let acc=document.getElementById('wAcc').value.trim(); let nm=document.getElementById('wName').value.trim();
- if(!amt){ alert('Select Amount'); return; }
- if(parseInt(amt)>(currentUser.balance||0)){ alert('Balance Low'); return; }
- if(!acc || !nm){ alert('Your Account & Holder Name Zaroori Hai'); return; }
- let tax=Math.round(parseInt(amt)*WITHDRAW_TAX/100);
- let ws=JSON.parse(localStorage.getItem('mk_withdraws')||'[]'); ws.push({amount:parseInt(amt),tax:tax,receive:parseInt(amt)-tax,account:acc,holder:nm,method:document.getElementById('wMethod').value,mobile:currentUser.mobile,status:'Pending'}); localStorage.setItem('mk_withdraws',JSON.stringify(ws));
- document.getElementById('withTick').style.display='block'; btn.disabled=true; btn.innerText='Sent'; setTimeout(()=>{ document.getElementById('withTick').style.display='none'; btn.disabled=false; btn.innerText='Send Withdraw'; },3000);
- renderPending();
-}
-function placeOrder(btn){
- let nm=document.getElementById('oName').value.trim(); let mo=document.getElementById('oMobile').value.trim(); let ad=document.getElementById('oAddress').value.trim(); let ct=document.getElementById('oCity').value.trim();
- if(!selectedProduct){ alert('Select Product First'); return; }
- if(!nm || !mo || !ad || !ct){ alert('All Fields Zaroori Hain'); return; }
- if(!/^03\d{9}$/.test(mo)){ alert('Mobile Galat Hai - 03xx Format'); return; }
- let q=parseInt(document.getElementById('oQty').value)||1; let s=document.getElementById('oShip').value; let ship=s.includes('Fast')?400:s.includes('Same')?150:200; let total=selectedProduct.price*q+ship; let bv=selectedProduct.bv*q;
- let orders=JSON.parse(localStorage.getItem('mk_orders')||'[]'); orders.push({product:selectedProduct.name,price:selectedProduct.price,qty:q,total:total,bv:bv,shipping:s,payment:document.getElementById('oPay').value,name:nm,mobile:mo,address:ad,city:ct,tx:document.getElementById('oTx').value||'',status:'Pending',date:new Date().toLocaleString()}); localStorage.setItem('mk_orders',JSON.stringify(orders));
- document.getElementById('orderTick').style.display='block'; btn.disabled=true; btn.innerText='Sent'; setTimeout(()=>{ document.getElementById('orderTick').style.display='none'; btn.disabled=false; btn.innerText='Confirm Order'; openPage('myOrdersPage'); },2000);
- renderPending();
-}
-function saveProfile(btn){ let n=document.getElementById('editName').value.trim(); if(!n){ alert('Name Zaroori Hai'); return; } currentUser.name=n; currentUser.city=document.getElementById('editCity').value.trim(); currentUser.bio=document.getElementById('editBio').value.trim(); saveUser(); loadUserData(); document.getElementById('profileTick').style.display='block'; setTimeout(()=>{ document.getElementById('profileTick').style.display='none'; },3000); }
-function copyRef(){ let t=document.getElementById('refLink').innerText; navigator.clipboard.writeText(t).then(()=>alert('✅ Link Copied')); }
-function renderPending(){
- let deps=JSON.parse(localStorage.getItem('mk_deposits')||'[]').filter(x=>x.mobile===currentUser.mobile && x.status==='Pending');
- let ws=JSON.parse(localStorage.getItem('mk_withdraws')||'[]').filter(x=>x.mobile===currentUser.mobile && x.status==='Pending');
- let os=JSON.parse(localStorage.getItem('mk_orders')||'[]').filter(x=>x.mobile===currentUser.mobile && x.status==='Pending');
- let h=''; deps.forEach(d=>h+='<div class="card">💰 Deposit PKR '+d.amount+' - Pending</div>'); ws.forEach(w=>h+='<div class="card">🏦 Withdraw PKR '+w.amount+' - Tax PKR '+w.tax+' - Receive PKR '+w.receive+' - Pending</div>'); os.forEach(o=>h+='<div class="card">📦 Order '+o.product+' x '+o.qty+' - PKR '+o.total+' - BV '+o.bv+' - Pending</div>');
- document.getElementById('pendingList').innerHTML=h||'<div class="card">No Pending</div>';
-}
-// START
+let currentLang = localStorage.getItem('mk_lang') || 'en';
+let currentOriginFilter = 'All';
+let currentModalProduct = null, currentQty = 1;
+let currentUser = JSON.parse(localStorage.getItem('mk_current')||'null');
+if(!currentUser){ alert('Please Login First'); window.location.href='landing.html'; }
+function changeLang(v){ currentLang=v; localStorage.setItem('mk_lang',v); let d={en:{home:'🏠 Home',mall:'🛒 Mall',plans:'👑 Plans',wallet:'💰 Wallet',team:'👥 My Team',orders:'📦 Orders',rewards:'🎁 Rewards',profile:'👤 Profile'},ur:{home:'🏠 ہوم',mall:'🛒 Mall',plans:'👑 Plans',wallet:'💰 Wallet',team:'👥 My Team',orders:'📦 Orders',rewards:'🎁 Rewards',profile:'👤 Profile'}}[v]||{home:'🏠 Home',mall:'🛒 Mall',plans:'👑 Plans',wallet:'💰 Wallet',team:'👥 My Team',orders:'📦 Orders',rewards:'🎁 Rewards',profile:'👤 Profile'}; let map={home:'m-home',mall:'m-mall',plans:'m-plans',wallet:'m-wallet',team:'m-team',orders:'m-orders',rewards:'m-rewards',profile:'m-profile'}; for(let k in map){ let el=document.getElementById(map[k]); if(el) el.innerText=d[k]; } renderAll(); }
+function openPage(id,menuId){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('.menuPro a').forEach(a=>a.classList.remove('active')); if(menuId) document.getElementById(menuId).classList.add('active'); window.scrollTo(0,0); renderAll(); }
+function getProducts(){ let admin=JSON.parse(localStorage.getItem('mk_admin_products')||'null'); if(admin&&admin.length) return admin.map(p=>({name:p.nameEn||p.nameUr||p.name,price:p.price,pv:p.pv||0,bv:p.bv||0,base:p.base||0,origin:p.origin||'Pakistan',img:p.img,details:p.details||'',pics:[p.img]})); return [{name:'Oud Al Layl',price:1350,pv:0.5,bv:50,base:75,origin:'Pakistan',img:'https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&q=80',details:'Original Oud - 100ml',pics:['https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&q=80']},{name:'Beauty Serum',price:1299,pv:2.2,bv:80,base:330,origin:'Pakistan',img:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&q=80',details:'Vitamin C - 30ml',pics:['https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&q=80']}]; }
+function getPlans(){ let admin=JSON.parse(localStorage.getItem('mk_admin_plans')||'null'); if(admin) return admin; return {free:{name:'Free',price:0,team:[0,0,0],product:[0,0,0],bv:0,pv:0},myplan:{name:'My Plan',price:3000,team:[8,4,2],product:[8,4,2],bv:50,pv:1},prime:{name:'Prime',price:5000,team:[10,5,3],product:[10,5,3],bv:100,pv:1.5},gold:{name:'Gold',price:15000,team:[15,8,5],product:[15,8,5],bv:250,pv:2}}; }
+function renderUserInfo(){ let u=currentUser; document.getElementById('welcomeUser').innerText='Welcome, '+u.name; document.getElementById('uBalance').innerText='PKR '+(u.balance||0); document.getElementById('uBV').innerText=(u.totalBV||0)+' BV'; document.getElementById('uRank').innerText=u.rank||'Bronze'; document.getElementById('uPlan').innerText=u.pkg||'Free'; document.getElementById('referralInfo').innerText='Referral By: '+(u.referrerName||u.referrer||'-'); document.getElementById('myIcode').innerText=u.icode||'-'; document.getElementById('myLink').innerText='landing.html?ref='+(u.icode||''); document.getElementById('wBalance').innerText='PKR '+(u.balance||0); document.getElementById('pName').innerText=u.name; document.getElementById('pMobile').innerText=u.mobile; document.getElementById('pIcode').innerText=u.icode||'-'; document.getElementById('pReferral').innerText=u.referrerName||u.referrer||'-'; document.getElementById('pRank').innerText=u.rank||'Bronze'; document.getElementById('pBV').innerText=u.totalBV||0; }
+function copyLink(){ let link=location.origin+'/landing.html?ref='+currentUser.icode; navigator.clipboard.writeText(link); alert('Link Copied: '+link); }
+function renderProducts(){ let list=getProducts(); let filtered=currentOriginFilter==='All'?list:list.filter(p=>p.origin===currentOriginFilter); let html=filtered.map((p,i)=>'<div class="prod" onclick="openProductModal('+list.indexOf(p)+')"><img src="'+p.img+'"><h3>'+p.name+'</h3><p>PKR '+p.price+'</p><p style="font-size:12px;color:#666">'+(p.origin==='China'?'🇨🇳 From China':'🇵🇰 From Pakistan')+' | BV: '+p.bv+' | PV: '+p.pv+'</p><p style="font-size:12px;color:#f57224;font-weight:800">View Details</p></div>').join('')||'<p style="padding:16px">No Product In This Store</p>'; document.getElementById('homeProducts').innerHTML=html; document.getElementById('mallProducts').innerHTML=html; }
+function renderPlans(){ let plans=getPlans(); let html=''; for(let k in plans){ let p=plans[k]; html+='<div class="planCardPro '+(p.name==='Gold'?'gold':'')+'"><span class="badge">'+p.name+'</span><h3 style="color:#d4af37">'+p.name+'</h3><div class="planRow"><b>Price</b><span>PKR '+p.price+'</span></div><div class="planRow"><b>BV</b><span>'+p.bv+' BV</span></div><div class="planRow"><b>PV</b><span>'+(p.pv||0)+'</span></div><div class="planRow"><b>Team L1 %</b><span>'+p.team[0]+'%</span></div><div class="planRow"><b>Team L2 %</b><span>'+p.team[1]+'%</span></div><div class="planRow"><b>Team L3 %</b><span>'+p.team[2]+'%</span></div><div class="planRow"><b>Product L1 %</b><span>'+p.product[0]+'%</span></div><div class="planRow"><b>Product L2 %</b><span>'+p.product[1]+'%</span></div><div class="planRow"><b>Product L3 %</b><span>'+p.product[2]+'%</span></div><button class="btnGold" onclick="buyPlan(\''+p.name+'\','+p.price+')">Buy - '+p.name+'</button></div>'; } document.getElementById('plansList').innerHTML=html; }
+function renderMyTeam(){ let users=JSON.parse(localStorage.getItem('mk_users')||'[]'); let myTeam=users.filter(x=>x.referrer===currentUser.icode||x.referrer===currentUser.mobile); document.getElementById('myTeamList').innerHTML=myTeam.map(t=>'<div class="card" style="margin:0;text-align:center"><b>'+t.name+'</b><br><span style="color:#d4af37">'+(t.rank||'Bronze')+'</span><br><span style="font-size:12px;color:#aaa">'+(t.pkg||'Free')+'</span></div>').join('')||'<p style="padding:16px">No Team Yet - Share Your Link</p>'; }
+function renderOrders(){ let orders=JSON.parse(localStorage.getItem('mk_orders')||'[]'); let mine=orders.filter(o=>o.mobile===currentUser.mobile); document.getElementById('myOrdersList').innerHTML=mine.map(o=>'<div class="card"><b>'+o.product+'</b> - PKR '+o.total+'<br>Qty: '+o.qty+' | Status: <b style="color:#d4af37">'+o.status+'</b><br>Address: '+o.address+'</div>').join('')||'<p style="padding:16px">No Orders Yet</p>'; }
+function renderRewards(){ let ranks=JSON.parse(localStorage.getItem('mk_admin_ranks')||'null')||[{name:'Bronze',bv:0,bonus:500,reward:'No Gift'},{name:'Silver',bv:500,bonus:2000,reward:'Watch Gift'},{name:'Gold',bv:2000,bonus:5000,reward:'Perfume Gift'},{name:'Diamond',bv:6000,bonus:15000,reward:'Mobile Gift'},{name:'Platinum',bv:15000,bonus:30000,reward:'Bike / Cash Gift'}]; document.getElementById('myRewardsList').innerHTML=ranks.map(r=>'<div class="card"><b>'+r.name+'</b> - Need '+r.bv+' BV - Bonus PKR '+r.bonus+' - Gift: '+r.reward+'<br>Status: '+(((currentUser.totalBV||0)>=r.bv)?'<b style="color:#25D366">Unlocked</b>':'Locked')+'</div>').join(''); }
+function renderNoticeBoard(){ let n=JSON.parse(localStorage.getItem('mk_notice_board')||'null'); if(!n) return; if(n.text) document.getElementById('noticeText').innerText=n.text; if(n.img){ let im=document.getElementById('noticeImg'); im.src=n.img; im.style.display='block'; } if(n.link){ let b=document.getElementById('noticeLinkBtn'); b.style.display='inline-block'; b.href=n.link; } }
+function renderAll(){ renderUserInfo(); renderProducts(); renderPlans(); renderMyTeam(); renderOrders(); renderRewards(); renderNoticeBoard(); }
+function filterByOrigin(o){ currentOriginFilter=o; renderAll(); document.getElementById('originFilterText').innerText='Showing: '+o; }
+function openProductModal(idx){ let p=getProducts()[idx]; if(!p) return; currentModalProduct=p; currentQty=1; document.getElementById('pmImg').src=p.img; document.getElementById('pmName').innerText=p.name; document.getElementById('pmOrigin').innerText=p.origin==='China'?'🇨🇳 From China':'🇵🇰 From Pakistan'; document.getElementById('pmPrice').innerText='PKR '+p.price; document.getElementById('pmBV').innerText='BV: '+p.bv+' | PV: '+p.pv+' | Base: PKR '+(p.base||0); document.getElementById('pmDetails').innerText=p.details||''; document.getElementById('pmQty').innerText='1'; document.getElementById('pmThumbs').innerHTML=(p.pics||[p.img]).map(u=>'<img src="'+u+'" onclick="document.getElementById(\'pmImg\').src=\''+u+'\'" style="width:70px;height:70px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid #d4af37">').join(''); document.getElementById('productModal').style.display='block'; }
+function closeProductModal(){ document.getElementById('productModal').style.display='none'; }
+function changeQty(d){ currentQty=Math.max(1,currentQty+d); document.getElementById('pmQty').innerText=currentQty; }
+function placeOrder(){ let addr=document.getElementById('orderAddress').value.trim(); if(!addr){ alert('Please Enter Address'); return; } let orders=JSON.parse(localStorage.getItem('mk_orders')||'[]'); orders.push({mobile:currentUser.mobile,name:currentUser.name,product:currentModalProduct.name,qty:currentQty,total:currentModalProduct.price*currentQty,address:addr,status:'Pending - Waiting Admin',date:new Date().toLocaleString()}); localStorage.setItem('mk_orders',JSON.stringify(orders)); alert('Order Placed - Waiting Admin Approval'); closeProductModal(); renderAll(); openPage('ordersPage','m-orders'); }
+function buyPlan(name,price){ if(!confirm('Buy Plan: '+name+' - PKR '+price+' ?')) return; let req=JSON.parse(localStorage.getItem('mk_plan_requests')||'[]'); req.push({mobile:currentUser.mobile,name:currentUser.name,plan:name,price:price,status:'Pending'}); localStorage.setItem('mk_plan_requests',JSON.stringify(req)); alert('Plan Request Sent - Admin Will Approve'); }
+function doDeposit(){ let amt=document.getElementById('depAmount').value; let tx=document.getElementById('depTx').value; if(!amt||!tx){ alert('Amount + Tx ID Required'); return; } let req=JSON.parse(localStorage.getItem('mk_deposits')||'[]'); req.push({mobile:currentUser.mobile,name:currentUser.name,amount:amt,tx:tx,status:'Pending'}); localStorage.setItem('mk_deposits',JSON.stringify(req)); document.getElementById('walletMsg').innerText='Deposit Request Sent - Admin Will Approve'; }
+function doWithdraw(){ let amt=document.getElementById('withAmount').value; let acc=document.getElementById('withAccount').value; if(!amt||!acc){ alert('Amount + Account Required'); return; } let req=JSON.parse(localStorage.getItem('mk_withdraws')||'[]'); req.push({mobile:currentUser.mobile,name:currentUser.name,amount:amt,account:acc,status:'Pending'}); localStorage.setItem('mk_withdraws',JSON.stringify(req)); document.getElementById('walletMsg').innerText='Withdraw Request Sent - Admin Will Approve'; }
+function doLogout(){ localStorage.removeItem('mk_current'); window.location.href='landing.html'; }
 document.getElementById('langSelect').value=currentLang;
 changeLang(currentLang);
-loadUserData();
-</script></body></html>
+  renderAll();
+  </script>
+</body></html>
