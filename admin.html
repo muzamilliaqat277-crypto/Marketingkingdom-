@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin - Marketing Kingdom</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin - Marketing Kingdom - Full Control</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#070707;color:#fff;font-family:Arial}
 .top{position:sticky;top:0;background:linear-gradient(90deg,#0a0a0a,#1a1500);padding:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d4af37;z-index:99}
@@ -8,6 +8,7 @@
 .btnGold{background:linear-gradient(180deg,#ffe97a,#d4af37);color:#000;padding:13px;border:none;border-radius:13px;font-weight:900;width:100%;margin-top:10px;cursor:pointer}
 .btnRed{background:#ff3b3b;color:#fff;padding:10px;border:none;border-radius:10px;font-weight:900;cursor:pointer}
 .btnGreen{background:#25D366;color:#000;padding:10px;border:none;border-radius:10px;font-weight:900;cursor:pointer}
+.btnGrey{background:#333;color:#fff;padding:10px;border:none;border-radius:10px;font-weight:900;cursor:pointer}
 input,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px solid #333;background:#1e1e1e;color:#fff}
 .page{display:none;padding-bottom:95px}.page.active{display:block}
 .badge{background:#d4af37;color:#000;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:900}
@@ -16,74 +17,87 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px 
 .earnBox{background:#1e1e1e;border:1px solid #333;border-radius:12px;padding:12px;margin-top:10px;font-size:13px}
 </style></head>
 <body>
-<div class="top"><span class="logo">👑 ADMIN - MARKETING KINGDOM</span><span id="notifCount" style="background:#ff3b3b;padding:6px 12px;border-radius:20px;font-weight:900">🔔 0</span></div>
+<div class="top"><span class="logo">👑 ADMIN - FULL CONTROL</span><span id="notifCount" style="background:#ff3b3b;padding:6px 12px;border-radius:20px;font-weight:900">🔔 0</span></div>
 <div id="notifBox" class="notif"></div>
 
 <div class="page active" id="dashPage">
-<div class="card"><h2>👑 Admin Dashboard - Full Control</h2><p>Total Users: <b id="aUsers">0</b> | Total BV: <b id="aBV">0 BV</b></p><p>Pending Deposit: <b id="aDep">0</b> | Pending Withdraw: <b id="aWith">0</b> | Pending Order: <b id="aOrd">0</b></p><p>Today Earning: <b id="aToday">PKR 0</b></p></div>
-<div class="grid"><button onclick="openPage('controlPage')">⚙️ Full Control</button><button onclick="openPage('usersPage')">👥 Users</button><button onclick="openPage('depositPage')">💰 Deposits</button><button onclick="openPage('withdrawPage')">🏦 Withdraws</button><button onclick="openPage('ordersPage')">📦 Orders</button><button onclick="openPage('plansPage')">👑 Plans Control</button><button onclick="openPage('productsPage')">🛍️ Products / Selling</button><button onclick="openPage('rankPage')">🏆 Rank / BV Control</button><button onclick="openPage('rewardPage')">🎁 Reward Control</button><button onclick="openPage('landingPage')">🌐 Landing Page Control</button><button onclick="openPage('noticePage')">📢 Notice</button><button onclick="openPage('notifPage')">🔔 Notifications</button></div></div>
+<div class="card"><h2>👑 Admin Dashboard - Sab Aapke Control Me</h2><p>Total Users: <b id="aUsers">0</b> | Total BV: <b id="aBV">0 BV</b></p><p>Pending Deposit: <b id="aDep">0</b> | Pending Withdraw: <b id="aWith">0</b> | Pending Order: <b id="aOrd">0</b></p></div>
+<div class="grid"><button onclick="openPage('controlPage')">⚙️ Full Control</button><button onclick="openPage('plansPage')">👑 Plans - Add / Edit / Delete</button><button onclick="openPage('withdrawControlPage')">🏦 Withdraw - Tax Control</button><button onclick="openPage('productsPage')">🛍️ Products - Link + Gallery</button><button onclick="openPage('usersPage')">👥 Users - Block / Unblock</button><button onclick="openPage('depositPage')">💰 Deposits</button><button onclick="openPage('withdrawPage')">🏦 Withdraws List</button><button onclick="openPage('ordersPage')">📦 Orders</button><button onclick="openPage('rankPage')">🏆 Rank / BV Control</button><button onclick="openPage('rewardPage')">🎁 Reward</button><button onclick="openPage('noticePage')">📢 Notice Board</button><button onclick="openPage('notifPage')">🔔 Notifications</button><button onclick="openPage('landingPage')">🌐 Landing Control</button></div></div>
 
 <div class="page" id="controlPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button>
-<div class="card"><h3>⚙️ FULL CONTROL - Tax Se Selling Tak</h3>
-<label>Withdraw Tax % - Aap Badal Sakte Ho</label><input id="cTax" type="number" value="5">
+<div class="card"><h3>⚙️ FULL CONTROL</h3>
+<label>Withdraw Tax %</label><input id="cTax" type="number" value="5">
 <label>Min Deposit</label><input id="cMinDep" type="number" value="500">
 <label>Min Withdraw</label><input id="cMinWith" type="number" value="500">
-<label>Max Team % - Total 18% Se Upar Nahi Jaayega</label><input id="cMaxTeam" type="number" value="18">
 <label>Admin EasyPaisa Number</label><input id="cEasy" value="03108526104">
 <label>Admin EasyPaisa Name</label><input id="cEasyName" value="Muhammad Muzammil Liaqat">
 <label>Admin UBL Account</label><input id="cUbl" value="1360316410388">
 <label>Admin UBL Name</label><input id="cUblName" value="Muhammad Muzammil Liaqat">
-<button class="btnGold" onclick="saveControl()">Save Full Control</button></div>
-<div class="card"><h3>📊 Selling Control</h3><label>Shipping Standard</label><input id="cShip1" type="number" value="200"><label>Shipping Fast</label><input id="cShip2" type="number" value="400"><label>Shipping Same City</label><input id="cShip3" type="number" value="150"><button class="btnGold" onclick="saveControl()">Save Shipping</button></div></div><div class="page" id="plansPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button>
-<div class="card"><h3>👑 Plans Control - % Aap Badlo</h3><p style="font-size:12px;color:#aaa">Team + Product % Aap Yahan Se Badloge, User Ko Wahi Dikhega</p><div id="plansControl"></div></div></div>
+<label>Shipping Standard</label><input id="cShip1" type="number" value="200">
+<label>Shipping Fast</label><input id="cShip2" type="number" value="400">
+<label>Shipping Same City</label><input id="cShip3" type="number" value="150">
+<button class="btnGold" onclick="saveControl()">Save Full Control</button></div></div>
+<div class="page" id="plansPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button>
+<div class="card"><h3>👑 Plans Control - Add / Edit / Delete</h3><p style="font-size:12px;color:#aaa">Jo Plan Nahi Chahiye Delete Kar Do, Naya Bhi Add Karo - % 18% Se Upar Nahi Jayega</p>
+<label>New Plan Name</label><input id="newPlanName" placeholder="Ex: Diamond Plan">
+<label>New Plan Price</label><input id="newPlanPrice" type="number" placeholder="Ex: 10000">
+<label>New Plan BV</label><input id="newPlanBV" type="number" placeholder="Ex: 200">
+<button class="btnGold" onclick="addNewPlan()">+ Add New Plan</button></div>
+<div id="plansControl"></div></div>
 
+<div class="page" id="withdrawControlPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button>
+<div class="card"><h3>🏦 Withdraw Control - Tax + ON / OFF</h3>
+<label>Withdraw Tax % - Kitna % Katna Hai</label><input id="wTaxInput" type="number" value="5">
+<label>Min Withdraw</label><input id="wMinInput" type="number" value="500">
+<label>Max Withdraw - Ek Baar Me Kitna</label><input id="wMaxInput" type="number" value="50000">
+<label>Withdraw ON / OFF</label><select id="wOnOff"><option value="on">ON - Withdraw Chalega</option><option value="off">OFF - Withdraw Band</option></select>
+<label>Withdraw Method</label><select id="wMethodControl"><option value="all">EasyPaisa + JazzCash + Bank - Sab</option><option value="easypaisa">Sirf EasyPaisa</option><option value="bank">Sirf Bank</option></select>
+<button class="btnGold" onclick="saveWithdrawControl()">Save Withdraw Control</button>
+<p style="font-size:12px;color:#aaa">Example: Tax 5% - 1000 Withdraw Par 50 Tax, User Ko Milega 950 - Admin Account Yahan Nahi Aayega, User Ka Apna Account Hoga</p></div></div>
+
+<div class="page" id="withdrawPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>🏦 All Withdraws - Approve / Reject</h3></div><div id="withdrawList"></div></div>
+<div class="page" id="depositPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>💰 Deposits - Approve / Reject</h3></div><div id="depositsList"></div></div>
+<div class="page" id="ordersPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>📦 Orders - Delivered Par Hi BV + Earning</h3></div><div id="ordersList"></div></div>
 <div class="page" id="productsPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button>
-<div class="card"><h3>🛍️ Products / Selling Control</h3><p style="font-size:12px;color:#aaa">Selling Price, Base Price, BV - Sab Aapke Control Me</p>
-<label>Product Name</label><input id="pName" placeholder="Product Name"><label>Selling Price</label><input id="pPrice" type="number" placeholder="Selling Price"><label>Base Price - Aapki Cost</label><input id="pBase" type="number" placeholder="Base Price"><label>BV</label><input id="pBV" type="number" placeholder="BV - Ex: 50"><label>Details</label><input id="pDetails" placeholder="Details"><label>Image Link</label><input id="pImg" placeholder="Image Link"><button class="btnGold" onclick="addProduct()">Add Product</button></div>
+<div class="card"><h3>🛍️ Products Control - Landing Ke Bhi Yahi Honge</h3>
+<label>Product Name</label><input id="pName" placeholder="Product Name">
+<label>Selling Price</label><input id="pPrice" type="number" placeholder="Selling Price">
+<label>Base Price - Aapki Cost</label><input id="pBase" type="number" placeholder="Base Price">
+<label>BV - PV Nahi, Sirf BV</label><input id="pBV" type="number" placeholder="BV - Ex: 50">
+<label>Details</label><input id="pDetails" placeholder="Details">
+<label>Image - Link Se</label><input id="pImg" placeholder="Paste Image Link">
+<label>Image - Gallery Se</label><button class="btnGold" onclick="document.getElementById('pGallery').click()">📷 Gallery Se Upload</button>
+<input type="file" id="pGallery" accept="image/*" style="display:none" onchange="uploadProductPic(event)">
+<img id="pPreview" style="width:100%;height:150px;object-fit:cover;border-radius:12px;display:none;margin-top:10px">
+<button class="btnGold" onclick="addProduct()">+ Add / Save Product</button>
+<button class="btnGrey" onclick="clearProductForm()">Clear Form</button></div>
 <div id="productsControl"></div></div>
 
-<div class="page" id="rankPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button>
-<div class="card"><h3>🏆 Rank / BV Control - BV Aap Badlo</h3><p style="font-size:12px;color:#aaa">Kitne BV Par Kaunsa Rank + Kitna Bonus + Kaunsa Gift - Sab Aap Badloge</p><div id="rankControl"></div></div></div>
+<div class="page" id="usersPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>👥 Users - Block / Unblock + Balance</h3><p style="font-size:12px;color:#aaa">Kisi Ko Block Karna Ho To Block Dabao, Dobara Unblock Bhi Kar Sakte Ho</p></div><div id="usersList"></div></div>
 
-<div class="page" id="rewardPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button>
-<div class="card"><h3>🎁 Reward / Gift Control</h3><label>User Mobile</label><input id="rMobile" placeholder="0300xxxxxxx"><label>Reward Title - Ex: Watch / Mobile / Bike</label><input id="rTitle" placeholder="Reward Title"><label>Reward Status</label><select id="rStatus"><option>Pending</option><option>Approved</option><option>Delivered</option></select><button class="btnGold" onclick="sendReward()">Send Reward To User</button></div>
-<div id="rewardControl"></div></div>
+<div class="page" id="rankPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>🏆 Rank / BV Control - BV + Bonus + Gift</h3><p style="font-size:12px;color:#aaa">Kitne BV Par Kaunsa Rank + Kitna Bonus + Kaunsa Gift - Sab Aap Badlo</p></div><div id="rankControl"></div></div>
 
-<div class="page" id="landingPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button>
-<div class="card"><h3>🌐 Landing Page Control - Poora Control</h3>
-<label>Landing Title</label><input id="lTitle" value="Marketing Kingdom - Earn With BV">
-<label>Landing Sub Title</label><input id="lSub" value="Team + Product + Rank Bonus - Sab BV Par">
-<label>Landing Button Text</label><input id="lBtn" value="Join Now">
-<label>Hero Image Link</label><input id="lImg" placeholder="Image Link">
-<label>Show Plans On Landing? </label><select id="lShowPlans"><option value="yes">Yes - Show</option><option value="no">No - Hide</option></select>
-<label>Show Ranks On Landing?</label><select id="lShowRanks"><option value="yes">Yes - Show</option><option value="no">No - Hide</option></select>
-<label>Show Products On Landing?</label><select id="lShowProducts"><option value="yes">Yes - Show</option><option value="no">No - Hide</option></select>
-<button class="btnGold" onclick="saveLanding()">Save Landing Page</button></div></div>
+<div class="page" id="rewardPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>🎁 Reward / Gift Control - Alag Page Wala</h3><label>User Mobile</label><input id="rMobile" placeholder="0300xxxxxxx"><label>Reward Title - Ex: Watch / Mobile / Bike</label><input id="rTitle" placeholder="Reward Title"><label>Status</label><select id="rStatus"><option>Pending</option><option>Approved</option><option>Delivered</option></select><button class="btnGold" onclick="sendReward()">Send Reward To User</button></div><div id="rewardControl"></div></div>
 
-<div class="page" id="noticePage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>📢 Notice Control</h3><input id="noticeInput" placeholder="Notice Likhen"><button class="btnGold" onclick="saveNotice()">Save Notice</button></div></div>
-<div class="page" id="usersPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>👥 Users - Full Control</h3><p style="font-size:12px;color:#aaa">Kisi Ka Bhi Balance, Rank, BV, Plan Aap Badal Sakte Ho</p></div><div id="usersList"></div></div>
+<div class="page" id="noticePage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>📢 Notice Board - Likho, Sab Ko Dikhayega</h3><input id="noticeInput" placeholder="Notice Likhen - Ex: Aaj Sale Hai"><button class="btnGold" onclick="saveNotice()">Save Notice</button></div></div>
 
-<div class="page" id="depositPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>💰 Deposits - Approve / Reject</h3><p style="font-size:12px;color:#aaa">Jab Koi Deposit Karega To Notification Aayega</p></div><div id="depositsList"></div></div>
+<div class="page" id="notifPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>🔔 Notifications - Har Deposit / Withdraw / Order</h3></div><div id="notifList"></div></div>
 
-<div class="page" id="withdrawPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>🏦 Withdraws - Tax Ke Sath</h3><p style="font-size:12px;color:#aaa">Tax Auto Cut Hoga - Aapko Receive Amount Dikhayega</p></div><div id="withdrawList"></div></div>
-
-<div class="page" id="ordersPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>📦 Orders - Delivered Par Earning</h3><p style="font-size:12px;color:#aaa">Delivered Karoge Tabhi BV + Earning Milegi</p></div><div id="ordersList"></div></div>
-
-<div class="page" id="notifPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>🔔 All Notifications</h3><p style="font-size:12px;color:#aaa">Deposit / Withdraw / Order / Plan / Reward - Sab Ka Notification Yahan</p></div><div id="notifList"></div></div>
-
-<div class="page" id="secondPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>📄 Second Page Control - Landing Ke Baad Wala Page</h3><label>Second Page Title</label><input id="sTitle" value="Welcome To Marketing Kingdom"><label>Second Page Text</label><input id="sText" value="Join Plan - Earn BV - Grow Rank"><label>Show This Page?</label><select id="sShow"><option value="yes">Yes</option><option value="no">No</option></select><button class="btnGold" onclick="saveSecond()">Save Second Page</button></div></div>
+<div class="page" id="landingPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>🌐 Landing Page Control</h3><label>Landing Title</label><input id="lTitle" value="Marketing Kingdom - Earn With BV"><label>Sub Title</label><input id="lSub" value="Team + Product + Rank Bonus - Sab BV Par"><label>Button Text</label><input id="lBtn" value="Join Now"><label>Hero Image Link</label><input id="lImg" placeholder="Image Link"><label>Show Plans?</label><select id="lShowPlans"><option value="yes">Yes - Show</option><option value="no">No - Hide</option></select><label>Show Ranks?</label><select id="lShowRanks"><option value="yes">Yes - Show</option><option value="no">No - Hide</option></select><label>Show Products?</label><select id="lShowProducts"><option value="yes">Yes - Show</option><option value="no">No - Hide</option></select><button class="btnGold" onclick="saveLanding()">Save Landing Page</button></div></div>
 <script>
 let ADMIN_PLANS=JSON.parse(localStorage.getItem('mk_admin_plans')||'null')||{ free:{name:'Free',price:0,team:[0,0,0],product:[0,0,0],bv:0}, myplan:{name:'My Plan',price:3000,team:[8,4,2],product:[8,4,2],bv:50}, prime:{name:'Prime',price:5000,team:[10,5,3],product:[10,5,3],bv:100}, gold:{name:'Gold',price:15000,team:[15,8,5],product:[15,8,5],bv:250} };
 let ADMIN_RANKS=JSON.parse(localStorage.getItem('mk_admin_ranks')||'null')||[ {name:'Bronze',bv:0,bonus:500,reward:'No Gift'}, {name:'Silver',bv:500,bonus:2000,reward:'Watch Gift'}, {name:'Gold',bv:2000,bonus:5000,reward:'Perfume Gift'}, {name:'Diamond',bv:6000,bonus:15000,reward:'Mobile Gift'}, {name:'Platinum',bv:15000,bonus:30000,reward:'Bike / Cash Gift'} ];
 let ADMIN_PRODUCTS=JSON.parse(localStorage.getItem('mk_admin_products')||'null')||[ {name:'Oud Al Lail',price:1350,bv:50,base:75,details:'Original Oud - 100ml',img:'https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&q=80'}, {name:'Beauty Serum',price:1299,bv:80,base:330,details:'Vitamin C - 30ml',img:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=80'} ];
 let ADMIN_TAX=parseInt(localStorage.getItem('mk_admin_tax')||'5');
+let EDIT_INDEX=-1, EDIT_PLAN_KEY='';
 function openPage(id){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); window.scrollTo(0,0); loadAdmin(); }
 function saveAdmin(){ localStorage.setItem('mk_admin_plans',JSON.stringify(ADMIN_PLANS)); localStorage.setItem('mk_admin_ranks',JSON.stringify(ADMIN_RANKS)); localStorage.setItem('mk_admin_products',JSON.stringify(ADMIN_PRODUCTS)); localStorage.setItem('mk_admin_tax',ADMIN_TAX); }
 function showNotif(msg){ let b=document.getElementById('notifBox'); b.innerText='🔔 '+msg; b.style.display='block'; setTimeout(()=>b.style.display='none',4000); }
-function saveControl(){ ADMIN_TAX=parseInt(document.getElementById('cTax').value)||5; localStorage.setItem('mk_admin_tax',ADMIN_TAX); localStorage.setItem('mk_admin_easy',document.getElementById('cEasy').value); localStorage.setItem('mk_admin_ubl',document.getElementById('cUbl').value); localStorage.setItem('mk_min_dep',document.getElementById('cMinDep').value); localStorage.setItem('mk_ship1',document.getElementById('cShip1').value); saveAdmin(); alert('✅ Full Control Saved - Tax: '+ADMIN_TAX+'%'); loadAdmin(); }
+function saveControl(){ ADMIN_TAX=parseInt(document.getElementById('cTax').value)||5; localStorage.setItem('mk_admin_tax',ADMIN_TAX); localStorage.setItem('mk_admin_easy',document.getElementById('cEasy').value); localStorage.setItem('mk_admin_ubl',document.getElementById('cUbl').value); saveAdmin(); alert('✅ Full Control Saved - Tax: '+ADMIN_TAX+'%'); loadAdmin(); }
+function saveWithdrawControl(){ ADMIN_TAX=parseInt(document.getElementById('wTaxInput').value)||5; localStorage.setItem('mk_admin_tax',ADMIN_TAX); localStorage.setItem('mk_withdraw_onoff',document.getElementById('wOnOff').value); localStorage.setItem('mk_withdraw_min',document.getElementById('wMinInput').value); localStorage.setItem('mk_withdraw_max',document.getElementById('wMaxInput').value); saveAdmin(); alert('✅ Withdraw Control Saved - Tax: '+ADMIN_TAX+'%'); }
 function saveLanding(){ localStorage.setItem('mk_landing',JSON.stringify({title:document.getElementById('lTitle').value,sub:document.getElementById('lSub').value,btn:document.getElementById('lBtn').value,img:document.getElementById('lImg').value,plans:document.getElementById('lShowPlans').value,ranks:document.getElementById('lShowRanks').value,products:document.getElementById('lShowProducts').value})); alert('✅ Landing Page Saved'); }
-function saveSecond(){ localStorage.setItem('mk_second',JSON.stringify({title:document.getElementById('sTitle').value,text:document.getElementById('sText').value,show:document.getElementById('sShow').value})); alert('✅ Second Page Saved'); }
-function saveNotice(){ localStorage.setItem('mk_notice',document.getElementById('noticeInput').value); alert('✅ Notice Saved'); }
+function saveNotice(){ localStorage.setItem('mk_notice',document.getElementById('noticeInput').value); alert('✅ Notice Saved - Sab Ko Dikhayega'); }
+// PLANS - ADD / EDIT / DELETE
 function renderPlansControl(){
  let h='';
  for(let k in ADMIN_PLANS){ let p=ADMIN_PLANS[k];
@@ -91,7 +105,7 @@ function renderPlansControl(){
   +'<label>Team L1 %</label><input id="team1_'+k+'" type="number" value="'+p.team[0]+'"><label>Team L2 %</label><input id="team2_'+k+'" type="number" value="'+p.team[1]+'"><label>Team L3 %</label><input id="team3_'+k+'" type="number" value="'+p.team[2]+'">'
   +'<label>Product L1 %</label><input id="prod1_'+k+'" type="number" value="'+p.product[0]+'"><label>Product L2 %</label><input id="prod2_'+k+'" type="number" value="'+p.product[1]+'"><label>Product L3 %</label><input id="prod3_'+k+'" type="number" value="'+p.product[2]+'">'
   +'<label>Plan BV</label><input id="bv_'+k+'" type="number" value="'+p.bv+'">'
-  +'<button class="btnGold" onclick="savePlan(\''+k+'\')">Save '+p.name+'</button></div>';
+  +'<button class="btnGold" onclick="savePlan(\''+k+'\')">💾 Save '+p.name+'</button> <button class="btnRed" onclick="deletePlan(\''+k+'\')">🗑️ Delete Plan</button></div>';
  }
  document.getElementById('plansControl').innerHTML=h;
 }
@@ -102,15 +116,17 @@ function savePlan(k){
  ADMIN_PLANS[k].price=parseInt(document.getElementById('price_'+k).value)||0; ADMIN_PLANS[k].team=[t1,t2,t3]; ADMIN_PLANS[k].product=[p1,p2,p3]; ADMIN_PLANS[k].bv=parseInt(document.getElementById('bv_'+k).value)||0;
  saveAdmin(); alert('✅ Plan Saved - '+ADMIN_PLANS[k].name); loadAdmin();
 }
-function renderRankControl(){
- document.getElementById('rankControl').innerHTML=ADMIN_RANKS.map((r,i)=>'<div class="card"><b>'+r.name+'</b><label>Need BV</label><input id="rankBV_'+i+'" type="number" value="'+r.bv+'"><label>Bonus PKR</label><input id="rankBonus_'+i+'" type="number" value="'+r.bonus+'"><label>Gift / Reward</label><input id="rankGift_'+i+'" value="'+r.reward+'"><button class="btnGold" onclick="saveRank('+i+')">Save '+r.name+'</button></div>').join('');
-}
+function deletePlan(k){ if(!confirm('Is Plan Ko Delete Karna Hai?')) return; delete ADMIN_PLANS[k]; saveAdmin(); loadAdmin(); alert('✅ Plan Deleted'); }
+function addNewPlan(){ let n=document.getElementById('newPlanName').value.trim(); let pr=parseInt(document.getElementById('newPlanPrice').value)||0; let bv=parseInt(document.getElementById('newPlanBV').value)||0; if(!n){ alert('Plan Name Zaroori Hai'); return; } let key=n.toLowerCase().replace(/[^a-z0-9]/g,''); ADMIN_PLANS[key]={name:n,price:pr,team:[8,4,2],product:[8,4,2],bv:bv}; saveAdmin(); alert('✅ New Plan Added - '+n); loadAdmin(); }
+// PRODUCTS - LINK + GALLERY + EDIT + DELETE
+function uploadProductPic(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){ document.getElementById('pImg').value=r.result; document.getElementById('pPreview').src=r.result; document.getElementById('pPreview').style.display='block'; }; r.readAsDataURL(f); }
+function addProduct(){ let n=document.getElementById('pName').value.trim(); let pr=parseInt(document.getElementById('pPrice').value)||0; let bs=parseInt(document.getElementById('pBase').value)||0; let bv=parseInt(document.getElementById('pBV').value)||0; if(!n||!pr){ alert('Name & Price Zaroori Hai'); return; } let obj={name:n,price:pr,base:bs,bv:bv,details:document.getElementById('pDetails').value||'',img:document.getElementById('pImg').value||'https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&q=80'}; if(EDIT_INDEX>=0){ ADMIN_PRODUCTS[EDIT_INDEX]=obj; EDIT_INDEX=-1; alert('✅ Product Edited - Landing Par Bhi Change Ho Gaya'); } else { ADMIN_PRODUCTS.push(obj); alert('✅ Product Added - Landing Par Bhi Aa Gaya'); } saveAdmin(); clearProductForm(); loadAdmin(); }
+function editProduct(i){ EDIT_INDEX=i; let p=ADMIN_PRODUCTS[i]; document.getElementById('pName').value=p.name; document.getElementById('pPrice').value=p.price; document.getElementById('pBase').value=p.base; document.getElementById('pBV').value=p.bv; document.getElementById('pDetails').value=p.details; document.getElementById('pImg').value=p.img; document.getElementById('pPreview').src=p.img; document.getElementById('pPreview').style.display='block'; openPage('productsPage'); alert('Ab Upar Form Me Edit Karo Phir Save Dabao'); }
+function delProduct(i){ if(!confirm('Delete? Landing Se Bhi Hat Jayega')) return; ADMIN_PRODUCTS.splice(i,1); saveAdmin(); loadAdmin(); alert('✅ Product Deleted'); }
+function clearProductForm(){ EDIT_INDEX=-1; ['pName','pPrice','pBase','pBV','pDetails','pImg'].forEach(id=>document.getElementById(id).value=''); document.getElementById('pPreview').style.display='none'; }
+function renderProductsControl(){ document.getElementById('productsControl').innerHTML=ADMIN_PRODUCTS.map((p,i)=>'<div class="card"><img src="'+p.img+'" style="width:100%;height:150px;object-fit:cover;border-radius:12px"><b>'+p.name+'</b> - Selling: PKR '+p.price+' | Base: PKR '+p.base+' | BV: '+p.bv+' BV<br>Profit: PKR '+(p.price-p.base)+'<br><button class="btnGold" onclick="editProduct('+i+')">✏️ Edit</button> <button class="btnRed" onclick="delProduct('+i+')">🗑️ Delete</button></div>').join('')||'No Products'; }
+function renderRankControl(){ document.getElementById('rankControl').innerHTML=ADMIN_RANKS.map((r,i)=>'<div class="card"><b>'+r.name+'</b><label>Need BV</label><input id="rankBV_'+i+'" type="number" value="'+r.bv+'"><label>Bonus PKR</label><input id="rankBonus_'+i+'" type="number" value="'+r.bonus+'"><label>Gift</label><input id="rankGift_'+i+'" value="'+r.reward+'"><button class="btnGold" onclick="saveRank('+i+')">Save '+r.name+'</button></div>').join(''); }
 function saveRank(i){ ADMIN_RANKS[i].bv=parseInt(document.getElementById('rankBV_'+i).value)||0; ADMIN_RANKS[i].bonus=parseInt(document.getElementById('rankBonus_'+i).value)||0; ADMIN_RANKS[i].reward=document.getElementById('rankGift_'+i).value; saveAdmin(); alert('✅ Rank Saved - '+ADMIN_RANKS[i].name); }
-function renderProductsControl(){
- document.getElementById('productsControl').innerHTML=ADMIN_PRODUCTS.map((p,i)=>'<div class="card"><b>'+p.name+'</b> - Selling: PKR '+p.price+' | Base: PKR '+p.base+' | BV: '+p.bv+' BV<br>Profit: PKR '+(p.price-p.base)+'<br><button class="btnRed" onclick="delProduct('+i+')">Delete</button></div>').join('')||'No Products';
-}
-function addProduct(){ let n=document.getElementById('pName').value.trim(); let pr=parseInt(document.getElementById('pPrice').value)||0; let bs=parseInt(document.getElementById('pBase').value)||0; let bv=parseInt(document.getElementById('pBV').value)||0; if(!n||!pr){ alert('Name & Price Zaroori Hai'); return; } ADMIN_PRODUCTS.push({name:n,price:pr,base:bs,bv:bv,details:document.getElementById('pDetails').value||'',img:document.getElementById('pImg').value||'https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&q=80'}); saveAdmin(); alert('✅ Product Added'); loadAdmin(); }
-function delProduct(i){ if(!confirm('Delete?')) return; ADMIN_PRODUCTS.splice(i,1); saveAdmin(); loadAdmin(); }
 function sendReward(){ let m=document.getElementById('rMobile').value.trim(); let t=document.getElementById('rTitle').value.trim(); if(!m||!t){ alert('Mobile & Reward Zaroori Hai'); return; } let rw=JSON.parse(localStorage.getItem('mk_rewards')||'[]'); rw.push({mobile:m,title:t,status:document.getElementById('rStatus').value}); localStorage.setItem('mk_rewards',JSON.stringify(rw)); showNotif('Reward Sent To '+m); alert('✅ Reward Sent'); loadAdmin(); }
   function loadAdmin(){
  renderPlansControl(); renderRankControl(); renderProductsControl();
@@ -121,8 +137,8 @@ function sendReward(){ let m=document.getElementById('rMobile').value.trim(); le
  document.getElementById('aUsers').innerText=users.length; document.getElementById('aDep').innerText=pendDep; document.getElementById('aWith').innerText=pendWith; document.getElementById('aOrd').innerText=pendOrd;
  document.getElementById('aBV').innerText=users.reduce((s,u)=>s+(u.totalBV||0),0)+' BV';
  document.getElementById('notifCount').innerText='🔔 '+(pendDep+pendWith+pendOrd);
- // USERS
- document.getElementById('usersList').innerHTML=users.map((u,i)=>'<div class="card"><b>'+u.name+'</b> - '+u.mobile+'<br>Plan: '+u.pkg+' | Rank: '+(u.rank||'Bronze')+' | BV: '+(u.totalBV||0)+' BV | Balance: PKR '+(u.balance||0)+'<br><input id="uBal_'+i+'" type="number" value="'+(u.balance||0)+'" placeholder="New Balance"><button class="btnGold" onclick="updateUserBal('+i+')">Update Balance</button> <button class="btnRed" onclick="blockUser('+i+')">Block</button></div>').join('')||'No Users';
+ // USERS - BLOCK / UNBLOCK
+ document.getElementById('usersList').innerHTML=users.map((u,i)=>'<div class="card"><b>'+u.name+'</b> - '+u.mobile+'<br>Plan: '+u.pkg+' | Rank: '+(u.rank||'Bronze')+' | BV: '+(u.totalBV||0)+' BV | Balance: PKR '+(u.balance||0)+'<br>Status: '+(u.blocked?'🚫 BLOCKED':'✅ ACTIVE')+'<br><input id="uBal_'+i+'" type="number" value="'+(u.balance||0)+'" placeholder="New Balance"><button class="btnGold" onclick="updateUserBal('+i+')">Update Balance</button> '+(u.blocked?'<button class="btnGreen" onclick="unblockUser('+i+')">Unblock</button>':'<button class="btnRed" onclick="blockUser('+i+')">Block User</button>')+'</div>').join('')||'No Users';
  // DEPOSITS
  document.getElementById('depositsList').innerHTML=deps.map((d,i)=>'<div class="card">💰 PKR '+d.amount+' - '+d.mobile+' - Tx: '+d.tx+'<br>Status: '+d.status+'<br>'+(d.status==='Pending'?'<button class="btnGreen" onclick="approveDep('+i+')">Approve</button> <button class="btnRed" onclick="rejectDep('+i+')">Reject</button>':'')+'</div>').join('')||'No Deposits';
  // WITHDRAWS
@@ -131,19 +147,22 @@ function sendReward(){ let m=document.getElementById('rMobile').value.trim(); le
  document.getElementById('ordersList').innerHTML=os.map((o,i)=>'<div class="card">📦 '+o.product+' x '+o.qty+' - PKR '+o.total+' - BV: '+(o.bv||0)+' - '+o.mobile+'<br>'+o.name+' - '+o.address+' - '+o.city+'<br>Status: '+o.status+'<br>'+(o.status==='Pending'?'<button class="btnGreen" onclick="deliverOrder('+i+')">Delivered - BV + Earning Do</button> <button class="btnRed" onclick="rejectOrder('+i+')">Reject</button>':'')+'</div>').join('')||'No Orders';
  // REWARDS
  let rw=JSON.parse(localStorage.getItem('mk_rewards')||'[]'); document.getElementById('rewardControl').innerHTML=rw.map(r=>'<div class="card">🎁 '+r.title+' - '+r.mobile+' - '+r.status+'</div>').join('')||'No Rewards';
- // NOTIF
+ // NOTIFICATIONS
  let notifs=[]; deps.filter(d=>d.status==='Pending').forEach(d=>notifs.push('💰 New Deposit PKR '+d.amount+' - '+d.mobile)); ws.filter(w=>w.status==='Pending').forEach(w=>notifs.push('🏦 New Withdraw PKR '+w.amount+' - '+w.mobile)); os.filter(o=>o.status==='Pending').forEach(o=>notifs.push('📦 New Order '+o.product+' - '+o.mobile));
  document.getElementById('notifList').innerHTML=notifs.map(n=>'<div class="card">'+n+'</div>').join('')||'No New Notifications';
  if(notifs.length) showNotif(notifs[0]);
 }
 function updateUserBal(i){ let users=JSON.parse(localStorage.getItem('mk_users')||'[]'); let cur=JSON.parse(localStorage.getItem('mk_current')||'null'); if(cur && !users.find(u=>u.mobile===cur.mobile)) users.push(cur); let nb=parseInt(document.getElementById('uBal_'+i).value)||0; users[i].balance=nb; localStorage.setItem('mk_users',JSON.stringify(users)); if(cur && cur.mobile===users[i].mobile){ cur.balance=nb; localStorage.setItem('mk_current',JSON.stringify(cur)); } alert('✅ Balance Updated'); loadAdmin(); }
-function blockUser(i){ if(!confirm('Block This User?')) return; let users=JSON.parse(localStorage.getItem('mk_users')||'[]'); users[i].blocked=true; localStorage.setItem('mk_users',JSON.stringify(users)); alert('User Blocked'); loadAdmin(); }
+function blockUser(i){ if(!confirm('Block This User?')) return; let users=JSON.parse(localStorage.getItem('mk_users')||'[]'); let cur=JSON.parse(localStorage.getItem('mk_current')||'null'); if(cur && !users.find(u=>u.mobile===cur.mobile)) users.push(cur); users[i].blocked=true; localStorage.setItem('mk_users',JSON.stringify(users)); alert('🚫 User Blocked'); loadAdmin(); }
+function unblockUser(i){ let users=JSON.parse(localStorage.getItem('mk_users')||'[]'); let cur=JSON.parse(localStorage.getItem('mk_current')||'null'); if(cur && !users.find(u=>u.mobile===cur.mobile)) users.push(cur); users[i].blocked=false; localStorage.setItem('mk_users',JSON.stringify(users)); alert('✅ User Unblocked'); loadAdmin(); }
 function approveDep(i){ let deps=JSON.parse(localStorage.getItem('mk_deposits')||'[]'); deps[i].status='Approved'; localStorage.setItem('mk_deposits',JSON.stringify(deps)); let users=JSON.parse(localStorage.getItem('mk_users')||'[]'); let cur=JSON.parse(localStorage.getItem('mk_current')||'null'); let u=users.find(x=>x.mobile===deps[i].mobile); if(u){ u.balance=(u.balance||0)+deps[i].amount; } if(cur && cur.mobile===deps[i].mobile){ cur.balance=(cur.balance||0)+deps[i].amount; localStorage.setItem('mk_current',JSON.stringify(cur)); } localStorage.setItem('mk_users',JSON.stringify(users)); showNotif('Deposit Approved PKR '+deps[i].amount); loadAdmin(); }
 function rejectDep(i){ let deps=JSON.parse(localStorage.getItem('mk_deposits')||'[]'); deps[i].status='Rejected'; localStorage.setItem('mk_deposits',JSON.stringify(deps)); loadAdmin(); }
 function approveWith(i){ let ws=JSON.parse(localStorage.getItem('mk_withdraws')||'[]'); ws[i].status='Approved'; localStorage.setItem('mk_withdraws',JSON.stringify(ws)); let cur=JSON.parse(localStorage.getItem('mk_current')||'null'); if(cur && cur.mobile===ws[i].mobile){ cur.balance-=ws[i].amount; localStorage.setItem('mk_current',JSON.stringify(cur)); } showNotif('Withdraw Approved PKR '+ws[i].amount); loadAdmin(); }
 function rejectWith(i){ let ws=JSON.parse(localStorage.getItem('mk_withdraws')||'[]'); ws[i].status='Rejected'; localStorage.setItem('mk_withdraws',JSON.stringify(ws)); loadAdmin(); }
 function deliverOrder(i){ let os=JSON.parse(localStorage.getItem('mk_orders')||'[]'); os[i].status='Delivered'; localStorage.setItem('mk_orders',JSON.stringify(os)); let cur=JSON.parse(localStorage.getItem('mk_current')||'null'); if(cur && cur.mobile===os[i].mobile){ cur.totalBV=(cur.totalBV||0)+(os[i].bv||0); localStorage.setItem('mk_current',JSON.stringify(cur)); } let users=JSON.parse(localStorage.getItem('mk_users')||'[]'); let u=users.find(x=>x.mobile===os[i].mobile); if(u){ u.totalBV=(u.totalBV||0)+(os[i].bv||0); localStorage.setItem('mk_users',JSON.stringify(users)); } showNotif('Order Delivered - BV Added '+(os[i].bv||0)); loadAdmin(); }
 function rejectOrder(i){ let os=JSON.parse(localStorage.getItem('mk_orders')||'[]'); os[i].status='Rejected'; localStorage.setItem('mk_orders',JSON.stringify(os)); loadAdmin(); }
+// START
 document.getElementById('cTax').value=ADMIN_TAX;
+document.getElementById('wTaxInput').value=ADMIN_TAX;
 loadAdmin();
 </script></body></html>
