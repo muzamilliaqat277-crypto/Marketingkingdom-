@@ -1,204 +1,119 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Admin - MARKETING KINGDOM</title>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Admin Final - MARKETING KINGDOM - 100% Control</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#070707;color:#fff}
 header{background:#0f0f0f;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:2px solid #d4af37;position:sticky;top:0;z-index:100}
 .brand{color:#d4af37;font-weight:900;font-size:18px}.brand span{color:#fff}
 .page{display:none;padding-bottom:80px}.page.active{display:block}
 .card{margin:16px;padding:18px;background:#141414;border:1px solid #333;border-radius:14px;line-height:1.7}.card h2,.card h3{color:#d4af37}
-.card input,.card select,.card textarea{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ccc}
-.btnGold{background:linear-gradient(90deg,#d4af37,#f5d76e);color:#000;padding:14px;border:none;border-radius:12px;font-weight:900;width:100%;cursor:pointer}
-.btnWhite{background:#fff;color:#000;padding:12px;border:none;border-radius:12px;font-weight:800;width:100%;cursor:pointer;margin-top:10px}
-.btnRed{background:#ff3b30;color:#fff;padding:10px;border:none;border-radius:10px;font-weight:800;width:100%;cursor:pointer;margin-top:8px}
-.btnGreen{background:#25D366;color:#fff;padding:10px;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin:4px}
+.card input,.card select,.card textarea{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ccc;background:#fff;color:#000}
+.btnGold{background:linear-gradient(90deg,#d4af37,#f5d76e);color:#000;padding:12px;border:none;border-radius:10px;font-weight:900;width:100%;cursor:pointer;margin-top:8px}
+.btnWhite{background:#fff;color:#000;padding:10px;border:none;border-radius:10px;font-weight:800;width:100%;cursor:pointer;margin-top:8px}
+.btnRed{background:#e53935;color:#fff;padding:8px 12px;border:none;border-radius:8px;cursor:pointer;margin-top:6px}
+.btnGreen{background:#25D366;color:#fff;padding:8px 12px;border:none;border-radius:8px;cursor:pointer;margin-top:6px}
 .menuPro{display:flex;gap:10px;padding:12px;overflow:auto;background:#111;white-space:nowrap}.menuPro a{background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:10px 14px;color:#ddd;text-decoration:none;font-size:13px;cursor:pointer}.menuPro a.active{background:linear-gradient(90deg,#d4af37,#f5d76e);color:#000;font-weight:900}
-.planRow{display:flex;justify-content:space-between;padding:7px 0;font-size:14px;border-bottom:1px dashed #333}.planRow b{color:#fff}.planRow span{color:#d4af37;font-weight:800}
-.itemBox{background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:12px;margin:10px 0;display:flex;gap:10px;align-items:center}.itemBox img{width:60px;height:60px;object-fit:cover;border-radius:10px}
+label{font-size:13px;color:#d4af37;font-weight:800}.small{font-size:12px;color:#aaa}.item{border:1px dashed #444;padding:12px;border-radius:12px;margin:10px 0}
+.flexRow{display:flex;gap:8px;margin-top:8px}.flexRow button{flex:1}
 </style></head>
 <body>
-<header><div class="brand">ADMIN - MARKETING <span>KINGDOM</span></div><div><button onclick="doLogout()" style="background:#ff3b30;color:#fff;padding:8px 14px;border:none;border-radius:8px;font-weight:800;cursor:pointer">Logout</button></div></header>
-<div class="menuPro"><a id="m-dash" class="active" onclick="openPage('dashPage','m-dash')">📊 Dashboard</a><a id="m-notice" onclick="openPage('noticePage','m-notice')">📢 Notice Board</a><a id="m-prod" onclick="openPage('prodPage','m-prod')">🛒 Products</a><a id="m-box" onclick="openPage('boxPage','m-box')">📦 Boxes</a><a id="m-plan" onclick="openPage('planPage','m-plan')">👑 Plans - Level Wise</a><a id="m-rank" onclick="openPage('rankPage','m-rank')">🏆 Ranks</a><a id="m-landing" onclick="openPage('landingPage','m-landing')">🖼️ Landing / Logo / Icon</a><a id="m-users" onclick="openPage('usersPage','m-users')">👥 Users</a><a id="m-orders" onclick="openPage('ordersPage','m-orders')">📦 Orders</a><a id="m-wallet" onclick="openPage('walletPage','m-wallet')">💰 Wallet</a></div>
+<header><div class="brand">ADMIN - MARKETING <span>KINGDOM</span></div><div style="color:#d4af37;font-weight:800">100% Control - Muhammad Muzamil Liaqat</div></header>
+<div class="menuPro"><a id="m-dash" class="active" onclick="openPage('dashPage','m-dash')">📊 Dashboard</a><a id="m-plans" onclick="openPage('plansPage','m-plans')">👑 Plans</a><a id="m-products" onclick="openPage('productsPage','m-products')">🛒 Products</a><a id="m-pay" onclick="openPage('payPage','m-pay')">💳 Payment Methods</a><a id="m-with" onclick="openPage('withPage','m-with')">💰 Withdraw Fee</a><a id="m-ranks" onclick="openPage('ranksPage','m-ranks')">🏆 Ranks</a><a id="m-banner" onclick="openPage('bannerPage','m-banner')">🖼️ Banner</a><a id="m-notif" onclick="openPage('notifPage','m-notif')">🔔 Notification</a><a id="m-profile" onclick="openPage('profilePage','m-profile')">👤 Profile Default</a><a id="m-users" onclick="openPage('usersPage','m-users')">👥 Users</a><a id="m-dep" onclick="openPage('depPage','m-dep')">💳 Deposits</a><a id="m-wd" onclick="openPage('wdPage','m-wd')">💸 Withdraws</a><a id="m-orders" onclick="openPage('ordersPage','m-orders')">📦 Orders</a><a id="m-text" onclick="openPage('textPage','m-text')">✏️ Har Text</a></div>
 
-<div class="page active" id="dashPage"><div class="card"><h2>Dashboard - Total Control</h2><p>Total Users: <b id="dUsers">0</b> | Total Products: <b id="dProducts">0</b> | Total Orders: <b id="dOrders">0</b> | Pending Orders: <b id="dPending">0</b></p><p style="font-size:12px;color:#aaa">Admin Se Jo Badloge - Landing + User Dono Par Khud Update Hoga</p></div></div>
+<div class="page active" id="dashPage"><div class="card"><h2>Dashboard - Start Se Final</h2><p id="dashStats"></p><p class="small">Koi Default Product / Plan Nahi Hai - Sab Aap Admin Se Lagao Ge - Har Cheez Par Update / Renew / Delete Hai.</p></div></div>
 
-<div class="page" id="noticePage">
-<div class="card"><h3>📢 Notice Board - User Page - Image + Link - Full Control</h3>
-<label>Notice Text</label><input id="noticeInput" placeholder="Notice Text">
-<label>Notice Image - Link</label><input id="noticeImgInput" placeholder="Image Link - https://...">
-<label>Notice Image - Gallery Upload</label><button class="btnGold" onclick="document.getElementById('noticeGallery').click()">📷 Gallery Upload</button>
-<input type="file" id="noticeGallery" accept="image/*" style="display:none" onchange="uploadPic(event,'noticeImgInput','noticePreview')">
-<img id="noticePreview" style="width:100%;height:140px;object-fit:cover;border-radius:12px;display:none;margin-top:10px">
-<label>Notice Link - Click Par Kahan Jaye?</label><input id="noticeLinkInput" placeholder="https://... or mallPage / planPage">
-<button class="btnGold" onclick="saveNoticeBoard()">Save Notice Board</button>
-<button class="btnRed" onclick="deleteNoticeBoard()">🗑️ Delete Notice Board</button></div>
-<div class="card"><h3>📢 Landing Notice - Top Notice</h3><label>Landing Notice Text</label><input id="landingNoticeInput" placeholder="Landing Notice"><button class="btnGold" onclick="saveLandingNotice()">Save Landing Notice</button></div>
-</div>
+<!-- PLANS FINAL -->
+<div class="page" id="plansPage"><div class="card"><h2>👑 Plans - Add / Update / Renew / Delete</h2><p class="small">Earning = Samne Wale Ke Plan Se - Apne Plan Se Nahi</p>
+<label>Plan Name</label><input id="plName" placeholder="BASIC / STANDARD / PREMIUM / VIP">
+<label>Plan Price - PKR</label><input id="plPrice" type="number" placeholder="3500">
+<label>BV - Points</label><input id="plBV" type="number" placeholder="50">
+<label>PV - Points</label><input id="plPV" type="number" placeholder="1">
+<label>Plan Pic / Logo - Link</label><input id="plPic" placeholder="https://... plan pic link">
+<label>Team L1 %</label><input id="plL1" type="number" placeholder="10">
+<label>Team L2 %</label><input id="plL2" type="number" placeholder="5">
+<label>Team L3 %</label><input id="plL3" type="number" placeholder="2">
+<label>Product %</label><input id="plProd" type="number" placeholder="10">
+<button class="btnGold" onclick="addPlan()">+ Plan Add Karo</button></div><div id="plansListAdmin"></div></div>
 
-<div class="page" id="prodPage">
-<div class="card"><h3>🛒 Add New Product - Link + Gallery Both</h3>
-<label>Product Name - English</label><input id="pNameEn" placeholder="Product Name English">
-<label>Product Name - Urdu</label><input id="pNameUr" placeholder="Product Name Urdu">
-<label>Price - PKR</label><input id="pPrice" type="number" placeholder="1350">
-<label>BV</label><input id="pBV" type="number" placeholder="50">
-<label>PV</label><input id="pPV" type="number" placeholder="1">
-<label>Base - PKR - Earning Base</label><input id="pBase" type="number" placeholder="75">
-<label>Origin / Store</label><select id="pOrigin"><option>Pakistan</option><option>China</option></select>
-<label>Details</label><textarea id="pDetails" placeholder="Product Details"></textarea>
-<label>Product Image - Link</label><input id="pImg" placeholder="Image Link - https://...">
-<label>Product Image - Gallery Upload</label><button class="btnGold" onclick="document.getElementById('pGallery').click()">📷 Gallery Upload</button>
-<input type="file" id="pGallery" accept="image/*" style="display:none" onchange="uploadPic(event,'pImg','pPreview')">
-<img id="pPreview" style="width:100%;height:140px;object-fit:cover;border-radius:12px;display:none;margin-top:10px">
-<button class="btnGold" onclick="addProduct()">➕ Add Product</button></div>
-<div class="card"><h3>All Products - Edit / Delete</h3><div id="adminProductsList"></div></div>
-</div>
+<!-- PRODUCTS FINAL -->
+<div class="page" id="productsPage"><div class="card"><h2>🛒 Products - Add / Update / Renew / Delete</h2>
+<label>Product Name</label><input id="prName" placeholder="Beauty Serum">
+<label>Price - PKR</label><input id="prPrice" type="number" placeholder="1299">
+<label>Base - PKR</label><input id="prBase" type="number" placeholder="330">
+<label>BV - Points</label><input id="prBV" type="number" placeholder="80">
+<label>PV - Points</label><input id="prPV" type="number" placeholder="2.2">
+<label>Origin</label><select id="prOrigin"><option>Pakistan</option><option>China</option></select>
+<label>Pic Link</label><input id="prImg" placeholder="https://...">
+<label>Details</label><textarea id="prDetails" placeholder="Details"></textarea>
+<button class="btnGold" onclick="addProduct()">+ Product Add Karo</button></div><div id="productsListAdmin"></div></div>
 
-<div class="page" id="boxPage">
-<div class="card"><h3>📦 Add New Box - Any Box - Watch / Gift / Offer Box</h3>
-<label>Box Title</label><input id="boxTitle" placeholder="Box Title - Example: Watch Box">
-<label>Box Text</label><input id="boxText" placeholder="Box Text">
-<label>Box Image - Link</label><input id="boxImg" placeholder="Image Link">
-<label>Box Image - Gallery Upload</label><button class="btnGold" onclick="document.getElementById('boxGallery').click()">📷 Gallery Upload</button>
-<input type="file" id="boxGallery" accept="image/*" style="display:none" onchange="uploadPic(event,'boxImg','boxPreview')">
-<img id="boxPreview" style="width:100%;height:140px;object-fit:cover;border-radius:12px;display:none;margin-top:10px">
-<label>Box Link</label><input id="boxLink" placeholder="Box Link">
-<button class="btnGold" onclick="addBox()">➕ Add Box</button></div>
-<div class="card"><h3>All Boxes - Delete</h3><div id="adminBoxesList"></div></div>
-</div>
+<div class="page" id="payPage"><div class="card"><h2>💳 Payment Methods - Add / Delete</h2><p class="small">Abhi Sirf 2 - EasyPaisa 03108526104 + UBL 1360316410388 - Muhammad Muzamil Liaqat - JazzCash Yahan Se Add Karo Ge</p>
+<label>Method Name</label><input id="payName" placeholder="JazzCash">
+<label>Account Title</label><input id="payTitle" placeholder="Muhammad Muzamil Liaqat">
+<label>Account Number</label><input id="payNum" placeholder="0310xxxxxxx">
+<button class="btnGold" onclick="addPayMethod()">+ Method Add Karo</button></div><div id="payListAdmin"></div></div>
 
-<div class="page" id="planPage">
-<div class="card"><h3>👑 Plans - Level Wise - Full Control</h3>
-<label>Plan Name</label><input id="planName" placeholder="Plan Name - Prime / Gold / My Plan">
-<label>Plan Price - PKR</label><input id="planPrice" type="number" placeholder="5000">
-<label>BV</label><input id="planBV" type="number" placeholder="100">
-<label>PV</label><input id="planPV" type="number" placeholder="1.5">
-<label>Team L1 %</label><input id="planTeam1" type="number" placeholder="10">
-<label>Team L2 %</label><input id="planTeam2" type="number" placeholder="5">
-<label>Team L3 %</label><input id="planTeam3" type="number" placeholder="3">
-<label>Product L1 %</label><input id="planProd1" type="number" placeholder="10">
-<label>Product L2 %</label><input id="planProd2" type="number" placeholder="5">
-<label>Product L3 %</label><input id="planProd3" type="number" placeholder="3">
-<button class="btnGold" onclick="addPlan()">➕ Add / Update Plan</button></div>
-<div class="card"><h3>All Plans - Delete</h3><div id="adminPlansList"></div></div>
-</div>
+<div class="page" id="withPage"><div class="card"><h2>💰 Withdraw Fee % - Aapka Control</h2><label>Withdraw Fee %</label><input id="withFeeInput" type="number" placeholder="5"><button class="btnGold" onclick="saveWithdrawFee()">Save Karo</button><p id="withFeeShow"></p></div></div>
 
-<div class="page" id="rankPage">
-<div class="card"><h3>🏆 Ranks - Full Control - Logo / Icon</h3>
-<label>Rank Name</label><input id="rankName" placeholder="Rank Name - Bronze / Silver / Gold">
-<label>Need BV</label><input id="rankBV" type="number" placeholder="500">
-<label>Bonus - PKR</label><input id="rankBonus" type="number" placeholder="2000">
-<label>Reward / Gift</label><input id="rankReward" placeholder="Watch Gift / Mobile Gift">
-<label>Rank Logo / Icon - Link</label><input id="rankIcon" placeholder="Icon Link - https://...">
-<label>Rank Logo / Icon - Gallery Upload</label><button class="btnGold" onclick="document.getElementById('rankGallery').click()">📷 Gallery Upload</button>
-<input type="file" id="rankGallery" accept="image/*" style="display:none" onchange="uploadPic(event,'rankIcon','rankPreview')">
-<img id="rankPreview" style="width:80px;height:80px;object-fit:cover;border-radius:50%;display:none;margin-top:10px">
-<button class="btnGold" onclick="addRank()">➕ Add Rank</button></div>
-<div class="card"><h3>All Ranks - Delete</h3><div id="adminRanksList"></div></div>
-</div>
+<div class="page" id="ranksPage"><div class="card"><h2>🏆 Ranks - Add / Update / Delete</h2>
+<label>Rank Name</label><input id="rkName" placeholder="Silver"><label>Need BV</label><input id="rkBV" type="number" placeholder="500"><label>Bonus PKR</label><input id="rkBonus" type="number" placeholder="2000"><label>Gift</label><input id="rkGift" placeholder="Watch Gift"><button class="btnGold" onclick="addRank()">+ Rank Add Karo</button></div><div id="ranksListAdmin"></div></div>
 
-<div class="page" id="landingPage">
-<div class="card"><h3>🖼️ Landing / Logo / Icon / Signal Set - Full Control</h3>
-<label>Website Logo - Link</label><input id="logoInput" placeholder="Logo Link">
-<label>Website Logo - Gallery Upload</label><button class="btnGold" onclick="document.getElementById('logoGallery').click()">📷 Gallery Upload Logo</button>
-<input type="file" id="logoGallery" accept="image/*" style="display:none" onchange="uploadPic(event,'logoInput','logoPreview')">
-<img id="logoPreview" style="width:120px;height:120px;object-fit:cover;border-radius:12px;display:none;margin-top:10px">
-<label>Landing Banner - Link</label><input id="bannerInput" placeholder="Banner Link">
-<label>Landing Banner - Gallery Upload</label><button class="btnGold" onclick="document.getElementById('bannerGallery').click()">📷 Gallery Upload Banner</button>
-<input type="file" id="bannerGallery" accept="image/*" style="display:none" onchange="uploadPic(event,'bannerInput','bannerPreview')">
-<img id="bannerPreview" style="width:100%;height:120px;object-fit:cover;border-radius:12px;display:none;margin-top:10px">
-<label>Landing Title</label><input id="landingTitleInput" placeholder="Welcome to MARKETING KINGDOM">
-<label>Footer Text</label><input id="footerInput" placeholder="MARKETING KINGDOM - Lahore - WhatsApp 03108526104">
-<label>Top Store Label</label><input id="topStoreInput" placeholder="🇵🇰 Pakistan Store">
-<label>Signal Set - CEO Signal / Message</label><textarea id="ceoTextInput" placeholder="CEO Message"></textarea>
-<label>CEO Image - Link</label><input id="ceoImgInput" placeholder="CEO Image Link">
-<label>CEO Image - Gallery Upload</label><button class="btnGold" onclick="document.getElementById('ceoGallery').click()">📷 Gallery Upload CEO</button>
-<input type="file" id="ceoGallery" accept="image/*" style="display:none" onchange="uploadPic(event,'ceoImgInput','ceoPreview')">
-<img id="ceoPreview" style="width:80px;height:80px;object-fit:cover;border-radius:50%;display:none;margin-top:10px">
-<label>About Us Text</label><textarea id="aboutInput" placeholder="About Us"></textarea>
-<button class="btnGold" onclick="saveLanding()">Save Landing / Logo / Icon</button></div>
-</div>
+<div class="page" id="bannerPage"><div class="card"><h2>🖼️ Banner / Notice - Har Dot Control</h2><label>Title</label><input id="ntTitle" placeholder="Notice"><label>Text</label><textarea id="ntText" placeholder="Premium Products..."></textarea><label>Pic Link</label><input id="ntImg" placeholder="https://..."><label>Button Link</label><input id="ntLink" placeholder="https://..."><button class="btnGold" onclick="saveNotice()">Banner Save Karo</button></div></div>
 
-<div class="page" id="usersPage"><div class="card"><h2>👥 All Users - Block / Delete / Balance</h2><div id="adminUsersList"></div></div></div>
-<div class="page" id="ordersPage"><div class="card"><h2>📦 All Orders - Approve / Delivered</h2><div id="adminOrdersList"></div></div></div>
-<div class="page" id="walletPage"><div class="card"><h2>💰 Deposits / Withdraws / Plan Requests</h2><h3>Deposits</h3><div id="adminDepositsList"></div><h3>Withdraws</h3><div id="adminWithdrawsList"></div><h3>Plan Requests</h3><div id="adminPlanReqList"></div></div></div>
+<div class="page" id="notifPage"><div class="card"><h2>🔔 Notification - Sab Ko</h2><label>Text</label><textarea id="notifText" placeholder="New Plan Added..."></textarea><button class="btnGold" onclick="sendNotif()">Sab Ko Bhejo 🔔</button></div><div id="notifListAdmin"></div></div>
+
+<div class="page" id="profilePage"><div class="card"><h2>👤 Profile Default - Cover + DP</h2><label>Default Cover Link</label><input id="defCover" placeholder="https://..."><label>Default DP Link</label><input id="defDP" placeholder="https://..."><button class="btnGold" onclick="saveProfileDefault()">Save Karo</button></div></div>
+
+<div class="page" id="usersPage"><div class="card"><h2>👥 Users</h2></div><div id="usersListAdmin"></div></div>
+<div class="page" id="depPage"><div class="card"><h2>💳 Deposits - Approve / Reject</h2></div><div id="depListAdmin"></div></div>
+<div class="page" id="wdPage"><div class="card"><h2>💸 Withdraws - Approve / Reject</h2></div><div id="wdListAdmin"></div></div>
+<div class="page" id="ordersPage"><div class="card"><h2>📦 Orders - Delivered Karte Hi Earning Khulegi</h2></div><div id="ordersListAdmin"></div></div>
+<div class="page" id="textPage"><div class="card"><h2>✏️ Har Text Edit</h2><label>App Name</label><input id="txtAppName" placeholder="MARKETING KINGDOM"><label>WhatsApp</label><input id="txtWhats" placeholder="923108526104"><label>Home Text</label><textarea id="txtHome" placeholder="Premium Products..."></textarea><button class="btnGold" onclick="saveTexts()">Save Karo</button></div></div>
 
 <script>
 function openPage(id,menuId){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); document.querySelectorAll('.menuPro a').forEach(a=>a.classList.remove('active')); if(menuId) document.getElementById(menuId).classList.add('active'); window.scrollTo(0,0); renderAll(); }
-function uploadPic(e,inputId,previewId){
-  let f=e.target.files[0]; if(!f) return;
-  let r=new FileReader();
-  r.onload=function(){ document.getElementById(inputId).value=r.result; let im=document.getElementById(previewId); im.src=r.result; im.style.display='block'; };
-  r.readAsDataURL(f);
-}
-function saveNoticeBoard(){
-  localStorage.setItem('mk_notice_board', JSON.stringify({text:document.getElementById('noticeInput').value,img:document.getElementById('noticeImgInput').value,link:document.getElementById('noticeLinkInput').value}));
-  alert('Notice Board Saved - User Page Par Aa Gaya');
-}
-function deleteNoticeBoard(){ if(!confirm('Notice Board Delete Karna Hai?')) return; localStorage.removeItem('mk_notice_board'); alert('Notice Board Deleted'); }
-function saveLandingNotice(){ let l=JSON.parse(localStorage.getItem('mk_landing')||'{}'); l.notice=document.getElementById('landingNoticeInput').value; localStorage.setItem('mk_landing',JSON.stringify(l)); alert('Landing Notice Saved'); }
-function saveLanding(){
-  let l=JSON.parse(localStorage.getItem('mk_landing')||'{}');
-  l.logo=document.getElementById('logoInput').value; l.banner=document.getElementById('bannerInput').value; l.title=document.getElementById('landingTitleInput').value; l.footer=document.getElementById('footerInput').value; l.topStore=document.getElementById('topStoreInput').value;
-  localStorage.setItem('mk_landing',JSON.stringify(l));
-  localStorage.setItem('mk_ceo',JSON.stringify({text:document.getElementById('ceoTextInput').value,img:document.getElementById('ceoImgInput').value}));
-  localStorage.setItem('mk_pages',JSON.stringify({about:document.getElementById('aboutInput').value}));
-  alert('Landing / Logo / Icon Saved');
-}
-function addProduct(){
-  let list=JSON.parse(localStorage.getItem('mk_admin_products')||'[]');
-  list.push({nameEn:document.getElementById('pNameEn').value,nameUr:document.getElementById('pNameUr').value,name:document.getElementById('pNameEn').value,price:Number(document.getElementById('pPrice').value||0),bv:Number(document.getElementById('pBV').value||0),pv:Number(document.getElementById('pPV').value||0),base:Number(document.getElementById('pBase').value||0),origin:document.getElementById('pOrigin').value,store:document.getElementById('pOrigin').value,details:document.getElementById('pDetails').value,img:document.getElementById('pImg').value});
-  localStorage.setItem('mk_admin_products',JSON.stringify(list)); alert('Product Added'); renderAll();
-}
-function deleteProduct(i){ if(!confirm('Product Delete Karna Hai?')) return; let list=JSON.parse(localStorage.getItem('mk_admin_products')||'[]'); list.splice(i,1); localStorage.setItem('mk_admin_products',JSON.stringify(list)); renderAll(); }
-function addBox(){
-  let list=JSON.parse(localStorage.getItem('mk_admin_boxes')||'[]');
-  list.push({title:document.getElementById('boxTitle').value,text:document.getElementById('boxText').value,img:document.getElementById('boxImg').value,link:document.getElementById('boxLink').value});
-  localStorage.setItem('mk_admin_boxes',JSON.stringify(list)); alert('Box Added'); renderAll();
-}
-function deleteBox(i){ if(!confirm('Box Delete Karna Hai?')) return; let list=JSON.parse(localStorage.getItem('mk_admin_boxes')||'[]'); list.splice(i,1); localStorage.setItem('mk_admin_boxes',JSON.stringify(list)); renderAll(); }
-function addPlan(){
-  let plans=JSON.parse(localStorage.getItem('mk_admin_plans')||'{}');
-  let key=document.getElementById('planName').value.toLowerCase().replace(/ /g,'');
-  plans[key]={name:document.getElementById('planName').value,price:Number(document.getElementById('planPrice').value||0),bv:Number(document.getElementById('planBV').value||0),pv:Number(document.getElementById('planPV').value||0),team:[Number(document.getElementById('planTeam1').value||0),Number(document.getElementById('planTeam2').value||0),Number(document.getElementById('planTeam3').value||0)],product:[Number(document.getElementById('planProd1').value||0),Number(document.getElementById('planProd2').value||0),Number(document.getElementById('planProd3').value||0)]};
-  localStorage.setItem('mk_admin_plans',JSON.stringify(plans)); alert('Plan Saved - Level Wise'); renderAll();
-}
-function deletePlan(k){ if(!confirm('Plan Delete Karna Hai?')) return; let plans=JSON.parse(localStorage.getItem('mk_admin_plans')||'{}'); delete plans[k]; localStorage.setItem('mk_admin_plans',JSON.stringify(plans)); renderAll(); }
-function addRank(){
-  let list=JSON.parse(localStorage.getItem('mk_admin_ranks')||'[]');
-  list.push({name:document.getElementById('rankName').value,bv:Number(document.getElementById('rankBV').value||0),bonus:Number(document.getElementById('rankBonus').value||0),reward:document.getElementById('rankReward').value,icon:document.getElementById('rankIcon').value});
-  localStorage.setItem('mk_admin_ranks',JSON.stringify(list)); alert('Rank Added'); renderAll();
-}
-function deleteRank(i){ if(!confirm('Rank Delete Karna Hai?')) return; let list=JSON.parse(localStorage.getItem('mk_admin_ranks')||'[]'); list.splice(i,1); localStorage.setItem('mk_admin_ranks',JSON.stringify(list)); renderAll(); }
-function blockUser(i){ let u=JSON.parse(localStorage.getItem('mk_users')||'[]'); u[i].blocked=!u[i].blocked; localStorage.setItem('mk_users',JSON.stringify(u)); renderAll(); }
-function deleteUser(i){ if(!confirm('User Delete Karna Hai?')) return; let u=JSON.parse(localStorage.getItem('mk_users')||'[]'); u.splice(i,1); localStorage.setItem('mk_users',JSON.stringify(u)); renderAll(); }
-function addBalance(i){ let amt=prompt('Add Balance Amount?'); if(!amt) return; let u=JSON.parse(localStorage.getItem('mk_users')||'[]'); u[i].balance=(u[i].balance||0)+Number(amt); localStorage.setItem('mk_users',JSON.stringify(u)); renderAll(); }
-function approveOrder(i,status){ let o=JSON.parse(localStorage.getItem('mk_orders')||'[]'); o[i].status=status; if(status==='Delivered'){ let users=JSON.parse(localStorage.getItem('mk_users')||'[]'); let user=users.find(x=>x.mobile===o[i].mobile); if(user){ let products=JSON.parse(localStorage.getItem('mk_admin_products')||'[]'); let prod=products.find(p=>p.nameEn===o[i].product||p.name===o[i].product); if(prod){ user.totalBV=(user.totalBV||0)+ (prod.bv||0)*o[i].qty; } localStorage.setItem('mk_users',JSON.stringify(users)); } } localStorage.setItem('mk_orders',JSON.stringify(o)); renderAll(); }
-function approveDeposit(i,ok){ let d=JSON.parse(localStorage.getItem('mk_deposits')||'[]'); let item=d[i]; if(ok){ let users=JSON.parse(localStorage.getItem('mk_users')||'[]'); let u=users.find(x=>x.mobile===item.mobile); if(u){ u.balance=(u.balance||0)+Number(item.amount); localStorage.setItem('mk_users',JSON.stringify(u)); } } d.splice(i,1); localStorage.setItem('mk_deposits',JSON.stringify(d)); renderAll(); }
-function approveWithdraw(i,ok){ let w=JSON.parse(localStorage.getItem('mk_withdraws')||'[]'); let item=w[i]; if(ok){ let users=JSON.parse(localStorage.getItem('mk_users')||'[]'); let u=users.find(x=>x.mobile===item.mobile); if(u){ u.balance=Math.max(0,(u.balance||0)-Number(item.amount)); localStorage.setItem('mk_users',JSON.stringify(u)); } } w.splice(i,1); localStorage.setItem('mk_withdraws',JSON.stringify(w)); renderAll(); }
-function approvePlanReq(i,ok){ let r=JSON.parse(localStorage.getItem('mk_plan_requests')||'[]'); let item=r[i]; if(ok){ let users=JSON.parse(localStorage.getItem('mk_users')||'[]'); let u=users.find(x=>x.mobile===item.mobile); if(u){ u.pkg=item.plan; localStorage.setItem('mk_users',JSON.stringify(users)); } } r.splice(i,1); localStorage.setItem('mk_plan_requests',JSON.stringify(r)); renderAll(); }
-function doLogout(){ window.location.href='landing.html'; }
-function renderAll(){
-  let users=JSON.parse(localStorage.getItem('mk_users')||'[]');
-  let products=JSON.parse(localStorage.getItem('mk_admin_products')||'[]');
-  let orders=JSON.parse(localStorage.getItem('mk_orders')||'[]');
-  document.getElementById('dUsers').innerText=users.length;
-  document.getElementById('dProducts').innerText=products.length;
-  document.getElementById('dOrders').innerText=orders.length;
-  document.getElementById('dPending').innerText=orders.filter(o=>o.status.includes('Pending')).length;
-  document.getElementById('adminProductsList').innerHTML=products.map((p,i)=>'<div class="itemBox"><img src="'+p.img+'"><div style="flex:1"><b>'+p.nameEn+'</b><br>PKR '+p.price+' | BV '+p.bv+' | PV '+p.pv+' | Base '+p.base+' | '+p.origin+'</div><button class="btnRed" style="width:auto" onclick="deleteProduct('+i+')">Delete</button></div>').join('')||'No Products';
-  let boxes=JSON.parse(localStorage.getItem('mk_admin_boxes')||'[]');
-  document.getElementById('adminBoxesList').innerHTML=boxes.map((b,i)=>'<div class="itemBox"><img src="'+b.img+'"><div style="flex:1"><b>'+b.title+'</b><br>'+b.text+'</div><button class="btnRed" style="width:auto" onclick="deleteBox('+i+')">Delete</button></div>').join('')||'No Boxes';
-  let plans=JSON.parse(localStorage.getItem('mk_admin_plans')||'{}');
-  document.getElementById('adminPlansList').innerHTML=Object.keys(plans).map(k=>'<div class="itemBox"><div style="flex:1"><b>'+plans[k].name+'</b> - PKR '+plans[k].price+' | BV '+plans[k].bv+' | PV '+plans[k].pv+'<br>Team L1 '+plans[k].team[0]+'% L2 '+plans[k].team[1]+'% L3 '+plans[k].team[2]+'% | Product L1 '+plans[k].product[0]+'% L2 '+plans[k].product[1]+'% L3 '+plans[k].product[2]+'%</div><button class="btnRed" style="width:auto" onclick="deletePlan(\''+k+'\')">Delete</button></div>').join('')||'No Plans - Default Plans Chal Rahe Hain';
-  let ranks=JSON.parse(localStorage.getItem('mk_admin_ranks')||'[]');
-  document.getElementById('adminRanksList').innerHTML=ranks.map((r,i)=>'<div class="itemBox"><img src="'+(r.icon||'https://via.placeholder.com/60')+'"><div style="flex:1"><b>'+r.name+'</b> - Need '+r.bv+' BV | Bonus '+r.bonus+' | '+r.reward+'</div><button class="btnRed" style="width:auto" onclick="deleteRank('+i+')">Delete</button></div>').join('')||'No Ranks - Default Ranks Chal Rahe Hain';
-  document.getElementById('adminUsersList').innerHTML=users.map((u,i)=>'<div class="itemBox"><div style="flex:1"><b>'+u.name+'</b> - '+u.mobile+'<br>I-Code: '+u.icode+' | Plan: '+u.pkg+' | Balance: '+(u.balance||0)+' | BV: '+(u.totalBV||0)+' | '+(u.blocked?'Blocked':'Active')+'</div><button class="btnGreen" onclick="addBalance('+i+')">+ Balance</button><button class="btnGreen" onclick="blockUser('+i+')">Block / Unblock</button><button class="btnRed" style="width:auto" onclick="deleteUser('+i+')">Delete</button></div>').join('')||'No Users';
-  document.getElementById('adminOrdersList').innerHTML=orders.map((o,i)=>'<div class="itemBox"><div style="flex:1"><b>'+o.product+'</b> - '+o.name+' - PKR '+o.total+' | Qty '+o.qty+' | '+o.status+'<br>'+o.address+'</div><button class="btnGreen" onclick="approveOrder('+i+',\'Approved\')">Approve</button><button class="btnGreen" onclick="approveOrder('+i+',\'Delivered\')">Delivered</button></div>').join('')||'No Orders';
-  let deps=JSON.parse(localStorage.getItem('mk_deposits')||'[]');
-  document.getElementById('adminDepositsList').innerHTML=deps.map((d,i)=>'<div class="itemBox"><div style="flex:1"><b>'+d.name+'</b> - PKR '+d.amount+' | Tx: '+d.tx+'</div><button class="btnGreen" onclick="approveDeposit('+i+',true)">Approve</button><button class="btnRed" style="width:auto" onclick="approveDeposit('+i+',false)">Reject</button></div>').join('')||'No Deposits';
-  let withs=JSON.parse(localStorage.getItem('mk_withdraws')||'[]');
-  document.getElementById('adminWithdrawsList').innerHTML=withs.map((w,i)=>'<div class="itemBox"><div style="flex:1"><b>'+w.name+'</b> - PKR '+w.amount+' | '+w.account+'</div><button class="btnGreen" onclick="approveWithdraw('+i+',true)">Approve</button><button class="btnRed" style="width:auto" onclick="approveWithdraw('+i+',false)">Reject</button></div>').join('')||'No Withdraws';
-  let prs=JSON.parse(localStorage.getItem('mk_plan_requests')||'[]');
-  document.getElementById('adminPlanReqList').innerHTML=prs.map((p,i)=>'<div class="itemBox"><div style="flex:1"><b>'+p.name+'</b> - '+p.plan+' - PKR '+p.price+'</div><button class="btnGreen" onclick="approvePlanReq('+i+',true)">Approve</button><button class="btnRed" style="width:auto" onclick="approvePlanReq('+i+',false)">Reject</button></div>').join('')||'No Plan Requests';
-}
-  renderAll()
-  </script></body></html>
-                                                                                                                                                                                                                                                                               
+function getPlans(){ return JSON.parse(localStorage.getItem('mk_admin_plans')||'[]'); }
+function savePlans(a){ localStorage.setItem('mk_admin_plans',JSON.stringify(a)); }
+function getProducts(){ return JSON.parse(localStorage.getItem('mk_admin_products')||'[]'); }
+function saveProducts(a){ localStorage.setItem('mk_admin_products',JSON.stringify(a)); }
+function getPay(){ let m=JSON.parse(localStorage.getItem('mk_admin_payment_methods')||'null'); if(!m) return [{name:'EasyPaisa',title:'Muhammad Muzamil Liaqat',number:'03108526104',color:'#25D366'},{name:'UBL Bank',title:'Muhammad Muzamil Liaqat',number:'1360316410388',color:'#d4af37'}]; return m; }
+function savePay(a){ localStorage.setItem('mk_admin_payment_methods',JSON.stringify(a)); }
+function getRanks(){ return JSON.parse(localStorage.getItem('mk_admin_ranks')||'[]'); }
+function saveRanks(a){ localStorage.setItem('mk_admin_ranks',JSON.stringify(a)); }
+// PLANS - ADD / UPDATE / RENEW / DELETE
+function addPlan(){ let n=document.getElementById('plName').value.trim(); if(!n){alert('Plan Name Likho');return;} let a=getPlans(); a.push({name:n,price:Number(document.getElementById('plPrice').value||0),bv:Number(document.getElementById('plBV').value||0),pv:Number(document.getElementById('plPV').value||0),pic:document.getElementById('plPic').value.trim(),l1:Number(document.getElementById('plL1').value||0),l2:Number(document.getElementById('plL2').value||0),l3:Number(document.getElementById('plL3').value||0),productL1:Number(document.getElementById('plProd').value||0)}); savePlans(a); alert('Plan Add Ho Gaya'); renderAll(); }
+function editPlan(i){ let a=getPlans(); let p=a[i]; let np=prompt('New Price',p.price); if(np===null) return; let nbv=prompt('New BV',p.bv); if(nbv===null) return; let npv=prompt('New PV',p.pv); if(npv===null) return; let npic=prompt('New Pic Link',p.pic||''); if(npic===null) return; let nl1=prompt('New L1 %',p.l1); if(nl1===null) return; let nl2=prompt('New L2 %',p.l2); if(nl2===null) return; let nl3=prompt('New L3 %',p.l3); if(nl3===null) return; p.price=Number(np); p.bv=Number(nbv); p.pv=Number(npv); p.pic=npic; p.l1=Number(nl1); p.l2=Number(nl2); p.l3=Number(nl3); savePlans(a); alert('Plan Update Ho Gaya'); renderAll(); }
+function renewPlan(i){ if(!confirm('Plan Renew Karna Hai?')) return; let a=getPlans(); a[i].renewedAt=new Date().toLocaleString(); savePlans(a); alert('Plan Renew Ho Gaya - '+a[i].name); renderAll(); }
+function deletePlan(i){ if(!confirm('Plan Delete Karna Hai? User Se Bhi Hat Jayega')) return; let a=getPlans(); a.splice(i,1); savePlans(a); renderAll(); }
+function renderPlansAdmin(){ let a=getPlans(); document.getElementById('plansListAdmin').innerHTML=a.map((p,i)=>`<div class="item"><b>${p.name}</b> - PKR ${p.price} - BV ${p.bv} - PV ${p.pv} - L1 ${p.l1}% L2 ${p.l2}% L3 ${p.l3}% - Product ${p.productL1}%<br>${p.pic?`<img src="${p.pic}" style="width:100%;height:120px;object-fit:cover;border-radius:10px">`:''}<div class="flexRow"><button class="btnWhite" onclick="editPlan(${i})">✏️ Update</button><button class="btnGold" onclick="renewPlan(${i})">🔄 Renew</button><button class="btnRed" onclick="deletePlan(${i})">🗑️ Delete</button></div></div>`).join('')||'<p style="padding:16px">Koi Plan Nahi - Upar Se Add Karo - FREE, BASIC 3500, STANDARD 7000, PREMIUM 14000, VIP 28000</p>'; }
+// PRODUCTS - ADD / UPDATE / RENEW / DELETE
+function addProduct(){ let n=document.getElementById('prName').value.trim(); if(!n){alert('Product Name Likho');return;} let a=getProducts(); a.push({name:n,price:Number(document.getElementById('prPrice').value||0),base:Number(document.getElementById('prBase').value||0),bv:Number(document.getElementById('prBV').value||0),pv:Number(document.getElementById('prPV').value||0),origin:document.getElementById('prOrigin').value,img:document.getElementById('prImg').value.trim(),details:document.getElementById('prDetails').value}); saveProducts(a); alert('Product Add Ho Gaya'); renderAll(); }
+function editProduct(i){ let a=getProducts(); let p=a[i]; let np=prompt('New Price',p.price); if(np===null) return; let nb=prompt('New Base',p.base); if(nb===null) return; let nbv=prompt('New BV',p.bv); if(nbv===null) return; let npv=prompt('New PV',p.pv); if(npv===null) return; let nimg=prompt('New Pic Link',p.img); if(nimg===null) return; p.price=Number(np); p.base=Number(nb); p.bv=Number(nbv); p.pv=Number(npv); p.img=nimg; saveProducts(a); alert('Product Update Ho Gaya'); renderAll(); }
+function renewProduct(i){ if(!confirm('Product Renew Karna Hai?')) return; let a=getProducts(); a[i].renewedAt=new Date().toLocaleString(); saveProducts(a); alert('Product Renew Ho Gaya - '+a[i].name); renderAll(); }
+function deleteProduct(i){ if(!confirm('Product Delete Karna Hai? User Se Bhi Hat Jayega')) return; let a=getProducts(); a.splice(i,1); saveProducts(a); renderAll(); }
+function renderProductsAdmin(){ let a=getProducts(); document.getElementById('productsListAdmin').innerHTML=a.map((p,i)=>`<div class="item"><b>${p.name}</b> - PKR ${p.price} - Base ${p.base} - BV ${p.bv} - PV ${p.pv} - ${p.origin}<br>${p.img?`<img src="${p.img}" style="width:100%;height:120px;object-fit:cover;border-radius:10px">`:''}<div class="flexRow"><button class="btnWhite" onclick="editProduct(${i})">✏️ Update</button><button class="btnGold" onclick="renewProduct(${i})">🔄 Renew</button><button class="btnRed" onclick="deleteProduct(${i})">🗑️ Delete</button></div></div>`).join('')||'<p style="padding:16px">Koi Product Nahi - Upar Se Add Karo - User Me Sirf Yehi Nazar Aayega, Koi Default Nahi Hai</p>'; }
+function addPayMethod(){ let n=document.getElementById('payName').value.trim(); if(!n){alert('Method Name Likho');return;} let a=getPay(); a.push({name:n,title:document.getElementById('payTitle').value||'Muhammad Muzamil Liaqat',number:document.getElementById('payNum').value,color:'#d4af37'}); savePay(a); alert('Method Add Ho Gaya'); renderAll(); }
+function deletePay(i){ if(!confirm('Delete Method?')) return; let a=getPay(); a.splice(i,1); savePay(a); renderAll(); }
+function renderPayAdmin(){ let a=getPay(); document.getElementById('payListAdmin').innerHTML=a.map((m,i)=>`<div class="item"><b>${m.name}</b> - ${m.title} - ${m.number}<button class="btnRed" onclick="deletePay(${i})">Delete</button></div>`).join(''); }
+function saveWithdrawFee(){ let f=Number(document.getElementById('withFeeInput').value||0); localStorage.setItem('mk_admin_withdraw_fee',JSON.stringify(f)); document.getElementById('withFeeShow').innerText='Saved Fee: '+f+'%'; alert('Withdraw Fee Save: '+f+'%'); }
+function renderWithdrawFee(){ document.getElementById('withFeeShow').innerText='Current Fee: '+Number(JSON.parse(localStorage.getItem('mk_admin_withdraw_fee')||'0'))+'%'; }
+function addRank(){ let n=document.getElementById('rkName').value.trim(); if(!n){alert('Rank Name Likho');return;} let a=getRanks(); a.push({name:n,bv:Number(document.getElementById('rkBV').value||0),bonus:Number(document.getElementById('rkBonus').value||0),reward:document.getElementById('rkGift').value}); saveRanks(a); alert('Rank Add Ho Gaya'); renderAll(); }
+function deleteRank(i){ if(!confirm('Delete Rank?')) return; let a=getRanks(); a.splice(i,1); saveRanks(a); renderAll(); }
+function renderRanksAdmin(){ let a=getRanks(); document.getElementById('ranksListAdmin').innerHTML=a.map((r,i)=>`<div class="item"><b>${r.name}</b> - Need ${r.bv} BV - Bonus PKR ${r.bonus} - Gift: ${r.reward}<button class="btnRed" onclick="deleteRank(${i})">Delete</button></div>`).join('')||'<p style="padding:16px">Koi Rank Nahi</p>'; }
+function saveNotice(){ let n={title:document.getElementById('ntTitle').value,text:document.getElementById('ntText').value,img:document.getElementById('ntImg').value,link:document.getElementById('ntLink').value}; localStorage.setItem('mk_notice_board',JSON.stringify(n)); alert('Banner Save Ho Gaya'); }
+function sendNotif(){ let t=document.getElementById('notifText').value.trim(); if(!t){alert('Notification Likho');return;} let a=JSON.parse(localStorage.getItem('mk_notifications')||'[]'); a.unshift({text:t,date:new Date().toLocaleString()}); localStorage.setItem('mk_notifications',JSON.stringify(a)); alert('Notification Sab Ko Bhej Di'); renderAll(); document.getElementById('notifText').value=''; }
+function renderNotifAdmin(){ let a=JSON.parse(localStorage.getItem('mk_notifications')||'[]'); document.getElementById('notifListAdmin').innerHTML=a.map(x=>`<div class="item">🔔 ${x.text}<br><span class="small">${x.date}</span></div>`).join('')||'<p style="padding:16px">Koi Notification Nahi</p>'; }
+function saveProfileDefault(){ let o={cover:document.getElementById('defCover').value,dp:document.getElementById('defDP').value}; localStorage.setItem('mk_admin_profile',JSON.stringify(o)); alert('Default Cover + DP Save Ho Gaya'); }
+function saveTexts(){ let o={app:document.getElementById('txtAppName').value,whats:document.getElementById('txtWhats').value,home:document.getElementById('txtHome').value}; localStorage.setItem('mk_admin_texts',JSON.stringify(o)); alert('Sab Texts Save Ho Gaye'); }
+function renderUsers(){ let u=JSON.parse(localStorage.getItem('mk_users')||'[]'); document.getElementById('usersListAdmin').innerHTML=u.map(x=>`<div class="item"><b>${x.name}</b> - ${x.mobile} - Plan: ${x.pkg||'Free'} - Balance: PKR ${x.balance||0} - BV: ${x.totalBV||0} - Rank: ${x.rank||'Bronze'}</div>`).join('')||'<p style="padding:16px">Koi User Nahi</p>'; }
+function renderDepositsAdmin(){ let d=JSON.parse(localStorage.getItem('mk_deposits')||'[]'); document.getElementById('depListAdmin').innerHTML=d.map((x,i)=>`<div class="item"><b>${x.name}</b> - PKR ${x.amount} - ${x.method} - Tx: ${x.tx} - Status: ${x.status}<br><button class="btnGreen" onclick="approveDeposit(${i})">Approve</button> <button class="btnRed" onclick="rejectDeposit(${i})">Reject</button></div>`).join('')||'<p style="padding:16px">Koi Deposit Nahi</p>'; }
+function approveDeposit(i){ let d=JSON.parse(localStorage.getItem('mk_deposits')||'[]'); let item=d[i]; item.status='Approved'; localStorage.setItem('mk_deposits',JSON.stringify(d)); let users=JSON.parse(localStorage.getItem('mk_users')||'[]'); let ui=users.findIndex(u=>u.mobile===item.mobile); if(ui>=0){ users[ui].balance=(Number(users[ui].balance||0)+Number(item.amount)); localStorage.setItem('mk_users',JSON.stringify(users)); } let cur=JSON.parse(localStorage.getItem('mk_current')||'null'); if(cur&&cur.mobile===item.mobile){ cur.balance=(Number(cur.balance||0)+Number(item.amount)); localStorage.setItem('mk_current',JSON.stringify(cur)); } alert('Deposit Approved'); renderAll(); }
+function rejectDeposit(i){ let d=JSON.parse(localStorage.getItem('mk_deposits')||'[]'); d[i].status='Rejected'; localStorage.setItem('mk_deposits',JSON.stringify(d)); renderAll(); }
+function renderWithdrawsAdmin(){ let d=JSON.parse(localStorage.getItem('mk_withdraws')||'[]'); document.getElementById('wdListAdmin').innerHTML=d.map((x,i)=>`<div class="item"><b>${x.name}</b> - PKR ${x.amount} - Fee ${x.fee||0} - Net ${x.net||x.amount} - Method: ${x.method} - Acc: ${x.account} - Status: ${x.status}<br><button class="btnGreen" onclick="approveWithdraw(${i})">Approve</button> <button class="btnRed" onclick="rejectWithdraw(${i})">Reject</button></div>`).join('')||'<p style="padding:16px">Koi Withdraw Nahi</p>'; }
+function approveWithdraw(i){ let d=JSON.parse(localStorage.getItem('mk_withdraws')||'[]'); d[i].status='Approved'; localStorage.setItem('mk_withdraws',JSON.stringify(d)); let item=d[i]; let users=JSON.parse(localStorage.getItem('mk_users')||'[]'); let ui=users.findIndex(u=>u.mobile===item.mobile); if(ui>=0){ users[ui].balance=Math.max(0,Number(users[ui].balance||0)-Number(item.amount)); localStorage.setItem('mk_users',JSON.stringify(users)); } alert('Withdraw Approved'); renderAll(); }
+function rejectWithdraw(i){ let d=JSON.parse(localStorage.getItem('mk_withdraws')||'[]'); d[i].status='Rejected'; localStorage.setItem('mk_withdraws',JSON.stringify(d)); renderAll(); }
+function renderOrdersAdmin(){ let o=JSON.parse(localStorage.getItem('mk_orders')||'[]'); document.getElementById('ordersListAdmin').innerHTML=o.map((x,i)=>`<div class="item"><b>${x.product}</b> - ${x.name} - PKR ${x.total} - Status: ${x.status}<br><button class="btnGreen" onclick="setOrderStatus(${i},'Delivered - Earning Open')">Delivered Karo</button></div>`).join('')||'<p style="padding:16px">Koi Order Nahi</p>'; }
+function setOrderStatus(i,s){ let o=JSON.parse(localStorage.getItem('mk_orders')||'[]'); o[i].status=s; localStorage.setItem('mk_orders',JSON.stringify(o)); alert('Order: '+s); renderAll(); }
+function renderDash(){ let u=JSON.parse(localStorage.getItem('mk_users')||'[]'); let d=JSON.parse(localStorage.getItem('mk_deposits')||'[]'); let o=JSON.parse(localStorage.getItem('mk_orders')||'[]'); document.getElementById('dashStats').innerHTML='Users: <b>'+u.length+'</b> | Plans: <b>'+getPlans().length+'</b> | Products: <b>'+getProducts().length+'</b> | Deposits: <b>'+d.length+'</b> | Orders: <b>'+o.length+'</b>'; }
+function renderAll(){ renderPlansAdmin(); renderProductsAdmin(); renderPayAdmin(); renderWithdrawFee(); renderRanksAdmin(); renderNotifAdmin(); renderUsers(); renderDepositsAdmin(); renderWithdrawsAdmin(); renderOrdersAdmin(); renderDash(); }
+renderAll();
+  </script>
+  </body></html>
