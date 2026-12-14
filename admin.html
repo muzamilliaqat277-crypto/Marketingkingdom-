@@ -15,14 +15,33 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px 
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px}
 .grid button{background:#1a1a1a;color:#fff;border:1px solid #333;padding:14px;border-radius:14px;font-weight:800;cursor:pointer}
 .earnBox{background:#1e1e1e;border:1px solid #333;border-radius:12px;padding:12px;margin-top:10px;font-size:13px}
+label{font-size:13px;color:#f5d76e;font-weight:700}
 </style></head>
 <body>
 <div class="top"><span class="logo">👑 ADMIN - FULL CONTROL</span><span id="notifCount" style="background:#ff3b3b;padding:6px 12px;border-radius:20px;font-weight:900">🔔 0</span></div>
 <div id="notifBox" class="notif"></div>
 
 <div class="page active" id="dashPage">
-<div class="card"><h2>👑 Admin Dashboard - Sab Aapke Control Me</h2><p>Total Users: <b id="aUsers">0</b> | Total BV: <b id="aBV">0 BV</b></p><p>Pending Deposit: <b id="aDep">0</b> | Pending Withdraw: <b id="aWith">0</b> | Pending Order: <b id="aOrd">0</b></p></div>
-<div class="grid"><button onclick="openPage('controlPage')">⚙️ Full Control</button><button onclick="openPage('plansPage')">👑 Plans - Add / Edit / Delete</button><button onclick="openPage('withdrawControlPage')">🏦 Withdraw - Tax Control</button><button onclick="openPage('productsPage')">🛍️ Products - Link + Gallery</button><button onclick="openPage('usersPage')">👥 Users - Block / Unblock</button><button onclick="openPage('depositPage')">💰 Deposits</button><button onclick="openPage('withdrawPage')">🏦 Withdraws List</button><button onclick="openPage('ordersPage')">📦 Orders</button><button onclick="openPage('rankPage')">🏆 Rank / BV Control</button><button onclick="openPage('rewardPage')">🎁 Reward</button><button onclick="openPage('noticePage')">📢 Notice Board</button><button onclick="openPage('notifPage')">🔔 Notifications</button><button onclick="openPage('landingPage')">🌐 Landing Control</button></div></div>
+<div class="card"><h2>👑 Admin Dashboard</h2><p>Total Users: <b id="aUsers">0</b> | Total BV: <b id="aBV">0 BV</b></p><p>Pending Deposit: <b id="aDep">0</b> | Pending Withdraw: <b id="aWith">0</b> | Pending Order: <b id="aOrd">0</b></p></div>
+<div class="grid"><button onclick="openPage('plansPage')">👑 Plans - Full Size</button><button onclick="openPage('addPlanPage')">➕ Add New Plan</button><button onclick="openPage('controlPage')">⚙️ Full Control</button><button onclick="openPage('withdrawControlPage')">🏦 Withdraw - Tax</button><button onclick="openPage('productsPage')">🛍️ Products</button><button onclick="openPage('usersPage')">👥 Users - Block</button><button onclick="openPage('depositPage')">💰 Deposits</button><button onclick="openPage('withdrawPage')">🏦 Withdraws</button><button onclick="openPage('ordersPage')">📦 Orders</button><button onclick="openPage('rankPage')">🏆 Rank / BV</button><button onclick="openPage('rewardPage')">🎁 Reward</button><button onclick="openPage('noticePage')">📢 Notice</button><button onclick="openPage('notifPage')">🔔 Notifications</button><button onclick="openPage('landingPage')">🌐 Landing</button></div></div>
+
+<div class="page" id="plansPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button>
+<div class="card"><h3>👑 Plans - Full Size - Sab Kuch Dikhayega</h3><p style="font-size:12px;color:#aaa">Har Plan Me: Name + Price + BV + Team L1/L2/L3 % + Product L1/L2/L3 % + Rank Bonus - Sab Yahan Se Badlega Aur User + Landing Par Bhi Wahi Dikhayega</p></div>
+<div id="plansControl"></div></div>
+
+<div class="page" id="addPlanPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button>
+<div class="card"><h3>➕ Add New Plan - Pura Form</h3>
+<label>Plan Name</label><input id="newPlanName" placeholder="Ex: Diamond Plan">
+<label>Plan Price - PKR</label><input id="newPlanPrice" type="number" placeholder="Ex: 10000">
+<label>Plan BV - Kitna BV Milega</label><input id="newPlanBV" type="number" placeholder="Ex: 200">
+<label>👥 Team Earning - L1 %</label><input id="newTeam1" type="number" value="10" placeholder="L1 %">
+<label>👥 Team Earning - L2 %</label><input id="newTeam2" type="number" value="5" placeholder="L2 %">
+<label>👥 Team Earning - L3 %</label><input id="newTeam3" type="number" value="3" placeholder="L3 %">
+<label>🛍️ Product Earning - L1 %</label><input id="newProd1" type="number" value="10" placeholder="L1 %">
+<label>🛍️ Product Earning - L2 %</label><input id="newProd2" type="number" value="5" placeholder="L2 %">
+<label>🛍️ Product Earning - L3 %</label><input id="newProd3" type="number" value="3" placeholder="L3 %">
+<label>🏆 Rank Bonus Is Plan Par Bhi Lagega - BV Se Rank Banega</label><input value="Bronze 500 | Silver 2000 | Gold 5000 | Diamond 15000 | Platinum 30000" disabled>
+<button class="btnGold" onclick="addNewPlanFull()">+ Add Plan - User + Landing Par Bhi Aayega</button></div></div>
 
 <div class="page" id="controlPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button>
 <div class="card"><h3>⚙️ FULL CONTROL</h3>
@@ -37,29 +56,22 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px 
 <label>Shipping Fast</label><input id="cShip2" type="number" value="400">
 <label>Shipping Same City</label><input id="cShip3" type="number" value="150">
 <button class="btnGold" onclick="saveControl()">Save Full Control</button></div></div>
-<div class="page" id="plansPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button>
-<div class="card"><h3>👑 Plans Control - Add / Edit / Delete</h3><p style="font-size:12px;color:#aaa">Jo Plan Nahi Chahiye Delete Kar Do, Naya Bhi Add Karo - % 18% Se Upar Nahi Jayega</p>
-<label>New Plan Name</label><input id="newPlanName" placeholder="Ex: Diamond Plan">
-<label>New Plan Price</label><input id="newPlanPrice" type="number" placeholder="Ex: 10000">
-<label>New Plan BV</label><input id="newPlanBV" type="number" placeholder="Ex: 200">
-<button class="btnGold" onclick="addNewPlan()">+ Add New Plan</button></div>
-<div id="plansControl"></div></div>
-
 <div class="page" id="withdrawControlPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button>
 <div class="card"><h3>🏦 Withdraw Control - Tax + ON / OFF</h3>
 <label>Withdraw Tax % - Kitna % Katna Hai</label><input id="wTaxInput" type="number" value="5">
 <label>Min Withdraw</label><input id="wMinInput" type="number" value="500">
-<label>Max Withdraw - Ek Baar Me Kitna</label><input id="wMaxInput" type="number" value="50000">
+<label>Max Withdraw</label><input id="wMaxInput" type="number" value="50000">
 <label>Withdraw ON / OFF</label><select id="wOnOff"><option value="on">ON - Withdraw Chalega</option><option value="off">OFF - Withdraw Band</option></select>
 <label>Withdraw Method</label><select id="wMethodControl"><option value="all">EasyPaisa + JazzCash + Bank - Sab</option><option value="easypaisa">Sirf EasyPaisa</option><option value="bank">Sirf Bank</option></select>
 <button class="btnGold" onclick="saveWithdrawControl()">Save Withdraw Control</button>
-<p style="font-size:12px;color:#aaa">Example: Tax 5% - 1000 Withdraw Par 50 Tax, User Ko Milega 950 - Admin Account Yahan Nahi Aayega, User Ka Apna Account Hoga</p></div></div>
+<p style="font-size:12px;color:#aaa">Example: Tax 5% - 1000 Par 50 Tax, User Ko Milega 950 - Admin Account Yahan Nahi, User Ka Apna Account Hoga</p></div></div>
 
 <div class="page" id="withdrawPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>🏦 All Withdraws - Approve / Reject</h3></div><div id="withdrawList"></div></div>
 <div class="page" id="depositPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>💰 Deposits - Approve / Reject</h3></div><div id="depositsList"></div></div>
 <div class="page" id="ordersPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>📦 Orders - Delivered Par Hi BV + Earning</h3></div><div id="ordersList"></div></div>
+
 <div class="page" id="productsPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button>
-<div class="card"><h3>🛍️ Products Control - Landing Ke Bhi Yahi Honge</h3>
+<div class="card"><h3>🛍️ Products Control - Landing Ke Bhi Yahi</h3>
 <label>Product Name</label><input id="pName" placeholder="Product Name">
 <label>Selling Price</label><input id="pPrice" type="number" placeholder="Selling Price">
 <label>Base Price - Aapki Cost</label><input id="pBase" type="number" placeholder="Base Price">
@@ -72,10 +84,9 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px 
 <button class="btnGold" onclick="addProduct()">+ Add / Save Product</button>
 <button class="btnGrey" onclick="clearProductForm()">Clear Form</button></div>
 <div id="productsControl"></div></div>
-
 <div class="page" id="usersPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>👥 Users - Block / Unblock + Balance</h3><p style="font-size:12px;color:#aaa">Kisi Ko Block Karna Ho To Block Dabao, Dobara Unblock Bhi Kar Sakte Ho</p></div><div id="usersList"></div></div>
 
-<div class="page" id="rankPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>🏆 Rank / BV Control - BV + Bonus + Gift</h3><p style="font-size:12px;color:#aaa">Kitne BV Par Kaunsa Rank + Kitna Bonus + Kaunsa Gift - Sab Aap Badlo</p></div><div id="rankControl"></div></div>
+<div class="page" id="rankPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>🏆 Rank / BV Control - BV + Bonus + Gift</h3><p style="font-size:12px;color:#aaa">Kitne BV Par Kaunsa Rank + Kitna Bonus + Kaunsa Gift - Sab Aap Badlo - PV Khatam, Sirf BV</p></div><div id="rankControl"></div></div>
 
 <div class="page" id="rewardPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>🎁 Reward / Gift Control - Alag Page Wala</h3><label>User Mobile</label><input id="rMobile" placeholder="0300xxxxxxx"><label>Reward Title - Ex: Watch / Mobile / Bike</label><input id="rTitle" placeholder="Reward Title"><label>Status</label><select id="rStatus"><option>Pending</option><option>Approved</option><option>Delivered</option></select><button class="btnGold" onclick="sendReward()">Send Reward To User</button></div><div id="rewardControl"></div></div>
 
@@ -83,29 +94,32 @@ input,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px 
 
 <div class="page" id="notifPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>🔔 Notifications - Har Deposit / Withdraw / Order</h3></div><div id="notifList"></div></div>
 
-<div class="page" id="landingPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>🌐 Landing Page Control</h3><label>Landing Title</label><input id="lTitle" value="Marketing Kingdom - Earn With BV"><label>Sub Title</label><input id="lSub" value="Team + Product + Rank Bonus - Sab BV Par"><label>Button Text</label><input id="lBtn" value="Join Now"><label>Hero Image Link</label><input id="lImg" placeholder="Image Link"><label>Show Plans?</label><select id="lShowPlans"><option value="yes">Yes - Show</option><option value="no">No - Hide</option></select><label>Show Ranks?</label><select id="lShowRanks"><option value="yes">Yes - Show</option><option value="no">No - Hide</option></select><label>Show Products?</label><select id="lShowProducts"><option value="yes">Yes - Show</option><option value="no">No - Hide</option></select><button class="btnGold" onclick="saveLanding()">Save Landing Page</button></div></div>
+<div class="page" id="landingPage"><button class="btnGold" onclick="openPage('dashPage')">← Back</button><div class="card"><h3>🌐 Landing Page Control - Plans + Products Bhi Yahan Se</h3><label>Landing Title</label><input id="lTitle" value="Marketing Kingdom - Earn With BV"><label>Sub Title</label><input id="lSub" value="Team + Product + Rank Bonus - Sab BV Par"><label>Button Text</label><input id="lBtn" value="Join Now"><label>Hero Image Link</label><input id="lImg" placeholder="Image Link"><label>Show Plans On Landing?</label><select id="lShowPlans"><option value="yes">Yes - Show Full Size Plans</option><option value="no">No - Hide</option></select><label>Show Ranks On Landing?</label><select id="lShowRanks"><option value="yes">Yes - Show</option><option value="no">No - Hide</option></select><label>Show Products On Landing?</label><select id="lShowProducts"><option value="yes">Yes - Show</option><option value="no">No - Hide</option></select><button class="btnGold" onclick="saveLanding()">Save Landing Page</button><p style="font-size:12px;color:#aaa">Landing Par Plans Bhi Wahi Dikhayenge Jo Aapne Yahan Banaye Hain - Full Size - Naam + Price + BV + Team % + Product % + Rank Bonus</p></div></div>
 <script>
 let ADMIN_PLANS=JSON.parse(localStorage.getItem('mk_admin_plans')||'null')||{ free:{name:'Free',price:0,team:[0,0,0],product:[0,0,0],bv:0}, myplan:{name:'My Plan',price:3000,team:[8,4,2],product:[8,4,2],bv:50}, prime:{name:'Prime',price:5000,team:[10,5,3],product:[10,5,3],bv:100}, gold:{name:'Gold',price:15000,team:[15,8,5],product:[15,8,5],bv:250} };
 let ADMIN_RANKS=JSON.parse(localStorage.getItem('mk_admin_ranks')||'null')||[ {name:'Bronze',bv:0,bonus:500,reward:'No Gift'}, {name:'Silver',bv:500,bonus:2000,reward:'Watch Gift'}, {name:'Gold',bv:2000,bonus:5000,reward:'Perfume Gift'}, {name:'Diamond',bv:6000,bonus:15000,reward:'Mobile Gift'}, {name:'Platinum',bv:15000,bonus:30000,reward:'Bike / Cash Gift'} ];
 let ADMIN_PRODUCTS=JSON.parse(localStorage.getItem('mk_admin_products')||'null')||[ {name:'Oud Al Lail',price:1350,bv:50,base:75,details:'Original Oud - 100ml',img:'https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&q=80'}, {name:'Beauty Serum',price:1299,bv:80,base:330,details:'Vitamin C - 30ml',img:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=80'} ];
 let ADMIN_TAX=parseInt(localStorage.getItem('mk_admin_tax')||'5');
-let EDIT_INDEX=-1, EDIT_PLAN_KEY='';
+let EDIT_INDEX=-1;
 function openPage(id){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); window.scrollTo(0,0); loadAdmin(); }
 function saveAdmin(){ localStorage.setItem('mk_admin_plans',JSON.stringify(ADMIN_PLANS)); localStorage.setItem('mk_admin_ranks',JSON.stringify(ADMIN_RANKS)); localStorage.setItem('mk_admin_products',JSON.stringify(ADMIN_PRODUCTS)); localStorage.setItem('mk_admin_tax',ADMIN_TAX); }
 function showNotif(msg){ let b=document.getElementById('notifBox'); b.innerText='🔔 '+msg; b.style.display='block'; setTimeout(()=>b.style.display='none',4000); }
 function saveControl(){ ADMIN_TAX=parseInt(document.getElementById('cTax').value)||5; localStorage.setItem('mk_admin_tax',ADMIN_TAX); localStorage.setItem('mk_admin_easy',document.getElementById('cEasy').value); localStorage.setItem('mk_admin_ubl',document.getElementById('cUbl').value); saveAdmin(); alert('✅ Full Control Saved - Tax: '+ADMIN_TAX+'%'); loadAdmin(); }
 function saveWithdrawControl(){ ADMIN_TAX=parseInt(document.getElementById('wTaxInput').value)||5; localStorage.setItem('mk_admin_tax',ADMIN_TAX); localStorage.setItem('mk_withdraw_onoff',document.getElementById('wOnOff').value); localStorage.setItem('mk_withdraw_min',document.getElementById('wMinInput').value); localStorage.setItem('mk_withdraw_max',document.getElementById('wMaxInput').value); saveAdmin(); alert('✅ Withdraw Control Saved - Tax: '+ADMIN_TAX+'%'); }
 function saveLanding(){ localStorage.setItem('mk_landing',JSON.stringify({title:document.getElementById('lTitle').value,sub:document.getElementById('lSub').value,btn:document.getElementById('lBtn').value,img:document.getElementById('lImg').value,plans:document.getElementById('lShowPlans').value,ranks:document.getElementById('lShowRanks').value,products:document.getElementById('lShowProducts').value})); alert('✅ Landing Page Saved'); }
-function saveNotice(){ localStorage.setItem('mk_notice',document.getElementById('noticeInput').value); alert('✅ Notice Saved - Sab Ko Dikhayega'); }
-// PLANS - ADD / EDIT / DELETE
+function saveNotice(){ localStorage.setItem('mk_notice',document.getElementById('noticeInput').value); alert('✅ Notice Saved'); }
+// PLANS - FULL SIZE CARD - HAR CHEEZ ALAG BOX ME
 function renderPlansControl(){
  let h='';
  for(let k in ADMIN_PLANS){ let p=ADMIN_PLANS[k];
-  h+='<div class="card"><b>'+p.name+'</b> - Price: <input id="price_'+k+'" type="number" value="'+p.price+'">'
-  +'<label>Team L1 %</label><input id="team1_'+k+'" type="number" value="'+p.team[0]+'"><label>Team L2 %</label><input id="team2_'+k+'" type="number" value="'+p.team[1]+'"><label>Team L3 %</label><input id="team3_'+k+'" type="number" value="'+p.team[2]+'">'
-  +'<label>Product L1 %</label><input id="prod1_'+k+'" type="number" value="'+p.product[0]+'"><label>Product L2 %</label><input id="prod2_'+k+'" type="number" value="'+p.product[1]+'"><label>Product L3 %</label><input id="prod3_'+k+'" type="number" value="'+p.product[2]+'">'
-  +'<label>Plan BV</label><input id="bv_'+k+'" type="number" value="'+p.bv+'">'
-  +'<button class="btnGold" onclick="savePlan(\''+k+'\')">💾 Save '+p.name+'</button> <button class="btnRed" onclick="deletePlan(\''+k+'\')">🗑️ Delete Plan</button></div>';
+  h+='<div class="card"><span class="badge">'+p.name+'</span><h3 style="margin:8px 0">'+p.name+'</h3>'
+  +'<label>Plan Name</label><input id="name_'+k+'" value="'+p.name+'">'
+  +'<label>Plan Price - PKR</label><input id="price_'+k+'" type="number" value="'+p.price+'">'
+  +'<label>Plan BV - Kitna BV Milega</label><input id="bv_'+k+'" type="number" value="'+p.bv+'">'
+  +'<div class="earnBox"><b>👥 Team Earning - Percentage Alag Alag Fix Karo</b><br><label>Team L1 %</label><input id="team1_'+k+'" type="number" value="'+p.team[0]+'"><label>Team L2 %</label><input id="team2_'+k+'" type="number" value="'+p.team[1]+'"><label>Team L3 %</label><input id="team3_'+k+'" type="number" value="'+p.team[2]+'"></div>'
+  +'<div class="earnBox"><b>🛍️ Product Earning - Percentage Alag Alag Fix Karo</b><br><label>Product L1 %</label><input id="prod1_'+k+'" type="number" value="'+p.product[0]+'"><label>Product L2 %</label><input id="prod2_'+k+'" type="number" value="'+p.product[1]+'"><label>Product L3 %</label><input id="prod3_'+k+'" type="number" value="'+p.product[2]+'"></div>'
+  +'<div class="earnBox"><b>🏆 Rank Bonus - Is Plan Par Bhi Lagega</b><br>Bronze PKR 500 | Silver PKR 2000 | Gold PKR 5000 | Diamond PKR 15000 | Platinum PKR 30000<br><span style="font-size:11px;color:#aaa">Rank BV Se Banega - BV Upar Wale Box Me Hai</span></div>'
+  +'<button class="btnGold" onclick="savePlan(\''+k+'\')">💾 Save Plan - User + Landing Par Bhi Change Hoga</button> <button class="btnRed" onclick="deletePlan(\''+k+'\')">🗑️ Delete This Plan</button></div>';
  }
  document.getElementById('plansControl').innerHTML=h;
 }
@@ -113,15 +127,25 @@ function savePlan(k){
  let t1=parseInt(document.getElementById('team1_'+k).value)||0; let t2=parseInt(document.getElementById('team2_'+k).value)||0; let t3=parseInt(document.getElementById('team3_'+k).value)||0;
  let p1=parseInt(document.getElementById('prod1_'+k).value)||0; let p2=parseInt(document.getElementById('prod2_'+k).value)||0; let p3=parseInt(document.getElementById('prod3_'+k).value)||0;
  if((t1+t2+t3)>18 || (p1+p2+p3)>18){ alert('❌ Total 18% Se Upar Nahi Ja Sakta'); return; }
+ ADMIN_PLANS[k].name=document.getElementById('name_'+k).value||ADMIN_PLANS[k].name;
  ADMIN_PLANS[k].price=parseInt(document.getElementById('price_'+k).value)||0; ADMIN_PLANS[k].team=[t1,t2,t3]; ADMIN_PLANS[k].product=[p1,p2,p3]; ADMIN_PLANS[k].bv=parseInt(document.getElementById('bv_'+k).value)||0;
- saveAdmin(); alert('✅ Plan Saved - '+ADMIN_PLANS[k].name); loadAdmin();
+ saveAdmin(); alert('✅ Plan Saved Full Size - '+ADMIN_PLANS[k].name); loadAdmin();
 }
-function deletePlan(k){ if(!confirm('Is Plan Ko Delete Karna Hai?')) return; delete ADMIN_PLANS[k]; saveAdmin(); loadAdmin(); alert('✅ Plan Deleted'); }
-function addNewPlan(){ let n=document.getElementById('newPlanName').value.trim(); let pr=parseInt(document.getElementById('newPlanPrice').value)||0; let bv=parseInt(document.getElementById('newPlanBV').value)||0; if(!n){ alert('Plan Name Zaroori Hai'); return; } let key=n.toLowerCase().replace(/[^a-z0-9]/g,''); ADMIN_PLANS[key]={name:n,price:pr,team:[8,4,2],product:[8,4,2],bv:bv}; saveAdmin(); alert('✅ New Plan Added - '+n); loadAdmin(); }
-// PRODUCTS - LINK + GALLERY + EDIT + DELETE
+function deletePlan(k){ if(!confirm('Is Plan Ko Delete Karna Hai? User + Landing Se Bhi Hat Jayega')) return; delete ADMIN_PLANS[k]; saveAdmin(); loadAdmin(); alert('✅ Plan Deleted'); }
+function addNewPlanFull(){
+ let n=document.getElementById('newPlanName').value.trim(); let pr=parseInt(document.getElementById('newPlanPrice').value)||0; let bv=parseInt(document.getElementById('newPlanBV').value)||0;
+ let t1=parseInt(document.getElementById('newTeam1').value)||0; let t2=parseInt(document.getElementById('newTeam2').value)||0; let t3=parseInt(document.getElementById('newTeam3').value)||0;
+ let p1=parseInt(document.getElementById('newProd1').value)||0; let p2=parseInt(document.getElementById('newProd2').value)||0; let p3=parseInt(document.getElementById('newProd3').value)||0;
+ if(!n){ alert('Plan Name Zaroori Hai'); return; }
+ if((t1+t2+t3)>18 || (p1+p2+p3)>18){ alert('❌ Total 18% Se Upar Nahi'); return; }
+ let key=n.toLowerCase().replace(/[^a-z0-9]/g,'')+Date.now();
+ ADMIN_PLANS[key]={name:n,price:pr,team:[t1,t2,t3],product:[p1,p2,p3],bv:bv};
+ saveAdmin(); alert('✅ New Plan Added Full Size - '+n+' - User + Landing Par Bhi Aa Gaya'); openPage('plansPage');
+}
+// PRODUCTS
 function uploadProductPic(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){ document.getElementById('pImg').value=r.result; document.getElementById('pPreview').src=r.result; document.getElementById('pPreview').style.display='block'; }; r.readAsDataURL(f); }
-function addProduct(){ let n=document.getElementById('pName').value.trim(); let pr=parseInt(document.getElementById('pPrice').value)||0; let bs=parseInt(document.getElementById('pBase').value)||0; let bv=parseInt(document.getElementById('pBV').value)||0; if(!n||!pr){ alert('Name & Price Zaroori Hai'); return; } let obj={name:n,price:pr,base:bs,bv:bv,details:document.getElementById('pDetails').value||'',img:document.getElementById('pImg').value||'https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&q=80'}; if(EDIT_INDEX>=0){ ADMIN_PRODUCTS[EDIT_INDEX]=obj; EDIT_INDEX=-1; alert('✅ Product Edited - Landing Par Bhi Change Ho Gaya'); } else { ADMIN_PRODUCTS.push(obj); alert('✅ Product Added - Landing Par Bhi Aa Gaya'); } saveAdmin(); clearProductForm(); loadAdmin(); }
-function editProduct(i){ EDIT_INDEX=i; let p=ADMIN_PRODUCTS[i]; document.getElementById('pName').value=p.name; document.getElementById('pPrice').value=p.price; document.getElementById('pBase').value=p.base; document.getElementById('pBV').value=p.bv; document.getElementById('pDetails').value=p.details; document.getElementById('pImg').value=p.img; document.getElementById('pPreview').src=p.img; document.getElementById('pPreview').style.display='block'; openPage('productsPage'); alert('Ab Upar Form Me Edit Karo Phir Save Dabao'); }
+function addProduct(){ let n=document.getElementById('pName').value.trim(); let pr=parseInt(document.getElementById('pPrice').value)||0; let bs=parseInt(document.getElementById('pBase').value)||0; let bv=parseInt(document.getElementById('pBV').value)||0; if(!n||!pr){ alert('Name & Price Zaroori Hai'); return; } let obj={name:n,price:pr,base:bs,bv:bv,details:document.getElementById('pDetails').value||'',img:document.getElementById('pImg').value||'https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&q=80'}; if(EDIT_INDEX>=0){ ADMIN_PRODUCTS[EDIT_INDEX]=obj; EDIT_INDEX=-1; alert('✅ Product Edited - Landing Par Bhi Change'); } else { ADMIN_PRODUCTS.push(obj); alert('✅ Product Added - Landing Par Bhi Aa Gaya'); } saveAdmin(); clearProductForm(); loadAdmin(); }
+function editProduct(i){ EDIT_INDEX=i; let p=ADMIN_PRODUCTS[i]; document.getElementById('pName').value=p.name; document.getElementById('pPrice').value=p.price; document.getElementById('pBase').value=p.base; document.getElementById('pBV').value=p.bv; document.getElementById('pDetails').value=p.details; document.getElementById('pImg').value=p.img; document.getElementById('pPreview').src=p.img; document.getElementById('pPreview').style.display='block'; openPage('productsPage'); alert('Ab Upar Form Me Edit Karo'); }
 function delProduct(i){ if(!confirm('Delete? Landing Se Bhi Hat Jayega')) return; ADMIN_PRODUCTS.splice(i,1); saveAdmin(); loadAdmin(); alert('✅ Product Deleted'); }
 function clearProductForm(){ EDIT_INDEX=-1; ['pName','pPrice','pBase','pBV','pDetails','pImg'].forEach(id=>document.getElementById(id).value=''); document.getElementById('pPreview').style.display='none'; }
 function renderProductsControl(){ document.getElementById('productsControl').innerHTML=ADMIN_PRODUCTS.map((p,i)=>'<div class="card"><img src="'+p.img+'" style="width:100%;height:150px;object-fit:cover;border-radius:12px"><b>'+p.name+'</b> - Selling: PKR '+p.price+' | Base: PKR '+p.base+' | BV: '+p.bv+' BV<br>Profit: PKR '+(p.price-p.base)+'<br><button class="btnGold" onclick="editProduct('+i+')">✏️ Edit</button> <button class="btnRed" onclick="delProduct('+i+')">🗑️ Delete</button></div>').join('')||'No Products'; }
@@ -137,18 +161,18 @@ function sendReward(){ let m=document.getElementById('rMobile').value.trim(); le
  document.getElementById('aUsers').innerText=users.length; document.getElementById('aDep').innerText=pendDep; document.getElementById('aWith').innerText=pendWith; document.getElementById('aOrd').innerText=pendOrd;
  document.getElementById('aBV').innerText=users.reduce((s,u)=>s+(u.totalBV||0),0)+' BV';
  document.getElementById('notifCount').innerText='🔔 '+(pendDep+pendWith+pendOrd);
- // USERS - BLOCK / UNBLOCK
- document.getElementById('usersList').innerHTML=users.map((u,i)=>'<div class="card"><b>'+u.name+'</b> - '+u.mobile+'<br>Plan: '+u.pkg+' | Rank: '+(u.rank||'Bronze')+' | BV: '+(u.totalBV||0)+' BV | Balance: PKR '+(u.balance||0)+'<br>Status: '+(u.blocked?'🚫 BLOCKED':'✅ ACTIVE')+'<br><input id="uBal_'+i+'" type="number" value="'+(u.balance||0)+'" placeholder="New Balance"><button class="btnGold" onclick="updateUserBal('+i+')">Update Balance</button> '+(u.blocked?'<button class="btnGreen" onclick="unblockUser('+i+')">Unblock</button>':'<button class="btnRed" onclick="blockUser('+i+')">Block User</button>')+'</div>').join('')||'No Users';
+ // USERS - BLOCK / UNBLOCK + BALANCE
+ document.getElementById('usersList').innerHTML=users.map((u,i)=>'<div class="card"><b>'+u.name+'</b> - '+u.mobile+'<br>Plan: '+(u.pkg||'Free')+' | Rank: '+(u.rank||'Bronze')+' | BV: '+(u.totalBV||0)+' BV | Balance: PKR '+(u.balance||0)+'<br>Status: '+(u.blocked?'🚫 BLOCKED':'✅ ACTIVE')+'<br><label>New Balance</label><input id="uBal_'+i+'" type="number" value="'+(u.balance||0)+'"><button class="btnGold" onclick="updateUserBal('+i+')">Update Balance</button> '+(u.blocked?'<button class="btnGreen" onclick="unblockUser('+i+')">Unblock</button>':'<button class="btnRed" onclick="blockUser('+i+')">Block User</button>')+'</div>').join('')||'No Users';
  // DEPOSITS
- document.getElementById('depositsList').innerHTML=deps.map((d,i)=>'<div class="card">💰 PKR '+d.amount+' - '+d.mobile+' - Tx: '+d.tx+'<br>Status: '+d.status+'<br>'+(d.status==='Pending'?'<button class="btnGreen" onclick="approveDep('+i+')">Approve</button> <button class="btnRed" onclick="rejectDep('+i+')">Reject</button>':'')+'</div>').join('')||'No Deposits';
+ document.getElementById('depositsList').innerHTML=deps.map((d,i)=>'<div class="card">💰 PKR '+d.amount+' - '+d.mobile+' - Tx: '+(d.tx||'')+'<br>Status: '+d.status+'<br>'+(d.status==='Pending'?'<button class="btnGreen" onclick="approveDep('+i+')">Approve</button> <button class="btnRed" onclick="rejectDep('+i+')">Reject</button>':'')+'</div>').join('')||'No Deposits';
  // WITHDRAWS
- document.getElementById('withdrawList').innerHTML=ws.map((w,i)=>'<div class="card">🏦 PKR '+w.amount+' - Tax: PKR '+(w.tax||0)+' - Receive: PKR '+(w.receive||w.amount)+' - '+w.mobile+' - Acc: '+w.account+'<br>Status: '+w.status+'<br>'+(w.status==='Pending'?'<button class="btnGreen" onclick="approveWith('+i+')">Approve - Send</button> <button class="btnRed" onclick="rejectWith('+i+')">Reject</button>':'')+'</div>').join('')||'No Withdraws';
+ document.getElementById('withdrawList').innerHTML=ws.map((w,i)=>'<div class="card">🏦 PKR '+w.amount+' - Tax: PKR '+(w.tax||0)+' - Receive: PKR '+(w.receive||w.amount)+' - '+w.mobile+' - Acc: '+(w.account||'')+'<br>Status: '+w.status+'<br>'+(w.status==='Pending'?'<button class="btnGreen" onclick="approveWith('+i+')">Approve - Send</button> <button class="btnRed" onclick="rejectWith('+i+')">Reject</button>':'')+'</div>').join('')||'No Withdraws';
  // ORDERS
- document.getElementById('ordersList').innerHTML=os.map((o,i)=>'<div class="card">📦 '+o.product+' x '+o.qty+' - PKR '+o.total+' - BV: '+(o.bv||0)+' - '+o.mobile+'<br>'+o.name+' - '+o.address+' - '+o.city+'<br>Status: '+o.status+'<br>'+(o.status==='Pending'?'<button class="btnGreen" onclick="deliverOrder('+i+')">Delivered - BV + Earning Do</button> <button class="btnRed" onclick="rejectOrder('+i+')">Reject</button>':'')+'</div>').join('')||'No Orders';
+ document.getElementById('ordersList').innerHTML=os.map((o,i)=>'<div class="card">📦 '+(o.product||'')+' x '+(o.qty||1)+' - PKR '+(o.total||0)+' - BV: '+(o.bv||0)+' - '+(o.mobile||'')+'<br>'+(o.name||'')+' - '+(o.address||'')+' - '+(o.city||'')+'<br>Status: '+(o.status||'Pending')+'<br>'+(o.status==='Pending'?'<button class="btnGreen" onclick="deliverOrder('+i+')">Delivered - BV + Earning Do</button> <button class="btnRed" onclick="rejectOrder('+i+')">Reject</button>':'')+'</div>').join('')||'No Orders';
  // REWARDS
  let rw=JSON.parse(localStorage.getItem('mk_rewards')||'[]'); document.getElementById('rewardControl').innerHTML=rw.map(r=>'<div class="card">🎁 '+r.title+' - '+r.mobile+' - '+r.status+'</div>').join('')||'No Rewards';
  // NOTIFICATIONS
- let notifs=[]; deps.filter(d=>d.status==='Pending').forEach(d=>notifs.push('💰 New Deposit PKR '+d.amount+' - '+d.mobile)); ws.filter(w=>w.status==='Pending').forEach(w=>notifs.push('🏦 New Withdraw PKR '+w.amount+' - '+w.mobile)); os.filter(o=>o.status==='Pending').forEach(o=>notifs.push('📦 New Order '+o.product+' - '+o.mobile));
+ let notifs=[]; deps.filter(d=>d.status==='Pending').forEach(d=>notifs.push('💰 New Deposit PKR '+d.amount+' - '+d.mobile)); ws.filter(w=>w.status==='Pending').forEach(w=>notifs.push('🏦 New Withdraw PKR '+w.amount+' - '+w.mobile)); os.filter(o=>o.status==='Pending').forEach(o=>notifs.push('📦 New Order '+(o.product||'')+' - '+(o.mobile||'')));
  document.getElementById('notifList').innerHTML=notifs.map(n=>'<div class="card">'+n+'</div>').join('')||'No New Notifications';
  if(notifs.length) showNotif(notifs[0]);
 }
