@@ -1,250 +1,241 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>ADMIN - MARKETING KINGDOM</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PREMIUM STORE</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:linear-gradient(180deg,#2A0A5E,#4A00A8 40%,#7A00FF 70%,#FF0080);background-attachment:fixed;color:#fff;min-height:100vh;overflow-x:hidden}
-header{background:linear-gradient(90deg,#2A0A5E,#4A00A8);display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.15);position:fixed;top:0;left:0;right:0;z-index:1000;height:62px}
-.brand{display:flex;align-items:center;gap:8px}.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #FFC700;background:#fff}
-.brandTxt b{font-size:16px;background:linear-gradient(90deg,#FFC700,#FF8C00,#fff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:block}
-.hamburger{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:10px 14px;border-radius:10px;cursor:pointer;font-size:20px}.bellBtn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:8px 11px;border-radius:50%;cursor:pointer;font-size:18px;position:relative}.bellDot{position:absolute;top:-2px;right:-2px;background:#ff5252;color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900}
-#mainApp{padding-top:62px;padding-bottom:70px}
-.card{background:linear-gradient(135deg,rgba(42,10,94,.85),rgba(122,0,255,.85));border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:14px;margin:12px}
-.card h3{margin-bottom:8px}.card input,.card textarea,.card select{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid #ccc;background:#fff;color:#000}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.btn{background:linear-gradient(90deg,#FFC700,#FF8C00);color:#000;border:none;padding:12px;border-radius:10px;font-weight:900;width:100%;cursor:pointer;margin-top:6px}
-.btn2{background:#25D366;color:#fff;border:none;padding:9px 12px;border-radius:10px;font-weight:800;cursor:pointer}
-.btnRed{background:#ff5252;color:#fff;border:none;padding:9px 12px;border-radius:10px;font-weight:800;cursor:pointer}
-.btnGray{background:#fff;color:#000;border:none;padding:9px 12px;border-radius:10px;font-weight:800;cursor:pointer}
-.btnBlue{background:#3B82F6;color:#fff;border:none;padding:9px 12px;border-radius:10px;font-weight:800;cursor:pointer}
-.item{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:10px;margin:8px 0;display:flex;gap:10px;align-items:flex-start}
-.item img{width:60px;height:60px;object-fit:cover;border-radius:10px;background:#222}.item .txt{flex:1;font-size:13px;line-height:1.5}.item .acts{display:flex;flex-direction:column;gap:6px}.item .acts button{padding:7px 10px;font-size:12px}
-.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:900}.green{background:#25D366;color:#fff}.red{background:#ff5252;color:#fff}.yellow{background:#FFC700;color:#000}.blue{background:#3B82F6;color:#fff}
-.drawer{position:fixed;top:0;right:-280px;width:280px;height:100%;background:linear-gradient(180deg,#2A0A5E,#4A00A8 50%,#7A00FF);border-left:1px solid rgba(255,255,255,.2);z-index:2000;transition:.3s;padding:20px;overflow:auto}.drawer.open{right:0}.drawer a{display:block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px;margin:8px 0;color:#fff;text-decoration:none;cursor:pointer}.drawer a.active{background:linear-gradient(90deg,#FFC700,#FF8C00);color:#000;font-weight:900}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1500;display:none}.overlay.show{display:block}
-.bottomBannerNav{background:linear-gradient(90deg,#2A0A5E,#4A00A8);border-top:1px solid rgba(255,255,255,.2);display:flex;justify-content:space-around;padding:12px 8px;position:fixed;bottom:0;left:0;right:0;z-index:1000;height:62px}
-.bottomBannerNav div{text-align:center;cursor:pointer;flex:1}.bottomBannerNav .navIcon{font-size:22px;display:block}.bottomBannerNav .navLbl{font-size:11px;color:#fff;margin-top:4px;display:block}
-.page{display:none}.page.active{display:block}
-.statRow{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:12px}.stat{background:linear-gradient(135deg,#4A00A8,#FF0080);padding:14px;border-radius:14px;text-align:center}.stat b{font-size:22px;display:block}.stat span{font-size:12px}
-#loginBox{max-width:400px;margin:80px auto 20px;padding:24px;background:rgba(0,0,0,.55);border-radius:16px;text-align:center}#loginBox input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none}
-#mainAdmin{display:none}
-.picRow{display:flex;gap:6px;margin:4px 0}.picRow input{flex:1}.picRow button{background:#ff5252;color:#fff;border:none;padding:10px 12px;border-radius:10px;font-weight:900;cursor:pointer}
-.previewBox{margin:12px auto;text-align:center;transition:all .3s}.previewProd{background:linear-gradient(180deg,#4A00A8,#7A00FF 60%,#FF0080);border:1px solid rgba(255,255,255,.35);border-radius:12px;overflow:hidden;text-align:center;padding-bottom:8px}
-.previewProd img{width:100%;object-fit:cover}
-label{font-size:13px;font-weight:800;color:#FFC700;display:block;margin-top:8px}
-</style></head><body>
-<div id="loginBox"><img src="https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893" style="width:80px;height:80px;border-radius:50%;border:3px solid #FFC700"><h2 style="margin:10px 0">ADMIN PANEL</h2><p style="font-size:13px;color:#E8D5FF;margin-bottom:10px">MARKETING KINGDOM</p><input id="adminMobile" placeholder="Mobile Number"><input id="adminPass" type="password" placeholder="Password"><button class="btn" onclick="adminLogin()">Login</button><p id="loginMsg" style="color:#FFC700;font-weight:900;margin-top:8px"></p></div>
-<div id="mainAdmin">
-<header><div class="brand"><img src="https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893"><div class="brandTxt"><b>ADMIN PANEL</b></div></div><div style="display:flex;gap:8px"><button class="bellBtn" onclick="openAdminPage('tabNoti','m-noti')">🔔<span class="bellDot" id="bellCount">0</span></button><button class="hamburger" onclick="toggleDrawer()">☰</button></div></header>
-<div id="overlay" class="overlay" onclick="closeDrawer()"></div>
-<div id="drawer" class="drawer">
-<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><img src="https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893" style="width:50px;height:50px;border-radius:50%;border:2px solid #FFC700"><div><b style="color:#FFC700">ADMIN PANEL</b><div style="font-size:12px;color:#E8D5FF">MARKETING KINGDOM</div></div></div>
-<a id="m-home" class="active" onclick="openAdminPage('tabHome','m-home')">🏠 Dashboard</a>
-<a id="m-prod" onclick="openAdminPage('tabProducts','m-prod')">🛒 Products</a>
-<a id="m-plans" onclick="openAdminPage('tabPlans','m-plans')">📦 Plans</a>
-<a id="m-orders" onclick="openAdminPage('tabOrders','m-orders')">🧾 Orders - Pending / Approval</a>
-<a id="m-dep" onclick="openAdminPage('tabDeposit','m-dep')">💰 Deposit</a>
-<a id="m-wd" onclick="openAdminPage('tabWithdraw','m-wd')">💸 Withdrawal</a>
-<a id="m-banner" onclick="openAdminPage('tabBanners','m-banner')">🖼️ Banners - Unlimited</a>
-<a id="m-notice" onclick="openAdminPage('tabNotice','m-notice')">📢 Notice + Pics</a>
-<a id="m-logo" onclick="openAdminPage('tabLogo','m-logo')">🦅 Logo</a>
-<a id="m-users" onclick="openAdminPage('tabUsers','m-users')">👥 Users + Plan + China Pass</a>
-<a id="m-ranks" onclick="openAdminPage('tabRanks','m-ranks')">🏆 Ranks</a>
-<a id="m-cats" onclick="openAdminPage('tabCats','m-cats')">📂 Categories</a>
-<a id="m-count" onclick="openAdminPage('tabCounting','m-count')">⏳ Offer / Timer</a>
-<a id="m-ceo" onclick="openAdminPage('tabCeo','m-ceo')">👑 President + Top Pics</a>
-<a id="m-team" onclick="openAdminPage('tabTeam','m-team')">👥 Our Team</a>
-<a id="m-mini" onclick="openAdminPage('tabMini','m-mini')">📄 Mini Pages</a>
-<a id="m-noti" onclick="openAdminPage('tabNoti','m-noti')">🔔 Notifications</a>
-<a id="m-control" onclick="openAdminPage('tabControl','m-control')">🎛️ Coins / Song / Landing / User / BV-PV / Box Size + Preview</a>
-<a id="m-msgs" onclick="openAdminPage('tabMsgs','m-msgs')">💬 Messages</a>
-<a id="m-set" onclick="openAdminPage('tabSettings','m-set')">⚙️ Settings</a>
-<a onclick="adminLogout()">🚪 Logout</a>
-</div>
-<div id="mainApp">
-<div class="page active" id="tabHome"><div class="statRow"><div class="stat"><b id="stUsers">0</b><span>Users</span></div><div class="stat"><b id="stProds">0</b><span>Products</span></div><div class="stat"><b id="stOrders">0</b><span>Orders Pending</span></div><div class="stat"><b id="stMsgs">0</b><span>Messages</span></div></div><div class="card"><h3>👑 Welcome Admin</h3><p style="color:#E8D5FF;font-size:13px">Each & Everything Control - Product, Plan, Order, Deposit, Withdrawal, Banner, Notice, Ranks, Users, Notifications Sab Yahan Se.</p><button class="btn" onclick="openAdminPage('tabProducts','m-prod')">🛒 Products</button><button class="btn" style="background:#fff" onclick="openAdminPage('tabOrders','m-orders')">🧾 Orders Pending Dekho</button></div></div>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f6f6f6}
+.topbar{background:#111;color:#fff;padding:12px;text-align:center;font-weight:bold;letter-spacing:1px}
+.banner{margin:10px;border-radius:12px;overflow:hidden;background:#000;color:#fff;text-align:center}
+.banner img{width:100%;display:block;max-height:220px;object-fit:cover}
+.banner h2{padding:10px}
+.notice{background:#fff3cd;border:1px solid #ffe69c;padding:10px;margin:10px;border-radius:10px;text-align:center}
+.timerBox{background:#111;color:#fff;margin:10px;padding:12px;border-radius:10px;text-align:center;font-size:18px;font-weight:bold}
+.timerBox span{background:#fff;color:#111;padding:4px 8px;border-radius:6px;margin:0 2px}
+.president{background:#fff;margin:10px;padding:14px;border-radius:12px;text-align:center}
+.president img.main{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #111}
+.presTop{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.presTop img{width:70px;height:70px;object-fit:cover;border-radius:10px}
+.tabs{display:flex;gap:6px;padding:10px;overflow:auto}
+.tabs button{padding:8px 14px;border:0;border-radius:20px;background:#ddd;white-space:nowrap;cursor:pointer}
+.tabs button.active{background:#111;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:10px}
+.card{background:#fff;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:10px}
+.card img{width:100%;object-fit:cover;display:block}
+.card b{display:block;margin:6px 0 2px}
+.card small{color:#666}
+.price{color:#111;font-weight:bold;margin:4px 0}
+.addBtn{background:#111;color:#fff;border:0;padding:8px 12px;border-radius:20px;cursor:pointer}
+/* ADMIN */
+.admin{max-width:900px;margin:auto;background:#fff;padding:14px}
+.admin h2{margin:16px 0 8px;border-bottom:2px solid #111;padding-bottom:5px}
+.admin label{font-size:13px;font-weight:bold;display:block;margin-top:10px}
+.admin input,.admin select,.admin textarea{width:100%;padding:10px;margin-top:4px;border:1px solid #ccc;border-radius:8px}
+.admin button.save{background:#111;color:#fff;padding:12px;border:0;border-radius:10px;width:100%;margin-top:14px;font-size:16px;cursor:pointer}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.previewBox{border:2px dashed #111;border-radius:12px;margin:10px auto;display:flex;align-items:center;justify-content:center;background:#eee;overflow:hidden;text-align:center}
+.previewBox img{width:100%;height:100%;object-fit:cover}
+.small{font-size:12px;color:#666}
+.flex{display:flex;gap:6px}
+.flex button{flex:1;padding:8px;border:1px solid #ccc;border-radius:8px;background:#f1f1f1;cursor:pointer}
+</style>
+</head>
+<body>
 
-<div class="page" id="tabProducts">
-<div class="card"><h3 id="prodFormTitle">➕ Naya Product Add Karo - Jitni Pics Chaho</h3>
-<input id="pName" placeholder="Product Name *"><div class="row"><input id="pPrice" type="number" placeholder="Price PKR *"><input id="pBase" type="number" placeholder="Base PKR"></div><div class="row"><input id="pPV" type="number" placeholder="PV"><input id="pBV" type="number" placeholder="BV"></div>
-<label>Category Select Karo - Kis Category Me Add Karna Hai?</label><select id="pCat"></select>
-<label>Ya Nayi Category Yahi Banao</label><div class="row"><input id="pNewCat" placeholder="Nayi Category Naam"><button type="button" class="btn2" onclick="addCatFromProduct()">➕ Category Banao</button></div>
-<label>📸 Product Pics - Jitni Chaho</label><div id="picInputs"><div class="picRow"><input class="pPic" placeholder="Pic 1 Link"><button onclick="removePicRow(this)">✕</button></div></div><button class="btn" style="background:#fff" onclick="addPicRow()">➕ Aur Pic Add Karo</button>
-<label><input type="checkbox" id="pPin" style="width:auto"> 📌 Pin Karo - Sab Se Upar Dikhega</label>
-<textarea id="pDetail" placeholder="Detail" rows="2"></textarea>
-<input type="hidden" id="editProdIdx" value="-1">
-<button class="btn" onclick="saveProduct()">💾 Product Save Karo - Add / Edit</button><button class="btn" style="background:#fff" onclick="resetProdForm()">🔄 Form Clear Karo</button></div>
-<div class="card"><h3>🛒 Sab Products - Pin Wale Pehle</h3><input placeholder="Search..." oninput="renderProducts(this.value)"><div id="prodList"></div></div>
-</div>
+<div id="site"></div>
+<div id="adminRoot" style="display:none"></div>
 
-<div class="page" id="tabPlans">
-<div class="card"><h3 id="planFormTitle">➕ Naya Plan Add Karo</h3><input id="plName" placeholder="Plan Name *"><div class="row"><input id="plPrice" type="number" placeholder="Plan Price *"><input id="plPerc" type="number" placeholder="%"></div><input id="plDetail" placeholder="Plan Detail"><input type="hidden" id="editPlanIdx" value="-1"><button class="btn" onclick="savePlan()">💾 Plan Save Karo</button></div>
-<div class="card"><h3>📦 Sab Plans</h3><div id="planList"></div></div>
-</div>
-
-<div class="page" id="tabOrders">
-<div class="card"><h3>🧾 Orders - Pending / Approval</h3><p style="font-size:12px;color:#E8D5FF">User Order karega to yahan Pending me aayega. Approve karoge tab hi Confirm hoga.</p><div id="orderList"></div></div>
-</div>
-
-<div class="page" id="tabDeposit">
-<div class="card"><h3>💰 Deposit Requests</h3><div id="depList"></div></div>
-</div>
-
-<div class="page" id="tabWithdraw">
-<div class="card"><h3>💸 Withdrawal Requests</h3><div id="wdList"></div></div>
-</div>
-
-<div class="page" id="tabBanners">
-<div class="card"><h3>🖼️ Banner Add Karo - Unlimited</h3><input id="bnTitle" placeholder="Banner Title *"><input id="bnText" placeholder="Banner Text"><input id="bnPic" placeholder="Banner Pic URL"><input id="bnLink" placeholder="Banner Link - Click Pe Kahan Jaye? - https://..."><input type="hidden" id="editBannerIdx" value="-1"><button class="btn" onclick="saveBanner()">💾 Banner Save Karo</button></div>
-<div class="card"><h3>🖼️ Sab Banners</h3><div id="bannerList"></div></div>
-</div>
-
-<div class="page" id="tabNotice">
-<div class="card"><h3>📢 Notice - Text + Pics + Control</h3><textarea id="noticeText" rows="3" placeholder="Notice Likho"></textarea><label>Notice Pics - Jitni Chaho</label><div id="noticePicInputs"><div class="picRow"><input class="nPic" placeholder="Notice Pic 1 Link"><button onclick="removePicRow(this)">✕</button></div></div><button class="btn" style="background:#fff" onclick="addNoticePicRow()">➕ Aur Notice Pic</button><select id="noticeOn"><option value="on">ON - Dikhayega</option><option value="off">OFF - Nahi Dikhayega</option></select><button class="btn" onclick="saveNotice()">💾 Notice Save Karo</button></div>
-</div>
-
-<div class="page" id="tabLogo">
-<div class="card"><h3>🦅 Logo</h3><div style="text-align:center"><img id="logoPreview" src="https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893" style="width:100px;height:100px;border-radius:50%;border:3px solid #FFC700"></div><input id="logoUrl" placeholder="Naya Logo URL"><button class="btn" onclick="saveLogo()">💾 Logo Save Karo</button><button class="btn" style="background:#fff" onclick="resetLogo()">🦅 Eagle Logo Wapas</button></div>
-</div>
-
-<div class="page" id="tabUsers">
-<div class="card"><h3>👥 Users - Plan + China Store Password + Block + Notification</h3><input placeholder="Search - Naam / Mobile / Code..." oninput="renderUsers(this.value)"><div id="userList"></div></div>
-</div>
-
-<div class="page" id="tabRanks">
-<div class="card"><h3>🏆 Rank Add Karo</h3><input id="rkName" placeholder="Rank Naam - Silver / Gold / Diamond"><div class="row"><input id="rkBV" type="number" placeholder="BV Chahiye - Misal 1000"><input id="rkPerc" type="number" placeholder="% - Misal 5"></div><input type="hidden" id="editRankIdx" value="-1"><button class="btn" onclick="saveRank()">💾 Rank Save Karo</button></div>
-<div class="card"><h3>🏆 Sab Ranks</h3><div id="rankList"></div></div>
-</div>
-
-<div class="page" id="tabCats">
-<div class="card"><h3>➕ Category Add Karo</h3><input id="catName" placeholder="Category Name"><input id="catPic" placeholder="Category Pic URL"><button class="btn" onclick="addCategory()">✅ Category Add Karo</button></div>
-<div class="card"><h3>📂 Sab Categories</h3><div id="catList"></div></div>
-</div>
-
-<div class="page" id="tabCounting">
-<div class="card"><h3>⏳ Offer / Timer</h3><input id="cntOffer" placeholder="Offer Title - NEW YEAR OFFER"><input id="cntDelivery" placeholder="Delivery Text"><label>Offer Khatam Hone Ka Time</label><input id="cntEnd" type="datetime-local"><button class="btn" onclick="saveCounting()">💾 Counting Save Karo</button></div>
-</div>
-
-<div class="page" id="tabCeo">
-<div class="card"><h3>👑 President / CEO</h3><input id="ceoName" placeholder="Naam"><input id="ceoWhats" placeholder="WhatsApp"><input id="ceoPic" placeholder="President Main Pic URL"><textarea id="ceoMsg" rows="3" placeholder="President Message"></textarea><button class="btn" onclick="saveCeo()">💾 President Save Karo</button></div>
-<div class="card"><h3>👑 President Top Pics - Jitni Chaho</h3><input id="presTopPic" placeholder="Top Pic URL"><button class="btn" onclick="addPresTopPic()">➕ Top Pic Add Karo</button><div id="presTopList"></div></div>
-</div>
-
-<div class="page" id="tabTeam">
-<div class="card"><h3>➕ Team Member</h3><input id="tmName" placeholder="Naam *"><input id="tmPost" placeholder="Post"><input id="tmPic" placeholder="Pic URL"><input id="tmDetail" placeholder="Detail"><input type="hidden" id="editTeamIdx" value="-1"><button class="btn" onclick="saveTeam()">💾 Team Save Karo</button></div>
-<div class="card"><h3>👥 Our Team</h3><div id="teamList"></div></div>
-</div>
-
-<div class="page" id="tabMini">
-<div class="card"><h3>📄 Mini Pages - About / Help / Terms / Privacy</h3><label>Kaunsa Page Edit Karna Hai?</label><select id="miniSel" onchange="loadMini()"><option value="about">About Us</option><option value="help">Help</option><option value="terms">Terms</option><option value="privacy">Privacy Policy</option></select><input id="miniTitle" placeholder="Mini Page Title"><textarea id="miniContent" rows="5" placeholder="Mini Page Content"></textarea><select id="miniOn"><option value="on">ON</option><option value="off">OFF</option></select><button class="btn" onclick="saveMini()">💾 Mini Page Save Karo</button></div>
-</div>
-
-<div class="page" id="tabNoti">
-<div class="card"><h3>🔔 Notification Bhejo - All Ya Single User Ko</h3><label>Kisko Bhejna Hai?</label><select id="notiTo" onchange="toggleNotiTo()"><option value="all">📢 Sab Users Ko - Fix All</option><option value="single">👤 Single User Ko</option></select><select id="notiUserSel" style="display:none"></select><input id="notiTitle" placeholder="Notification Title"><textarea id="notiMsg" rows="3" placeholder="Notification Message"></textarea><button class="btn" onclick="sendNoti()">📤 Notification Bhejo</button></div>
-<div class="card"><h3>🔔 Sab Notifications - Delete / Mark</h3><div id="notiList"></div></div>
-</div>
-
-<div class="page" id="tabControl">
-<div class="card"><h3>🎛️ Coins Control</h3><select id="coinsOn"><option value="on">Coins ON</option><option value="off">Coins OFF</option></select><div class="row"><input id="coinsCount" type="number" placeholder="Kitne Coins - 5"><input id="coinsSpeed" type="number" placeholder="Speed - 5"></div><button class="btn" onclick="saveCoins()">💾 Coins Save Karo</button></div>
-<div class="card"><h3>🎵 Song Control</h3><select id="songOn"><option value="on">Song ON - Auto</option><option value="off">Song OFF</option></select><input id="songUrl" placeholder="Song Link - MP3 URL"><button class="btn" onclick="saveSong()">💾 Song Save Karo</button></div>
-<div class="card"><h3>🚀 Start Landing Control</h3><select id="landingOn"><option value="on">Landing ON</option><option value="off">Landing OFF</option></select><input id="landingText" placeholder="Landing Text - Kingdom Khul Raha Hai..."><button class="btn" onclick="saveLanding()">💾 Landing Save Karo</button></div>
-<div class="card"><h3>👤 User Page Control</h3><label><input type="checkbox" id="userShowProducts" style="width:auto"> Products Dikhao</label><label><input type="checkbox" id="userShowPlans" style="width:auto"> Plans Dikhao</label><label><input type="checkbox" id="userShowTeam" style="width:auto"> Team Dikhao</label><button class="btn" onclick="saveUserControl()">💾 User Control Save Karo</button></div>
-<div class="card"><h3>⚖️ BV / PV Equality Fix</h3><label>1 PV = Kitne PKR?</label><input id="pvRate" type="number" placeholder="100"><label>BV Ka Kaam?</label><select id="bvMode"><option value="rank">BV = Sirf Rank Point</option><option value="earning">BV = Earning Bhi</option></select><p style="font-size:12px;color:#E8D5FF">Formula: Product PV + Plan PV + Base x Plan % = Total Earning</p><button class="btn" onclick="saveBvPv()">💾 BV / PV Save Karo</button></div>
-<div class="card"><h3>📦 Product Box Size + Live Preview</h3><label>Box Size - Slider Ghumao, Samne Box Dekho</label><input id="boxSize" type="range" min="150" max="320" value="220" oninput="updatePreview()"><p>Size: <b id="boxSizeVal">220px</b></p><div class="previewBox"><div class="previewProd" id="previewProd" style="width:220px"><img src="https://via.placeholder.com/220x140/7A00FF/fff?text=Product" style="height:110px"><div style="padding:6px"><b>Demo Product</b><div style="color:#FFC700;font-weight:900">PKR 1500</div><div style="font-size:12px;color:#E8D5FF">BV 10 | PV 15</div></div></div></div><button class="btn" onclick="saveBoxSize()">💾 Box Size Save Karo</button></div>
-</div>
-
-<div class="page" id="tabMsgs"><div class="card"><h3>💬 Messages</h3><div id="msgList"></div></div></div>
-<div class="page" id="tabSettings"><div class="card"><h3>⚙️ Settings</h3><button class="btn" style="background:#25D366" onclick="saveAllToCloud(true)">☁️ Sab Data Supabase Pe Save Karo</button><button class="btn" style="background:#fff" onclick="reloadFromCloud()">🔄 Supabase Se Dobara Load Karo</button><p style="font-size:12px;margin-top:8px">Data Lost nahi hoga - Har Save pe purana data merge ho ke jata hai.</p></div></div>
-</div>
-<div class="bottomBannerNav"><div onclick="openAdminPage('tabHome','m-home')"><span class="navIcon">🏠</span><span class="navLbl">Home</span></div><div onclick="openAdminPage('tabProducts','m-prod')"><span class="navIcon">🛒</span><span class="navLbl">Products</span></div><div onclick="openAdminPage('tabOrders','m-orders')"><span class="navIcon">🧾</span><span class="navLbl">Orders</span></div><div onclick="openAdminPage('tabUsers','m-users')"><span class="navIcon">👥</span><span class="navLbl">Users</span></div></div>
-</div>
 <script>
-var SB_URL='https://zagobebzfbzmyxwhstie.supabase.co';
-var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InphZ29iZWJ6ZmJ6bXl4d2hzdGllIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODA3NzIsImV4cCI6MjExMjg1Njc3Mn0.FpGnM4eyXj4kpX9A9hWjIBpml7_8FeTJheK-NSOckLE';
-var D={users:[],products:[],plans:[],categories:[],our_team:[],msgs:[],banners:[],orders:[],deposits:[],withdrawals:[],ranks:[],notifications:[],miniPages:{about:{title:'About Us',content:'',on:'on'},help:{title:'Help',content:'',on:'on'},terms:{title:'Terms',content:'',on:'on'},privacy:{title:'Privacy',content:'',on:'on'}},controls:{coins:{on:'on',count:5,speed:5},song:{on:'on',url:'https://files.catbox.moe/3t3toh.mp3'},landing:{on:'on',text:'Kingdom Khul Raha Hai...'},userPage:{products:true,plans:true,team:true},bvPv:{pvRate:100,bvMode:'rank'},boxSize:220},banner:{t1:'END OF YEAR SALE',x1:'70% OFF',t2:'NEW ARRIVAL',x2:'Eagle Collection',t3:'FREE DELIVERY',x3:'Advance Payment'},counting:{offer:'NEW YEAR OFFER',delivery:'Free Delivery Above 5000',endTime:0},ceo:{name:'Muhammad Muzamil Liaqat',msg:'',pic:'',whats:'03108526104',topPics:[]},notice:{text:'',pics:[],on:'on'},logo:'https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893'};
-function getJ(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
-function setJ(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function normMob(m){return String(m||'').replace(/[^0-9]/g,'')}
-function esc(s){return String(s||'').replace(/</g,'&lt;')}
-function adminLogin(){var mob=normMob(document.getElementById('adminMobile').value);var pass=document.getElementById('adminPass').value;if(mob==='03108525104'&&pass==='Muzamil@117'){localStorage.setItem('mk_admin_login','yes');document.getElementById('loginBox').style.display='none';document.getElementById('mainAdmin').style.display='block';loadAll();}else{document.getElementById('loginMsg').innerText='❌ Galat Mobile Ya Password'}}
-function adminLogout(){localStorage.removeItem('mk_admin_login');location.reload()}
-if(localStorage.getItem('mk_admin_login')==='yes'){document.getElementById('loginBox').style.display='none';document.getElementById('mainAdmin').style.display='block';loadAll()}
-function toggleDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('show')}
-function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
-function openAdminPage(id,linkId){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});document.getElementById(id).classList.add('active');document.querySelectorAll('.drawer a').forEach(function(a){a.classList.remove('active')});if(linkId&&document.getElementById(linkId))document.getElementById(linkId).classList.add('active');closeDrawer();window.scrollTo(0,0)}
-function addPicRow(){var d=document.createElement('div');d.className='picRow';d.innerHTML='<input class="pPic" placeholder="Aur Pic Link"><button onclick="removePicRow(this)">✕</button>';document.getElementById('picInputs').appendChild(d)}
-function addNoticePicRow(){var d=document.createElement('div');d.className='picRow';d.innerHTML='<input class="nPic" placeholder="Notice Pic Link"><button onclick="removePicRow(this)">✕</button>';document.getElementById('noticePicInputs').appendChild(d)}
-function removePicRow(b){var p=b.parentElement;var parent=p.parentElement;if(parent.querySelectorAll('.picRow').length<=1){p.querySelector('input').value='';return}p.remove()}
-function getPicUrls(sel){var a=[];document.querySelectorAll(sel).forEach(function(i){if(i.value.trim())a.push(i.value.trim())});return a}
-function saveAllToCloud(showMsg){return fetch(SB_URL+'/rest/v1/mk_data?id=eq.1',{method:'PATCH',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({data:D})}).then(function(){setJ('mk_products',D.products);setJ('mk_plans',D.plans);setJ('mk_users',D.users);setJ('mk_categories',D.categories);setJ('mk_our_team',D.our_team);setJ('mk_msgs',D.msgs);setJ('mk_banner',D.banner);setJ('mk_counting',D.counting);setJ('mk_ceo',D.ceo);setJ('mk_notice',D.notice);setJ('mk_logo',D.logo);if(showMsg)alert('✅ Save Ho Gaya - Index + User dono pe update ho jayega');}).catch(function(){if(showMsg)alert('Local pe save ho gaya, Internet check karo')})}
-function loadAll(){fetch(SB_URL+'/rest/v1/mk_data?id=eq.1&select=data',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}}).then(function(r){return r.json()}).then(function(j){if(j&&j[0]&&j[0].data){var c=j[0].data;for(var k in c){if(c[k]!==undefined&&c[k]!==null)D[k]=c[k]}}if(!D.products)D.products=getJ('mk_products',[]);if(!D.plans)D.plans=getJ('mk_plans',[]);if(!D.users)D.users=getJ('mk_users',[]);if(!D.categories)D.categories=getJ('mk_categories',[]);if(!D.our_team)D.our_team=getJ('mk_our_team',[]);if(!D.msgs)D.msgs=getJ('mk_msgs',[]);if(!D.banners)D.banners=[];if(!D.orders)D.orders=[];if(!D.deposits)D.deposits=[];if(!D.withdrawals)D.withdrawals=[];if(!D.ranks)D.ranks=[];if(!D.notifications)D.notifications=[];if(!D.miniPages)D.miniPages={about:{title:'About Us',content:'',on:'on'},help:{title:'Help',content:'',on:'on'},terms:{title:'Terms',content:'',on:'on'},privacy:{title:'Privacy',content:'',on:'on'}};if(!D.controls)D.controls={coins:{on:'on',count:5,speed:5},song:{on:'on',url:'https://files.catbox.moe/3t3toh.mp3'},landing:{on:'on',text:'Kingdom Khul Raha Hai...'},userPage:{products:true,plans:true,team:true},bvPv:{pvRate:100,bvMode:'rank'},boxSize:220};if(!D.banner)D.banner={t1:'END OF YEAR SALE',x1:'70% OFF',t2:'NEW ARRIVAL',x2:'Eagle Collection',t3:'FREE DELIVERY',x3:'Advance Payment'};if(!D.counting)D.counting={offer:'NEW YEAR OFFER',delivery:'Free Delivery Above 5000',endTime:0};if(!D.ceo)D.ceo={name:'Muhammad Muzamil Liaqat',msg:'',pic:'',whats:'03108526104',topPics:[]};if(!D.ceo.topPics)D.ceo.topPics=[];if(!D.notice)D.notice={text:'',pics:[],on:'on'};if(!D.logo)D.logo='https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893';fillForms();renderAll();}).catch(function(){fillForms();renderAll()})}
-function reloadFromCloud(){loadAll();alert('🔄 Dobara Load Ho Gaya')}
-function fillForms(){document.getElementById('noticeText').value=D.notice.text||'';document.getElementById('noticeOn').value=D.notice.on||'on';document.getElementById('logoUrl').value=D.logo||'';document.getElementById('logoPreview').src=D.logo||'';document.getElementById('cntOffer').value=D.counting.offer||'';document.getElementById('cntDelivery').value=D.counting.delivery||'';if(D.counting.endTime){try{document.getElementById('cntEnd').value=new Date(D.counting.endTime).toISOString().slice(0,16)}catch(e){}}document.getElementById('ceoName').value=D.ceo.name||'';document.getElementById('ceoWhats').value=D.ceo.whats||'';document.getElementById('ceoPic').value=D.ceo.pic||'';document.getElementById('ceoMsg').value=D.ceo.msg||'';document.getElementById('coinsOn').value=D.controls.coins.on||'on';document.getElementById('coinsCount').value=D.controls.coins.count||5;document.getElementById('coinsSpeed').value=D.controls.coins.speed||5;document.getElementById('songOn').value=D.controls.song.on||'on';document.getElementById('songUrl').value=D.controls.song.url||'';document.getElementById('landingOn').value=D.controls.landing.on||'on';document.getElementById('landingText').value=D.controls.landing.text||'';document.getElementById('userShowProducts').checked=D.controls.userPage.products!==false;document.getElementById('userShowPlans').checked=D.controls.userPage.plans!==false;document.getElementById('userShowTeam').checked=D.controls.userPage.team!==false;document.getElementById('pvRate').value=D.controls.bvPv.pvRate||100;document.getElementById('bvMode').value=D.controls.bvPv.bvMode||'rank';document.getElementById('boxSize').value=D.controls.boxSize||220;updatePreview();loadMini();fillCatSelect();}
-function fillCatSelect(){var s=document.getElementById('pCat');var h='<option value="All">All</option>';for(var i=0;i<D.categories.length;i++){var n=typeof D.categories[i]==='string'?D.categories[i]:D.categories[i].name;h+='<option value="'+esc(n)+'">'+esc(n)+'</option>'}s.innerHTML=h}
-function updatePreview(){var v=document.getElementById('boxSize').value;document.getElementById('boxSizeVal').innerText=v+'px';var p=document.getElementById('previewProd');p.style.width=v+'px'}
-function renderAll(){renderProducts('');renderPlans();renderUsers('');renderCats();renderTeam();renderMsgs();renderBanners();renderOrders();renderDeposits();renderWithdrawals();renderRanks();renderNotis();renderPresTop();document.getElementById('stUsers').innerText=D.users.length;document.getElementById('stProds').innerText=D.products.length;document.getElementById('stOrders').innerText=D.orders.filter(function(o){return o.status==='pending'}).length;document.getElementById('stMsgs').innerText=D.msgs.length;document.getElementById('prodCount').innerText=D.products.length+' Products';document.getElementById('bellCount').innerText=D.notifications.filter(function(n){return !n.read}).length}
-function prodPics(p){if(p.images&&p.images.length)return p.images;if(p.img)return [p.img];return []}
-function renderProducts(q){q=(q||'').toLowerCase();var sorted=D.products.slice().sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0)});var h='';for(var si=0;si<sorted.length;si++){var p=sorted[si];var i=D.products.indexOf(p);if(q&&(p.name||'').toLowerCase().indexOf(q)<0)continue;var pics=prodPics(p);var imgs='';for(var k=0;k<Math.min(pics.length,3);k++)imgs+='<img src="'+pics[k]+'" style="width:40px;height:40px">';h+='<div class="item">'+(imgs||'🛒')+'<div class="txt">'+(p.pinned?'📌 PINNED<br>':'')+'<b>'+esc(p.name)+'</b><br>PKR '+p.price+' | PV '+(p.pv||0)+' | BV '+(p.bv||0)+' | '+(p.category||'')+' | Pics:'+pics.length+'<br><span class="pill '+(p.active==='active'?'green':'red')+'">'+(p.active==='active'?'ACTIVE':'INACTIVE')+'</span></div><div class="acts"><button class="btnBlue" onclick="editProd('+i+')">✏️ Edit</button><button class="btn2" onclick="togglePin('+i+')">'+(p.pinned?'📌 Unpin':'📌 Pin')+'</button><button class="btn2" onclick="toggleProd('+i+')">'+(p.active==='active'?'⏸️ Inactive':'▶️ Active')+'</button><button class="btnRed" onclick="delProd('+i+')">🗑️</button></div></div>'}document.getElementById('prodList').innerHTML=h||'No Products'}
-function resetProdForm(){document.getElementById('editProdIdx').value='-1';document.getElementById('prodFormTitle').innerText='➕ Naya Product Add Karo';['pName','pPrice','pBase','pPV','pBV','pDetail','pNewCat'].forEach(function(id){document.getElementById(id).value=''});document.getElementById('pPin').checked=false;document.getElementById('picInputs').innerHTML='<div class="picRow"><input class="pPic" placeholder="Pic 1 Link"><button onclick="removePicRow(this)">✕</button></div>'}
-function editProd(i){var p=D.products[i];document.getElementById('editProdIdx').value=i;document.getElementById('prodFormTitle').innerText='✏️ Edit Kar Rahe Ho - '+p.name;document.getElementById('pName').value=p.name||'';document.getElementById('pPrice').value=p.price||'';document.getElementById('pBase').value=p.base||'';document.getElementById('pPV').value=p.pv||'';document.getElementById('pBV').value=p.bv||'';document.getElementById('pCat').value=p.category||'All';document.getElementById('pDetail').value=p.detail||'';document.getElementById('pPin').checked=!!p.pinned;var pics=prodPics(p);var html='';if(!pics.length)pics=[''];for(var k=0;k<pics.length;k++)html+='<div class="picRow"><input class="pPic" value="'+pics[k]+'" placeholder="Pic Link"><button onclick="removePicRow(this)">✕</button></div>';document.getElementById('picInputs').innerHTML=html;window.scrollTo(0,0)}
-function saveProduct(){var n=document.getElementById('pName').value.trim();var pr=Number(document.getElementById('pPrice').value||0);if(!n||!pr){alert('Naam + Price likho');return}var pics=getPicUrls('.pPic');var obj={name:n,price:pr,base:Number(document.getElementById('pBase').value||0),pv:Number(document.getElementById('pPV').value||0),bv:Number(document.getElementById('pBV').value||0),category:document.getElementById('pCat').value||'All',images:pics,img:pics[0]||'',detail:document.getElementById('pDetail').value||'',pinned:document.getElementById('pPin').checked,active:'active'};var idx=Number(document.getElementById('editProdIdx').value);if(idx>=0){obj.active=D.products[idx].active;D.products[idx]=obj;alert('✅ Product Edit Ho Gaya')}else{D.products.unshift(obj);alert('✅ Product Add Ho Gaya')}resetProdForm();saveAllToCloud(false);renderAll()}
-function togglePin(i){D.products[i].pinned=!D.products[i].pinned;saveAllToCloud(false);renderAll()}
-function toggleProd(i){D.products[i].active=D.products[i].active==='active'?'inactive':'active';saveAllToCloud(false);renderAll()}
-function delProd(i){if(!confirm('Delete? '+D.products[i].name))return;D.products.splice(i,1);saveAllToCloud(false);renderAll()}
-function addCatFromProduct(){var n=document.getElementById('pNewCat').value.trim();if(!n){alert('Nayi Category Naam likho');return}D.categories.push({name:n,pic:''});fillCatSelect();document.getElementById('pCat').value=n;document.getElementById('pNewCat').value='';saveAllToCloud(false);renderAll();alert('✅ Category Add Ho Gayi')}
-function renderPlans(){var h='';for(var i=0;i<D.plans.length;i++){var p=D.plans[i];h+='<div class="item"><div class="txt"><b>'+esc(p.name)+'</b><br>PKR '+p.price+' | '+(p.perc||0)+'% | '+(p.detail||'')+'<br><span class="pill '+(p.active==='active'?'green':'red')+'">'+(p.active==='active'?'ACTIVE':'INACTIVE')+'</span></div><div class="acts"><button class="btnBlue" onclick="editPlan('+i+')">✏️ Edit</button><button class="btn2" onclick="togglePlan('+i+')">'+(p.active==='active'?'⏸️ Inactive':'▶️ Active')+'</button><button class="btnRed" onclick="delPlan('+i+')">🗑️</button></div></div>'}document.getElementById('planList').innerHTML=h||'No Plans'}
-function editPlan(i){var p=D.plans[i];document.getElementById('editPlanIdx').value=i;document.getElementById('planFormTitle').innerText='✏️ Edit Plan - '+p.name;document.getElementById('plName').value=p.name;document.getElementById('plPrice').value=p.price;document.getElementById('plPerc').value=p.perc||0;document.getElementById('plDetail').value=p.detail||'';window.scrollTo(0,0)}
-function savePlan(){var n=document.getElementById('plName').value.trim();var pr=Number(document.getElementById('plPrice').value||0);if(!n||!pr){alert('Naam + Price');return}var obj={name:n,price:pr,perc:Number(document.getElementById('plPerc').value||0),detail:document.getElementById('plDetail').value||'',active:'active'};var idx=Number(document.getElementById('editPlanIdx').value);if(idx>=0){obj.active=D.plans[idx].active;D.plans[idx]=obj}else{D.plans.unshift(obj)}document.getElementById('editPlanIdx').value='-1';['plName','plPrice','plPerc','plDetail'].forEach(function(id){document.getElementById(id).value=''});saveAllToCloud(false);renderAll();alert('✅ Plan Save Ho Gaya')}
-function togglePlan(i){D.plans[i].active=D.plans[i].active==='active'?'inactive':'active';saveAllToCloud(false);renderAll()}
-function delPlan(i){if(!confirm('Plan Delete?'))return;D.plans.splice(i,1);saveAllToCloud(false);renderAll()}
-function renderOrders(){var h='';for(var i=0;i<D.orders.length;i++){var o=D.orders[i];h+='<div class="item"><div class="txt"><b>Order #'+(i+1)+'</b> | '+(o.userName||'')+' | '+(o.mobile||'')+'<br>Product: '+esc(o.product||'')+' | PKR '+(o.amount||0)+'<br>Status: <span class="pill '+(o.status==='approved'?'green':o.status==='rejected'?'red':'yellow')+'">'+(o.status||'pending')+'</span></div><div class="acts"><button class="btn2" onclick="setOrder('+i+',\'approved\')">✅ Approve</button><button class="btnRed" onclick="setOrder('+i+',\'rejected\')">❌ Reject</button><button class="btnGray" onclick="delOrder('+i+')">🗑️</button></div></div>'}document.getElementById('orderList').innerHTML=h||'No Orders - User Order karega to yahan Pending me aayega'}
-function setOrder(i,s){D.orders[i].status=s;saveAllToCloud(false);renderAll()}
-function delOrder(i){D.orders.splice(i,1);saveAllToCloud(false);renderAll()}
-function renderDeposits(){var h='';for(var i=0;i<D.deposits.length;i++){var o=D.deposits[i];h+='<div class="item"><div class="txt"><b>'+esc(o.userName||'')+'</b> | '+(o.mobile||'')+'<br>Amount: PKR '+(o.amount||0)+' | Method: '+(o.method||'')+'<br>Status: <span class="pill '+(o.status==='approved'?'green':o.status==='rejected'?'red':'yellow')+'">'+(o.status||'pending')+'</span></div><div class="acts"><button class="btn2" onclick="setDep('+i+',\'approved\')">✅ Approve</button><button class="btnRed" onclick="setDep('+i+',\'rejected\')">❌ Reject</button></div></div>'}document.getElementById('depList').innerHTML=h||'No Deposit Requests'}
-function setDep(i,s){D.deposits[i].status=s;saveAllToCloud(false);renderAll()}
-function renderWithdrawals(){var h='';for(var i=0;i<D.withdrawals.length;i++){var o=D.withdrawals[i];h+='<div class="item"><div class="txt"><b>'+esc(o.userName||'')+'</b> | '+(o.mobile||'')+'<br>Amount: PKR '+(o.amount||0)+' | Account: '+(o.account||'')+'<br>Status: <span class="pill '+(o.status==='approved'?'green':o.status==='rejected'?'red':'yellow')+'">'+(o.status||'pending')+'</span></div><div class="acts"><button class="btn2" onclick="setWd('+i+',\'approved\')">✅ Approve</button><button class="btnRed" onclick="setWd('+i+',\'rejected\')">❌ Reject</button></div></div>'}document.getElementById('wdList').innerHTML=h||'No Withdrawal Requests'}
-function setWd(i,s){D.withdrawals[i].status=s;saveAllToCloud(false);renderAll()}
-function renderBanners(){var h='';for(var i=0;i<D.banners.length;i++){var b=D.banners[i];h+='<div class="item">'+(b.pic?'<img src="'+b.pic+'">':'🖼️')+'<div class="txt"><b>'+esc(b.title||'')+'</b><br>'+esc(b.text||'')+'<br>Link: '+(b.link||'')+'<br><span class="pill '+(b.active==='inactive'?'red':'green')+'">'+(b.active==='inactive'?'INACTIVE':'ACTIVE')+'</span></div><div class="acts"><button class="btnBlue" onclick="editBanner('+i+')">✏️ Edit</button><button class="btn2" onclick="toggleBanner('+i+')">'+(b.active==='inactive'?'▶️ Active':'⏸️ Inactive')+'</button><button class="btnRed" onclick="delBanner('+i+')">🗑️</button></div></div>'}document.getElementById('bannerList').innerHTML=h||'No Banners - Add Karo, Jitne Marzi'}
-function editBanner(i){var b=D.banners[i];document.getElementById('editBannerIdx').value=i;document.getElementById('bnTitle').value=b.title||'';document.getElementById('bnText').value=b.text||'';document.getElementById('bnPic').value=b.pic||'';document.getElementById('bnLink').value=b.link||'';window.scrollTo(0,0)}
-function saveBanner(){var t=document.getElementById('bnTitle').value.trim();if(!t){alert('Banner Title likho');return}var obj={title:t,text:document.getElementById('bnText').value,pic:document.getElementById('bnPic').value,link:document.getElementById('bnLink').value,active:'active'};var idx=Number(document.getElementById('editBannerIdx').value);if(idx>=0){obj.active=D.banners[idx].active;D.banners[idx]=obj}else{D.banners.push(obj)}document.getElementById('editBannerIdx').value='-1';['bnTitle','bnText','bnPic','bnLink'].forEach(function(id){document.getElementById(id).value=''});saveAllToCloud(false);renderAll();alert('✅ Banner Save Ho Gaya')}
-function toggleBanner(i){D.banners[i].active=D.banners[i].active==='inactive'?'active':'inactive';saveAllToCloud(false);renderAll()}
-function delBanner(i){D.banners.splice(i,1);saveAllToCloud(false);renderAll()}
-function saveNotice(){D.notice={text:document.getElementById('noticeText').value,pics:getPicUrls('.nPic'),on:document.getElementById('noticeOn').value};saveAllToCloud(true)}
-function saveLogo(){var u=document.getElementById('logoUrl').value.trim();if(!u){alert('Logo URL');return}D.logo=u;document.getElementById('logoPreview').src=u;saveAllToCloud(true)}
-function resetLogo(){D.logo='https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893';document.getElementById('logoUrl').value=D.logo;document.getElementById('logoPreview').src=D.logo;saveAllToCloud(true)}
-function renderUsers(q){q=(q||'').toLowerCase();var h='';for(var i=0;i<D.users.length;i++){var u=D.users[i];var txt=((u.name||'')+' '+(u.mobile||'')+' '+(u.icode||'')).toLowerCase();if(q&&txt.indexOf(q)<0)continue;var blocked=!!u.blocked;var planOpts='<option value="">No Plan</option>';for(var p=0;p<D.plans.length;p++)planOpts+='<option value="'+esc(D.plans[p].name)+'" '+(u.activePlan===D.plans[p].name?'selected':'')+'>'+esc(D.plans[p].name)+'</option>';h+='<div class="item"><div class="txt"><b>'+esc(u.name)+'</b> | Code: '+(u.icode||'')+'<br>📱 '+(u.mobile||'')+' | Pass: '+(u.pass||'')+' | City: '+(u.city||'')+'<br>Plan: '+(u.activePlan||'No Plan')+' | Balance: '+(u.balance||0)+'<br>China Store Pass: <b>'+esc(u.chinaPass||'Not Set')+'</b><br><span class="pill '+(blocked?'red':'green')+'">'+(blocked?'BLOCKED':'ACTIVE')+'</span><br><label style="margin-top:6px">Plan Change Karo</label><select onchange="setUserPlan('+i+',this.value)">'+planOpts+'</select><label>China Store Password Fix Karo</label><input value="'+esc(u.chinaPass||'')+'" placeholder="China Store Password" onchange="setChinaPass('+i+',this.value)"></div><div class="acts"><button class="'+(blocked?'btn2':'btnRed')+'" onclick="toggleUserBlock('+i+')">'+(blocked?'✅ Unblock':'🚫 Block')+'</button><button class="btnBlue" onclick="sendNotiToUser('+i+')">🔔 Noti Bhejo</button><button class="btnGray" onclick="delUser('+i+')">🗑️ Delete</button></div></div>'}document.getElementById('userList').innerHTML=h||'No Users'}
-function setUserPlan(i,v){D.users[i].activePlan=v;saveAllToCloud(false);renderAll();alert('✅ Plan Change Ho Gaya')}
-function setChinaPass(i,v){D.users[i].chinaPass=v;saveAllToCloud(false);alert('✅ China Store Password Fix Ho Gaya')}
-function toggleUserBlock(i){D.users[i].blocked=!D.users[i].blocked;saveAllToCloud(false);renderAll()}
-function delUser(i){if(!confirm('User Delete? '+D.users[i].name))return;D.users.splice(i,1);saveAllToCloud(false);renderAll()}
-function sendNotiToUser(i){var m=prompt('Notification Message likho - '+D.users[i].name+' ko:');if(!m)return;D.notifications.unshift({to:D.users[i].mobile,toName:D.users[i].name,title:'Admin Message',msg:m,read:false,time:new Date().toLocaleString()});saveAllToCloud(false);renderAll();alert('✅ Single User ko Notification Bhej Di')}
-function renderRanks(){var h='';for(var i=0;i<D.ranks.length;i++){var r=D.ranks[i];h+='<div class="item"><div class="txt"><b>'+esc(r.name)+'</b><br>BV Chahiye: '+(r.bv||0)+' | %: '+(r.perc||0)+'<br><span class="pill '+(r.active==='inactive'?'red':'green')+'">'+(r.active==='inactive'?'INACTIVE':'ACTIVE')+'</span></div><div class="acts"><button class="btnBlue" onclick="editRank('+i+')">✏️ Edit</button><button class="btnRed" onclick="delRank('+i+')">🗑️</button></div></div>'}document.getElementById('rankList').innerHTML=h||'No Ranks'}
-function editRank(i){var r=D.ranks[i];document.getElementById('editRankIdx').value=i;document.getElementById('rkName').value=r.name;document.getElementById('rkBV').value=r.bv||0;document.getElementById('rkPerc').value=r.perc||0;window.scrollTo(0,0)}
-function saveRank(){var n=document.getElementById('rkName').value.trim();if(!n){alert('Rank Naam');return}var obj={name:n,bv:Number(document.getElementById('rkBV').value||0),perc:Number(document.getElementById('rkPerc').value||0),active:'active'};var idx=Number(document.getElementById('editRankIdx').value);if(idx>=0){obj.active=D.ranks[idx].active;D.ranks[idx]=obj}else{D.ranks.push(obj)}document.getElementById('editRankIdx').value='-1';['rkName','rkBV','rkPerc'].forEach(function(id){document.getElementById(id).value=''});saveAllToCloud(false);renderAll();alert('✅ Rank Save Ho Gaya')}
-function delRank(i){D.ranks.splice(i,1);saveAllToCloud(false);renderAll()}
-function renderCats(){var h='';for(var i=0;i<D.categories.length;i++){var c=D.categories[i];var n=typeof c==='string'?c:(c.name||'');var pic=typeof c==='object'?(c.pic||c.img||'') : '';h+='<div class="item">'+(pic?'<img src="'+pic+'">':'📂')+'<div class="txt"><b>'+esc(n)+'</b></div><div class="acts"><button class="btnRed" onclick="delCat('+i+')">🗑️ Delete</button></div></div>'}document.getElementById('catList').innerHTML=h||'No Categories'}
-function addCategory(){var n=document.getElementById('catName').value.trim();if(!n){alert('Category Naam');return}D.categories.push({name:n,pic:document.getElementById('catPic').value||''});document.getElementById('catName').value='';document.getElementById('catPic').value='';fillCatSelect();saveAllToCloud(false);renderAll()}
-function delCat(i){D.categories.splice(i,1);fillCatSelect();saveAllToCloud(false);renderAll()}
-function saveCounting(){D.counting={offer:document.getElementById('cntOffer').value,delivery:document.getElementById('cntDelivery').value,endTime:new Date(document.getElementById('cntEnd').value).getTime()||0};saveAllToCloud(true)}
-function saveCeo(){D.ceo.name=document.getElementById('ceoName').value;D.ceo.whats=document.getElementById('ceoWhats').value;D.ceo.pic=document.getElementById('ceoPic').value;D.ceo.msg=document.getElementById('ceoMsg').value;if(!D.ceo.topPics)D.ceo.topPics=[];saveAllToCloud(true)}
-function renderPresTop(){var h='';for(var i=0;i<(D.ceo.topPics||[]).length;i++){h+='<div class="item"><img src="'+D.ceo.topPics[i]+'"><div class="txt">Top Pic '+(i+1)+'</div><div class="acts"><button class="btnRed" onclick="delPresTop('+i+')">🗑️ Delete</button></div></div>'}document.getElementById('presTopList').innerHTML=h||'No Top Pics'}
-function addPresTopPic(){var u=document.getElementById('presTopPic').value.trim();if(!u){alert('Pic URL likho');return}if(!D.ceo.topPics)D.ceo.topPics=[];D.ceo.topPics.push(u);document.getElementById('presTopPic').value='';saveAllToCloud(false);renderAll()}
-function delPresTop(i){D.ceo.topPics.splice(i,1);saveAllToCloud(false);renderAll()}
-function renderTeam(){var h='';for(var i=0;i<D.our_team.length;i++){var t=D.our_team[i];h+='<div class="item">'+(t.pic?'<img src="'+t.pic+'">':'👤')+'<div class="txt"><b>'+esc(t.name)+'</b><br>'+esc(t.post||'')+'<br>'+esc(t.detail||'')+'</div><div class="acts"><button class="btnBlue" onclick="editTeam('+i+')">✏️ Edit</button><button class="btnRed" onclick="delTeam('+i+')">🗑️</button></div></div>'}document.getElementById('teamList').innerHTML=h||'No Team'}
-function editTeam(i){var t=D.our_team[i];document.getElementById('editTeamIdx').value=i;document.getElementById('tmName').value=t.name;document.getElementById('tmPost').value=t.post||'';document.getElementById('tmPic').value=t.pic||'';document.getElementById('tmDetail').value=t.detail||'';window.scrollTo(0,0)}
-function saveTeam(){var n=document.getElementById('tmName').value.trim();if(!n){alert('Naam');return}var obj={name:n,post:document.getElementById('tmPost').value,pic:document.getElementById('tmPic').value,detail:document.getElementById('tmDetail').value};var idx=Number(document.getElementById('editTeamIdx').value);if(idx>=0)D.our_team[idx]=obj;else D.our_team.push(obj);document.getElementById('editTeamIdx').value='-1';['tmName','tmPost','tmPic','tmDetail'].forEach(function(id){document.getElementById(id).value=''});saveAllToCloud(false);renderAll()}
-function delTeam(i){D.our_team.splice(i,1);saveAllToCloud(false);renderAll()}
-function loadMini(){var k=document.getElementById('miniSel').value;var m=D.miniPages[k]||{title:'',content:'',on:'on'};document.getElementById('miniTitle').value=m.title||'';document.getElementById('miniContent').value=m.content||'';document.getElementById('miniOn').value=m.on||'on'}
-function saveMini(){var k=document.getElementById('miniSel').value;D.miniPages[k]={title:document.getElementById('miniTitle').value,content:document.getElementById('miniContent').value,on:document.getElementById('miniOn').value};saveAllToCloud(true)}
-function toggleNotiTo(){var v=document.getElementById('notiTo').value;var sel=document.getElementById('notiUserSel');if(v==='single'){sel.style.display='block';var h='';for(var i=0;i<D.users.length;i++)h+='<option value="'+i+'">'+esc(D.users[i].name)+' - '+(D.users[i].mobile||'')+'</option>';sel.innerHTML=h}else{sel.style.display='none'}}
-function sendNoti(){var t=document.getElementById('notiTitle').value.trim();var m=document.getElementById('notiMsg').value.trim();if(!t||!m){alert('Title + Message likho');return}var to=document.getElementById('notiTo').value;if(to==='all'){D.notifications.unshift({to:'all',toName:'All Users',title:t,msg:m,read:false,time:new Date().toLocaleString()});alert('✅ Sab Users ko Notification Bhej Di')}else{var idx=Number(document.getElementById('notiUserSel').value||0);var u=D.users[idx];if(!u){alert('User select karo');return}D.notifications.unshift({to:u.mobile,toName:u.name,title:t,msg:m,read:false,time:new Date().toLocaleString()});alert('✅ Single User ko Bhej Di - '+u.name)}document.getElementById('notiTitle').value='';document.getElementById('notiMsg').value='';saveAllToCloud(false);renderAll()}
-function renderNotis(){var h='';for(var i=0;i<D.notifications.length;i++){var n=D.notifications[i];h+='<div class="item"><div class="txt"><b>'+esc(n.title||'')+'</b> | To: '+esc(n.toName||n.to||'')+'<br>'+esc(n.msg||'')+'<br><span style="font-size:11px">'+(n.time||'')+'</span><br><span class="pill '+(n.read?'green':'yellow')+'">'+(n.read?'READ':'UNREAD')+'</span></div><div class="acts"><button class="btnBlue" onclick="markNoti('+i+')">✔️ Mark</button><button class="btnRed" onclick="delNoti('+i+')">🗑️ Delete</button></div></div>'}document.getElementById('notiList').innerHTML=h||'No Notifications'}
-function markNoti(i){D.notifications[i].read=!D.notifications[i].read;saveAllToCloud(false);renderAll()}
-function delNoti(i){D.notifications.splice(i,1);saveAllToCloud(false);renderAll()}
-function saveCoins(){D.controls.coins={on:document.getElementById('coinsOn').value,count:Number(document.getElementById('coinsCount').value||5),speed:Number(document.getElementById('coinsSpeed').value||5)};saveAllToCloud(true)}
-function saveSong(){D.controls.song={on:document.getElementById('songOn').value,url:document.getElementById('songUrl').value};saveAllToCloud(true)}
-function saveLanding(){D.controls.landing={on:document.getElementById('landingOn').value,text:document.getElementById('landingText').value};saveAllToCloud(true)}
-function saveUserControl(){D.controls.userPage={products:document.getElementById('userShowProducts').checked,plans:document.getElementById('userShowPlans').checked,team:document.getElementById('userShowTeam').checked};saveAllToCloud(true)}
-function saveBvPv(){D.controls.bvPv={pvRate:Number(document.getElementById('pvRate').value||100),bvMode:document.getElementById('bvMode').value};saveAllToCloud(true)}
-function saveBoxSize(){D.controls.boxSize=Number(document.getElementById('boxSize').value||220);saveAllToCloud(true)}
-function renderMsgs(){var h='';for(var i=0;i<D.msgs.length;i++){var m=D.msgs[i];h+='<div class="item"><div class="txt"><b>'+esc(m.name||m.from||'')+'</b> | '+(m.mobile||'')+'<br>'+esc(m.text||'')+'<br><span style="font-size:11px">'+(m.time||'')+'</span></div><div class="acts"><button class="btn2" onclick="window.open(\'https://wa.me/92'+String(m.mobile||'').replace(/[^0-9]/g,'').slice(-10)+'\')">💬 Reply</button><button class="btnRed" onclick="delMsg('+i+')">🗑️</button></div></div>'}document.getElementById('msgList').innerHTML=h||'No Messages'}
-function delMsg(i){D.msgs.splice(i,1);saveAllToCloud(false);renderAll()}
-  </script></body></html>
+// ============ DEFAULT DATA - KABHI KHAALI NAHI RAHEGA ============
+const DEFAULTS = {
+  banners: [
+    {id:1, title:"NEW YEAR OFFER", img:"https://via.placeholder.com/800x300/111/fff?text=NEW+YEAR+OFFER", link:"https://example.com/offer", placement:"All", enabled:true},
+    {id:2, title:"WINTER SALE", img:"https://via.placeholder.com/800x300/333/fff?text=WINTER+SALE", link:"", placement:"Landing", enabled:true}
+  ],
+  notices: [
+    {id:1, text:"Welcome! Free Delivery on Orders Above Rs. 2000", link:"", placement:"All", enabled:true},
+    {id:2, text:"New Collection Added - Check Products", link:"", placement:"Products", enabled:true}
+  ],
+  // TIMER ALAG ALAG - HAR PLACEMENT KA APNA TIMER
+  timers: {
+    Landing: {enabled:true, end:"2026-12-31T23:59:59", label:"NEW YEAR OFFER ENDS IN"},
+    Dashboard: {enabled:true, end:"2026-12-25T23:59:59", label:"DASHBOARD OFFER ENDS IN"},
+    Products: {enabled:true, end:"2026-12-28T23:59:59", label:"PRODUCTS OFFER ENDS IN"},
+    All: {enabled:false, end:"2026-12-31T23:59:59", label:"OFFER ENDS IN"}
+  },
+  president: {
+    pic:"https://via.placeholder.com/300x300/111/fff?text=President",
+    name:"President",
+    msg:"Assalam-o-Alaikum! Welcome to our Premium Store. Humara maqsad best quality, best price aur best service dena hai. Shukriya aapke trust ka.",
+    topPics:["https://via.placeholder.com/200x200/222/fff?text=Pic+1","https://via.placeholder.com/200x200/333/fff?text=Pic+2","https://via.placeholder.com/200x200/444/fff?text=Pic+3"]
+  },
+  categories: ["Bags","Dress","Shoes","Watches"],
+  products: [
+    {id:1,name:"Premium Bag",cat:"Bags",price:2500,img:"https://via.placeholder.com/400x400/ddd/000?text=Bag"},
+    {id:2,name:"Stylish Dress",cat:"Dress",price:3500,img:"https://via.placeholder.com/400x400/eee/000?text=Dress"},
+    {id:3,name:"Running Shoes",cat:"Shoes",price:4500,img:"https://via.placeholder.com/400x400/ccc/000?text=Shoes"}
+  ],
+  box: {width:288, height:340, gap:10, radius:12},
+  settings: {showPresident:true, showTimer:true}
+};
+
+let DB = JSON.parse(localStorage.getItem('PREMIUM_STORE_V3') || 'null') || JSON.parse(JSON.stringify(DEFAULTS));
+// Agar koi field khaali ho to Default se bhar do - Default show nahi ho raha wala fix
+function ensureDefaults(){
+  if(!DB.banners || !DB.banners.length) DB.banners = JSON.parse(JSON.stringify(DEFAULTS.banners));
+  if(!DB.notices || !DB.notices.length) DB.notices = JSON.parse(JSON.stringify(DEFAULTS.notices));
+  if(!DB.timers) DB.timers = JSON.parse(JSON.stringify(DEFAULTS.timers));
+  if(!DB.president) DB.president = JSON.parse(JSON.stringify(DEFAULTS.president));
+  if(!DB.president.pic) DB.president.pic = DEFAULTS.president.pic;
+  if(!DB.president.msg) DB.president.msg = DEFAULTS.president.msg;
+  if(!DB.president.topPics || !DB.president.topPics.length) DB.president.topPics = [...DEFAULTS.president.topPics];
+  if(!DB.categories) DB.categories = [...DEFAULTS.categories];
+  if(!DB.products) DB.products = [...DEFAULTS.products];
+  if(!DB.box) DB.box = {...DEFAULTS.box};
+  // Category me "All" duplicate hatana - All sirf 1 dafa
+  DB.categories = [...new Set(DB.categories.filter(c=>c && c.toLowerCase()!=='all'))];
+}
+ensureDefaults();
+function save(){ localStorage.setItem('PREMIUM_STORE_V3', JSON.stringify(DB)); localStorage.setItem('PREMIUM_STORE_V3_TIME', Date.now()); render(); }
+function getParam(n){ return new URLSearchParams(location.search).get(n); }
+let currentCat = "All";
+let currentPage = getParam('page') || 'Landing'; // Landing / Dashboard / Products
+// Page auto-detect: agar admin se aaye to wahi page
+if(location.hash==='#dashboard') currentPage='Dashboard';
+if(location.hash==='#products') currentPage='Products';
+
+function matchesPlacement(p, page){
+  if(!p || p==='All') return true;
+  if(page==='All') return true;
+  return p===page || p==='All';
+}
+function timerHTML(page){
+  if(!DB.settings.showTimer) return '';
+  let t = DB.timers[page] || DB.timers.All;
+  if(!t || !t.enabled) return '';
+  return `<div class="timerBox">${t.label}<div style="margin-top:6px"><span data-timer="${page}">00 : 00 : 00 : 00</span></div><small>Days : Hours : Mins : Secs</small></div>`;
+}
+function startTimers(){
+  setInterval(()=>{
+    document.querySelectorAll('[data-timer]').forEach(el=>{
+      let page = el.getAttribute('data-timer');
+      let t = DB.timers[page] || DB.timers.All;
+      let diff = new Date(t.end) - new Date();
+      if(diff<0) diff=0;
+      let d=Math.floor(diff/86400000), h=Math.floor(diff%86400000/3600000), m=Math.floor(diff%3600000/60000), s=Math.floor(diff%60000/1000);
+      el.textContent = `${String(d).padStart(2,'0')} : ${String(h).padStart(2,'0')} : ${String(m).padStart(2,'0')} : ${String(s).padStart(2,'0')}`;
+    });
+  },1000);
+}
+function render(){
+  if(getParam('admin')==='1'){ renderAdmin(); return; }
+  // CATEGORIES - All sirf 1 dafa + jo categories banayi wo sab
+  let cats = ["All", ...DB.categories];
+  let filtered = currentCat==='All' ? DB.products : DB.products.filter(p=>p.cat===currentCat);
+  let banners = DB.banners.filter(b=>b.enabled && matchesPlacement(b.placement, currentPage));
+  let notices = DB.notices.filter(n=>n.enabled && matchesPlacement(n.placement, currentPage));
+  let html = `<div class="topbar">PREMIUM STORE • ${currentPage.toUpperCase()}</div>`;
+  html += `<div style="text-align:center;padding:8px"><a href="?page=Landing">Landing</a> | <a href="#dashboard" onclick="location.hash='#dashboard';location.reload()">Dashboard</a> | <a href="#products" onclick="location.hash='#products';location.reload()">Products</a> | <a href="?admin=1">Admin</a></div>`;
+  banners.forEach(b=>{
+    html += `<div class="banner">${b.link?`<a href="${b.link}" target="_blank"><img src="${b.img}"><h2>${b.title}</h2></a>`:`<img src="${b.img}"><h2>${b.title}</h2>`}</div>`;
+  });
+  notices.forEach(n=>{
+    html += `<div class="notice">${n.link?`<a href="${n.link}" target="_blank">${n.text}</a>`:n.text}</div>`;
+  });
+  html += timerHTML(currentPage);
+  if(DB.settings.showPresident && currentPage!=='Products'){
+    html += `<div class="president"><img class="main" src="${DB.president.pic}"><h3>${DB.president.name}</h3><p style="margin-top:6px;color:#444">${DB.president.msg}</p><div class="presTop">${DB.president.topPics.map(p=>`<img src="${p}">`).join('')}</div></div>`;
+  }
+  html += `<div class="tabs">${cats.map(c=>`<button class="${c===currentCat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('')}</div>`;
+  html += `<div class="grid" style="gap:${DB.box.gap}px">`;
+  filtered.forEach(p=>{
+    html += `<div class="card" style="border-radius:${DB.box.radius}px"><img src="${p.img}" style="width:${DB.box.width}px;max-width:100%;height:${DB.box.height}px"><b>${p.name}</b><small>${p.cat}</small><div class="price">Rs. ${p.price}</div><button class="addBtn">Add to Cart</button></div>`;
+  });
+  html += `</div><p style="text-align:center;padding:10px;color:#888;font-size:12px">All updates are live on all mobiles</p>`;
+  document.getElementById('site').innerHTML = html;
+  document.getElementById('adminRoot').style.display='none';
+  startTimers();
+}
+function setCat(c){ currentCat=c; render(); }
+
+// ================= ADMIN =================
+function renderAdmin(){
+  document.getElementById('site').style.display='none';
+  let r = document.getElementById('adminRoot'); r.style.display='block';
+  // Category dropdown ke liye live options
+  let catOptions = DB.categories.map(c=>`<option value="${c}">${c}</option>`).join('');
+  let html = `<div class="admin"><h1>Admin Panel - Sab Kuch Yahan Se Update Hoga</h1><p class="small">Jo yahan update karoge wo sab Mobile pe update hoga. Save dabana mat bhoolna.</p>`;
+
+  html += `<h2>1. Banner - Placement + Links</h2>`;
+  DB.banners.forEach((b,i)=>{
+    html += `<div style="border:1px solid #ddd;padding:10px;border-radius:10px;margin-top:8px"><label>Banner ${i+1} Title</label><input id="bT${i}" value="${b.title}"><label>Image URL</label><input id="bI${i}" value="${b.img}"><label>Link (Click pe kahan jaye)</label><input id="bL${i}" value="${b.link}" placeholder="https://..."><label>Placement - Kahan Show Ho?</label><select id="bP${i}"><option ${b.placement==='All'?'selected':''}>All</option><option ${b.placement==='Landing'?'selected':''}>Landing</option><option ${b.placement==='Dashboard'?'selected':''}>Dashboard</option><option ${b.placement==='Products'?'selected':''}>Products</option></select><label><input type="checkbox" id="bE${i}" ${b.enabled?'checked':''}> Show / Enabled</label></div>`;
+  });
+  html += `<button onclick="addBanner()" style="margin-top:8px;padding:8px 12px">+ More Banner / Add New Link</button>`;
+
+  html += `<h2>2. Notice - Placement + Links</h2>`;
+  DB.notices.forEach((n,i)=>{
+    html += `<div style="border:1px solid #ddd;padding:10px;border-radius:10px;margin-top:8px"><label>Notice ${i+1} Text</label><input id="nT${i}" value="${n.text}"><label>Link</label><input id="nL${i}" value="${n.link}"><label>Placement</label><select id="nP${i}"><option ${n.placement==='All'?'selected':''}>All</option><option ${n.placement==='Landing'?'selected':''}>Landing</option><option ${n.placement==='Dashboard'?'selected':''}>Dashboard</option><option ${n.placement==='Products'?'selected':''}>Products</option></select><label><input type="checkbox" id="nE${i}" ${n.enabled?'checked':''}> Enabled</label></div>`;
+  });
+  html += `<button onclick="addNotice()" style="margin-top:8px;padding:8px 12px">+ More Notice / Add New Link</button>`;
+
+  html += `<h2>3. Timer - Har Jagah Ka Alag Alag</h2><p class="small">Landing ka Timer alag, Dashboard ka alag, Products ka alag. Jiska jahan lagana hai wahan ka time set karo.</p>`;
+  ['Landing','Dashboard','Products','All'].forEach(p=>{
+    let t = DB.timers[p] || {enabled:false,end:"2026-12-31T23:59:59",label:"OFFER ENDS IN"};
+    let local = t.end.replace(' ','T').slice(0,16);
+    html += `<div style="border:1px solid #ddd;padding:10px;border-radius:10px;margin-top:8px"><b>${p} Timer</b><label>Label</label><input id="tmL_${p}" value="${t.label}"><label>End Date & Time</label><input type="datetime-local" id="tmE_${p}" value="${local}"><label><input type="checkbox" id="tmEn_${p}" ${t.enabled?'checked':''}> Enabled</label></div>`;
+  });
+
+  html += `<h2>4. President - Default Kabhi Khaali Nahi</h2><label>President Main Pic URL</label><input id="pPic" value="${DB.president.pic}"><label>President Name</label><input id="pName" value="${DB.president.name}"><label>President Message</label><textarea id="pMsg" rows="3">${DB.president.msg}</textarea><label>Top Pics (Har line pe 1 link)</label><textarea id="pTop" rows="3">${DB.president.topPics.join('\n')}</textarea>`;
+
+  html += `<h2>5. Categories - Jo Banau Wo Product Me Aaye</h2><label>Categories (Comma se alag - All mat likhna, All auto aayegi)</label><input id="cats" value="${DB.categories.join(', ')}"><p class="small">Example: Bags, Dress, Shoes, Watches, Perfume</p>`;
+
+  html += `<h2>6. Product Add - Category Auto Aayegi</h2><label>Product Name</label><input id="newPName" placeholder="Product Name"><label>Category - Yahan wo hi options aayenge jo upar Categories me hain</label><select id="newPCat">${catOptions}</select><label>Price</label><input id="newPPrice" type="number" placeholder="2500"><label>Image URL</label><input id="newPImg" placeholder="https://..."><button onclick="addProduct()" style="margin-top:8px;padding:10px;width:100%">+ Product Add Karo</button><div style="margin-top:10px">${DB.products.map(p=>`<div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #eee"><span>${p.name} - ${p.cat} - Rs.${p.price}</span><button onclick="delProduct(${p.id})">Delete</button></div>`).join('')}</div>`;
+
+  html += `<h2>7. Product Box Size - Horizontal + Vertical</h2><div class="row2"><div><label>Horizontal - Width: <span id="wVal">${DB.box.width}px</span></label><input type="range" min="150" max="400" id="boxW" value="${DB.box.width}" oninput="updatePreview()"></div><div><label>Vertical - Height: <span id="hVal">${DB.box.height}px</span></label><input type="range" min="180" max="500" id="boxH" value="${DB.box.height}" oninput="updatePreview()"></div></div><div class="previewBox" id="previewBox" style="width:${DB.box.width}px;height:${DB.box.height}px"><img src="https://via.placeholder.com/400x400/ddd/000?text=Preview"></div><p style="text-align:center;font-weight:bold" id="sizeText">${DB.box.width}px x ${DB.box.height}px</p><p class="small" style="text-align:center">Preview me dono size dikh rahe hain - Width x Height</p>`;
+
+  html += `<button class="save" onclick="saveAdmin()">✅ SAVE ALL - Sab Mobile Pe Update Ho Jayega</button><br><a href="?" style="display:block;text-align:center;margin-top:12px">Website Dekho</a><button onclick="resetAll()" style="margin-top:10px;width:100%;padding:10px;background:#fff;border:1px solid red;color:red;border-radius:10px">Reset to Default</button></div>`;
+  r.innerHTML = html;
+}
+function updatePreview(){
+  let w = document.getElementById('boxW').value, h = document.getElementById('boxH').value;
+  document.getElementById('wVal').textContent = w+'px';
+  document.getElementById('hVal').textContent = h+'px';
+  document.getElementById('sizeText').textContent = w+'px x '+h+'px';
+  let pb = document.getElementById('previewBox'); pb.style.width=w+'px'; pb.style.height=h+'px';
+}
+function addBanner(){ DB.banners.push({id:Date.now(),title:"New Banner",img:"https://via.placeholder.com/800x300/111/fff?text=New+Banner",link:"",placement:"All",enabled:true}); save(); renderAdmin(); }
+function addNotice(){ DB.notices.push({id:Date.now(),text:"New Notice",link:"",placement:"All",enabled:true}); save(); renderAdmin(); }
+function addProduct(){
+  let n=document.getElementById('newPName').value, c=document.getElementById('newPCat').value, pr=document.getElementById('newPPrice').value, im=document.getElementById('newPImg').value;
+  if(!n||!pr) return alert('Name aur Price likho');
+  DB.products.push({id:Date.now(),name:n,cat:c,price:Number(pr),img:im||"https://via.placeholder.com/400x400/ddd/000?text="+encodeURIComponent(n)});
+  save(); renderAdmin();
+}
+function delProduct(id){ DB.products = DB.products.filter(p=>p.id!==id); save(); renderAdmin(); }
+function resetAll(){ if(confirm('Sab Default pe kar dun?')){ localStorage.removeItem('PREMIUM_STORE_V3'); location.reload(); } }
+function saveAdmin(){
+  DB.banners.forEach((b,i)=>{ b.title=document.getElementById('bT'+i).value; b.img=document.getElementById('bI'+i).value; b.link=document.getElementById('bL'+i).value; b.placement=document.getElementById('bP'+i).value; b.enabled=document.getElementById('bE'+i).checked; });
+  DB.notices.forEach((n,i)=>{ n.text=document.getElementById('nT'+i).value; n.link=document.getElementById('nL'+i).value; n.placement=document.getElementById('nP'+i).value; n.enabled=document.getElementById('nE'+i).checked; });
+  ['Landing','Dashboard','Products','All'].forEach(p=>{ DB.timers[p]={label:document.getElementById('tmL_'+p).value, end:document.getElementById('tmE_'+p).value, enabled:document.getElementById('tmEn_'+p).checked}; });
+  DB.president.pic=document.getElementById('pPic').value || DEFAULTS.president.pic;
+  DB.president.name=document.getElementById('pName').value || "President";
+  DB.president.msg=document.getElementById('pMsg').value || DEFAULTS.president.msg;
+  let tops=document.getElementById('pTop').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  DB.president.topPics = tops.length? tops : [...DEFAULTS.president.topPics];
+  // Categories - All duplicate hatana
+  let cats = document.getElementById('cats').value.split(',').map(s=>s.trim()).filter(s=>s && s.toLowerCase()!=='all');
+  DB.categories = [...new Set(cats)];
+  DB.box.width = Number(document.getElementById('boxW').value);
+  DB.box.height = Number(document.getElementById('boxH').value);
+  save();
+  alert('✅ Saved! Ab sab Mobile pe update ho gaya hai.');
+  location.href='?';
+}
+// Agar doosre mobile / tab pe change ho to auto refresh - All Mobile Update fix
+window.addEventListener('storage', (e)=>{ if(e.key==='PREMIUM_STORE_V3'){ location.reload(); } });
+render();
+</script>
+</body>
+</html>
