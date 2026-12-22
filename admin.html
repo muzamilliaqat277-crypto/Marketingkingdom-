@@ -1,215 +1,170 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MARKETING KINGDOM - FINAL FIXED</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>ADMIN - MARKETING KINGDOM</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#0F0C29;color:#fff;min-height:100vh}
-header{background:#0F0C29;display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #333;position:fixed;top:0;left:0;right:0;z-index:1000;height:62px}
-.card{margin:16px;padding:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;line-height:1.7}
-.card input,.card select,.card textarea{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ccc;background:#fff;color:#000}
-.card label{font-size:13px;font-weight:800;color:#ddd;display:block;margin-top:6px}
-.btnGold{background:linear-gradient(90deg,#7C3AED,#EC4899);color:#fff;padding:14px;border:none;border-radius:12px;font-weight:900;width:100%;cursor:pointer}
-.btnWhite{background:#fff;color:#000;padding:12px;border:none;border-radius:12px;font-weight:800;width:100%;cursor:pointer;margin-top:10px}
-.btnEdit{background:#25D366;color:#fff;padding:7px 12px;border:none;border-radius:7px;cursor:pointer}
-.btnDel{background:#F44336;color:#fff;padding:7px 12px;border:none;border-radius:7px;cursor:pointer}
-.btnDelAll{background:#F44336;color:#fff;padding:12px;border:none;border-radius:12px;font-weight:900;width:100%;cursor:pointer;margin-top:8px}
-.page{display:none}.page.active{display:block}
-.prodGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 12px}
-.prod{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;overflow:hidden;text-align:center;padding-bottom:8px;cursor:pointer}
-.prod img{width:100%;height:110px;object-fit:cover}.prod b{font-size:11px;display:block;padding:6px}.prod .pr{font-size:16px;color:#F472B6;font-weight:900}
-.planCardPro{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:20px;margin:16px}
-.planRow{display:flex;justify-content:space-between;padding:7px 0;font-size:14px;border-bottom:1px dashed rgba(255,255,255,.2)}
-.planRow span{color:#F472B6;font-weight:800}.badge{background:#ffeef5;color:#000;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:800;margin:2px;display:inline-block}
-.drawer{position:fixed;top:0;left:-280px;width:280px;height:100%;background:#1A1A40;z-index:2000;transition:.3s;padding:20px;overflow:auto}
-.drawer.open{left:0}.drawer a{display:block;background:rgba(255,255,255,.08);border-radius:12px;padding:12px;margin:8px 0;color:#fff;text-decoration:none;cursor:pointer}
-.drawer a.active{background:linear-gradient(90deg,#7C3AED,#EC4899);font-weight:900}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1500;display:none}.overlay.show{display:block}
-.item{background:rgba(255,255,255,.08);border-radius:12px;padding:12px;margin:10px 16px;line-height:1.8}
-.row{display:flex;gap:8px}.row>*{flex:1}
-.catCircle{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;border:3px solid transparent;background:rgba(255,255,255,.1)}.catCircle.active{border-color:#EC4899;background:linear-gradient(135deg,#7C3AED,#EC4899)}
-.catWrap{display:flex;gap:12px;overflow-x:auto;padding:12px 16px}.catItem{text-align:center;width:72px;flex-shrink:0}.catItem span{font-size:11px;display:block}
-.pill{padding:7px 18px;border-radius:20px;background:#eee;color:#000;border:0;cursor:pointer}.pill.active{background:#EC4899;color:#fff}
-.gallery{display:flex;gap:8px;overflow-x:auto}.gallery img{width:90px;height:90px;object-fit:cover;border-radius:10px}
-.bottomNav{background:#1A1A40;display:flex;justify-content:space-around;padding:12px;position:fixed;bottom:0;left:0;right:0;z-index:1000}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:5000;display:none;overflow:auto}.modal.show{display:block}.modalBox{background:#1A1A40;margin:20px;padding:18px;border-radius:16px}
-@media(max-width:750px){.prodGrid{grid-template-columns:1fr 1fr}.row{flex-direction:column}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:linear-gradient(180deg,#2A0A5E,#4A00A8 40%,#7A00FF 70%,#FF0080);color:#fff;min-height:100vh}
+header{background:rgba(0,0,0,.4);padding:14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header b{font-size:18px}header button{background:#FFC700;color:#000;border:none;padding:10px 16px;border-radius:10px;font-weight:900;cursor:pointer}
+.tabs{display:flex;gap:8px;padding:12px;overflow-x:auto;flex-wrap:wrap}.tabs button{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:10px 14px;border-radius:20px;cursor:pointer;white-space:nowrap}.tabs button.active{background:#FFC700;color:#000;font-weight:900}
+.wrap{padding:0 12px 40px}.card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:14px;margin:10px 0}
+.card h3{margin-bottom:8px}.card input,.card textarea,.card select{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid #ccc;background:#fff;color:#000}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.btn{background:#FFC700;color:#000;border:none;padding:12px;border-radius:10px;font-weight:900;width:100%;cursor:pointer;margin-top:6px}
+.btn2{background:#25D366;color:#fff;border:none;padding:9px 12px;border-radius:10px;font-weight:800;cursor:pointer}
+.btnRed{background:#ff5252;color:#fff;border:none;padding:9px 12px;border-radius:10px;font-weight:800;cursor:pointer}
+.btnGray{background:#fff;color:#000;border:none;padding:9px 12px;border-radius:10px;font-weight:800;cursor:pointer}
+.item{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:10px;margin:8px 0;display:flex;gap:10px;align-items:center}
+.item img{width:60px;height:60px;object-fit:cover;border-radius:10px;background:#222}.item .txt{flex:1;font-size:13px;line-height:1.5}.item .acts{display:flex;flex-direction:column;gap:6px}.item .acts button{padding:7px 10px;font-size:12px}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:900}.green{background:#25D366;color:#fff}.red{background:#ff5252;color:#fff}.yellow{background:#FFC700;color:#000}
+#loginBox{max-width:400px;margin:60px auto;padding:20px;background:rgba(0,0,0,.5);border-radius:16px;text-align:center}#loginBox input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none}
+#mainAdmin{display:none}.page{display:none}.page.active{display:block}
+.statRow{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}.stat{background:linear-gradient(135deg,#4A00A8,#FF0080);padding:14px;border-radius:14px;text-align:center}.stat b{font-size:22px;display:block}.stat span{font-size:12px}
 </style></head><body>
-<header id="topHead" style="display:none"><button onclick="toggleDrawer()" style="padding:10px;border-radius:10px">☰</button><b>MARKETING KINGDOM</b><button onclick="doLogout()">🚪</button></header>
-<div id="overlay" class="overlay" onclick="closeAllPopups()"></div>
-<div id="drawer" class="drawer">
-<b>MARKETING KINGDOM - Admin</b><p style="font-size:12px;color:#aaa">marketingkingdom.online</p>
-<a id="d-home" class="active" onclick="openPage('homePage','d-home')">🏠 Dashboard</a>
-<a id="d-cats" onclick="openPage('catsPage','d-cats')">🗂️ Categories</a>
-<a id="d-products" onclick="openPage('productsPage','d-products')">🛒 Products</a>
-<a id="d-plans" onclick="openPage('plansPage','d-plans')">👑 Plans - Levels</a>
-<a id="d-cust" onclick="openPage('custPage','d-cust')">👤 Customer Details</a>
-<a id="d-users" onclick="openPage('usersPage','d-users')">🔍 Users + China Code</a>
-<a id="d-orders" onclick="openPage('ordersPage','d-orders')">📦 Orders</a>
-<a id="d-landing" onclick="openPage('landingPage','d-landing')">🌐 Landing Products</a>
-<a id="d-banner" onclick="openPage('bannerPage','d-banner')">🖼️ Banner + Timing + Notice</a>
-<a id="d-pay" onclick="openPage('payPage','d-pay')">💳 Payment</a>
-<a id="d-ranks" onclick="openPage('ranksPage','d-ranks')">🏆 Ranks + PV / BV</a>
-<a id="d-team" onclick="openPage('teamPage','d-team')">👥 Team</a>
-<a onclick="doLogout()" style="background:#F44336">🚪 Logout</a>
+<header><b>👑 ADMIN - MARKETING KINGDOM</b><button onclick="location.href='index.html'">🏠 Site Dekho</button></header>
+
+<div id="loginBox"><img src="https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893" style="width:80px;height:80px;border-radius:50%;border:3px solid #FFC700"><h2 style="margin:10px 0">Admin Login</h2><input id="adminPass" type="password" placeholder="Admin Password"><button class="btn" onclick="adminLogin()">Login</button><p style="font-size:12px;color:#E8D5FF;margin-top:8px">Default Password: <b>admin123</b> - Baad me badal lena</p><p id="loginMsg" style="color:#FFC700;font-weight:900"></p></div>
+
+<div id="mainAdmin">
+<div style="padding:0 12px"><div class="statRow"><div class="stat"><b id="stUsers">0</b><span>Total Users</span></div><div class="stat"><b id="stProds">0</b><span>Products</span></div><div class="stat"><b id="stPlans">0</b><span>Plans</span></div><div class="stat"><b id="stMsgs">0</b><span>Messages</span></div></div></div>
+<div class="tabs" id="adminTabs">
+<button class="active" onclick="showAdminTab('tabProducts',this)">🛒 Products</button>
+<button onclick="showAdminTab('tabPlans',this)">📦 Plans</button>
+<button onclick="showAdminTab('tabBanners',this)">🖼️ Banners</button>
+<button onclick="showAdminTab('tabNotice',this)">📢 Notice</button>
+<button onclick="showAdminTab('tabLogo',this)">🦅 Logo</button>
+<button onclick="showAdminTab('tabUsers',this)">👥 Users</button>
+<button onclick="showAdminTab('tabCats',this)">📂 Categories</button>
+<button onclick="showAdminTab('tabCounting',this)">⏳ Offer / Timer</button>
+<button onclick="showAdminTab('tabCeo',this)">👑 President</button>
+<button onclick="showAdminTab('tabTeam',this)">👥 Our Team</button>
+<button onclick="showAdminTab('tabMsgs',this)">💬 Messages</button>
+<button onclick="showAdminTab('tabSettings',this)">⚙️ Settings</button>
 </div>
-<div id="authBox" style="margin-top:80px;padding:16px"><div class="card"><h2>🔑 Admin Login</h2><input id="adminMobile" placeholder="Mobile Number"><input id="adminPass" type="password" placeholder="Password"><button class="btnGold" onclick="doAdminLogin()">Login</button><p id="adminMsg" style="color:#ff9800;font-weight:900"></p></div></div>
-<div id="mainApp" style="display:none;padding-top:62px;padding-bottom:70px">
-<div class="page active" id="homePage"><div class="card"><h2>Welcome, Admin</h2><p id="cloudStatus">Cloud: Connected</p><p>Users: <b id="dUsers">0</b> | Products: <b id="dProds">0</b> | Plans: <b id="dPlans">0</b> | Orders: <b id="dOrders">0</b></p><button class="btnGold" onclick="refreshAll()">🔄 Refresh - Cloud Se Data Lao</button><p style="font-size:12px;color:#ccc">Jo bhi yahan Save karoge, wo User par bhi jayega. User page ko Refresh karna.</p></div></div>
-<div class="page" id="catsPage"><h2 style="padding:16px">🗂️ Categories</h2><div class="card"><input id="newCatName" placeholder="Shoes"><input id="newCatEmoji" placeholder="👟"><input id="newCatImg" placeholder="Pic Link"><button class="btnGold" onclick="addCategory()">+ Category Add Karo</button></div><div id="catsList"></div></div>
-<div class="page" id="productsPage"><h2 style="padding:16px">🛒 Products - List Me % Nahi Hogi</h2>
-<div class="card"><h3>Filter - All / Bags / Dress</h3><div class="catWrap" id="prodCatCircles"></div><div style="display:flex;gap:8px;justify-content:center"><button class="pill" data-f="All" onclick="setCatFilterOnly('All')">All Products</button><button class="pill" data-f="Bags" onclick="setCatFilterOnly('Bags')">Bags</button><button class="pill" data-f="Dress" onclick="setCatFilterOnly('Dress')">Dress</button></div><p id="catFilterShow"></p></div>
-<div class="card"><h3>Add / Edit Product - Jitni Pics Chaho</h3><input id="prName" placeholder="Product Name"><label>Category - Sirf Bags / Dress</label><select id="prCategory"></select><div class="row"><input id="prPrice" type="number" placeholder="Price PKR"><input id="prBase" type="number" placeholder="Base PKR"></div><div class="row"><input id="prBV" type="number" placeholder="BV"><input id="prPV" type="number" placeholder="PV"></div><select id="prOrigin"><option>Pakistan</option><option>China</option></select>
-<label>Product Pics - Jitni Chaho Add Karo</label><div id="picInputs"><input class="picInp" placeholder="Pic Link 1 - https://..."></div><button class="btnWhite" onclick="addPicInput()">+ Add More Pic</button>
-<textarea id="prDetails" placeholder="Details"></textarea><select id="prActive"><option value="active">Active</option><option value="inactive">Inactive</option></select><input type="hidden" id="prEdit" value="-1"><button class="btnGold" onclick="addProduct()">+ Add / Update Product</button><button class="btnDelAll" onclick="deleteAllProducts()">🗑️ Delete All Products</button><p style="font-size:12px;color:#ccc">List me % nahi dikhegi. Andar Click karne par Plan ke hisab se % + Full Formula dikhega.</p></div>
-<div class="prodGrid" id="prodList"></div></div>
-<div class="page" id="plansPage"><h2 style="padding:16px">👑 Plans</h2>
-<div class="card"><h3>Add / Edit Plan</h3><input id="plName" placeholder="VIP / BASIC / FREE"><input id="plPrice" type="number" placeholder="Price PKR - Free ke liye 0"><div class="row"><input id="plBV" type="number" placeholder="BV"><input id="plPV" type="number" placeholder="PV"></div><input id="plPic" placeholder="Plan Pic Link">
-<label style="color:#F472B6">Self Products Earning %</label><input id="plSelf" type="number" placeholder="Self Products Earning % - e.g 35">
-<label>Plan Earning Levels</label><div class="row"><input id="plL1" type="number" placeholder="Plan L1 %"><input id="plL2" type="number" placeholder="Plan L2 %"><input id="plL3" type="number" placeholder="Plan L3 %"></div>
-<label>Product Earning Levels</label><div class="row"><input id="plPL1" type="number" placeholder="Product L1 %"><input id="plPL2" type="number" placeholder="Product L2 %"><input id="plPL3" type="number" placeholder="Product L3 %"></div>
-<label>PV Levels</label><div class="row"><input id="plPVL1" type="number" placeholder="PV L1"><input id="plPVL2" type="number" placeholder="PV L2"><input id="plPVL3" type="number" placeholder="PV L3"></div>
-<label>BV Levels</label><div class="row"><input id="plBVL1" type="number" placeholder="BV L1"><input id="plBVL2" type="number" placeholder="BV L2"><input id="plBVL3" type="number" placeholder="BV L3"></div>
-<select id="plActive"><option value="active">Active</option><option value="inactive">Inactive</option></select><input type="hidden" id="plEdit" value="-1"><button class="btnGold" onclick="addPlan()">+ Add / Update Plan</button><button class="btnDelAll" onclick="deleteAllPlans()">🗑️ Delete All Plans</button></div><div id="plansList"></div></div>
-<div class="page" id="custPage"><div class="card"><h3>👤 Customer Details</h3><input id="cName" placeholder="Customer Name"><input id="cPhone" placeholder="Customer Phone"><input id="cAddr" placeholder="Customer Address"><input id="cPay" placeholder="Payment"><button class="btnGold" onclick="addCustomer()">Add Customer</button></div><div id="custList"></div></div>
-<div class="page" id="usersPage"><div class="card"><h3>🔍 Users + China Code - Free Wale Bhi</h3><input placeholder="Search..." oninput="renderUsers(this.value)"></div><div id="usersList"></div></div>
-<div class="page" id="ordersPage"><div class="card"><h3>📦 Orders</h3><input placeholder="Search..." oninput="renderOrders(this.value)"></div><div id="ordersList"></div></div>
-<div class="page" id="landingPage"><div class="card"><h3>🌐 Landing Products - Alag Control</h3><p style="font-size:13px;color:#ccc">Yahan se Remove karne par User wale Products se nahi hatega.</p><input id="landProdName" placeholder="Landing Product Name"><input id="landProdPrice" type="number" placeholder="Price PKR"><input id="landProdImg" placeholder="Pic Link"><button class="btnGold" onclick="addLandingProduct()">+ Landing Par Add Karo</button></div><div id="landingProdList"></div></div>
-<div class="page" id="bannerPage">
-<div class="card"><h3>🖼️ Banners - Jitne Chaho</h3><div id="bannerInputs"><input class="bnInp" placeholder="Banner Pic Link 1 - https://..."></div><button class="btnWhite" onclick="addBannerInput()">+ Add More Banner Pic</button>
-<input id="bnTitle" placeholder="END OF YEAR SALE"><textarea id="bnText" placeholder="70% OFF"></textarea><input id="bnLink" placeholder="Button Link"><select id="bnShow"><option value="show">Show</option><option value="hide">Hide</option></select><button class="btnGold" onclick="saveBanner()">💾 Save Banner</button><div class="row" style="margin-top:8px"><button class="btnEdit" style="width:100%;padding:12px" onclick="editBanner()">✏️ Edit</button><button class="btnDel" style="width:100%;padding:12px" onclick="deleteBanner()">🗑️ Remove</button></div><button class="btnWhite" onclick="reAddBanner()">↩️ Re-Add Banner</button><div id="bannerGallery" style="margin-top:10px"></div></div>
-<div class="card"><h3>⏰ Timing</h3><input id="cntTitle" placeholder="Free Delivery Offer"><select id="cntOn"><option value="on">ON</option><option value="off">OFF</option></select><div class="row"><input id="cntDays" type="number" placeholder="Days"><input id="cntHours" type="number" placeholder="Hours"><input id="cntMins" type="number" placeholder="Minutes"><input id="cntSecs" type="number" placeholder="Seconds"></div><input id="cntEnd" placeholder="2026-12-31 23:59"><button class="btnGold" onclick="saveCounting()">💾 Save Timing</button><button class="btnDelAll" onclick="deleteCounting()">🗑️ Delete Timing - User Se Bhi Jayegi</button><p id="cntShow"></p></div>
-<div class="card"><h3>📢 Notice</h3><input id="ntTitle2" placeholder="Notice Title"><textarea id="ntText2" placeholder="Notice Text"></textarea><input id="ntImg2" placeholder="Pic Link"><button class="btnGold" onclick="saveNoticeBoard()">Save Notice</button><div class="row" style="margin-top:8px"><button class="btnEdit" style="width:100%;padding:12px" onclick="editNotice()">✏️ Edit</button><button class="btnDel" style="width:100%;padding:12px" onclick="deleteNotice()">🗑️ Remove</button></div><button class="btnWhite" onclick="reAddNotice()">↩️ Re-Add Notice</button></div><div id="bannerList"></div></div>
-<div class="page" id="payPage"><div class="card"><h3>💳 Payment - Khali Hoga, Tumhara Apna Hoga</h3><p style="font-size:12px;color:#ccc">Koi Default Account Nahi Hai. Jo tum yahan daloge, sirf wohi User ko dikhega.</p><input id="payName" placeholder="JazzCash / EasyPaisa / Bank"><input id="payTitle" placeholder="Title - Tumhara Naam"><input id="payNum" placeholder="Tumhara Number"><input type="hidden" id="payEdit" value="-1"><button class="btnGold" onclick="addPay()">+ Add Method</button></div><div id="payList"></div></div>
-<div class="page" id="ranksPage"><div class="card"><h3>🏆 Ranks + PV / BV - Gift Ke Sath</h3><input id="rkName" placeholder="Silver"><div class="row"><input id="rkBV" type="number" placeholder="Need BV"><input id="rkBonus" type="number" placeholder="Bonus PKR"></div><input id="rkGift" placeholder="Gift - e.g Smart Watch"><input type="hidden" id="rkEdit" value="-1"><button class="btnGold" onclick="addRank()">+ Add Rank</button></div><div id="ranksList"></div></div>
-<div class="page" id="teamPage"><div class="card"><h3>👥 Team</h3><input id="teamName" placeholder="Name"><input id="teamPost" placeholder="Manager"><input id="teamPic" placeholder="Pic Link"><select id="teamShow"><option value="All">All par - Dono jagah</option><option value="Landing">Landing Page par</option><option value="User">User Page par</option></select><input type="hidden" id="teamEdit" value="-1"><button class="btnGold" onclick="addTeam()">Add / Update Team</button></div><div id="teamList"></div></div>
+<div class="wrap">
+
+<!-- PRODUCTS -->
+<div class="page active" id="tabProducts">
+<div class="card"><h3>➕ Naya Product Add Karo</h3>
+<input id="pName" placeholder="Product Name *"><div class="row"><input id="pPrice" type="number" placeholder="Price PKR *"><input id="pBase" type="number" placeholder="Base PKR"></div><div class="row"><input id="pPV" type="number" placeholder="PV"><input id="pBV" type="number" placeholder="BV"></div><input id="pCat" placeholder="Category - Bag / Dress / All"><input id="pImg" placeholder="Product Pic URL - Cloudinary Link"><textarea id="pDetail" placeholder="Detail - Optional" rows="2"></textarea><button class="btn" onclick="addProduct()">✅ Product Add Karo</button></div>
+<div class="card"><h3>🛒 Sab Products - <span id="prodCount"></span></h3><input placeholder="Search Product..." oninput="renderProducts(this.value)" style="margin-bottom:8px"><div id="prodList"></div></div>
 </div>
-<div class="bottomNav" id="bottomNav" style="display:none"><div onclick="openPage('homePage','d-home')">🏠 Home</div><div onclick="openPage('productsPage','d-products')">🛒 Products</div><div onclick="openPage('plansPage','d-plans')">👑 Plans</div><div onclick="openPage('custPage','d-cust')">👤 Customers</div></div>
-<div id="detailModal" class="modal"><div class="modalBox"><button class="btnDel" onclick="closeDetail()">✖ Close</button><div id="detailBody"></div></div></div>
+
+<!-- PLANS -->
+<div class="page" id="tabPlans">
+<div class="card"><h3>➕ Naya Plan Add Karo</h3><input id="plName" placeholder="Plan Name *"><div class="row"><input id="plPrice" type="number" placeholder="Plan Price *"><input id="plPerc" type="number" placeholder="% - Misal 10"></div><input id="plDetail" placeholder="Plan Detail"><button class="btn" onclick="addPlan()">✅ Plan Add Karo</button></div>
+<div class="card"><h3>📦 Sab Plans</h3><div id="planList"></div></div>
+</div>
+
+<!-- BANNERS -->
+<div class="page" id="tabBanners">
+<div class="card"><h3>🖼️ Banners - Home + Products Page</h3>
+<label>Banner 1 Title</label><input id="bT1" placeholder="END OF YEAR SALE"><label>Banner 1 Text</label><input id="bX1" placeholder="70% OFF">
+<label>Banner 2 Title</label><input id="bT2" placeholder="NEW ARRIVAL"><label>Banner 2 Text</label><input id="bX2" placeholder="Eagle Collection">
+<label>Banner 3 Title</label><input id="bT3" placeholder="FREE DELIVERY"><label>Banner 3 Text</label><input id="bX3" placeholder="Advance Payment">
+<button class="btn" onclick="saveBanners()">💾 Banners Save Karo</button></div>
+</div>
+
+<!-- NOTICE -->
+<div class="page" id="tabNotice">
+<div class="card"><h3>📢 Notice</h3><textarea id="noticeText" rows="4" placeholder="Notice Likho - Jo User ko dikhana hai"></textarea><label>Notice On / Off</label><select id="noticeOn"><option value="on">ON - Dikhayega</option><option value="off">OFF - Nahi Dikhayega</option></select><button class="btn" onclick="saveNotice()">💾 Notice Save Karo</button></div>
+</div>
+
+<!-- LOGO -->
+<div class="page" id="tabLogo">
+<div class="card"><h3>🦅 Logo</h3><p style="font-size:13px">Abhi Logo: Eagle 7893 fix hai Index pe. Yahan se badal sakte ho.</p><div style="text-align:center;margin:10px"><img id="logoPreview" src="https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893" style="width:100px;height:100px;border-radius:50%;border:3px solid #FFC700"></div><input id="logoUrl" placeholder="Naya Logo URL - Cloudinary Link"><button class="btn" onclick="saveLogo()">💾 Logo Save Karo</button><button class="btn" style="background:#fff" onclick="resetLogo()">🦅 Eagle Logo Wapas Lagao</button></div>
+</div>
+
+<!-- USERS -->
+<div class="page" id="tabUsers">
+<div class="card"><h3>👥 Sab Users - Search + Block / Active</h3><input placeholder="Search - Naam / Mobile / Code..." oninput="renderUsers(this.value)"><div id="userList"></div></div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="page" id="tabCats">
+<div class="card"><h3>➕ Category Add Karo</h3><input id="catName" placeholder="Category Name - Bag / Dress / Shoes"><input id="catPic" placeholder="Category Pic URL"><button class="btn" onclick="addCategory()">✅ Category Add Karo</button></div>
+<div class="card"><h3>📂 Sab Categories</h3><div id="catList"></div></div>
+</div>
+
+<!-- COUNTING -->
+<div class="page" id="tabCounting">
+<div class="card"><h3>⏳ Offer / Timer</h3><input id="cntOffer" placeholder="Offer Text - 🔥 Offer"><input id="cntDelivery" placeholder="Delivery Text - Delivery Offer"><label>Offer Khatam Hone Ka Time</label><input id="cntEnd" type="datetime-local"><button class="btn" onclick="saveCounting()">💾 Counting Save Karo</button><p style="font-size:12px;margin-top:6px">Timer Index + User dono pe update hoga.</p></div>
+</div>
+
+<!-- CEO -->
+<div class="page" id="tabCeo">
+<div class="card"><h3>👑 President / CEO</h3><input id="ceoName" placeholder="Naam - Muhammad Muzamil Liaqat"><input id="ceoWhats" placeholder="WhatsApp - 03108526104"><input id="ceoPic" placeholder="President Pic URL"><textarea id="ceoMsg" rows="3" placeholder="President Message"></textarea><button class="btn" onclick="saveCeo()">💾 President Save Karo</button></div>
+</div>
+
+<!-- TEAM -->
+<div class="page" id="tabTeam">
+<div class="card"><h3>➕ Team Member Add Karo</h3><input id="tmName" placeholder="Naam *"><input id="tmPost" placeholder="Post - Manager / Leader"><input id="tmPic" placeholder="Pic URL"><input id="tmDetail" placeholder="Detail"><button class="btn" onclick="addTeam()">✅ Member Add Karo</button></div>
+<div class="card"><h3>👥 Our Team</h3><div id="teamList"></div></div>
+</div>
+
+<!-- MSGS -->
+<div class="page" id="tabMsgs">
+<div class="card"><h3>💬 Messages - Contact Wale</h3><div id="msgList"></div></div>
+</div>
+
+<!-- SETTINGS -->
+<div class="page" id="tabSettings">
+<div class="card"><h3>⚙️ Settings</h3><label>Admin Password Badlo</label><input id="newAdminPass" placeholder="Naya Password"><button class="btn" onclick="changeAdminPass()">🔑 Password Change Karo</button><hr style="margin:14px 0;border:1px solid rgba(255,255,255,.2)"><button class="btn" style="background:#25D366" onclick="saveAllToCloud(true)">☁️ Sab Data Supabase Pe Save Karo - Manual</button><button class="btn" style="background:#fff" onclick="reloadFromCloud()">🔄 Supabase Se Dobara Load Karo</button><p style="font-size:12px;margin-top:8px">⚠️ Data kabhi Lost nahi hoga - Har Save pe purana data merge ho ke jata hai, delete sirf tumhare Delete dabane pe hota hai.</p></div>
+</div>
+
+</div></div>
+
 <script>
-var SB_URL='https://zagonebzfzbzmyxwhstin.supabase.co';
+var SB_URL='https://zagobebzfbzmyxwhstie.supabase.co';
 var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InphZ29iZWJ6ZmJ6bXl4d2hzdGllIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODA3NzIsImV4cCI6MjExMjg1Njc3Mn0.FpGnM4eyXj4kpX9A9hWjIBpml7_8FeTJheK-NSOckLE';
-var ADMIN_PASS='Muzamil@117';
-var currentCat='All';
-var lastBanner=null;
-var lastNotice=null;
-function getJ(k,d){try{var v=localStorage.getItem(k);if(!v)return d;return JSON.parse(v)}catch(e){return d}}
-function setJ(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function el(id){return document.getElementById(id)}
-function setTxt(id,t){var e=el(id);if(e)e.innerText=t}
-function num(v,d){var n=Number(v);return isNaN(n)?(d||0):n}
-function getCats(){var c=getJ('mk_categories',null);if(!c||!c.length){c=[{name:'Bags',emoji:'👜',img:''},{name:'Dress',emoji:'👗',img:''}];setJ('mk_categories',c)}return c.filter(function(x){return x&&x.name&&x.name!=='All'&&x.name!=='Products'&&x.name!=='undefined'})}
-function syncCats(c){setJ('mk_categories',c);setJ('mk_admin_categories',c)}
-function catEmoji(n){var cs=getCats();for(var i=0;i<cs.length;i++)if(cs[i].name===n)return cs[i].emoji||'🗂️';return n==='Bags'?'👜':n==='Dress'?'👗':'🛒'}
-function getPlans(){var p=getJ('mk_admin_plans',getJ('mk_plans',[]));if(!p||!p.length){p=[{name:'FREE',price:0,bv:0,pv:0,self:0,l1:0,l2:0,l3:0,pl1:0,pl2:0,pl3:0,pvL1:0,pvL2:0,pvL3:0,bvL1:0,bvL2:0,bvL3:0,active:'active'},{name:'BASIC',price:5000,bv:10,pv:5,self:35,l1:10,l2:5,l3:3,pl1:10,pl2:5,pl3:0,pvL1:0,pvL2:0,pvL3:0,bvL1:0,bvL2:0,bvL3:0,active:'active'}];setJ('mk_plans',p);setJ('mk_admin_plans',p)}return p}
-function getPayments(){var p=getJ('mk_pay_methods',[]);if(!p)return [];return p}
-function getDefaultBanner(){return {title:'END OF YEAR SALE',text:'70% OFF - Free Delivery',imgs:['https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800'],img:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800',link:'',show:'show'}}
-function getDefaultCounting(){return {title:'Free Delivery Offer',on:'on',days:2,hours:0,mins:0,secs:0,end:''}}
-function getDefaultNotice(){return {title:'Welcome to MARKETING KINGDOM',text:'New Products Added - Check Products Page',img:''}}
-function fixCat(p){var c=p.category||p.cat||'';if(!c||c==='undefined'||c==='All'||c==='Products'){return 'Bags'}return c}
-function addCategory(){var n=(el('newCatName').value||'').trim();if(!n){alert('Name Likho');return}var cs=getCats();cs.push({name:n,emoji:el('newCatEmoji').value||'🗂️',img:el('newCatImg').value||''});syncCats(cs);cloudSave();renderAll();alert(n+' Add Ho Gayi')}
-function deleteCategory(i){if(!confirm('Delete? Products ki Category nahi badlegi'))return;var cs=getCats();cs.splice(i,1);syncCats(cs);cloudSave();renderAll()}
-function setCatFilter(c){currentCat=c;renderAll();openPage('productsPage','d-products')}
-function setCatFilterOnly(c){currentCat=c;document.querySelectorAll('.pill').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-f')===c)});renderAll()}
-function doAdminLogin(){var m=el('adminMobile').value||'';var p=el('adminPass').value||'';var nm=m.replace(/[^0-9]/g,'');if(nm==='03108526104'||nm==='923108526104'){if(p===ADMIN_PASS){localStorage.setItem('mk_admin_login','1');showMain();renderAll();cloudLoad();return}}el('adminMsg').innerText='❌ Galat Mobile / Password'}
-function showMain(){el('authBox').style.display='none';el('topHead').style.display='flex';el('mainApp').style.display='block';el('bottomNav').style.display='flex'}
-function doLogout(){localStorage.removeItem('mk_admin_login');location.reload()}
-function toggleDrawer(){var d=el('drawer');d.className=d.className.indexOf('open')>=0?'drawer':'drawer open';el('overlay').className=d.className.indexOf('open')>=0?'overlay show':'overlay'}
-function closeAllPopups(){el('drawer').className='drawer';el('overlay').className='overlay'}
-function openPage(id,linkId){document.querySelectorAll('.page').forEach(function(p){p.className='page'});var p=el(id);if(p)p.className='page active';document.querySelectorAll('.drawer a').forEach(function(a){a.className=''});if(linkId&&el(linkId))el(linkId).className='active';closeAllPopups();renderAll()}
-function syncProds(a){setJ('mk_products',a);setJ('mk_admin_products',a)}
-function syncPlans(a){setJ('mk_plans',a);setJ('mk_admin_plans',a)}
-function cloudSave(){
-try{
-var data={};
-data.products=getJ('mk_admin_products',getJ('mk_products',[]));
-data.plans=getPlans();
-data.users=getJ('mk_users',[]);
-data.orders=getJ('mk_orders',[]);
-data.ranks=getJ('mk_ranks',[]);
-data.team=getJ('mk_team',[]);
-data.banner=getJ('mk_banner',getDefaultBanner());
-data.notice=getJ('mk_notice',getDefaultNotice());
-data.counting=getJ('mk_counting',getDefaultCounting());
-data.pay_methods=getPayments();
-data.landing_products=getJ('mk_landing_products',[]);
-data.customers=getJ('mk_customers',[]);
-data.categories=getCats();
-var url=SB_URL+'/rest/v1/mk_data?id=eq.1';
-var headers={};
-headers['apikey']=SB_KEY;
-headers['Authorization']='Bearer '+SB_KEY;
-headers['Content-Type']='application/json';
-headers['Prefer']='return=minimal';
-var bodyObj={};
-bodyObj.data=data;
-fetch(url,{method:'PATCH',headers:headers,body:JSON.stringify(bodyObj)}).then(function(){setTxt('cloudStatus','Cloud: Saved - User par bhi jayega')}).catch(function(){});
-}catch(e){}
-}
-function cloudLoad(){
-return fetch(SB_URL+'/rest/v1/mk_data?id=eq.1&select=data',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}}).then(function(r){return r.json()}).then(function(j){if(j&&j[0]&&j[0].data){var d=j[0].data;if(d.products)syncProds(d.products);if(d.plans)syncPlans(d.plans);if(d.categories&&d.categories.length)setJ('mk_categories',d.categories);if(d.users)setJ('mk_users',d.users);if(d.orders)setJ('mk_orders',d.orders);if(d.ranks)setJ('mk_ranks',d.ranks);if(d.team)setJ('mk_team',d.team);if(d.pay_methods!==undefined&&d.pay_methods!==null)setJ('mk_pay_methods',d.pay_methods);if(d.customers)setJ('mk_customers',d.customers);if(d.landing_products)setJ('mk_landing_products',d.landing_products);if(d.banner!==undefined&&d.banner!==null)setJ('mk_banner',d.banner);if(d.notice!==undefined&&d.notice!==null)setJ('mk_notice',d.notice);if(d.counting!==undefined&&d.counting!==null)setJ('mk_counting',d.counting);renderAll()}return true}).catch(function(){return false})
-}
-function refreshAll(){cloudLoad().then(function(){renderAll();alert('Refreshed - Cloud Se Data Aa Gaya')})}
-function addPicInput(){var d=document.createElement('input');d.className='picInp';d.placeholder='Pic Link - https://...';el('picInputs').appendChild(d)}
-function addBannerInput(){var d=document.createElement('input');d.className='bnInp';d.placeholder='Banner Pic Link - https://...';el('bannerInputs').appendChild(d)}
-function collectPics(cls){var els=document.querySelectorAll('.'+cls);var out=[];for(var i=0;i<els.length;i++){var v=(els[i].value||'').trim();if(v)out.push(v)}return out}
-function addPlan(){var idx=num(el('plEdit').value,-1);var arr=getPlans();var o={name:el('plName').value,price:num(el('plPrice').value,0),bv:el('plBV').value,pv:el('plPV').value,img:el('plPic').value,pic:el('plPic').value,self:num(el('plSelf').value,0),l1:el('plL1').value,l2:el('plL2').value,l3:el('plL3').value,pl1:el('plPL1').value,pl2:el('plPL2').value,pl3:el('plPL3').value,pvL1:el('plPVL1').value,pvL2:el('plPVL2').value,pvL3:el('plPVL3').value,bvL1:el('plBVL1').value,bvL2:el('plBVL2').value,bvL3:el('plBVL3').value,active:el('plActive').value};if(!o.name){alert('Name likho');return}if(idx>=0)arr[idx]=o;else arr.push(o);syncPlans(arr);el('plEdit').value='-1';cloudSave();renderAll();alert('Plan Saved - Self % ke sath - User par bhi jayega')}
-function editPlan(i){var p=getPlans()[i];el('plName').value=p.name||'';el('plPrice').value=p.price||'';el('plBV').value=p.bv||'';el('plPV').value=p.pv||'';el('plPic').value=p.img||p.pic||'';el('plSelf').value=(p.self!==undefined&&p.self!==null)?p.self:'';el('plL1').value=p.l1||'';el('plL2').value=p.l2||'';el('plL3').value=p.l3||'';el('plPL1').value=p.pl1||'';el('plPL2').value=p.pl2||'';el('plPL3').value=p.pl3||'';el('plPVL1').value=p.pvL1||'';el('plPVL2').value=p.pvL2||'';el('plPVL3').value=p.pvL3||'';el('plBVL1').value=p.bvL1||'';el('plBVL2').value=p.bvL2||'';el('plBVL3').value=p.bvL3||'';el('plActive').value=p.active||'active';el('plEdit').value=i;openPage('plansPage','d-plans')}
-function deletePlan(i){if(confirm('Plan Delete? User se bhi jayega')){var a=getPlans();a.splice(i,1);syncPlans(a);cloudSave();renderAll()}}
-function deleteAllPlans(){if(confirm('Sare Plans Delete?')){syncPlans([]);cloudSave();renderAll()}}
-function addProduct(){var idx=num(el('prEdit').value,-1);var arr=getJ('mk_admin_products',getJ('mk_products',[]));var cat=el('prCategory').value||'';if(!cat||cat==='All'||cat==='undefined'||cat===''){alert('Category Select Karo - Bags ya Dress');return}var pics=collectPics('picInp');if(!pics.length){alert('Kam se kam 1 Pic Link dalo');return}var o={name:el('prName').value,price:num(el('prPrice').value,0),base:num(el('prBase').value,0),bv:el('prBV').value,pv:el('prPV').value,origin:el('prOrigin').value,img:pics[0],imgs:pics,details:el('prDetails').value,category:cat,cat:cat,active:el('prActive').value};if(!o.name){alert('Name likho');return}if(idx>=0)arr[idx]=o;else arr.push(o);syncProds(arr);el('prEdit').value='-1';cloudSave();renderAll();alert('Product Saved - '+cat+' me, User par bhi jayega')}
-function editProduct(i){var all=getJ('mk_admin_products',[]);var shown=[];for(var k=0;k<all.length;k++){var c=fixCat(all[k]);if(currentCat==='All'||c===currentCat)shown.push(k)}var ri=shown[i]!==undefined?shown[i]:i;var p=all[ri];if(!p)return;el('prName').value=p.name||'';el('prCategory').value=fixCat(p);el('prPrice').value=p.price||'';el('prBase').value=p.base||'';el('prBV').value=p.bv||'';el('prPV').value=p.pv||'';el('prOrigin').value=p.origin||'Pakistan';var imgs=p.imgs&&p.imgs.length?p.imgs:(p.img?[p.img]:[]);el('picInputs').innerHTML='';for(var q=0;q<Math.max(imgs.length,1);q++){var inp=document.createElement('input');inp.className='picInp';inp.placeholder='Pic Link '+(q+1);inp.value=imgs[q]||'';el('picInputs').appendChild(inp)}el('prDetails').value=p.details||'';el('prActive').value=p.active||'active';el('prEdit').value=ri;openPage('productsPage','d-products')}
-function deleteProduct(i){var all=getJ('mk_admin_products',[]);var shown=[];for(var k=0;k<all.length;k++){var c=fixCat(all[k]);if(currentCat==='All'||c===currentCat)shown.push(k)}var ri=shown[i]!==undefined?shown[i]:i;if(confirm('Product Delete? User se bhi jayega')){all.splice(ri,1);syncProds(all);cloudSave();renderAll()}}
-function deleteAllProducts(){if(confirm('Sare Products Delete?')){syncProds([]);cloudSave();renderAll()}}
-function openDetail(i){var all=getJ('mk_admin_products',[]);var shown=[];for(var k=0;k<all.length;k++){var c=fixCat(all[k]);if(currentCat==='All'||c===currentCat)shown.push(k)}var ri=shown[i]!==undefined?shown[i]:i;var p=all[ri];if(!p)return;var plans=getPlans();var imgs=p.imgs&&p.imgs.length?p.imgs:(p.img?[p.img]:[]);var gal='';for(var g=0;g<imgs.length;g++)gal+='<img src="'+imgs[g]+'" style="width:100%;height:220px;object-fit:cover;border-radius:12px;margin-bottom:8px">';var planHtml='';for(var pi=0;pi<plans.length;pi++){var pl=plans[pi];var selfPct=num(pl.self,0);var earn=(num(p.price,0)-num(p.base,0))*selfPct/100;planHtml+='<div class="item"><b>'+pl.name+'</b> - Self Products Earning: '+selfPct+'%<br>Formula: (Price '+p.price+' - Base '+p.base+') x '+selfPct+'% = <b>PKR '+earn.toFixed(0)+'</b><br>Product L1: '+(pl.pl1||0)+'% | L2: '+(pl.pl2||0)+'% | L3: '+(pl.pl3||0)+'%</div>'}el('detailBody').innerHTML='<h2>'+p.name+'</h2>'+gal+'<p>PKR '+p.price+' | Base PKR '+p.base+' | BV '+(p.bv||0)+' | PV '+(p.pv||0)+' | '+fixCat(p)+' | '+(p.origin||'')+'</p><p>'+(p.details||'')+'</p><h3>Plan Ke Hisab Se % - Full Formula</h3>'+planHtml+'<button class="btnGold" onclick="openPage(\'custPage\',\'d-cust\');closeDetail()">👤 Customer Details Kholo</button>';el('detailModal').className='modal show'}
-function closeDetail(){el('detailModal').className='modal'}
-function saveBanner(){var imgs=collectPics('bnInp');var b={title:el('bnTitle').value,text:el('bnText').value,imgs:imgs,img:imgs[0]||'',link:el('bnLink').value,show:el('bnShow').value};setJ('mk_banner',b);lastBanner=b;cloudSave();renderAll();alert('Banner Saved - User par bhi jayega')}
-function editBanner(){var bn=getJ('mk_banner',getDefaultBanner());el('bnTitle').value=bn.title||'';el('bnText').value=bn.text||'';var imgs=bn.imgs&&bn.imgs.length?bn.imgs:(bn.img?[bn.img]:[]);el('bannerInputs').innerHTML='';for(var q=0;q<Math.max(imgs.length,1);q++){var inp=document.createElement('input');inp.className='bnInp';inp.placeholder='Banner Pic Link '+(q+1);inp.value=imgs[q]||'';el('bannerInputs').appendChild(inp)}el('bnLink').value=bn.link||'';el('bnShow').value=bn.show||'show';alert('Banner Edit ke liye upar aa gaya')}
-function deleteBanner(){if(confirm('Banner Remove? Re-Add se wapis ayega')){lastBanner=getJ('mk_banner',null);setJ('mk_banner',null);cloudSave();renderAll();alert('Banner Removed - User se bhi gaya')}}
-function reAddBanner(){var b=lastBanner||getJ('mk_banner',null)||getDefaultBanner();setJ('mk_banner',b);cloudSave();renderAll();alert('Banner Re-Add Ho Gaya')}
-function saveCounting(){var o={title:el('cntTitle').value||'Free Delivery Offer',on:el('cntOn').value,days:num(el('cntDays').value,0),hours:num(el('cntHours').value,0),mins:num(el('cntMins').value,0),secs:num(el('cntSecs').value,0),end:el('cntEnd').value||''};setJ('mk_counting',o);cloudSave();renderAll();alert('Timing Saved - User par bhi jayegi')}
-function deleteCounting(){if(confirm('Timing Delete?')){setJ('mk_counting',null);cloudSave();renderAll();alert('Timing Deleted - User se bhi gayi')}}
-function saveNoticeBoard(){var n={title:el('ntTitle2').value,text:el('ntText2').value,img:el('ntImg2').value};setJ('mk_notice',n);lastNotice=n;cloudSave();renderAll();alert('Notice Saved - User par bhi jayega')}
-function editNotice(){var nt=getJ('mk_notice',getDefaultNotice());el('ntTitle2').value=nt.title||'';el('ntText2').value=nt.text||'';el('ntImg2').value=nt.img||''}
-function deleteNotice(){if(confirm('Notice Remove?')){lastNotice=getJ('mk_notice',null);setJ('mk_notice',null);cloudSave();renderAll()}}
-function reAddNotice(){var n=lastNotice||getDefaultNotice();setJ('mk_notice',n);cloudSave();renderAll();alert('Notice Re-Add Ho Gaya')}
-function addCustomer(){var arr=getJ('mk_customers',[]);arr.push({name:el('cName').value,phone:el('cPhone').value,addr:el('cAddr').value,pay:el('cPay').value});setJ('mk_customers',arr);cloudSave();renderAll();alert('Customer Added')}
-function deleteCustomer(i){if(confirm('Delete Customer?')){var a=getJ('mk_customers',[]);a.splice(i,1);setJ('mk_customers',a);cloudSave();renderAll()}}
-function addPay(){var idx=num(el('payEdit').value,-1);var arr=getPayments();var o={name:el('payName').value,title:el('payTitle').value,num:el('payNum').value,number:el('payNum').value,active:'active'};if(!o.name||!o.num){alert('Naam aur Number dono likho');return}if(idx>=0)arr[idx]=o;else arr.push(o);setJ('mk_pay_methods',arr);el('payEdit').value='-1';cloudSave();renderAll();alert('Payment Saved - Tumhara apna, User par bhi jayega')}
-function editPay(i){var p=getPayments()[i];el('payName').value=p.name;el('payTitle').value=p.title||'';el('payNum').value=p.num||p.number||'';el('payEdit').value=i}
-function deletePay(i){if(confirm('Delete? User se bhi jayega')){var a=getPayments();a.splice(i,1);setJ('mk_pay_methods',a);cloudSave();renderAll()}}
-function addRank(){var idx=num(el('rkEdit').value,-1);var arr=getJ('mk_ranks',[]);var o={name:el('rkName').value,bv:el('rkBV').value,bonus:el('rkBonus').value,gift:el('rkGift').value,active:'active'};if(idx>=0)arr[idx]=o;else arr.push(o);setJ('mk_ranks',arr);el('rkEdit').value='-1';cloudSave();renderAll();alert('Rank Saved')}
-function editRank(i){var r=getJ('mk_ranks',[])[i];el('rkName').value=r.name;el('rkBV').value=r.bv;el('rkBonus').value=r.bonus;el('rkGift').value=r.gift||'';el('rkEdit').value=i}
-function deleteRank(i){if(confirm('Delete Rank?')){var a=getJ('mk_ranks',[]);a.splice(i,1);setJ('mk_ranks',a);cloudSave();renderAll()}}
-function addTeam(){var idx=num(el('teamEdit').value,-1);var arr=getJ('mk_team',[]);var o={name:el('teamName').value,post:el('teamPost').value,pic:el('teamPic').value,show:el('teamShow').value,showOn:el('teamShow').value};if(idx>=0)arr[idx]=o;else arr.push(o);setJ('mk_team',arr);el('teamEdit').value='-1';cloudSave();renderAll()}
-function editTeam(i){var t=getJ('mk_team',[])[i];el('teamName').value=t.name;el('teamPost').value=t.post||'';el('teamPic').value=t.pic||'';el('teamShow').value=t.show||'All';el('teamEdit').value=i}
-function deleteTeam(i){if(confirm('Delete?')){var a=getJ('mk_team',[]);a.splice(i,1);setJ('mk_team',a);cloudSave();renderAll()}}
-function addLandingProduct(){var arr=getJ('mk_landing_products',[]);arr.push({name:el('landProdName').value,price:num(el('landProdPrice').value,0),img:el('landProdImg').value,category:'Bags',origin:'Pakistan'});setJ('mk_landing_products',arr);cloudSave();renderAll();alert('Landing Par Add Ho Gaya')}
-function removeLandingProduct(i){if(confirm('Sirf Landing se Remove? User wale Products se nahi hatega')){var a=getJ('mk_landing_products',[]);a.splice(i,1);setJ('mk_landing_products',a);cloudSave();renderAll()}}
-function deleteLandingProduct(i){if(confirm('Landing se Delete?')){var a=getJ('mk_landing_products',[]);a.splice(i,1);setJ('mk_landing_products',a);cloudSave();renderAll()}}
-function renderUsers(q){var users=getJ('mk_users',[]);var list=el('usersList');if(!list)return;var query=(q||'').toLowerCase();var h='';for(var ii=0;ii<users.length;ii++){var u=users[ii];if(query&&(((u.name||'')+' '+(u.mobile||'')).toLowerCase().indexOf(query)<0))continue;var china=u.chinaCode||'';var appr=u.chinaApproved===true;var planName=u.activePlan||u.plan||'FREE';var planRec='';var ps=getPlans();for(var pp=0;pp<ps.length;pp++)if(ps[pp].name===planName)planRec=ps[pp].name+' - PKR '+ps[pp].price+' - Self '+num(ps[pp].self,0)+'%';if(!planRec)planRec='FREE - PKR 0 - Self 0% - Inactive / Free Record';h+='<div class="item"><b>'+(u.name||'User')+'</b> - MEMBER - '+(u.blocked?'BLOCKED':'ACTIVE')+'<br><b>Mobile:</b> '+(u.mobile||'')+'<br><b>Plan Record:</b> '+planRec+'<br><b>Balance:</b> '+(u.balance||0)+' | <b>BV:</b> '+(u.totalBV||u.bv||0)+' | <b>PV:</b> '+(u.totalPV||u.pv||0)+'<br><b>China:</b> '+(appr?'✅ Approved - '+china:'🔒 Locked')+'<br><input id="chinaCode_'+ii+'" value="'+china+'" placeholder="China Code"><div class="row"><button class="btnEdit" onclick="saveChinaCode('+ii+')">Save Code</button><button class="btnEdit" style="background:#7C3AED" onclick="approveChinaCode('+ii+')">Approve</button><button class="btnDel" style="background:#f59e0b" onclick="changeChinaCode('+ii+')">Code Change</button></div></div>'}list.innerHTML=h||'<p style="padding:16px">No Users</p>'}
-function saveChinaCode(i){var u=getJ('mk_users',[]);var c=el('chinaCode_'+i).value||'';u[i].chinaCode=c;u[i].china_code=c;setJ('mk_users',u);cloudSave();renderAll()}
-function approveChinaCode(i){var u=getJ('mk_users',[]);var c=el('chinaCode_'+i).value||u[i].chinaCode||'';if(!c){alert('Pehle Code Likho');return}u[i].chinaCode=c;u[i].china_code=c;u[i].chinaApproved=true;setJ('mk_users',u);cloudSave();renderAll()}
-function changeChinaCode(i){var u=getJ('mk_users',[]);var c=el('chinaCode_'+i).value||'';u[i].chinaCode=c;u[i].china_code=c;u[i].chinaApproved=false;setJ('mk_users',u);cloudSave();renderAll()}
-function renderOrders(q){var arr=getJ('mk_orders',[]);var list=el('ordersList');if(!list)return;var h='';for(var ii=0;ii<arr.length;ii++){var o=arr[ii];h+='<div class="item"><b>'+(o.product||'Order')+'</b> - '+(o.status||'Pending')+'<br>'+(o.name||'')+' | '+(o.mobile||'')+'<br>Total: '+(o.total||o.amount||0)+'</div>'}list.innerHTML=h||'<p style="padding:16px">No Orders</p>'}
-function renderAll(){try{
-var prods=getJ('mk_admin_products',getJ('mk_products',[]));var plans=getPlans();var users=getJ('mk_users',[]);var orders=getJ('mk_orders',[]);
-setTxt('dUsers',users.length);setTxt('dProds',prods.length);setTxt('dPlans',plans.length);setTxt('dOrders',orders.length);
-var cats=getCats();
-var ch='';for(var ci=0;ci<cats.length;ci++){var cc=0;for(var ck=0;ck<prods.length;ck++){if(fixCat(prods[ck])===cats[ci].name)cc++}ch+='<div class="item"><b>'+(cats[ci].emoji||'🗂️')+' '+cats[ci].name+'</b> - '+cc+' Products <button class="btnEdit" onclick="setCatFilter(\''+cats[ci].name+'\')">Open</button> <button class="btnDel" onclick="deleteCategory('+ci+')">Delete</button></div>'}el('catsList').innerHTML=ch;
-var circles='<div class="catItem" onclick="setCatFilterOnly(\'All\')"><div class="catCircle '+(currentCat==='All'?'active':'')+'">🛍️</div><span>All ('+prods.length+')</span></div>';for(var cci=0;cci<cats.length;cci++){var cnt=0;for(var k2=0;k2<prods.length;k2++){if(fixCat(prods[k2])===cats[cci].name)cnt++}circles+='<div class="catItem" onclick="setCatFilterOnly(\''+cats[cci].name+'\')"><div class="catCircle '+(currentCat===cats[cci].name?'active':'')+'">'+(cats[cci].emoji||'🗂️')+'</div><span>'+cats[cci].name+' ('+cnt+')</span></div>'}el('prodCatCircles').innerHTML=circles;setTxt('catFilterShow',currentCat==='All'?'Showing: All - Har Category Ka Product':'Showing: '+currentCat);
-document.querySelectorAll('.pill').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-f')===currentCat)});
-var sel=el('prCategory');if(sel){var cur=sel.value||'';var opts='';for(var j=0;j<cats.length;j++)opts+='<option value="'+cats[j].name+'">'+cats[j].emoji+' '+cats[j].name+'</option>';sel.innerHTML=opts;if(cur)sel.value=cur}
-var html='';var shown=[];for(var i=0;i<prods.length;i++){var p=prods[i];var pc=fixCat(p);if(currentCat!=='All'&&pc!==currentCat)continue;shown.push(i);var imgSrc=(p.imgs&&p.imgs[0])||p.img||'';var img=imgSrc?'<img src="'+imgSrc+'">':'<div style="height:110px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7C3AED,#EC4899)">'+(p.name||'')+'</div>';html+='<div class="prod" onclick="openDetail('+(shown.length-1)+')">'+img+'<div style="padding:4px"><span class="badge">'+catEmoji(pc)+' '+pc+'</span></div><b>'+(p.name||'')+'</b><span class="pr">PKR '+(p.price||0)+'</span><span style="font-size:12px;color:#ccc">BV '+(p.bv||0)+' | PV '+(p.pv||0)+'<br>Base PKR '+(p.base||0)+' | '+(p.origin||'')+'</span><div style="font-size:12px;color:#F472B6">▼ View Details - Andar % + Formula</div><div class="row" style="padding:8px" onclick="event.stopPropagation()"><button class="btnEdit" onclick="editProduct('+(shown.length-1)+')">Edit</button><button class="btnDel" onclick="deleteProduct('+(shown.length-1)+')">Delete</button></div></div>'}el('prodList').innerHTML=html;
-var ph='';for(var pj=0;pj<plans.length;pj++){var pl=plans[pj];var pic=(pl.pic||pl.img||'');var picTag=pic?'<img src="'+pic+'" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:12px">':'';ph+='<div class="planCardPro">'+picTag+'<h3>'+(pl.name||'')+'</h3><div><span class="badge">Price PKR '+(pl.price||0)+'</span><span class="badge">BV: '+(pl.bv||0)+'</span><span class="badge">PV: '+(pl.pv||0)+'</span><span class="badge">Self Earning: '+num(pl.self,0)+'%</span></div><div class="planRow"><b>Plan Earning Levels</b><span>L1 '+(pl.l1||0)+'% | L2 '+(pl.l2||0)+'% | L3 '+(pl.l3||0)+'%</span></div><div class="planRow"><b>Products Earning Levels</b><span>Prod L1 '+(pl.pl1||0)+'% | L2 '+(pl.pl2||0)+'% | L3 '+(pl.pl3||0)+'%</span></div><div class="planRow"><b>PV Levels</b><span>'+(pl.pvL1||0)+' | '+(pl.pvL2||0)+' | '+(pl.pvL3||0)+'</span></div><div class="planRow"><b>BV Levels</b><span>'+(pl.bvL1||0)+' | '+(pl.bvL2||0)+' | '+(pl.bvL3||0)+'</span></div><div class="row"><button class="btnEdit" onclick="editPlan('+pj+')">Edit</button><button class="btnDel" onclick="deletePlan('+pj+')">Delete</button></div></div>'}el('plansList').innerHTML=ph||'<p style="padding:16px">No Plans</p>';
-var custs=getJ('mk_customers',[]);var cuh='';for(var cu=0;cu<custs.length;cu++)cuh+='<div class="item"><b>'+custs[cu].name+'</b> - '+custs[cu].phone+'<br>Address: '+custs[cu].addr+'<br>Payment: '+custs[cu].pay+' <button class="btnDel" onclick="deleteCustomer('+cu+')">Delete</button></div>';el('custList').innerHTML=cuh||'No Customers Yet';
-var landProds=getJ('mk_landing_products',[]);var lh='';for(var li=0;li<landProds.length;li++){var lpp=landProds[li];var limg=(lpp.imgs&&lpp.imgs[0])||lpp.img||'';lh+='<div class="item">'+(limg?'<img src="'+limg+'" style="width:60px;height:60px;object-fit:cover;border-radius:10px"> ':'')+'<b>'+(lpp.name||'')+'</b> - PKR '+(lpp.price||0)+' - '+fixCat(lpp)+' - Pakistan Only<br><div class="row" style="margin-top:6px"><button class="btnEdit" onclick="removeLandingProduct('+li+')">Remove From Landing</button><button class="btnDel" onclick="deleteLandingProduct('+li+')">Delete</button></div></div>'}el('landingProdList').innerHTML=lh||'No Landing Products';
-var pay=getPayments();var payh='';for(var pai=0;pai<pay.length;pai++)payh+='<div class="item"><b>'+pay[pai].name+'</b> - '+(pay[pai].title||'')+' - '+(pay[pai].num||pay[pai].number||'')+' <button class="btnEdit" onclick="editPay('+pai+')">Edit</button> <button class="btnDel" onclick="deletePay('+pai+')">Delete</button></div>';el('payList').innerHTML=payh||'<p style="padding:16px">No Payment Method - Tum apna Add karo, wahi User ko dikhega</p>';
-var ranks=getJ('mk_ranks',[]);var rh='';for(var ri=0;ri<ranks.length;ri++)rh+='<div class="item">⭐ <b>'+ranks[ri].name+'</b> - BV '+(ranks[ri].bv||0)+' - Bonus '+(ranks[ri].bonus||0)+'<br>🎁 Gift: '+(ranks[ri].gift||'No Gift')+' <button class="btnEdit" onclick="editRank('+ri+')">Edit</button> <button class="btnDel" onclick="deleteRank('+ri+')">Delete</button></div>';el('ranksList').innerHTML=rh||'No Ranks';
-var team=getJ('mk_team',[]);var th='';for(var ti=0;ti<team.length;ti++)th+='<div class="item"><b>'+team[ti].name+'</b> - '+(team[ti].post||'')+' | Show: '+(team[ti].show||'All')+' <button class="btnEdit" onclick="editTeam('+ti+')">Edit</button> <button class="btnDel" onclick="deleteTeam('+ti+')">Delete</button></div>';el('teamList').innerHTML=th||'No Team';
-var bn=getJ('mk_banner',null);if(!bn){bn=getDefaultBanner();setJ('mk_banner',bn)}var bImgs=bn.imgs&&bn.imgs.length?bn.imgs:(bn.img?[bn.img]:[]);var gal='';for(var bi=0;bi<bImgs.length;bi++)gal+='<img src="'+bImgs[bi]+'">';el('bannerGallery').innerHTML='<div class="gallery">'+gal+'</div>';el('bannerList').innerHTML='<div class="item"><b>'+(bn.title||'')+'</b><br>'+(bn.text||'')+'<br>Pics: '+bImgs.length+'<br><button class="btnEdit" onclick="editBanner()">Edit</button> <button class="btnDel" onclick="deleteBanner()">Remove</button> <button class="btnEdit" style="background:#7C3AED" onclick="reAddBanner()">Re-Add</button></div>';
-var cnt=getJ('mk_counting',null);if(!cnt){cnt=getDefaultCounting();setJ('mk_counting',cnt)}setTxt('cntShow','Timing: '+(cnt.title||'')+' - '+num(cnt.days,0)+' Days '+num(cnt.hours,0)+' Hours '+num(cnt.mins,0)+' Mins '+num(cnt.secs,0)+' Secs - '+(cnt.on||'on'));
-var nt=getJ('mk_notice',null);if(!nt){nt=getDefaultNotice();setJ('mk_notice',nt)}el('ntTitle2').value=el('ntTitle2').value||nt.title||'';el('ntText2').value=el('ntText2').value||nt.text||'';
-renderUsers();renderOrders();
-}catch(e){console.log(e)}}
-window.addEventListener('storage',function(e){if(e.key&&e.key.indexOf('mk_')===0){renderAll()}});
-if(localStorage.getItem('mk_admin_login')==='1'){showMain();renderAll();cloudLoad()}else{el('authBox').style.display='block'}
-</script></body></html>
+var D={users:[],products:[],plans:[],categories:[],our_team:[],msgs:[],banner:{t1:'END OF YEAR SALE',x1:'70% OFF',t2:'NEW ARRIVAL',x2:'Eagle Collection',t3:'FREE DELIVERY',x3:'Advance Payment'},counting:{offer:'Offer',delivery:'Delivery Offer',endTime:0},ceo:{name:'Muhammad Muzamil Liaqat',msg:'',pic:'',whats:'03108526104'},notice:{text:'',on:'on'},logo:'https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893'};
+var DEFAULT_PRODUCTS=[{name:'Stylish Hand Bag',price:1500,base:800,pv:15,bv:10,category:'Bag',img:'',active:'active'},{name:'Ladies Dress - Lawn Suit',price:2500,base:1200,pv:25,bv:15,category:'Dress',img:'',active:'active'},{name:'Eagle Premium Bag',price:2000,base:1000,pv:20,bv:12,category:'Bag',img:'',active:'active'}];
+var DEFAULT_PLANS=[{name:'Starter Plan',price:1000,perc:5,detail:'Starter Earning Plan',active:'active'},{name:'Pro Plan',price:5000,perc:10,detail:'Pro Earning Plan',active:'active'}];
+function getJ(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function setJ(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function adminLogin(){var p=document.getElementById('adminPass').value;var saved=getJ('mk_admin_pass','admin123');if(p===saved){document.getElementById('loginBox').style.display='none';document.getElementById('mainAdmin').style.display='block';loadAll();}else{document.getElementById('loginMsg').innerText='❌ Galat Password'}}
+function showAdminTab(id,btn){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});document.getElementById(id).classList.add('active');document.querySelectorAll('#adminTabs button').forEach(function(b){b.classList.remove('active')});if(btn)btn.classList.add('active')}
+function esc(s){return String(s||'').replace(/</g,'&lt;')}
+function saveAllToCloud(showMsg){return fetch(SB_URL+'/rest/v1/mk_data?id=eq.1',{method:'PATCH',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({data:D})}).then(function(){setJ('mk_products',D.products);setJ('mk_categories',D.categories);setJ('mk_counting',D.counting);setJ('mk_ceo',D.ceo);setJ('mk_banner',D.banner);setJ('mk_our_team',D.our_team);setJ('mk_msgs',D.msgs);setJ('mk_users',D.users);setJ('mk_notice',D.notice);setJ('mk_logo',D.logo);setJ('mk_plans',D.plans);if(showMsg)alert('✅ Save Ho Gaya - Index + User dono pe update ho jayega');}).catch(function(){if(showMsg)alert('Save ho gaya Local pe, Internet check karo')})}
+function loadAll(){fetch(SB_URL+'/rest/v1/mk_data?id=eq.1&select=data',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}}).then(function(r){return r.json()}).then(function(j){if(j&&j[0]&&j[0].data){var c=j[0].data;for(var k in c){if(c[k]!==undefined&&c[k]!==null)D[k]=c[k]}}
+// Default lagao agar khali hai - Data Lost nahi hoga
+if(!D.products||!D.products.length){var lp=getJ('mk_products',[]);D.products=lp.length?lp:DEFAULT_PRODUCTS}
+if(!D.plans||!D.plans.length){var lpl=getJ('mk_plans',[]);D.plans=lpl.length?lpl:DEFAULT_PLANS}
+if(!D.users||!D.users.length)D.users=getJ('mk_users',[]);
+if(!D.categories||!D.categories.length)D.categories=getJ('mk_categories',[]);
+if(!D.our_team)D.our_team=getJ('mk_our_team',[]);
+if(!D.msgs)D.msgs=getJ('mk_msgs',[]);
+if(!D.banner)D.banner=getJ('mk_banner',{t1:'END OF YEAR SALE',x1:'70% OFF',t2:'NEW ARRIVAL',x2:'Eagle Collection',t3:'FREE DELIVERY',x3:'Advance Payment'});
+if(!D.counting)D.counting=getJ('mk_counting',{offer:'Offer',delivery:'Delivery Offer',endTime:0});
+if(!D.ceo)D.ceo=getJ('mk_ceo',{name:'Muhammad Muzamil Liaqat',msg:'',pic:'',whats:'03108526104'});
+if(!D.notice)D.notice=getJ('mk_notice',{text:'',on:'on'});
+if(!D.logo)D.logo=getJ('mk_logo','https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893');
+fillForms();renderAll();}).catch(function(){fillForms();renderAll()})}
+function reloadFromCloud(){loadAll();alert('🔄 Dobara Load Ho Gaya')}
+function fillForms(){document.getElementById('bT1').value=D.banner.t1||'';document.getElementById('bX1').value=D.banner.x1||'';document.getElementById('bT2').value=D.banner.t2||'';document.getElementById('bX2').value=D.banner.x2||'';document.getElementById('bT3').value=D.banner.t3||'';document.getElementById('bX3').value=D.banner.x3||'';document.getElementById('noticeText').value=D.notice.text||'';document.getElementById('noticeOn').value=D.notice.on||'on';document.getElementById('logoUrl').value=D.logo||'';document.getElementById('logoPreview').src=D.logo||'';document.getElementById('cntOffer').value=D.counting.offer||'';document.getElementById('cntDelivery').value=D.counting.delivery||'';if(D.counting.endTime){try{document.getElementById('cntEnd').value=new Date(D.counting.endTime).toISOString().slice(0,16)}catch(e){}}document.getElementById('ceoName').value=D.ceo.name||'';document.getElementById('ceoWhats').value=D.ceo.whats||'';document.getElementById('ceoPic').value=D.ceo.pic||'';document.getElementById('ceoMsg').value=D.ceo.msg||''}
+function renderAll(){renderProducts('');renderPlans();renderUsers('');renderCats();renderTeam();renderMsgs();document.getElementById('stUsers').innerText=D.users.length;document.getElementById('stProds').innerText=D.products.length;document.getElementById('stPlans').innerText=D.plans.length;document.getElementById('stMsgs').innerText=D.msgs.length;document.getElementById('prodCount').innerText=D.products.length+' Products'}
+function renderProducts(q){q=(q||'').toLowerCase();var h='';for(var i=0;i<D.products.length;i++){var p=D.products[i];if(q&&(p.name||'').toLowerCase().indexOf(q)<0)continue;h+='<div class="item">'+(p.img?'<img src="'+p.img+'">':'<div style="width:60px;height:60px;background:#7A00FF;border-radius:10px;display:flex;align-items:center;justify-content:center">🛒</div>')+'<div class="txt"><b>'+esc(p.name)+'</b><br>PKR '+p.price+' | Base '+ (p.base||0)+' | PV '+(p.pv||0)+' | BV '+(p.bv||0)+' | '+(p.category||'')+'<br><span class="pill '+(p.active==='active'?'green':'red')+'">'+(p.active==='active'?'ACTIVE':'INACTIVE')+'</span></div><div class="acts"><button class="btn2" onclick="toggleProd('+i+')">'+(p.active==='active'?'⏸️ Inactive':'▶️ Active')+'</button><button class="btnRed" onclick="delProd('+i+')">🗑️ Delete</button></div></div>'}document.getElementById('prodList').innerHTML=h||'No Products'}
+function addProduct(){var n=document.getElementById('pName').value.trim();var pr=Number(document.getElementById('pPrice').value||0);if(!n||!pr){alert('Naam + Price likho');return}D.products.unshift({name:n,price:pr,base:Number(document.getElementById('pBase').value||0),pv:Number(document.getElementById('pPV').value||0),bv:Number(document.getElementById('pBV').value||0),category:document.getElementById('pCat').value||'All',img:document.getElementById('pImg').value||'',detail:document.getElementById('pDetail').value||'',active:'active'});['pName','pPrice','pBase','pPV','pBV','pCat','pImg','pDetail'].forEach(function(id){document.getElementById(id).value=''});saveAllToCloud(false);renderAll();alert('✅ Product Add Ho Gaya')}
+function toggleProd(i){D.products[i].active=D.products[i].active==='active'?'inactive':'active';saveAllToCloud(false);renderAll()}
+function delProd(i){if(!confirm('Delete karna hai? '+D.products[i].name))return;D.products.splice(i,1);saveAllToCloud(false);renderAll()}
+function renderPlans(){var h='';for(var i=0;i<D.plans.length;i++){var p=D.plans[i];h+='<div class="item"><div class="txt"><b>'+esc(p.name)+'</b><br>PKR '+p.price+' | '+ (p.perc||0)+'% | '+(p.detail||'')+'<br><span class="pill '+(p.active==='active'?'green':'red')+'">'+(p.active==='active'?'ACTIVE':'INACTIVE')+'</span></div><div class="acts"><button class="btn2" onclick="togglePlan('+i+')">'+(p.active==='active'?'⏸️ Inactive':'▶️ Active')+'</button><button class="btnRed" onclick="delPlan('+i+')">🗑️ Delete</button></div></div>'}document.getElementById('planList').innerHTML=h||'No Plans'}
+function addPlan(){var n=document.getElementById('plName').value.trim();var pr=Number(document.getElementById('plPrice').value||0);if(!n||!pr){alert('Naam + Price likho');return}D.plans.unshift({name:n,price:pr,perc:Number(document.getElementById('plPerc').value||0),detail:document.getElementById('plDetail').value||'',active:'active'});['plName','plPrice','plPerc','plDetail'].forEach(function(id){document.getElementById(id).value=''});saveAllToCloud(false);renderAll();alert('✅ Plan Add Ho Gaya')}
+function togglePlan(i){D.plans[i].active=D.plans[i].active==='active'?'inactive':'active';saveAllToCloud(false);renderAll()}
+function delPlan(i){if(!confirm('Plan Delete?'))return;D.plans.splice(i,1);saveAllToCloud(false);renderAll()}
+function saveBanners(){D.banner={t1:document.getElementById('bT1').value,t2:document.getElementById('bT2').value,t3:document.getElementById('bT3').value,x1:document.getElementById('bX1').value,x2:document.getElementById('bX2').value,x3:document.getElementById('bX3').value};saveAllToCloud(true)}
+function saveNotice(){D.notice={text:document.getElementById('noticeText').value,on:document.getElementById('noticeOn').value};saveAllToCloud(true)}
+function saveLogo(){var u=document.getElementById('logoUrl').value.trim();if(!u){alert('Logo URL likho');return}D.logo=u;document.getElementById('logoPreview').src=u;saveAllToCloud(true)}
+function resetLogo(){D.logo='https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893';document.getElementById('logoUrl').value=D.logo;document.getElementById('logoPreview').src=D.logo;saveAllToCloud(true)}
+function renderUsers(q){q=(q||'').toLowerCase();var h='';for(var i=0;i<D.users.length;i++){var u=D.users[i];var txt=((u.name||'')+' '+(u.mobile||'')+' '+(u.icode||'')).toLowerCase();if(q&&txt.indexOf(q)<0)continue;var blocked=u.blocked?true:false;h+='<div class="item"><div class="txt"><b>'+esc(u.name)+'</b> | Code: '+(u.icode||'')+'<br>📱 '+(u.mobile||'')+' | Pass: '+(u.pass||'')+' | City: '+(u.city||'')+'<br>Referrer: '+(u.referrer||'')+' | Balance: '+(u.balance||0)+'<br><span class="pill '+(blocked?'red':'green')+'">'+(blocked?'BLOCKED':'ACTIVE')+'</span></div><div class="acts"><button class="'+(blocked?'btn2':'btnRed')+'" onclick="toggleUserBlock('+i+')">'+(blocked?'✅ Unblock':'🚫 Block')+'</button><button class="btnGray" onclick="delUser('+i+')">🗑️ Delete</button></div></div>'}document.getElementById('userList').innerHTML=h||'No Users'}
+function toggleUserBlock(i){D.users[i].blocked=!D.users[i].blocked;saveAllToCloud(false);renderAll()}
+function delUser(i){if(!confirm('User Delete? '+D.users[i].name))return;D.users.splice(i,1);saveAllToCloud(false);renderAll()}
+function renderCats(){var h='';for(var i=0;i<D.categories.length;i++){var c=D.categories[i];var n=typeof c==='string'?c:(c.name||'');var pic=typeof c==='object'?(c.pic||c.img||'') : '';h+='<div class="item">'+(pic?'<img src="'+pic+'">':'<div style="width:60px;height:60px;background:#7A00FF;border-radius:10px;display:flex;align-items:center;justify-content:center">📂</div>')+'<div class="txt"><b>'+esc(n)+'</b></div><div class="acts"><button class="btnRed" onclick="delCat('+i+')">🗑️ Delete</button></div></div>'}document.getElementById('catList').innerHTML=h||'No Categories'}
+function addCategory(){var n=document.getElementById('catName').value.trim();if(!n){alert('Category Naam likho');return}D.categories.push({name:n,pic:document.getElementById('catPic').value||''});document.getElementById('catName').value='';document.getElementById('catPic').value='';saveAllToCloud(false);renderAll()}
+function delCat(i){D.categories.splice(i,1);saveAllToCloud(false);renderAll()}
+function saveCounting(){D.counting={offer:document.getElementById('cntOffer').value,delivery:document.getElementById('cntDelivery').value,endTime:new Date(document.getElementById('cntEnd').value).getTime()||0};saveAllToCloud(true)}
+function saveCeo(){D.ceo={name:document.getElementById('ceoName').value,whats:document.getElementById('ceoWhats').value,pic:document.getElementById('ceoPic').value,msg:document.getElementById('ceoMsg').value};saveAllToCloud(true)}
+function renderTeam(){var h='';for(var i=0;i<D.our_team.length;i++){var t=D.our_team[i];h+='<div class="item">'+(t.pic?'<img src="'+t.pic+'">':'<div style="width:60px;height:60px;background:#7A00FF;border-radius:50%;display:flex;align-items:center;justify-content:center">👤</div>')+'<div class="txt"><b>'+esc(t.name)+'</b><br>'+esc(t.post||'')+'<br>'+esc(t.detail||'')+'</div><div class="acts"><button class="btnRed" onclick="delTeam('+i+')">🗑️ Delete</button></div></div>'}document.getElementById('teamList').innerHTML=h||'No Team'}
+function addTeam(){var n=document.getElementById('tmName').value.trim();if(!n){alert('Naam likho');return}D.our_team.push({name:n,post:document.getElementById('tmPost').value,pic:document.getElementById('tmPic').value,detail:document.getElementById('tmDetail').value});['tmName','tmPost','tmPic','tmDetail'].forEach(function(id){document.getElementById(id).value=''});saveAllToCloud(false);renderAll()}
+function delTeam(i){D.our_team.splice(i,1);saveAllToCloud(false);renderAll()}
+function renderMsgs(){var h='';for(var i=0;i<D.msgs.length;i++){var m=D.msgs[i];h+='<div class="item"><div class="txt"><b>'+esc(m.name||m.from||'')+'</b> | '+(m.mobile||'')+'<br>'+esc(m.text||'')+'<br><span style="font-size:11px;color:#E8D5FF">'+(m.time||'')+'</span></div><div class="acts"><button class="btn2" onclick="window.open(\'https://wa.me/92'+String(m.mobile||'').replace(/[^0-9]/g,'').slice(-10)+'\')">💬 Reply</button><button class="btnRed" onclick="delMsg('+i+')">🗑️</button></div></div>'}document.getElementById('msgList').innerHTML=h||'No Messages'}
+function delMsg(i){D.msgs.splice(i,1);saveAllToCloud(false);renderAll()}
+function changeAdminPass(){var p=document.getElementById('newAdminPass').value.trim();if(p.length<4){alert('Min 4 characters');return}setJ('mk_admin_pass',p);alert('✅ Password Change Ho Gaya: '+p)}
+  </script></body></html>
