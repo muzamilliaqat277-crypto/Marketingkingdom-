@@ -296,8 +296,10 @@ function addPicRow(){ var d=document.createElement('div'); d.className='picRow';
 function addNoticePicRow(){ var d=document.createElement('div'); d.className='picRow'; d.innerHTML='<input class="nPic" placeholder="Notice Pic Link"><button onclick="removePicRow(this)">✕</button>'; document.getElementById('noticePicInputs').appendChild(d); }
 function addBannerPicRow(){ var d=document.createElement('div'); d.className='picRow'; d.innerHTML='<input class="bnPic" placeholder="Banner Pic Link"><button onclick="removePicRow(this)">✕</button>'; document.getElementById('bnPicInputs').appendChild(d); }
 function addBannerLinkRow(){ var d=document.createElement('div'); d.className='picRow'; d.innerHTML='<input class="bnLink" placeholder="Banner Link"><button onclick="removePicRow(this)">✕</button>'; document.getElementById('bnLinkInputs').appendChild(d); }
+
 // Supabase khatam - ab sirf mobile me save hoga, isliye delete wapas nahi aayega
-async function saveAllToCloud(show,msg){
+async function sbFetch(){ return null; }
+  async function saveAllToCloud(show,msg){
   setJ('mk_admin_backup',D);
   setJ('mk_products',D.products);
   if(show) showToast(msg||'Save Ho Gaya');
