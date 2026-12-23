@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>ADMIN - MARKETING KINGDOM - FINAL</title>
+<title>ADMIN - MARKETING KINGDOM - FINAL FIXED</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:linear-gradient(180deg,#2A0A5E,#4A00A8 40%,#7A00FF 70%,#FF0080);background-attachment:fixed;color:#fff;min-height:100vh;overflow-x:hidden}
@@ -160,7 +160,7 @@ header{background:linear-gradient(90deg,#2A0A5E,#4A00A8);display:flex;justify-co
 <div class="card"><h3>📢 Aur Notices</h3><input id="notice2Text" placeholder="Doosra Notice - Text"><input id="notice2Pic" placeholder="Doosra Notice Pic URL"><input id="notice2Link" placeholder="Doosra Notice Link"><select id="notice2Placement"><option value="All">All</option><option value="Landing">Landing</option><option value="Dashboard">Dashboard</option><option value="Products">Products</option></select><button class="btn" style="background:#fff" onclick="addExtraNotice()">➕ Aur Notice Add Karo</button><div id="extraNoticeList"></div></div>
 </div>
 
-<div class="page" id="tabLogo"><div class="card"><h3>🦅 Logo</h3><div style="text-align:center"><img id="logoPreview" src="https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893" style="width:100px;height:100px;border-radius:50%;border:3px solid #FFC700"></div><label>Naya Logo URL - Link Se</label><input id="logoUrl" placeholder="https://..."><button class="btn" onclick="saveLogo()">💾 Logo Save Karo</button><button class="btn" style="background:#fff" onclick="resetLogo()">🦅 Eagle Logo Wapas</button></div></div>
+<<div class="page" id="tabLogo"><div class="card"><h3>🦅 Logo</h3><div style="text-align:center"><img id="logoPreview" src="https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893" style="width:100px;height:100px;border-radius:50%;border:3px solid #FFC700"></div><label>Naya Logo URL - Link Se</label><input id="logoUrl" placeholder="https://..."><button class="btn" onclick="saveLogo()">💾 Logo Save Karo</button><button class="btn" style="background:#fff" onclick="resetLogo()">🦅 Eagle Logo Wapas</button></div></div>
 
 <div class="page" id="tabUsers"><div class="card"><h3>👥 Users - Full Details</h3><p class="small">Search: Naam / Mobile / Code / Plan - sab se dhoondo</p><input id="userSearch" placeholder="Search - Naam / Mobile / Code / Plan..." oninput="renderUsers(this.value)"><div id="userList"></div></div></div>
 
@@ -256,29 +256,27 @@ function normalizePlan(p){ p=p||{}; return {name:p.name||'',price:Number(p.price
 function normalizeBanner(b){ b=b||{}; var pics=b.pics&&b.pics.length?b.pics:(b.pic?[b.pic]:[]); var links=b.links&&b.links.length?b.links:(b.link?[b.link]:[]); return {title:b.title||'',text:b.text||'',pic:pics[0]||'',pics:pics,link:links[0]||'',links:links,placement:b.placement||'All',active:b.active||'active'}; }
 function normalizeProduct(p){ p=p||{}; if(!p.store) p.store='Pakistani'; if(p.showLanding===undefined) p.showLanding=true; return p; }
 function ensureDefaults(){
-  if(!D.banners) D.banners=[];
-  if(!D.notice||!D.notice.text) D.notice=JSON.parse(JSON.stringify(DEF_NOTICE));
-  if(!D.notice.placement) D.notice.placement='All'; if(!D.notice.pics) D.notice.pics=[];
-  if(!D.extraNotices) D.extraNotices=[]; if(!D.depositAccounts) D.depositAccounts=[];
-  if(!D.timers) D.timers=JSON.parse(JSON.stringify(DEF_TIMERS));
-  if(!D.plans) D.plans=[];
-  if(!D.ranks) D.ranks=[];
-  D.products=(D.products||[]).map(normalizeProduct);
-  D.plans=D.plans.map(normalizePlan);
-  D.banners=D.banners.map(normalizeBanner);
-  if(!D.ceo) D.ceo=JSON.parse(JSON.stringify(DEF_CEO)); if(!D.ceo.pic) D.ceo.pic=DEF_CEO.pic; if(!D.ceo.msg) D.ceo.msg=DEF_CEO.msg; if(!D.ceo.name) D.ceo.name=DEF_CEO.name; if(!D.ceo.topPics||!D.ceo.topPics.length) D.ceo.topPics=JSON.parse(JSON.stringify(DEF_CEO.topPics));
-  if(!D.controls) D.controls={coins:{on:'on',count:5,speed:5},song:{on:'on',url:''},landing:{on:'on',text:''},userPage:{products:true,plans:true,team:true},bvPv:{pvRate:100,bvMode:'rank'},boxSize:220,boxHeight:340};
-  if(!D.controls.boxSize) D.controls.boxSize=220; if(!D.controls.boxHeight) D.controls.boxHeight=340;
-  if(!D.settings) D.settings={appName:'MARKETING KINGDOM',support:'03108526104',adminMobile:'03108526104',adminPass:'Muzamil@117',autoSave:'on',chinaSave:'off',chinaPassOpt:'off',chinaAllowName:false,chinaAllowPic:false,chinaAllowPass:false};
-  if(D.settings.adminMobile==='03108525104') D.settings.adminMobile='03108526104';
-  cleanCats(); (D.users||[]).forEach(function(u){ var rk=getRankForBV(u.totalBV||u.bv||0); if(rk) u.rank=rk.name; });
-  if(localStorage.getItem('mk_seeded')!=='yes'){
+  var seeded=localStorage.getItem('mk_seeded');
+  if(!seeded){
     if(!D.banners.length) D.banners=JSON.parse(JSON.stringify(DEF_BANNERS));
     if(!D.plans.length) D.plans=JSON.parse(JSON.stringify(DEF_PLANS));
     if(!D.ranks.length) D.ranks=JSON.parse(JSON.stringify(DEF_RANKS));
     if(!D.depositAccounts.length) D.depositAccounts=JSON.parse(JSON.stringify(DEF_DEP_ACCOUNTS));
     localStorage.setItem('mk_seeded','yes');
   }
+  if(!D.notice||!D.notice.text) D.notice=JSON.parse(JSON.stringify(DEF_NOTICE));
+  if(!D.notice.placement) D.notice.placement='All'; if(!D.notice.pics) D.notice.pics=[];
+  if(!D.extraNotices) D.extraNotices=[];
+  if(!D.timers) D.timers=JSON.parse(JSON.stringify(DEF_TIMERS));
+  D.products=(D.products||[]).map(normalizeProduct);
+  D.plans=(D.plans||[]).map(normalizePlan);
+  D.banners=(D.banners||[]).map(normalizeBanner);
+  if(!D.ceo) D.ceo=JSON.parse(JSON.stringify(DEF_CEO)); if(!D.ceo.pic) D.ceo.pic=DEF_CEO.pic; if(!D.ceo.msg) D.ceo.msg=DEF_CEO.msg; if(!D.ceo.name) D.ceo.name=DEF_CEO.name; if(!D.ceo.topPics||!D.ceo.topPics.length) D.ceo.topPics=JSON.parse(JSON.stringify(DEF_CEO.topPics));
+  if(!D.controls) D.controls={coins:{on:'on',count:5,speed:5},song:{on:'on',url:''},landing:{on:'on',text:''},userPage:{products:true,plans:true,team:true},bvPv:{pvRate:100,bvMode:'rank'},boxSize:220,boxHeight:340};
+  if(!D.controls.boxSize) D.controls.boxSize=220; if(!D.controls.boxHeight) D.controls.boxHeight=340;
+  if(!D.settings) D.settings={appName:'MARKETING KINGDOM',support:'03108526104',adminMobile:'03108526104',adminPass:'Muzamil@117',autoSave:'on',chinaSave:'off',chinaPassOpt:'off',chinaAllowName:false,chinaAllowPic:false,chinaAllowPass:false};
+  if(D.settings.adminMobile==='03108525104') D.settings.adminMobile='03108526104';
+  cleanCats(); (D.users||[]).forEach(function(u){ var rk=getRankForBV(u.totalBV||u.bv||0); if(rk) u.rank=rk.name; });
 }
 function adminLogin(){ var mob=normMob(document.getElementById('adminMobile').value); var pass=document.getElementById('adminPass').value; var sMob=normMob((D.settings&&D.settings.adminMobile)||'03108526104'); var sPass=(D.settings&&D.settings.adminPass)||'Muzamil@117'; if(mob===sMob&&pass===sPass){ localStorage.setItem('mk_admin_login','yes'); document.getElementById('loginBox').style.display='none'; document.getElementById('mainAdmin').style.display='block'; loadAll(); } else { document.getElementById('loginMsg').innerText='Galat Mobile Ya Password'; } }
 function adminLogout(){ localStorage.removeItem('mk_admin_login'); location.reload(); }
@@ -293,65 +291,15 @@ function addNoticePicRow(){ var d=document.createElement('div'); d.className='pi
 function addBannerPicRow(){ var d=document.createElement('div'); d.className='picRow'; d.innerHTML='<input class="bnPic" placeholder="Banner Pic Link"><button onclick="removePicRow(this)">✕</button>'; document.getElementById('bnPicInputs').appendChild(d); }
 function addBannerLinkRow(){ var d=document.createElement('div'); d.className='picRow'; d.innerHTML='<input class="bnLink" placeholder="Banner Link"><button onclick="removePicRow(this)">✕</button>'; document.getElementById('bnLinkInputs').appendChild(d); }
 async function sbFetch(path,opts){ try{ var r=await fetch(SB_URL+path,{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},...(opts||{})}); return r; }catch(e){ return null; } }
-async function saveAllToCloud(show,msg){
-  try{
-    setJ('mk_admin_backup',D);
-    setJ('mk_products',D.products);
-    localStorage.setItem('mk_seeded','yes');
-    var payload={id:1};
-    payload.data=D;
-    var r=await sbFetch('/rest/v1/mk_data?on_conflict=id',{method:'POST',body:JSON.stringify(payload)});
-    if(show) showToast(msg||'Save Ho Gaya - Mobile Pe Update Ho Jayega');
-  }catch(e){
-    if(show) showToast('Cloud Error: '+e.message);
-  }
-}
-
-async function loadAll(){
-  try{
-    var cached=getJ('mk_admin_backup',null);
-    if(cached&&cached.users){
-      D=cached;
-      ensureDefaults();
-      fillForms();
-      renderAll();
-      return;
-    }
-    var r=await sbFetch('/rest/v1/mk_data?select=data&order=id.desc&limit=1');
-    if(r&&r.ok){
-      var j=await r.json();
-      if(j&&j.length&&j[0].data){ D=j[0].data; }
-    }
-  }catch(e){}
-  ensureDefaults();
-  fillForms();
-  renderAll();
-}
-
-async function reloadFromCloud(){
-  try{
-    var r=await sbFetch('/rest/v1/mk_data?select=data&order=id.desc&limit=1');
-    if(r&&r.ok){
-      var j=await r.json();
-      if(j&&j.length&&j[0].data){ D=j[0].data; setJ('mk_admin_backup',D); }
-    }
-  }catch(e){}
-  ensureDefaults();
-  fillForms();
-  renderAll();
-  showToast('Supabase Se Dobara Load Ho Gaya');
-}
-
-function exportBackup(){
-  var o={};
-  o.data=D;
-  var txt=JSON.stringify(o);
-  var blob=new Blob([txt]);
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='marketing-kingdom-backup.json';
-  a.click();
-  }if(D.notice.pics&&D.notice.pics.length){ var h=''; D.notice.pics.forEach(function(p){ h+='<div class="picRow"><input class="nPic" value="'+p+'"><button onclick="removePicRow(this)">✕</button></div>'; }); document.getElementById('noticePicInputs').innerHTML=h; }
+async function saveAllToCloud(show,msg){ try{ setJ('mk_admin_backup',D); setJ('mk_products',D.products); localStorage.setItem('mk_seeded','yes'); var payload={}; payload.id=1; payload.data=D; var r=await sbFetch('/rest/v1/mk_data?on_conflict=id',{method:'POST',body:JSON.stringify(payload)}); if(show) showToast(msg||'Save Ho Gaya - Mobile Pe Update Ho Jayega'); }catch(e){ if(show) showToast('Cloud Error: '+e.message); } }
+async function loadAll(){ try{ var r=await sbFetch('/rest/v1/mk_data?select=data&order=id.desc&limit=1'); if(r&&r.ok){ var j=await r.json(); if(j&&j.length&&j[0].data&&j[0].data.users){ D=j[0].data; }else{ var cached=getJ('mk_admin_backup',null); if(cached&&cached.users){ D=cached; } } }else{ var cached2=getJ('mk_admin_backup',null); if(cached2&&cached2.users){ D=cached2; } } }catch(e){} ensureDefaults(); fillForms(); renderAll(); }
+async function reloadFromCloud(){ await loadAll(); showToast('Supabase Se Dobara Load Ho Gaya'); }
+function exportBackup(){ var o={}; o.data=D; var txt=JSON.stringify(o); var blob=new Blob([txt]); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='marketing-kingdom-backup.json'; a.click(); }
+function restoreBackup(){ var f=document.getElementById('restoreFile').files[0]; if(!f){ alert('Pehle File Select Karo'); return; } var r=new FileReader(); r.onload=function(e){ try{ var parsed=JSON.parse(e.target.result); var d=parsed.data||parsed.D||parsed; if(!d||!d.users){ alert('File Sahi Nahi Hai'); return; } if(!confirm('Restore kar dun? Users: '+d.users.length+' | Products: '+(d.products||[]).length+' | Plans: '+(d.plans||[]).length)) return; D=d; ensureDefaults(); setJ('mk_admin_backup',D); fillForms(); renderAll(); saveAllToCloud(false); showToast('Data Wapis Aa Gaya'); setTimeout(function(){ location.reload(); },600); }catch(err){ alert('File Sahi Nahi Hai - ERROR: '+err.message); } }; r.readAsText(f); }
+function toLocalInput(ts){ if(!ts) return ''; try{ return new Date(ts).toISOString().slice(0,16); }catch(e){ return ''; } }
+function fillForms(){
+  document.getElementById('noticeText').value=D.notice.text||''; document.getElementById('noticeOn').value=D.notice.on||'on'; document.getElementById('noticePlacement').value=D.notice.placement||'All';
+  if(D.notice.pics&&D.notice.pics.length){ var h=''; D.notice.pics.forEach(function(p){ h+='<div class="picRow"><input class="nPic" value="'+p+'"><button onclick="removePicRow(this)">✕</button></div>'; }); document.getElementById('noticePicInputs').innerHTML=h; }
   document.getElementById('logoUrl').value=D.logo||''; document.getElementById('logoPreview').src=D.logo||'';
   document.getElementById('cntOfferLanding').value=D.timers.Landing.offer||''; document.getElementById('cntDeliveryLanding').value=D.timers.Landing.delivery||''; document.getElementById('cntEndLanding').value=toLocalInput(D.timers.Landing.endTime); document.getElementById('cntOnLanding').value=D.timers.Landing.on||'on'; document.getElementById('cntShowLanding').value=D.timers.Landing.show||'on';
   document.getElementById('cntOfferDashboard').value=D.timers.Dashboard.offer||''; document.getElementById('cntDeliveryDashboard').value=D.timers.Dashboard.delivery||''; document.getElementById('cntEndDashboard').value=toLocalInput(D.timers.Dashboard.endTime); document.getElementById('cntOnDashboard').value=D.timers.Dashboard.on||'on'; document.getElementById('cntShowDashboard').value=D.timers.Dashboard.show||'on';
@@ -367,7 +315,7 @@ function exportBackup(){
   document.getElementById('setAppName').value=(D.settings&&D.settings.appName)||'MARKETING KINGDOM'; document.getElementById('setSupport').value=(D.settings&&D.settings.support)||''; document.getElementById('setAdminMobile').value=(D.settings&&D.settings.adminMobile)||''; document.getElementById('setAutoSave').value=(D.settings&&D.settings.autoSave)||'on';
   document.getElementById('setChinaSave').value=(D.settings&&D.settings.chinaSave)||'off'; document.getElementById('setChinaPassOpt').value=(D.settings&&D.settings.chinaPassOpt)||'off'; document.getElementById('chinaAllowName').checked=!!(D.settings&&D.settings.chinaAllowName); document.getElementById('chinaAllowPic').checked=!!(D.settings&&D.settings.chinaAllowPic); document.getElementById('chinaAllowPass').checked=!!(D.settings&&D.settings.chinaAllowPass);
   updatePreview(); loadMini(); fillCatSelect(); renderExtraNotices();
-
+}
 function fillCatSelect(){ var s=document.getElementById('pCat'); cleanCats(); var h='<option value="All">All</option>'; for(var i=0;i<D.categories.length;i++){ var n=typeof D.categories[i]==='string'?D.categories[i]:D.categories[i].name; h+='<option value="'+esc(n)+'">'+esc(n)+'</option>'; } var cur=s.value; s.innerHTML=h; if(cur) s.value=cur; }
 function updatePreview(){ var w=document.getElementById('boxSize').value; var h=document.getElementById('boxHeight').value; document.getElementById('boxSizeVal').innerText=w+'px'; document.getElementById('boxHeightVal').innerText=h+'px'; document.getElementById('boxSizeFull').innerText=w+'px x '+h+'px'; var p=document.getElementById('previewProd'); p.style.width=w+'px'; var img=document.getElementById('previewImg'); if(img) img.style.height=Math.round(h*0.42)+'px'; }
 function renderAll(){ renderProducts(''); renderPlans(); renderUsers(document.getElementById('userSearch')?document.getElementById('userSearch').value:''); renderCats(); renderTeam(); renderMsgs(); renderBanners(); renderOrders(); renderDeposits(); renderWithdrawals(); renderRanks(); renderNotis(); renderPresTop(); renderExtraNotices(); renderDepAcc();
@@ -418,12 +366,7 @@ function renderExtraNotices(){ var el=document.getElementById('extraNoticeList')
 function delExtraNotice(i){ D.extraNotices.splice(i,1); saveAllToCloud(true,'Notice Delete Ho Gaya'); renderAll(); }
 function saveLogo(){ var u=document.getElementById('logoUrl').value.trim(); if(!u){ alert('Logo URL'); return; } D.logo=u; document.getElementById('logoPreview').src=u; saveAllToCloud(true,'Logo Save Ho Gaya'); }
 function resetLogo(){ D.logo='https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893'; document.getElementById('logoUrl').value=D.logo; document.getElementById('logoPreview').src=D.logo; saveAllToCloud(true,'Logo Wapas Ho Gaya'); }
-function renderUsers(q){
-  q=(q||'').toLowerCase().trim(); var h='';
-  for(var i=0;i<D.users.length;i++){ var u=D.users[i]; var searchTxt=((u.name||'')+' '+(u.mobile||'')+' '+(u.icode||u.code||'')+' '+(u.activePlan||'')+' '+(u.city||'')).toLowerCase(); if(q && searchTxt.indexOf(q)<0) continue; var blocked=!!u.blocked; var rk=getRankForBV(u.totalBV||u.bv||0); var next=getNextRank(u.totalBV||u.bv||0); var bvNow=u.totalBV||u.bv||0; var prog=next?Math.round((bvNow/next.bv)*100):100; var planOpts='<option value="">No Plan</option>'; for(var p=0;p<D.plans.length;p++) planOpts+='<option value="'+esc(D.plans[p].name)+'" '+(u.activePlan===D.plans[p].name?'selected':'')+'>'+esc(D.plans[p].name)+'</option>';
-    h+='<div class="item"><div class="txt"><b>'+esc(u.name||'Unknown')+'</b> | Code: '+(u.icode||u.code||'-')+'<br>Mobile: '+(u.mobile||'-')+' | Pass: '+(u.pass||'-')+' | City: '+(u.city||'-')+'<br>Registered: '+fmtDate(u.time||u.createdAt||u.date)+'<br>Plan: '+(u.activePlan||'No Plan')+' | <b>Balance: Rs '+(u.balance||0)+'</b> | BV: '+bvNow+'<br>Rank: <b>'+(rk?rk.name+' - Bonus Rs '+rk.bonus+' - Gift '+rk.gift:'No Rank Yet')+'</b><br>Next: '+(next?next.name+' - '+bvNow+' / '+next.bv+' BV - '+prog+'%':'DIAMOND - Max Rank')+'<br>China Store Pass: <b>'+esc(u.chinaPass||'Not Set')+'</b><br><span class="pill '+(blocked?'red':'green')+'">'+(blocked?'BLOCKED':'ACTIVE')+'</span><br><label>Plan Change Karo</label><select id="planSel_'+i+'" onchange="setUserPlan('+i+',this.value)">'+planOpts+'</select><label>China Store Password</label><input id="chinaInp_'+i+'" value="'+esc(u.chinaPass||'')+'" placeholder="China Store Password"><label>Balance Add / Subtract</label><div class="row"><input id="balInp_'+i+'" type="number" placeholder="Amount - Misal 500"><div style="display:flex;gap:6px"><button class="btn2" onclick="addBalance('+i+')">➕ Add</button><button class="btnRed" onclick="subBalance('+i+')">➖ Minus</button></div></div><button class="btn" style="margin-top:8px" onclick="saveUserChanges('+i+')">💾 SAVE KARO - Plan + China Pass Save Hoga</button></div><div class="acts">'+(blocked?'<button class="btn2" onclick="toggleUserBlock('+i+')">✅ Unblock Karo</button>':'<button class="btnRed" onclick="toggleUserBlock('+i+')">🚫 Block Karo</button>')+'<button class="btnBlue" onclick="sendNotiToUser('+i+')">Noti Bhejo</button><button class="btnGray" onclick="delUser('+i+')">Delete</button></div></div>'; }
-  document.getElementById('userList').innerHTML=h||'No Users - Search me kuch nahi mila';
-}
+function renderUsers(q){ q=(q||'').toLowerCase().trim(); var h=''; for(var i=0;i<D.users.length;i++){ var u=D.users[i]; var searchTxt=((u.name||'')+' '+(u.mobile||'')+' '+(u.icode||u.code||'')+' '+(u.activePlan||'')+' '+(u.city||'')).toLowerCase(); if(q && searchTxt.indexOf(q)<0) continue; var blocked=!!u.blocked; var rk=getRankForBV(u.totalBV||u.bv||0); var next=getNextRank(u.totalBV||u.bv||0); var bvNow=u.totalBV||u.bv||0; var prog=next?Math.round((bvNow/next.bv)*100):100; var planOpts='<option value="">No Plan</option>'; for(var p=0;p<D.plans.length;p++) planOpts+='<option value="'+esc(D.plans[p].name)+'" '+(u.activePlan===D.plans[p].name?'selected':'')+'>'+esc(D.plans[p].name)+'</option>'; h+='<div class="item"><div class="txt"><b>'+esc(u.name||'Unknown')+'</b> | Code: '+(u.icode||u.code||'-')+'<br>Mobile: '+(u.mobile||'-')+' | Pass: '+(u.pass||'-')+' | City: '+(u.city||'-')+'<br>Registered: '+fmtDate(u.time||u.createdAt||u.date)+'<br>Plan: '+(u.activePlan||'No Plan')+' | <b>Balance: Rs '+(u.balance||0)+'</b> | BV: '+bvNow+'<br>Rank: <b>'+(rk?rk.name+' - Bonus Rs '+rk.bonus+' - Gift '+rk.gift:'No Rank Yet')+'</b><br>Next: '+(next?next.name+' - '+bvNow+' / '+next.bv+' BV - '+prog+'%':'DIAMOND - Max Rank')+'<br>China Store Pass: <b>'+esc(u.chinaPass||'Not Set')+'</b><br><span class="pill '+(blocked?'red':'green')+'">'+(blocked?'BLOCKED':'ACTIVE')+'</span><br><label>Plan Change Karo</label><select id="planSel_'+i+'" onchange="setUserPlan('+i+',this.value)">'+planOpts+'</select><label>China Store Password</label><input id="chinaInp_'+i+'" value="'+esc(u.chinaPass||'')+'" placeholder="China Store Password"><label>Balance Add / Subtract</label><div class="row"><input id="balInp_'+i+'" type="number" placeholder="Amount - Misal 500"><div style="display:flex;gap:6px"><button class="btn2" onclick="addBalance('+i+')">➕ Add</button><button class="btnRed" onclick="subBalance('+i+')">➖ Minus</button></div></div><button class="btn" style="margin-top:8px" onclick="saveUserChanges('+i+')">💾 SAVE KARO - Plan + China Pass Save Hoga</button></div><div class="acts">'+(blocked?'<button class="btn2" onclick="toggleUserBlock('+i+')">✅ Unblock Karo</button>':'<button class="btnRed" onclick="toggleUserBlock('+i+')">🚫 Block Karo</button>')+'<button class="btnBlue" onclick="sendNotiToUser('+i+')">Noti Bhejo</button><button class="btnGray" onclick="delUser('+i+')">Delete</button></div></div>'; } document.getElementById('userList').innerHTML=h||'No Users - Search me kuch nahi mila'; }
 function saveUserChanges(i){ var plan=document.getElementById('planSel_'+i).value; var cp=document.getElementById('chinaInp_'+i).value; D.users[i].activePlan=plan; D.users[i].chinaPass=cp; saveAllToCloud(true,'User Save Ho Gaya - '+(D.users[i].name||'')); renderAll(); }
 function setUserPlan(i,v){ D.users[i].activePlan=v; }
 function addBalance(i){ var amt=Number(document.getElementById('balInp_'+i).value||0); if(!amt){ alert('Amount likho'); return; } D.users[i].balance=(Number(D.users[i].balance)||0)+amt; saveAllToCloud(true,'Balance Add Ho Gaya - Rs '+amt); renderAll(); }
