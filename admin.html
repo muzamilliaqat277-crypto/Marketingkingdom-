@@ -125,34 +125,10 @@ label{font-size:13px;font-weight:800;color:#FFC700;display:block;margin-top:8px}
 <button class="btn" style="background:#fff" onclick="resetProdForm()">🔄 Form Clear Karo</button></div>
 <div class="card"><h3>🛒 Sab Products</h3><input placeholder="Search..." oninput="renderProducts(this.value)"><div id="prodList"></div></div>
 </div>
-  
+
 <div class="page" id="tabPlans">
-<div class="card"><h3 id="planFormTitle">➕ Naya Plan Add Karo - Full Details</h3>
-<input id="plName" placeholder="Plan Name * - FREE / STANDARD / PREMIUM">
-<input id="plPic" placeholder="Plan Pic URL - Pic Lagane Ka Link - https://...">
-<div class="row"><input id="plPrice" type="number" placeholder="Plan Price PKR * - 0 / 7000 / 15000"><input id="plDetail" placeholder="Plan Detail - Start Karo / Super Hit / Boss Level"></div>
-<label>BV / PV</label>
-<div class="row"><input id="plBV" type="number" placeholder="BV - Only Rank Point - Misal 45"><input id="plPV" type="number" placeholder="PV - 1 PV = 100 PKR - Misal 1"></div>
-<label>Plan % / Product %</label>
-<div class="row"><input id="plPlanPerc" type="number" placeholder="Plan % - Misal 10 - 0 Mat Likho"><input id="plProdPerc" type="number" placeholder="Product % - Misal 5 - 0 Mat Likho"></div>
-<label>Team % - L1 / L2 / L3</label>
-<div class="row"><input id="plL1" type="number" placeholder="L1 Team % - Misal 20"><input id="plL2" type="number" placeholder="L2 Team % - Misal 12"></div>
-<input id="plL3" type="number" placeholder="L3 Team % - Misal 7">
-<label>PV Team Levels - L1 / L2 / L3</label>
-<div class="row"><input id="plPvL1" type="number" placeholder="PV Team L1 %"><input id="plPvL2" type="number" placeholder="PV Team L2 %"></div>
-<input id="plPvL3" type="number" placeholder="PV Team L3 %">
-<label>BV Team Levels - L1 / L2 / L3</label>
-<div class="row"><input id="plBvL1" type="number" placeholder="BV Team L1 %"><input id="plBvL2" type="number" placeholder="BV Team L2 %"></div>
-<input id="plBvL3" type="number" placeholder="BV Team L3 %">
-<label>Product Team Levels - L1 / L2 / L3</label>
-<div class="row"><input id="plProdL1" type="number" placeholder="Product Team L1 %"><input id="plProdL2" type="number" placeholder="Product Team L2 %"></div>
-<input id="plProdL3" type="number" placeholder="Product Team L3 %">
-<label>Plan Team Levels - L1 / L2 / L3</label>
-<div class="row"><input id="plPlanL1" type="number" placeholder="Plan Team L1 %"><input id="plPlanL2" type="number" placeholder="Plan Team L2 %"></div>
-<input id="plPlanL3" type="number" placeholder="Plan Team L3 %">
-<input type="hidden" id="editPlanIdx" value="-1">
-<button class="btn" onclick="savePlan()">💾 Plan Save Karo - Full Details Ke Saath</button></div>
-<div class="card"><h3>📦 Sab Plans - BV + PV + Plan % + Product % + Team</h3><div id="planList"></div></div>
+<div class="card"><h3 id="planFormTitle">➕ Naya Plan Add Karo</h3><input id="plName" placeholder="Plan Name *"><div class="row"><input id="plPrice" type="number" placeholder="Plan Price *"><input id="plPerc" type="number" placeholder="%"></div><input id="plDetail" placeholder="Plan Detail"><input type="hidden" id="editPlanIdx" value="-1"><button class="btn" onclick="savePlan()">💾 Plan Save Karo</button></div>
+<div class="card"><h3>📦 Sab Plans</h3><div id="planList"></div></div>
 </div>
 
 <div class="page" id="tabOrders">
@@ -259,10 +235,15 @@ label{font-size:13px;font-weight:800;color:#FFC700;display:block;margin-top:8px}
 <label><input type="checkbox" id="chinaAllowPass" style="width:auto"> Password Change Kar Sakta Hai</label>
 <button class="btn" onclick="saveChinaControl()">💾 China Store Control Save Karo</button>
 <p style="font-size:12px;color:#FFC700;margin-top:6px" id="chinaControlStatus"></p></div>
-<div class="card"><h3>☁️ Cloud / Backup</h3><button class="btn" style="background:#25D366" onclick="saveAllToCloud(true)">☁️ Sab Data Supabase Pe Save Karo</button><button class="btn" style="background:#fff" onclick="reloadFromCloud()">🔄 Supabase Se Dobara Load Karo</button><button class="btn" style="background:#fff" onclick="exportBackup()">⬇️ Backup Download Karo</button><p id="cloudStatus" style="font-size:12px;color:#FFC700;margin-top:6px"></p></div>
+<div class="card"><h3>☁️ Cloud / Backup</h3>
+<button class="btn" style="background:#25D366" onclick="saveAllToCloud(true)">☁️ Sab Data Supabase Pe Save Karo</button>
+<button class="btn" style="background:#fff" onclick="reloadFromCloud()">🔄 Supabase Se Dobara Load Karo</button>
+<button class="btn" style="background:#fff" onclick="exportBackup()">⬇️ Backup Download Karo</button>
 <input type="file" id="restoreFile" accept=".json">
-<button class="btn" onclick="restoreBackup()">📂 Backup File Se Data Wapis Lao - Restore</button>
-  <div class="card"><h3>🧹 Safai</h3><button class="btnRed" onclick="clearRejected('deposits')">🗑️ Rejected Deposit Delete</button><button class="btnRed" onclick="clearRejected('withdrawals')">🗑️ Rejected Withdrawal Delete</button><button class="btnRed" onclick="clearAllNotis()">🗑️ Sab Notifications Delete</button></div>
+<button class="btn" style="background:#FFC700" onclick="restoreBackup()">📂 Backup File Se Data Wapis Lao - Restore</button>
+<p id="cloudStatus" style="font-size:12px;color:#FFC700;margin-top:6px"></p>
+</div>
+<div class="card"><h3>🧹 Safai</h3><button class="btnRed" onclick="clearRejected('deposits')">🗑️ Rejected Deposit Delete</button><button class="btnRed" onclick="clearRejected('withdrawals')">🗑️ Rejected Withdrawal Delete</button><button class="btnRed" onclick="clearAllNotis()">🗑️ Sab Notifications Delete</button></div>
 </div>
 </div>
 <div class="bottomBannerNav"><div onclick="openAdminPage('tabHome','m-home')"><span class="navIcon">🏠</span><span class="navLbl">Home</span></div><div onclick="openAdminPage('tabProducts','m-prod')"><span class="navIcon">🛒</span><span class="navLbl">Products</span></div><div onclick="openAdminPage('tabOrders','m-orders')"><span class="navIcon">🧾</span><span class="navLbl">Orders</span></div><div onclick="openAdminPage('tabUsers','m-users')"><span class="navIcon">👥</span><span class="navLbl">Users</span></div></div>
@@ -290,7 +271,7 @@ var DEF_RANKS = [
   {name:'DIAMOND',bv:200000,bonus:50000,gift:'Bike',active:'active'}
 ];
 var D = {
-  users:[],products:[],plans:[{name:'FREE',price:0,detail:'Start Karo',bv:0,pv:0,planPerc:0,prodPerc:0,l1:0,l2:0,l3:0,pic:'',active:'active'},{name:'STANDARD',price:7000,detail:'Super Hit',bv:20,pv:1,planPerc:10,prodPerc:5,l1:15,l2:8,l3:5,pic:'',active:'active'},{name:'PREMIUM',price:15000,detail:'Boss Level',bv:45,pv:1,planPerc:10,prodPerc:5,l1:20,l2:12,l3:7,pic:'',active:'active'}  ],categories:[],our_team:[],msgs:[],banners:[],orders:[],deposits:[],withdrawals:[],ranks:[],notifications:[],extraNotices:[],
+  users:[],products:[],plans:[],categories:[],our_team:[],msgs:[],banners:[],orders:[],deposits:[],withdrawals:[],ranks:[],notifications:[],extraNotices:[],
   miniPages:{about:{title:'About Us',content:'',on:'on'},help:{title:'Help',content:'',on:'on'},terms:{title:'Terms',content:'',on:'on'},privacy:{title:'Privacy',content:'',on:'on'}},
   controls:{coins:{on:'on',count:5,speed:5},song:{on:'on',url:'https://files.catbox.moe/3t3toh.mp3'},landing:{on:'on',text:'Kingdom Khul Raha Hai...'},userPage:{products:true,plans:true,team:true},bvPv:{pvRate:100,bvMode:'rank'},boxSize:220,boxHeight:340},
   counting:{offer:'NEW YEAR OFFER',delivery:'Free Delivery Above 5000',endTime:DEF_END},
@@ -300,30 +281,11 @@ var D = {
   logo:'https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893',
   settings:{appName:'MARKETING KINGDOM',support:'03108526104',adminMobile:'03108525104',adminPass:'Muzamil@117',autoSave:'on',chinaSave:'off',chinaPassOpt:'off',chinaAllowName:false,chinaAllowPic:false,chinaAllowPass:false}
 };
-
-function getJ(k,d){
-  try{
-    var v = localStorage.getItem(k);
-    return v ? JSON.parse(v) : d;
-  }catch(e){ return d; }
-}
-function setJ(k,v){
-  try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){}
-}
-function normMob(m){
-  return String(m || '').replace(/[^0-9]/g,'');
-}
-function esc(s){
-  return String(s || '').replace(/</g,'&lt;');
-}
-function fmtDate(t){
-  if(!t) return '-';
-  try{
-    var d = new Date(t);
-    if(isNaN(d)) return String(t);
-    return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) + ' , ' + d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
-  }catch(e){ return String(t); }
-}
+function getJ(k,d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+function setJ(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function normMob(m){ return String(m || '').replace(/[^0-9]/g,''); }
+function esc(s){ return String(s || '').replace(/</g,'&lt;'); }
+function fmtDate(t){ if(!t) return '-'; try{ var d = new Date(t); if(isNaN(d)) return String(t); return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) + ' , ' + d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}); }catch(e){ return String(t); } }
 function cleanCats(){
   var seen = {};
   var out = [];
@@ -342,33 +304,19 @@ function cleanCats(){
 function getRankForBV(bv){
   var best = null;
   var sorted = (D.ranks || []).slice().sort(function(a,b){ return (a.bv||0)-(b.bv||0); });
-  for(var i=0;i<sorted.length;i++){
-    if((bv||0) >= (sorted[i].bv||0)) best = sorted[i];
-  }
+  for(var i=0;i<sorted.length;i++){ if((bv||0) >= (sorted[i].bv||0)) best = sorted[i]; }
   return best;
 }
 function getNextRank(bv){
   var sorted = (D.ranks || []).slice().sort(function(a,b){ return (a.bv||0)-(b.bv||0); });
-  for(var i=0;i<sorted.length;i++){
-    if((bv||0) < (sorted[i].bv||0)) return sorted[i];
-  }
+  for(var i=0;i<sorted.length;i++){ if((bv||0) < (sorted[i].bv||0)) return sorted[i]; }
   return null;
 }
-function topPicUrl(p){
-  if(!p) return '';
-  if(typeof p === 'string') return p;
-  return p.url || p.pic || '';
-}
-function topPicLabel(p,i){
-  if(typeof p === 'object' && p.label) return p.label;
-  return 'Top Pic ' + (i+1);
-}
+function topPicUrl(p){ if(!p) return ''; if(typeof p === 'string') return p; return p.url || p.pic || ''; }
+function topPicLabel(p,i){ if(typeof p === 'object' && p.label) return p.label; return 'Top Pic ' + (i+1); }
 function ensureDefaults(){
   if(!D.banners || !D.banners.length) D.banners = JSON.parse(JSON.stringify(DEF_BANNERS));
-  D.banners.forEach(function(b){
-    if(!b.placement) b.placement = 'All';
-    if(!b.active) b.active = 'active';
-  });
+  D.banners.forEach(function(b){ if(!b.placement) b.placement = 'All'; if(!b.active) b.active = 'active'; });
   if(!D.notice || !D.notice.text) D.notice = JSON.parse(JSON.stringify(DEF_NOTICE));
   if(!D.notice.placement) D.notice.placement = 'All';
   if(!D.notice.pics) D.notice.pics = [];
@@ -382,12 +330,7 @@ function ensureDefaults(){
     if(!D.timers[kk].offer) D.timers[kk].offer = DEF_TIMERS[kk].offer;
   }
   if(!D.ranks || !D.ranks.length) D.ranks = JSON.parse(JSON.stringify(DEF_RANKS));
-  D.ranks.forEach(function(r){
-    r.bv = Number(r.bv) || 0;
-    r.bonus = Number(r.bonus) || 0;
-    if(!r.gift) r.gift = '';
-    if(r.perc !== undefined) delete r.perc;
-  });
+  D.ranks.forEach(function(r){ r.bv = Number(r.bv) || 0; r.bonus = Number(r.bonus) || 0; if(!r.gift) r.gift = ''; if(r.perc !== undefined) delete r.perc; });
   if(!D.ceo) D.ceo = JSON.parse(JSON.stringify(DEF_CEO));
   if(!D.ceo.pic) D.ceo.pic = DEF_CEO.pic;
   if(!D.ceo.msg) D.ceo.msg = DEF_CEO.msg;
@@ -400,10 +343,7 @@ function ensureDefaults(){
   if(D.settings.chinaSave === undefined) D.settings.chinaSave = 'off';
   if(D.settings.chinaPassOpt === undefined) D.settings.chinaPassOpt = 'off';
   cleanCats();
-  (D.users || []).forEach(function(u){
-    var rk = getRankForBV(u.totalBV || u.bv || 0);
-    if(rk) u.rank = rk.name;
-  });
+  (D.users || []).forEach(function(u){ var rk = getRankForBV(u.totalBV || u.bv || 0); if(rk) u.rank = rk.name; });
 }
 function adminLogin(){
   var mob = normMob(document.getElementById('adminMobile').value);
@@ -419,23 +359,14 @@ function adminLogin(){
     document.getElementById('loginMsg').innerText = 'Galat Mobile Ya Password';
   }
 }
-function adminLogout(){
-  localStorage.removeItem('mk_admin_login');
-  location.reload();
-}
+function adminLogout(){ localStorage.removeItem('mk_admin_login'); location.reload(); }
 if(localStorage.getItem('mk_admin_login') === 'yes'){
   document.getElementById('loginBox').style.display = 'none';
   document.getElementById('mainAdmin').style.display = 'block';
   loadAll();
 }
-function toggleDrawer(){
-  document.getElementById('drawer').classList.add('open');
-  document.getElementById('overlay').classList.add('show');
-}
-function closeDrawer(){
-  document.getElementById('drawer').classList.remove('open');
-  document.getElementById('overlay').classList.remove('show');
-}
+function toggleDrawer(){ document.getElementById('drawer').classList.add('open'); document.getElementById('overlay').classList.add('show'); }
+function closeDrawer(){ document.getElementById('drawer').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
 function openAdminPage(id,linkId){
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
   document.getElementById(id).classList.add('active');
@@ -459,70 +390,34 @@ function addNoticePicRow(){
 function removePicRow(b){
   var p = b.parentElement;
   var parent = p.parentElement;
-  if(parent.querySelectorAll('.picRow').length <= 1){
-    p.querySelector('input').value = '';
-    return;
-  }
+  if(parent.querySelectorAll('.picRow').length <= 1){ p.querySelector('input').value = ''; return; }
   p.remove();
 }
 function getPicUrls(sel){
   var a = [];
-  document.querySelectorAll(sel).forEach(function(i){
-    if(i.value.trim()) a.push(i.value.trim());
-  });
+  document.querySelectorAll(sel).forEach(function(i){ if(i.value.trim()) a.push(i.value.trim()); });
   return a;
 }
 function saveAllToCloud(showMsg){
-  function restoreBackup(){
-  var f = document.getElementById('restoreFile').files[0];
-  if(!f){ alert('Pehle File Select Karo'); return; }
-  alert('File Mil Gayi: ' + f.name + ' Size: ' + f.size);
-  var r = new FileReader();
-  r.onload = function(e){
-    try{
-      var data = JSON.parse(e.target.result);
-      alert('File Khul Gayi! Keys: ' + Object.keys(data).join(', '));
-      var d = data.data || data.D || data;
-      alert('Users: ' + (d.users ? d.users.length : '0') + ' | Products: ' + (d.products ? d.products.length : '0'));
-      D = d;
-      try{ localStorage.setItem('marketing-kingdom', JSON.stringify(D)); }catch(err){}
-      try{ localStorage.setItem('D', JSON.stringify(D)); }catch(err){}
-      saveAllToCloud(false);
-      setTimeout(function(){ alert('Ho Gaya! Ab Page Reload Hoga'); location.reload(); }, 500);
-    }catch(err){ alert('ERROR: ' + err.message); }
-  };
-  r.readAsText(f);
-  }
   setJ('mk_products', D.products);
   setJ('mk_admin_backup', D);
   try{
     fetch(SB_URL + '/rest/v1/mk_data?id=eq.1', {
       method: 'PATCH',
-      headers: {
-        apikey: SB_KEY,
-        Authorization: 'Bearer ' + SB_KEY,
-        'Content-Type': 'application/json',
-        Prefer: 'return=minimal'
-      },
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify({data: D})
     }).then(function(){
       var el = document.getElementById('cloudStatus');
       if(el) el.innerText = 'Cloud Save Ho Gaya';
       if(showMsg) alert('Save Ho Gaya - All Mobile Pe Update Ho Jayega');
-    }).catch(function(){
-      if(showMsg) alert('Local Pe Save Ho Gaya - Net slow hai');
-    });
-  }catch(e){
-    if(showMsg) alert('Local Pe Save Ho Gaya');
-  }
+    }).catch(function(){ if(showMsg) alert('Local Pe Save Ho Gaya - Net slow hai'); });
+  }catch(e){ if(showMsg) alert('Local Pe Save Ho Gaya'); }
 }
 function loadAll(){
   try{
     var local = getJ('mk_admin_backup', null);
     if(local && local.data){
-      for(var k in local.data){
-        if(local.data[k] !== undefined) D[k] = local.data[k];
-      }
+      for(var k in local.data){ if(local.data[k] !== undefined) D[k] = local.data[k]; }
     }
     ensureDefaults();
     fillForms();
@@ -530,14 +425,10 @@ function loadAll(){
   }catch(e){}
   fetch(SB_URL + '/rest/v1/mk_data?id=eq.1&select=data', {
     headers: {apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY}
-  }).then(function(r){
-    return r.json();
-  }).then(function(j){
+  }).then(function(r){ return r.json(); }).then(function(j){
     if(j && j[0] && j[0].data){
       var c = j[0].data;
-      for(var k2 in c){
-        if(c[k2] !== undefined && c[k2] !== null) D[k2] = c[k2];
-      }
+      for(var k2 in c){ if(c[k2] !== undefined && c[k2] !== null) D[k2] = c[k2]; }
       setJ('mk_admin_backup', D);
       ensureDefaults();
       fillForms();
@@ -550,10 +441,7 @@ function loadAll(){
     if(cs2) cs2.innerText = 'Offline Mode - Local Data Chal Raha Hai';
   });
 }
-function reloadFromCloud(){
-  loadAll();
-  alert('Dobara Load Ho Gaya');
-}
+function reloadFromCloud(){ loadAll(); alert('Dobara Load Ho Gaya'); }
 function exportBackup(){
   var blob = new Blob([JSON.stringify(D,null,2)],{type:'application/json'});
   var a = document.createElement('a');
@@ -562,19 +450,38 @@ function exportBackup(){
   a.click();
   alert('Backup Download Ho Gaya');
 }
-function toLocalInput(ts){
-  if(!ts) return '';
-  try{ return new Date(ts).toISOString().slice(0,16); }catch(e){ return ''; }
+function restoreBackup(){
+  var inp = document.getElementById('restoreFile');
+  if(!inp || !inp.files || !inp.files[0]){ alert('Pehle Backup File Select Karo - Choose File dabao'); return; }
+  var f = inp.files[0];
+  var r = new FileReader();
+  r.onload = function(e){
+    try{
+      var parsed = JSON.parse(e.target.result);
+      var d = parsed.data || parsed.D || parsed;
+      if(!d || !d.users){ alert('File Sahi Nahi Hai - Users nahi mile. Doosri wali 9.95 MB wali file select karo'); return; }
+      if(!confirm('Restore kar dun? Users: ' + d.users.length + ' | Products: ' + (d.products||[]).length + ' | Plans: ' + (d.plans||[]).length)) return;
+      D = d;
+      ensureDefaults();
+      setJ('mk_admin_backup', D);
+      setJ('mk_products', D.products);
+      fillForms();
+      renderAll();
+      saveAllToCloud(false);
+      alert('Ho Gaya! Data Wapis Aa Gaya - Users: ' + D.users.length + ' | Products: ' + D.products.length);
+      setTimeout(function(){ location.reload(); }, 600);
+    }catch(err){ alert('File Sahi Nahi Hai - ERROR: ' + err.message); }
+  };
+  r.readAsText(f);
 }
+function toLocalInput(ts){ if(!ts) return ''; try{ return new Date(ts).toISOString().slice(0,16); }catch(e){ return ''; } }
 function fillForms(){
   document.getElementById('noticeText').value = D.notice.text || '';
-document.getElementById('noticeOn').value = D.notice.on || 'on';
+  document.getElementById('noticeOn').value = D.notice.on || 'on';
   document.getElementById('noticePlacement').value = D.notice.placement || 'All';
   if(D.notice.pics && D.notice.pics.length){
     var h = '';
-    D.notice.pics.forEach(function(p){
-      h += '<div class="picRow"><input class="nPic" value="' + p + '"><button onclick="removePicRow(this)">X</button></div>';
-    });
+    D.notice.pics.forEach(function(p){ h += '<div class="picRow"><input class="nPic" value="' + p + '"><button onclick="removePicRow(this)">X</button></div>'; });
     document.getElementById('noticePicInputs').innerHTML = h;
   }
   document.getElementById('logoUrl').value = D.logo || '';
@@ -679,11 +586,7 @@ function renderAll(){
   var bc = document.getElementById('bellCount');
   if(bc) bc.innerText = D.notifications.filter(function(n){ return !n.read; }).length;
 }
-function prodPics(p){
-  if(p.images && p.images.length) return p.images;
-  if(p.img) return [p.img];
-  return [];
-}
+function prodPics(p){ if(p.images && p.images.length) return p.images; if(p.img) return [p.img]; return []; }
 function renderProducts(q){
   q = (q || '').toLowerCase();
   var sorted = D.products.slice().sort(function(a,b){ return (b.pinned?1:0)-(a.pinned?1:0); });
@@ -741,12 +644,7 @@ function saveProduct(){
 }
 function togglePin(i){ D.products[i].pinned = !D.products[i].pinned; saveAllToCloud(false); renderAll(); }
 function toggleProd(i){ D.products[i].active = D.products[i].active === 'active' ? 'inactive' : 'active'; saveAllToCloud(false); renderAll(); }
-function delProd(i){
-  if(!confirm('Delete? ' + D.products[i].name)) return;
-  D.products.splice(i,1);
-  saveAllToCloud(false);
-  renderAll();
-}
+function delProd(i){ if(!confirm('Delete? ' + D.products[i].name)) return; D.products.splice(i,1); saveAllToCloud(false); renderAll(); }
 function addCatFromProduct(){
   var n = document.getElementById('pNewCat').value.trim();
   if(!n){ alert('Nayi Category Naam likho'); return; }
@@ -768,103 +666,32 @@ function renderPlans(){
   }
   document.getElementById('planList').innerHTML = h || 'No Plans';
 }
-function renderPlans(){
-  var h = '';
-  for(var i=0;i<D.plans.length;i++){
-    var p = D.plans[i];
-    h += '<div class="item"><div class="txt"><b>' + esc(p.name) + '</b><br>PKR ' + p.price + ' | BV ' + (p.bv||0) + ' | PV ' + (p.pv||0) + '<br>Plan % ' + (p.planPerc||0) + '% | Product % ' + (p.prodPerc||0) + '%<br>L1 ' + (p.l1||0) + '% | L2 ' + (p.l2||0) + '% | L3 ' + (p.l3||0) + '%<br>' + (p.detail||'') + '<br><span class="pill ' + (p.active==='active'?'green':'red') + '">' + (p.active==='active'?'ACTIVE':'INACTIVE') + '</span></div><div class="acts"><button class="btnBlue" onclick="editPlan(' + i + ')">Edit</button><button class="btn2" onclick="togglePlan(' + i + ')">Toggle</button><button class="btnRed" onclick="delPlan(' + i + ')">Delete</button></div></div>';
-  }
-  document.getElementById('planList').innerHTML = h || 'No Plans';
-}
 function editPlan(i){
   var p = D.plans[i];
   document.getElementById('editPlanIdx').value = i;
   document.getElementById('planFormTitle').innerText = 'Edit Plan - ' + p.name;
-  document.getElementById('plName').value = p.name || '';
-  document.getElementById('plPrice').value = p.price || '';
-document.getElementById('plDetail').value = p.detail || '';
- document.getElementById('plPic').value = p.pic || '';
-  document.getElementById('plBV').value = p.bv || '';
-  document.getElementById('plPV').value = p.pv || '';
-  document.getElementById('plPlanPerc').value = p.planPerc || '';
-  document.getElementById('plProdPerc').value = p.prodPerc || '';
-  document.getElementById('plL1').value = p.l1 || '';
-  document.getElementById('plL2').value = p.l2 || '';
-  document.getElementById('plL3').value = p.l3 || '';
-  document.getElementById('plPvL1').value = p.pvL1 || '';
-  document.getElementById('plPvL2').value = p.pvL2 || '';
-  document.getElementById('plPvL3').value = p.pvL3 || '';
-  document.getElementById('plBvL1').value = p.bvL1 || '';
-  document.getElementById('plBvL2').value = p.bvL2 || '';
-  document.getElementById('plBvL3').value = p.bvL3 || '';
-  document.getElementById('plProdL1').value = p.prodL1 || '';
-  document.getElementById('plProdL2').value = p.prodL2 || '';
-  document.getElementById('plProdL3').value = p.prodL3 || '';
-  document.getElementById('plPlanL1').value = p.planL1 || '';
-  document.getElementById('plPlanL2').value = p.planL2 || '';
-  document.getElementById('plPlanL3').value = p.planL3 || '';
+  document.getElementById('plName').value = p.name;
+  document.getElementById('plPrice').value = p.price;
+  document.getElementById('plPerc').value = p.perc || 0;
+  document.getElementById('plDetail').value = p.detail || '';
   window.scrollTo(0,0);
 }
 function savePlan(){
   var n = document.getElementById('plName').value.trim();
   var pr = Number(document.getElementById('plPrice').value || 0);
-  if(!n){ alert('Naam likho'); return; }
-  var obj = {
-    name: n,
-    price: pr,
-    detail: document.getElementById('plDetail').value || '',
-    pic: document.getElementById('plPic').value || '',
-    bv: Number(document.getElementById('plBV').value || 0),
-    pv: Number(document.getElementById('plPV').value || 0),
-    planPerc: Number(document.getElementById('plPlanPerc').value || 0),
-    prodPerc: Number(document.getElementById('plProdPerc').value || 0),
-    l1: Number(document.getElementById('plL1').value || 0),
-    l2: Number(document.getElementById('plL2').value || 0),
-    l3: Number(document.getElementById('plL3').value || 0),
-    pvL1: Number(document.getElementById('plPvL1').value || 0),
-    pvL2: Number(document.getElementById('plPvL2').value || 0),
-    pvL3: Number(document.getElementById('plPvL3').value || 0),
-    bvL1: Number(document.getElementById('plBvL1').value || 0),
-    bvL2: Number(document.getElementById('plBvL2').value || 0),
-    bvL3: Number(document.getElementById('plBvL3').value || 0),
-    prodL1: Number(document.getElementById('plProdL1').value || 0),
-    prodL2: Number(document.getElementById('plProdL2').value || 0),
-    prodL3: Number(document.getElementById('plProdL3').value || 0),
-    planL1: Number(document.getElementById('plPlanL1').value || 0),
-    planL2: Number(document.getElementById('plPlanL2').value || 0),
-    planL3: Number(document.getElementById('plPlanL3').value || 0),
-    perc: Number(document.getElementById('plPlanPerc').value || 0),
-    active: 'active'
-  };
+  if(!n || !pr){ alert('Naam + Price'); return; }
+  var obj = {name:n,price:pr,perc:Number(document.getElementById('plPerc').value||0),detail:document.getElementById('plDetail').value||'',active:'active'};
   var idx = Number(document.getElementById('editPlanIdx').value);
-  if(idx >= 0){
-    obj.active = D.plans[idx].active;
-    D.plans[idx] = obj;
-  } else {
-    D.plans.unshift(obj);
-  }
+  if(idx >= 0){ obj.active = D.plans[idx].active; D.plans[idx] = obj; }
+  else D.plans.unshift(obj);
   document.getElementById('editPlanIdx').value = '-1';
-  var ids = ['plName','plPrice','plDetail','plBV','plPV','plPlanPerc','plProdPerc','plL1','plL2','plL3','plPvL1','plPvL2','plPvL3','plBvL1','plBvL2','plBvL3','plProdL1','plProdL2','plProdL3','plPlanL1','plPlanL2','plPlanL3'];
-  ids.forEach(function(id){
-    var el = document.getElementById(id);
-    if(el) el.value = '';
-  });
+  ['plName','plPrice','plPerc','plDetail'].forEach(function(id){ document.getElementById(id).value = ''; });
   saveAllToCloud(false);
   renderAll();
-  alert('Plan Save Ho Gaya - ' + n);
+  alert('Plan Save Ho Gaya');
 }
-function togglePlan(i){
-  D.plans[i].active = D.plans[i].active === 'active' ? 'inactive' : 'active';
-  saveAllToCloud(false);
-  renderAll();
-}
-function delPlan(i){
-  if(!confirm('Plan Delete?')) return;
-  D.plans.splice(i,1);
-  saveAllToCloud(false);
-  renderAll();
-  }
-
+function togglePlan(i){ D.plans[i].active = D.plans[i].active === 'active' ? 'inactive' : 'active'; saveAllToCloud(false); renderAll(); }
+function delPlan(i){ if(!confirm('Plan Delete?')) return; D.plans.splice(i,1); saveAllToCloud(false); renderAll(); }
 function renderOrders(){
   var h = '';
   for(var i=0;i<D.orders.length;i++){
@@ -874,12 +701,7 @@ function renderOrders(){
   document.getElementById('orderList').innerHTML = h || 'No Orders';
 }
 function setOrder(i,s){ D.orders[i].status = s; saveAllToCloud(false); renderAll(); }
-function delOrder(i){
-  if(!confirm('Order Delete?')) return;
-  D.orders.splice(i,1);
-  saveAllToCloud(false);
-  renderAll();
-}
+function delOrder(i){ if(!confirm('Order Delete?')) return; D.orders.splice(i,1); saveAllToCloud(false); renderAll(); }
 function renderDeposits(){
   var h = '';
   for(var i=0;i<D.deposits.length;i++){
@@ -889,12 +711,7 @@ function renderDeposits(){
   document.getElementById('depList').innerHTML = h || 'No Deposit Requests';
 }
 function setDep(i,s){ D.deposits[i].status = s; saveAllToCloud(false); renderAll(); }
-function delDep(i){
-  if(!confirm('Deposit Delete?')) return;
-  D.deposits.splice(i,1);
-  saveAllToCloud(false);
-  renderAll();
-}
+function delDep(i){ if(!confirm('Deposit Delete?')) return; D.deposits.splice(i,1); saveAllToCloud(false); renderAll(); }
 function renderWithdrawals(){
   var h = '';
   for(var i=0;i<D.withdrawals.length;i++){
@@ -904,12 +721,7 @@ function renderWithdrawals(){
   document.getElementById('wdList').innerHTML = h || 'No Withdrawal Requests';
 }
 function setWd(i,s){ D.withdrawals[i].status = s; saveAllToCloud(false); renderAll(); }
-function delWd(i){
-  if(!confirm('Withdrawal Delete?')) return;
-  D.withdrawals.splice(i,1);
-  saveAllToCloud(false);
-  renderAll();
-}
+function delWd(i){ if(!confirm('Withdrawal Delete?')) return; D.withdrawals.splice(i,1); saveAllToCloud(false); renderAll(); }
 function clearRejected(kind){
   if(!confirm('Sab Rejected Delete Kar Dun?')) return;
   D[kind] = D[kind].filter(function(x){ return x.status !== 'rejected'; });
@@ -1014,12 +826,7 @@ function renderUsers(q){
 function setUserPlan(i,v){ D.users[i].activePlan = v; saveAllToCloud(false); renderAll(); alert('Plan Change Ho Gaya'); }
 function setChinaPass(i,v){ D.users[i].chinaPass = v; saveAllToCloud(false); alert('China Store Password Fix Ho Gaya'); }
 function toggleUserBlock(i){ D.users[i].blocked = !D.users[i].blocked; saveAllToCloud(false); renderAll(); }
-function delUser(i){
-  if(!confirm('User Delete? ' + D.users[i].name)) return;
-  D.users.splice(i,1);
-  saveAllToCloud(false);
-  renderAll();
-}
+function delUser(i){ if(!confirm('User Delete? ' + D.users[i].name)) return; D.users.splice(i,1); saveAllToCloud(false); renderAll(); }
 function sendNotiToUser(i){
   var m = prompt('Notification Message likho - ' + D.users[i].name + ' ko:');
   if(!m) return;
@@ -1213,43 +1020,14 @@ function renderNotis(){
   document.getElementById('notiList').innerHTML = h || 'No Notifications';
 }
 function markNoti(i){ D.notifications[i].read = !D.notifications[i].read; saveAllToCloud(false); renderAll(); }
-function delNoti(i){
-  if(!confirm('Notification Delete?')) return;
-  D.notifications.splice(i,1);
-  saveAllToCloud(false);
-  renderAll();
-}
-function clearAllNotis(){
-  if(!confirm('Sab Notifications Delete Kar Dun?')) return;
-  D.notifications = [];
-  saveAllToCloud(false);
-  renderAll();
-}
-function saveCoins(){
-  D.controls.coins = {on:document.getElementById('coinsOn').value,count:Number(document.getElementById('coinsCount').value||5),speed:Number(document.getElementById('coinsSpeed').value||5)};
-  saveAllToCloud(true);
-}
-function saveSong(){
-  D.controls.song = {on:document.getElementById('songOn').value,url:document.getElementById('songUrl').value};
-  saveAllToCloud(true);
-}
-function saveLanding(){
-  D.controls.landing = {on:document.getElementById('landingOn').value,text:document.getElementById('landingText').value};
-  saveAllToCloud(true);
-}
-function saveUserControl(){
-  D.controls.userPage = {products:document.getElementById('userShowProducts').checked,plans:document.getElementById('userShowPlans').checked,team:document.getElementById('userShowTeam').checked};
-  saveAllToCloud(true);
-}
-function saveBvPv(){
-  D.controls.bvPv = {pvRate:Number(document.getElementById('pvRate').value||100),bvMode:document.getElementById('bvMode').value};
-  saveAllToCloud(true);
-}
-function saveBoxSize(){
-  D.controls.boxSize = Number(document.getElementById('boxSize').value || 220);
-  D.controls.boxHeight = Number(document.getElementById('boxHeight').value || 340);
-  saveAllToCloud(true);
-}
+function delNoti(i){ if(!confirm('Notification Delete?')) return; D.notifications.splice(i,1); saveAllToCloud(false); renderAll(); }
+function clearAllNotis(){ if(!confirm('Sab Notifications Delete Kar Dun?')) return; D.notifications = []; saveAllToCloud(false); renderAll(); }
+function saveCoins(){ D.controls.coins = {on:document.getElementById('coinsOn').value,count:Number(document.getElementById('coinsCount').value||5),speed:Number(document.getElementById('coinsSpeed').value||5)}; saveAllToCloud(true); }
+function saveSong(){ D.controls.song = {on:document.getElementById('songOn').value,url:document.getElementById('songUrl').value}; saveAllToCloud(true); }
+function saveLanding(){ D.controls.landing = {on:document.getElementById('landingOn').value,text:document.getElementById('landingText').value}; saveAllToCloud(true); }
+function saveUserControl(){ D.controls.userPage = {products:document.getElementById('userShowProducts').checked,plans:document.getElementById('userShowPlans').checked,team:document.getElementById('userShowTeam').checked}; saveAllToCloud(true); }
+function saveBvPv(){ D.controls.bvPv = {pvRate:Number(document.getElementById('pvRate').value||100),bvMode:document.getElementById('bvMode').value}; saveAllToCloud(true); }
+function saveBoxSize(){ D.controls.boxSize = Number(document.getElementById('boxSize').value || 220); D.controls.boxHeight = Number(document.getElementById('boxHeight').value || 340); saveAllToCloud(true); }
 function saveSettings(){
   if(!D.settings) D.settings = {};
   D.settings.appName = document.getElementById('setAppName').value || 'MARKETING KINGDOM';
@@ -1284,11 +1062,7 @@ function renderMsgs(){
   }
   document.getElementById('msgList').innerHTML = h || 'No Messages';
 }
-function delMsg(i){
-  D.msgs.splice(i,1);
-  saveAllToCloud(false);
-  renderAll();
-}
+function delMsg(i){ D.msgs.splice(i,1); saveAllToCloud(false); renderAll(); }
 </script>
 </body>
 </html>
