@@ -260,7 +260,9 @@ label{font-size:13px;font-weight:800;color:#FFC700;display:block;margin-top:8px}
 <button class="btn" onclick="saveChinaControl()">💾 China Store Control Save Karo</button>
 <p style="font-size:12px;color:#FFC700;margin-top:6px" id="chinaControlStatus"></p></div>
 <div class="card"><h3>☁️ Cloud / Backup</h3><button class="btn" style="background:#25D366" onclick="saveAllToCloud(true)">☁️ Sab Data Supabase Pe Save Karo</button><button class="btn" style="background:#fff" onclick="reloadFromCloud()">🔄 Supabase Se Dobara Load Karo</button><button class="btn" style="background:#fff" onclick="exportBackup()">⬇️ Backup Download Karo</button><p id="cloudStatus" style="font-size:12px;color:#FFC700;margin-top:6px"></p></div>
-<div class="card"><h3>🧹 Safai</h3><button class="btnRed" onclick="clearRejected('deposits')">🗑️ Rejected Deposit Delete</button><button class="btnRed" onclick="clearRejected('withdrawals')">🗑️ Rejected Withdrawal Delete</button><button class="btnRed" onclick="clearAllNotis()">🗑️ Sab Notifications Delete</button></div>
+<input type="file" id="restoreFile" accept=".json">
+<button class="btn" onclick="restoreBackup()">📂 Backup File Se Data Wapis Lao - Restore</button>
+  <div class="card"><h3>🧹 Safai</h3><button class="btnRed" onclick="clearRejected('deposits')">🗑️ Rejected Deposit Delete</button><button class="btnRed" onclick="clearRejected('withdrawals')">🗑️ Rejected Withdrawal Delete</button><button class="btnRed" onclick="clearAllNotis()">🗑️ Sab Notifications Delete</button></div>
 </div>
 </div>
 <div class="bottomBannerNav"><div onclick="openAdminPage('tabHome','m-home')"><span class="navIcon">🏠</span><span class="navLbl">Home</span></div><div onclick="openAdminPage('tabProducts','m-prod')"><span class="navIcon">🛒</span><span class="navLbl">Products</span></div><div onclick="openAdminPage('tabOrders','m-orders')"><span class="navIcon">🧾</span><span class="navLbl">Orders</span></div><div onclick="openAdminPage('tabUsers','m-users')"><span class="navIcon">👥</span><span class="navLbl">Users</span></div></div>
