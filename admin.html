@@ -298,8 +298,7 @@ function addBannerPicRow(){ var d=document.createElement('div'); d.className='pi
 function addBannerLinkRow(){ var d=document.createElement('div'); d.className='picRow'; d.innerHTML='<input class="bnLink" placeholder="Banner Link"><button onclick="removePicRow(this)">✕</button>'; document.getElementById('bnLinkInputs').appendChild(d); }
 
 // Supabase khatam - ab sirf mobile me save hoga, isliye delete wapas nahi aayega
-async function sbFetch(){ return null; }
-  async function saveAllToCloud(show,msg){
+async function sbFetch(path,opts){ try{ var r=await fetch(SB_URL+path,{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},...(opts||{})}); return r; }catch(e){ return null; } }  async function saveAllToCloud(show,msg){
   setJ('mk_admin_backup',D);
   setJ('mk_products',D.products);
   if(show) showToast(msg||'Save Ho Gaya');
