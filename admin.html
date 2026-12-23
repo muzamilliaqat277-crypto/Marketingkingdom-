@@ -475,18 +475,21 @@ function getPicUrls(sel){
 function saveAllToCloud(showMsg){
   function restoreBackup(){
   var f = document.getElementById('restoreFile').files[0];
-  if(!f){ alert('Pehle Backup File Select Karo'); return; }
+  if(!f){ alert('Pehle File Select Karo'); return; }
+  alert('File Mil Gayi: ' + f.name + ' Size: ' + f.size);
   var r = new FileReader();
   r.onload = function(e){
     try{
       var data = JSON.parse(e.target.result);
-      var d = data.data || data;
+      alert('File Khul Gayi! Keys: ' + Object.keys(data).join(', '));
+      var d = data.data || data.D || data;
+      alert('Users: ' + (d.users ? d.users.length : '0') + ' | Products: ' + (d.products ? d.products.length : '0'));
       D = d;
+      try{ localStorage.setItem('marketing-kingdom', JSON.stringify(D)); }catch(err){}
+      try{ localStorage.setItem('D', JSON.stringify(D)); }catch(err){}
       saveAllToCloud(false);
-      renderAll();
-      alert('Ho Gaya! Data Wapis Aa Gaya');
-      location.reload();
-    }catch(err){ alert('File Sahi Nahi Hai'); }
+      setTimeout(function(){ alert('Ho Gaya! Ab Page Reload Hoga'); location.reload(); }, 500);
+    }catch(err){ alert('ERROR: ' + err.message); }
   };
   r.readAsText(f);
   }
