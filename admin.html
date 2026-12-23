@@ -473,6 +473,23 @@ function getPicUrls(sel){
   return a;
 }
 function saveAllToCloud(showMsg){
+  function restoreBackup(){
+  var f = document.getElementById('restoreFile').files[0];
+  if(!f){ alert('Pehle Backup File Select Karo'); return; }
+  var r = new FileReader();
+  r.onload = function(e){
+    try{
+      var data = JSON.parse(e.target.result);
+      var d = data.data || data;
+      D = d;
+      saveAllToCloud(false);
+      renderAll();
+      alert('Ho Gaya! Data Wapis Aa Gaya');
+      location.reload();
+    }catch(err){ alert('File Sahi Nahi Hai'); }
+  };
+  r.readAsText(f);
+  }
   setJ('mk_products', D.products);
   setJ('mk_admin_backup', D);
   try{
