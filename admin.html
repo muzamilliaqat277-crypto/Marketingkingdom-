@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>ADMIN - MARKETING KINGDOM - FINAL</title>
+<title>ADMIN - MARKETING KINGDOM - FINAL FIXED</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:linear-gradient(180deg,#2A0A5E,#4A00A8 40%,#7A00FF 70%,#FF0080);background-attachment:fixed;color:#fff;min-height:100vh;overflow-x:hidden}
@@ -102,7 +102,6 @@ label{font-size:13px;font-weight:800;color:#FFC700;display:block;margin-top:8px}
 <div class="card"><h3>👑 Welcome Admin</h3><p class="small">Each & Everything Control - Sab Yahan Se.</p><p style="font-size:12px;color:#FFC700;margin-top:6px" id="prodCount">0 Products</p><button class="btn" onclick="window.open('https://marketingkingdom.online/','_blank')">👁️ User Dashboard Dekho</button><button class="btn" style="background:#fff" onclick="openAdminPage('tabProducts','m-prod')">🛒 Products</button><button class="btn" style="background:#fff" onclick="openAdminPage('tabPlans','m-plans')">📦 Plans Full Details</button><button class="btn" style="background:#fff" onclick="openAdminPage('tabUsers','m-users')">👥 Users Full Details Dekho</button></div>
 </div>
 
-<!-- PRODUCTS -->
 <div class="page" id="tabProducts">
 <div class="card"><h3 id="prodFormTitle">➕ Naya Product Add Karo</h3>
 <label>Product Name *</label><input id="pName" placeholder="Product Name">
@@ -122,7 +121,6 @@ label{font-size:13px;font-weight:800;color:#FFC700;display:block;margin-top:8px}
 <div class="card"><h3>🛒 Sab Products</h3><input placeholder="Search..." oninput="renderProducts(this.value)"><div id="prodList"></div></div>
 </div>
 
-<!-- PLANS FULL DETAILS - LABELS FIX -->
 <div class="page" id="tabPlans">
 <div class="card"><h3 id="planFormTitle">➕ Naya Plan Add Karo - Full Details</h3>
 <label>Plan Name *</label><input id="plName" placeholder="PREMIUM - Boss Level">
@@ -176,7 +174,6 @@ label{font-size:13px;font-weight:800;color:#FFC700;display:block;margin-top:8px}
 
 <div class="page" id="tabLogo"><div class="card"><h3>🦅 Logo</h3><div style="text-align:center"><img id="logoPreview" src="https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893" style="width:100px;height:100px;border-radius:50%;border:3px solid #FFC700"></div><label>Naya Logo URL - Link Se</label><input id="logoUrl" placeholder="https://..."><button class="btn" onclick="saveLogo()">💾 Logo Save Karo</button><button class="btn" style="background:#fff" onclick="resetLogo()">🦅 Eagle Logo Wapas</button></div></div>
 
-<!-- USERS - FIXED SEARCH + UNBLOCK + SAVE + BALANCE -->
 <div class="page" id="tabUsers"><div class="card"><h3>👥 Users - Full Details</h3><p class="small">Search: Naam / Mobile / Code / Plan - sab se dhoondo</p><input id="userSearch" placeholder="Search - Naam / Mobile / Code / Plan..." oninput="renderUsers(this.value)"><div id="userList"></div></div></div>
 
 <div class="page" id="tabRanks">
@@ -196,10 +193,9 @@ label{font-size:13px;font-weight:800;color:#FFC700;display:block;margin-top:8px}
 <div class="card"><h3>📂 Sab Categories</h3><div id="catList"></div></div>
 </div>
 
-<!-- OFFER / TIMER - DEFAULT + PLACEMENT -->
 <div class="page" id="tabCounting">
 <div class="card"><h3>⏳ Offer / Timer - Default Laga Hua Hai</h3>
-<p class="small">Default: NEW YEAR OFFER - Har jagah pehle se ON hai. Jahan dikhana hai wahan ka Offer change karo.</p>
+<p class="small">Default: NEW YEAR OFFER - Har jagah pehle se ON hai.</p>
 <label>🟣 Landing Timer - Kahan Dikhana Hai?</label><select id="cntShowLanding"><option value="on">ON - Landing Pe Dikhayega</option><option value="off">OFF - Nahi Dikhayega</option></select><input id="cntOfferLanding" placeholder="Landing Offer"><input id="cntDeliveryLanding" placeholder="Landing Delivery Text"><label>Landing Khatam Hone Ka Time</label><input id="cntEndLanding" type="datetime-local"><select id="cntOnLanding"><option value="on">ON</option><option value="off">OFF</option></select>
 <label>🔵 User Dashboard Timer</label><select id="cntShowDashboard"><option value="on">ON - User Dashboard Pe Dikhayega</option><option value="off">OFF</option></select><input id="cntOfferDashboard" placeholder="Dashboard Offer"><input id="cntDeliveryDashboard" placeholder="Dashboard Delivery Text"><label>Dashboard Khatam Hone Ka Time</label><input id="cntEndDashboard" type="datetime-local"><select id="cntOnDashboard"><option value="on">ON</option><option value="off">OFF</option></select>
 <label>🟢 Products Timer</label><select id="cntShowProducts"><option value="on">ON - Products Pe Dikhayega</option><option value="off">OFF</option></select><input id="cntOfferProducts" placeholder="Products Offer"><input id="cntDeliveryProducts" placeholder="Products Delivery Text"><label>Products Khatam Hone Ka Time</label><input id="cntEndProducts" type="datetime-local"><select id="cntOnProducts"><option value="on">ON</option><option value="off">OFF</option></select>
@@ -278,7 +274,7 @@ function ensureDefaults(){
   if(!D.extraNotices) D.extraNotices=[]; if(!D.depositAccounts||!D.depositAccounts.length) D.depositAccounts=JSON.parse(JSON.stringify(DEF_DEP_ACCOUNTS));
   if(!D.timers) D.timers=JSON.parse(JSON.stringify(DEF_TIMERS)); ['Landing','Dashboard','Products','All'].forEach(function(kk){ if(!D.timers[kk]) D.timers[kk]=JSON.parse(JSON.stringify(DEF_TIMERS[kk])); if(!D.timers[kk].endTime) D.timers[kk].endTime=DEF_END; if(!D.timers[kk].offer) D.timers[kk].offer=DEF_TIMERS[kk].offer; if(!D.timers[kk].show) D.timers[kk].show='on'; });
   if(!D.plans||!D.plans.length) D.plans=JSON.parse(JSON.stringify(DEF_PLANS)); D.plans=D.plans.map(normalizePlan);
-  if(!D.ranks||!D.ranks.length) D.ranks=JSON.parse(JSON.stringify(DEF_RANKS)); D.ranks.forEach(function(r){ r.bv=Number(r.bv)||0; r.bonus=Number(r.bonus)||0; if(!r.gift) r.gift=''; if(!r.pic) r.pic=''; if(!r.active) r.active='active'; });
+if(!D.ranks||!D.ranks.length) D.ranks=JSON.parse(JSON.stringify(DEF_RANKS)); D.ranks.forEach(function(r){ r.bv=Number(r.bv)||0; r.bonus=Number(r.bonus)||0; if(!r.gift) r.gift=''; if(!r.pic) r.pic=''; if(!r.active) r.active='active'; });
   D.products=(D.products||[]).map(normalizeProduct);
   if(!D.ceo) D.ceo=JSON.parse(JSON.stringify(DEF_CEO)); if(!D.ceo.pic) D.ceo.pic=DEF_CEO.pic; if(!D.ceo.msg) D.ceo.msg=DEF_CEO.msg; if(!D.ceo.name) D.ceo.name=DEF_CEO.name; if(!D.ceo.topPics||!D.ceo.topPics.length) D.ceo.topPics=JSON.parse(JSON.stringify(DEF_CEO.topPics));
   if(!D.controls) D.controls={coins:{on:'on',count:5,speed:5},song:{on:'on',url:''},landing:{on:'on',text:''},userPage:{products:true,plans:true,team:true},bvPv:{pvRate:100,bvMode:'rank'},boxSize:220,boxHeight:340};
@@ -298,40 +294,12 @@ function addPicRow(){ var d=document.createElement('div'); d.className='picRow';
 function addNoticePicRow(){ var d=document.createElement('div'); d.className='picRow'; d.innerHTML='<input class="nPic" placeholder="Notice Pic Link"><button onclick="removePicRow(this)">✕</button>'; document.getElementById('noticePicInputs').appendChild(d); }
 function addBannerPicRow(){ var d=document.createElement('div'); d.className='picRow'; d.innerHTML='<input class="bnPic" placeholder="Banner Pic Link"><button onclick="removePicRow(this)">✕</button>'; document.getElementById('bnPicInputs').appendChild(d); }
 function addBannerLinkRow(){ var d=document.createElement('div'); d.className='picRow'; d.innerHTML='<input class="bnLink" placeholder="Banner Link"><button onclick="removePicRow(this)">✕</button>'; document.getElementById('bnLinkInputs').appendChild(d); }
-async function saveAllToCloud(show,msg){
-  try{
-    var payload={id:1,data:D,[STRIPPED] Date().toISOString()};
-    await sbFetch('/rest/v1/mk_data?on_conflict=id',{method:'POST',body:JSON.stringify(payload)});
-    setJ('mk_admin_backup',D);
-    setJ('mk_products',D.products);
-    if(show) showToast(msg||'✅ Save Ho Gaya - Mobile Pe Update Ho Jayega');
-  }catch(e){ if(show) showToast('❌ Cloud Error: '+e.message); }
-}
-
-async function loadAll(){
-  try{
-    var cached=getJ('mk_admin_backup',null);
-    if(cached&&cached.users){ D=cached; }
-    var r=await sbFetch('/rest/v1/mk_data?select=data&order=id.desc&limit=1');
-    if(r&&r.ok){
-      var j=await r.json();
-      if(j&&j.length&&j[0].data){ D=j[0].data; }
-    }
-  }catch(e){}
-  ensureDefaults(); fillForms(); renderAll();
-}
-
-async function reloadFromCloud(){
-  await loadAll();
-  showToast('🔄 Supabase Se Dobara Load Ho Gaya');
-}
-
-function exportBackup(){
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='marketing-kingdom-backup.json';
-  a.click();
-  }
+async function sbFetch(path,opts){ try{ var r=await fetch(SB_URL+path,{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},...(opts||{})}); return r; }catch(e){ return null; } }
+async function saveAllToCloud(show,msg){ try{ var payload={id:1,data:D}; await sbFetch('/rest/v1/mk_data?on_conflict=id',{method:'POST',body:JSON.stringify(payload)}); setJ('mk_admin_backup',D); setJ('mk_products',D.products); if(show) showToast(msg||'✅ Save Ho Gaya'); }catch(e){ if(show) showToast('❌ Cloud Error: '+e.message); } }async function loadAll(){ try{ var cached=getJ('mk_admin_backup',null); if(cached&&cached.users){ D=cached; } var r=await sbFetch('/rest/v1/mk_data?select=data&order=id.desc&limit=1'); if(r&&r.ok){ var j=await r.json(); if(j&&j.length&&j[0].data){ D=j[0].data; } } }catch(e){} ensureDefaults(); fillForms(); renderAll(); }
+async function reloadFromCloud(){ await loadAll(); showToast('🔄 Supabase Se Dobara Load Ho Gaya'); }
+function exportBackup(){ var blob=new Blob([JSON.stringify({data:D})],{type:'application/json'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='marketing-kingdom-backup.json'; a.click(); }function restoreBackup(){ var f=document.getElementById('restoreFile').files[0]; if(!f){ alert('Pehle File Select Karo'); return; } var r=new FileReader(); r.onload=function(e){ try{ var parsed=JSON.parse(e.target.result); var d=parsed.data||parsed.D||parsed; if(!d||!d.users){ alert('File Sahi Nahi Hai'); return; } if(!confirm('Restore kar dun? Users: '+d.users.length+' | Products: '+(d.products||[]).length+' | Plans: '+(d.plans||[]).length)) return; D=d; ensureDefaults(); setJ('mk_admin_backup',D); fillForms(); renderAll(); saveAllToCloud(false); showToast('✅ Data Wapis Aa Gaya'); setTimeout(function(){ location.reload(); },600); }catch(err){ alert('File Sahi Nahi Hai - ERROR: '+err.message); } }; r.readAsText(f); }
+function toLocalInput(ts){ if(!ts) return ''; try{ return new Date(ts).toISOString().slice(0,16); }catch(e){ return ''; } }
+function fillForms(){
   document.getElementById('noticeText').value=D.notice.text||''; document.getElementById('noticeOn').value=D.notice.on||'on'; document.getElementById('noticePlacement').value=D.notice.placement||'All';
   if(D.notice.pics&&D.notice.pics.length){ var h=''; D.notice.pics.forEach(function(p){ h+='<div class="picRow"><input class="nPic" value="'+p+'"><button onclick="removePicRow(this)">X</button></div>'; }); document.getElementById('noticePicInputs').innerHTML=h; }
   document.getElementById('logoUrl').value=D.logo||''; document.getElementById('logoPreview').src=D.logo||'';
@@ -349,6 +317,7 @@ function exportBackup(){
   document.getElementById('setAppName').value=(D.settings&&D.settings.appName)||'MARKETING KINGDOM'; document.getElementById('setSupport').value=(D.settings&&D.settings.support)||''; document.getElementById('setAdminMobile').value=(D.settings&&D.settings.adminMobile)||''; document.getElementById('setAutoSave').value=(D.settings&&D.settings.autoSave)||'on';
   document.getElementById('setChinaSave').value=(D.settings&&D.settings.chinaSave)||'off'; document.getElementById('setChinaPassOpt').value=(D.settings&&D.settings.chinaPassOpt)||'off'; document.getElementById('chinaAllowName').checked=!!(D.settings&&D.settings.chinaAllowName); document.getElementById('chinaAllowPic').checked=!!(D.settings&&D.settings.chinaAllowPic); document.getElementById('chinaAllowPass').checked=!!(D.settings&&D.settings.chinaAllowPass);
   updatePreview(); loadMini(); fillCatSelect(); renderExtraNotices();
+}
 function fillCatSelect(){ var s=document.getElementById('pCat'); cleanCats(); var h='<option value="All">All</option>'; for(var i=0;i<D.categories.length;i++){ var n=typeof D.categories[i]==='string'?D.categories[i]:D.categories[i].name; h+='<option value="'+esc(n)+'">'+esc(n)+'</option>'; } var cur=s.value; s.innerHTML=h; if(cur) s.value=cur; }
 function updatePreview(){ var w=document.getElementById('boxSize').value; var h=document.getElementById('boxHeight').value; document.getElementById('boxSizeVal').innerText=w+'px'; document.getElementById('boxHeightVal').innerText=h+'px'; document.getElementById('boxSizeFull').innerText=w+'px x '+h+'px'; var p=document.getElementById('previewProd'); p.style.width=w+'px'; var img=document.getElementById('previewImg'); if(img) img.style.height=Math.round(h*0.42)+'px'; }
 function renderAll(){ renderProducts(''); renderPlans(); renderUsers(document.getElementById('userSearch')?document.getElementById('userSearch').value:''); renderCats(); renderTeam(); renderMsgs(); renderBanners(); renderOrders(); renderDeposits(); renderWithdrawals(); renderRanks(); renderNotis(); renderPresTop(); renderExtraNotices(); renderDepAcc();
@@ -366,22 +335,18 @@ function togglePin(i){ D.products[i].pinned=!D.products[i].pinned; saveAllToClou
 function toggleProd(i){ D.products[i].active=D.products[i].active==='active'?'inactive':'active'; saveAllToCloud(true,'✅ Product '+(D.products[i].active==='active'?'Active':'Inactive')+' Ho Gaya'); renderAll(); }
 function delProd(i){ if(!confirm('Delete? '+D.products[i].name)) return; D.products.splice(i,1); saveAllToCloud(true,'✅ Product Delete Ho Gaya'); renderAll(); }
 function addCatFromProduct(){ var n=document.getElementById('pNewCat').value.trim(); if(!n){ alert('Nayi Category Naam likho'); return; } if(n.toLowerCase()==='all'){ alert('All pehle se hai'); return; } D.categories.push({name:n,pic:'',active:'active'}); cleanCats(); fillCatSelect(); document.getElementById('pCat').value=n; document.getElementById('pNewCat').value=''; saveAllToCloud(true,'✅ Category Add Ho Gayi - Product Dropdown Me Bhi Aa Gayi'); renderAll(); }
-
-/* PLANS */
 function renderPlans(){ var h=''; for(var i=0;i<D.plans.length;i++){ var p=normalizePlan(D.plans[i]); h+='<div class="item"><div class="txt"><b>'+esc(p.name)+'</b><br>💰 PKR '+p.price+' | BV '+p.bv+' | PV '+p.pv+'<br>Plan % '+p.perc+'% | Product % '+p.prodPerc+'% | L1 '+p.l1+'% | L2 '+p.l2+'% | L3 '+p.l3+'%<br>PV Team Levels: '+p.pvLevels+' | BV Team Levels: '+p.bvLevels+'<br>Product Team Levels: '+p.prodLevels+' | Plan Team Levels: '+p.planLevels+'<br>'+(p.pvPic?'🖼️ PV Pic: Yes | ':'')+(p.bvPic?'BV Pic: Yes | ':'')+(p.prodPic?'Prod Pic: Yes | ':'')+(p.planPic?'Plan Pic: Yes':'')+'<br>'+esc(p.detail||'')+'<br><span class="pill '+(p.active==='active'?'green':'red')+'">'+(p.active==='active'?'ACTIVE':'INACTIVE')+'</span></div><div class="acts"><button class="btnBlue" onclick="editPlan('+i+')">Edit</button><button class="btn2" onclick="togglePlan('+i+')">'+(p.active==='active'?'Inactive':'Active')+'</button><button class="btnRed" onclick="delPlan('+i+')">Delete</button></div></div>'; } document.getElementById('planList').innerHTML=h||'No Plans'; }
 function resetPlanForm(){ document.getElementById('editPlanIdx').value='-1'; document.getElementById('planFormTitle').innerText='Naya Plan Add Karo - Full Details'; ['plName','plPrice','plBV','plPV','plPerc','plProdPerc','plL1','plL2','plL3','plPVLevels','plBVLevels','plProdLevels','plPlanLevels','plPVPic','plBVPic','plProdPic','plPlanPic','plDetail'].forEach(function(id){document.getElementById(id).value='';}); }
 function editPlan(i){ var p=normalizePlan(D.plans[i]); document.getElementById('editPlanIdx').value=i; document.getElementById('planFormTitle').innerText='Edit Plan - '+p.name; document.getElementById('plName').value=p.name; document.getElementById('plPrice').value=p.price; document.getElementById('plBV').value=p.bv; document.getElementById('plPV').value=p.pv; document.getElementById('plPerc').value=p.perc; document.getElementById('plProdPerc').value=p.prodPerc; document.getElementById('plL1').value=p.l1; document.getElementById('plL2').value=p.l2; document.getElementById('plL3').value=p.l3; document.getElementById('plPVLevels').value=p.pvLevels; document.getElementById('plBVLevels').value=p.bvLevels; document.getElementById('plProdLevels').value=p.prodLevels; document.getElementById('plPlanLevels').value=p.planLevels; document.getElementById('plPVPic').value=p.pvPic||''; document.getElementById('plBVPic').value=p.bvPic||''; document.getElementById('plProdPic').value=p.prodPic||''; document.getElementById('plPlanPic').value=p.planPic||''; document.getElementById('plDetail').value=p.detail||''; window.scrollTo(0,0); }
 function savePlan(){ var n=document.getElementById('plName').value.trim(); var pr=Number(document.getElementById('plPrice').value||0); if(!n||!pr){ alert('Naam + Price'); return; } var obj=normalizePlan({name:n,price:pr,bv:Number(document.getElementById('plBV').value||0),pv:Number(document.getElementById('plPV').value||0),perc:Number(document.getElementById('plPerc').value||0),prodPerc:Number(document.getElementById('plProdPerc').value||0),l1:Number(document.getElementById('plL1').value||0),l2:Number(document.getElementById('plL2').value||0),l3:Number(document.getElementById('plL3').value||0),pvLevels:Number(document.getElementById('plPVLevels').value||0),bvLevels:Number(document.getElementById('plBVLevels').value||0),prodLevels:Number(document.getElementById('plProdLevels').value||0),planLevels:Number(document.getElementById('plPlanLevels').value||0),pvPic:document.getElementById('plPVPic').value, bvPic:document.getElementById('plBVPic').value, prodPic:document.getElementById('plProdPic').value, planPic:document.getElementById('plPlanPic').value,detail:document.getElementById('plDetail').value||'',active:'active'}); var idx=Number(document.getElementById('editPlanIdx').value); if(idx>=0){ obj.active=D.plans[idx].active; D.plans[idx]=obj; } else D.plans.unshift(obj); resetPlanForm(); saveAllToCloud(true,'✅ Plan Save Ho Gaya - Full Details Ke Saath'); renderAll(); }
 function togglePlan(i){ D.plans[i].active=D.plans[i].active==='active'?'inactive':'active'; saveAllToCloud(true,'✅ Plan '+(D.plans[i].active==='active'?'Active':'Inactive')+' Ho Gaya'); renderAll(); }
 function delPlan(i){ if(!confirm('Plan Delete?')) return; D.plans.splice(i,1); saveAllToCloud(true,'✅ Plan Delete Ho Gaya'); renderAll(); }
-
 function renderDepAcc(){ var h=''; (D.depositAccounts||[]).forEach(function(a,i){ h+='<div class="item">'+(a.pic?'<img src="'+a.pic+'">':'🏦')+'<div class="txt"><b>'+esc(a.title||'')+'</b><br>Name: '+esc(a.name||'')+'<br>Number: <b>'+esc(a.number||'')+'</b><br>'+esc(a.note||'')+'<br><span class="pill '+(a.active==='active'?'green':'red')+'">'+(a.active==='active'?'ACTIVE':'INACTIVE')+'</span></div><div class="acts"><button class="btnBlue" onclick="editDepAcc('+i+')">Edit</button><button class="btn2" onclick="toggleDepAcc('+i+')">Toggle</button><button class="btnRed" onclick="delDepAcc('+i+')">Delete</button></div></div>'; }); document.getElementById('depAccList').innerHTML=h||'No Deposit Accounts'; }
 function resetDepAccForm(){ document.getElementById('editDepAccIdx').value='-1'; ['daTitle','daName','daNumber','daPic','daNote'].forEach(function(id){document.getElementById(id).value='';}); }
 function editDepAcc(i){ var a=D.depositAccounts[i]; document.getElementById('editDepAccIdx').value=i; document.getElementById('daTitle').value=a.title||''; document.getElementById('daName').value=a.name||''; document.getElementById('daNumber').value=a.number||''; document.getElementById('daPic').value=a.pic||''; document.getElementById('daNote').value=a.note||''; window.scrollTo(0,0); }
 function saveDepAcc(){ var t=document.getElementById('daTitle').value.trim(); var num=document.getElementById('daNumber').value.trim(); if(!t||!num){ alert('Title + Number likho'); return; } var obj={title:t,name:document.getElementById('daName').value,number:num,pic:document.getElementById('daPic').value,note:document.getElementById('daNote').value,active:'active'}; var idx=Number(document.getElementById('editDepAccIdx').value); if(idx>=0){ obj.active=D.depositAccounts[idx].active; D.depositAccounts[idx]=obj; } else D.depositAccounts.push(obj); resetDepAccForm(); saveAllToCloud(true,'✅ Deposit Account Save Ho Gaya'); renderAll(); }
 function toggleDepAcc(i){ D.depositAccounts[i].active=D.depositAccounts[i].active==='active'?'inactive':'active'; saveAllToCloud(true,'✅ Deposit Account Update Ho Gaya'); renderAll(); }
 function delDepAcc(i){ if(!confirm('Deposit Account Delete?')) return; D.depositAccounts.splice(i,1); saveAllToCloud(true,'✅ Deposit Account Delete Ho Gaya'); renderAll(); }
-
 function renderOrders(){ var h=''; for(var i=0;i<D.orders.length;i++){ var o=D.orders[i]; h+='<div class="item"><div class="txt"><b>Order #'+(i+1)+'</b> | '+(o.userName||o.name||'')+' | '+(o.mobile||'')+'<br>Product: '+esc(o.product||'')+' | PKR '+(o.amount||0)+'<br>Date: '+fmtDate(o.time||o.createdAt)+'<br>Status: <span class="pill '+(o.status==='approved'?'green':o.status==='rejected'?'red':'yellow')+'">'+(o.status||'pending')+'</span></div><div class="acts"><button class="btn2" onclick="setOrder('+i+',\'approved\')">Approve</button><button class="btnRed" onclick="setOrder('+i+',\'rejected\')">Reject</button><button class="btnGray" onclick="delOrder('+i+')">Delete</button></div></div>'; } document.getElementById('orderList').innerHTML=h||'No Orders'; }
 function setOrder(i,s){ D.orders[i].status=s; saveAllToCloud(true,'✅ Order '+(s==='approved'?'Approve':'Reject')+' Ho Gaya'); renderAll(); }
 function delOrder(i){ if(!confirm('Order Delete?')) return; D.orders.splice(i,1); saveAllToCloud(true,'✅ Order Delete Ho Gaya'); renderAll(); }
@@ -403,8 +368,6 @@ function renderExtraNotices(){ var el=document.getElementById('extraNoticeList')
 function delExtraNotice(i){ D.extraNotices.splice(i,1); saveAllToCloud(true,'✅ Notice Delete Ho Gaya'); renderAll(); }
 function saveLogo(){ var u=document.getElementById('logoUrl').value.trim(); if(!u){ alert('Logo URL'); return; } D.logo=u; document.getElementById('logoPreview').src=u; saveAllToCloud(true,'✅ Logo Save Ho Gaya'); }
 function resetLogo(){ D.logo='https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893'; document.getElementById('logoUrl').value=D.logo; document.getElementById('logoPreview').src=D.logo; saveAllToCloud(true,'✅ Logo Wapas Ho Gaya'); }
-
-/* USERS - SEARCH FIX + UNBLOCK + SAVE CONFIRM + BALANCE ADD/SUBTRACT */
 function renderUsers(q){
   q=(q||'').toLowerCase().trim();
   var h='';
@@ -426,7 +389,6 @@ function subBalance(i){ var amt=Number(document.getElementById('balInp_'+i).valu
 function toggleUserBlock(i){ D.users[i].blocked=!D.users[i].blocked; saveAllToCloud(true,D.users[i].blocked?'🚫 User Block Ho Gaya':'✅ User Unblock Ho Gaya'); renderAll(); }
 function delUser(i){ if(!confirm('User Delete? '+D.users[i].name)) return; D.users.splice(i,1); saveAllToCloud(true,'✅ User Delete Ho Gaya'); renderAll(); }
 function sendNotiToUser(i){ var m=prompt('Notification Message likho - '+D.users[i].name+' ko:'); if(!m) return; D.notifications.unshift({to:D.users[i].mobile,toName:(D.users[i].name||'')+' - '+(D.users[i].mobile||''),title:'Admin Message',msg:m,read:false,time:Date.now()}); saveAllToCloud(true,'✅ Notification Bhej Di'); renderAll(); }
-
 function renderRanks(){ var h=''; for(var i=0;i<D.ranks.length;i++){ var r=D.ranks[i]; h+='<div class="item">'+(r.pic?'<img src="'+r.pic+'">':'🏆')+'<div class="txt"><b>'+esc(r.name)+'</b><br>BV Chahiye: '+(r.bv||0)+' | Bonus: PKR '+(r.bonus||0)+' | Gift: '+esc(r.gift||'')+'<br><span class="pill '+(r.active==='inactive'?'red':'green')+'">'+(r.active==='inactive'?'INACTIVE':'ACTIVE')+'</span></div><div class="acts"><button class="btnBlue" onclick="editRank('+i+')">Edit</button><button class="btn2" onclick="toggleRank('+i+')">'+(r.active==='inactive'?'Active':'Inactive')+'</button><button class="btnRed" onclick="delRank('+i+')">Delete</button></div></div>'; } document.getElementById('rankList').innerHTML=h||'No Ranks'; }
 function resetRankForm(){ document.getElementById('editRankIdx').value='-1'; ['rkName','rkBV','rkBonus','rkGift','rkPic'].forEach(function(id){document.getElementById(id).value='';}); }
 function editRank(i){ var r=D.ranks[i]; document.getElementById('editRankIdx').value=i; document.getElementById('rkName').value=r.name; document.getElementById('rkBV').value=r.bv||0; document.getElementById('rkBonus').value=r.bonus||0; document.getElementById('rkGift').value=r.gift||''; document.getElementById('rkPic').value=r.pic||''; window.scrollTo(0,0); }
