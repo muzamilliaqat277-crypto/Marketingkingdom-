@@ -125,10 +125,33 @@ label{font-size:13px;font-weight:800;color:#FFC700;display:block;margin-top:8px}
 <button class="btn" style="background:#fff" onclick="resetProdForm()">🔄 Form Clear Karo</button></div>
 <div class="card"><h3>🛒 Sab Products</h3><input placeholder="Search..." oninput="renderProducts(this.value)"><div id="prodList"></div></div>
 </div>
-
+  
 <div class="page" id="tabPlans">
-<div class="card"><h3 id="planFormTitle">➕ Naya Plan Add Karo</h3><input id="plName" placeholder="Plan Name *"><div class="row"><input id="plPrice" type="number" placeholder="Plan Price *"><input id="plPerc" type="number" placeholder="%"></div><input id="plDetail" placeholder="Plan Detail"><input type="hidden" id="editPlanIdx" value="-1"><button class="btn" onclick="savePlan()">💾 Plan Save Karo</button></div>
-<div class="card"><h3>📦 Sab Plans</h3><div id="planList"></div></div>
+<div class="card"><h3 id="planFormTitle">➕ Naya Plan Add Karo - Full Details</h3>
+<input id="plName" placeholder="Plan Name * - FREE / STANDARD / PREMIUM">
+<div class="row"><input id="plPrice" type="number" placeholder="Plan Price PKR * - 0 / 7000 / 15000"><input id="plDetail" placeholder="Plan Detail - Start Karo / Super Hit / Boss Level"></div>
+<label>BV / PV</label>
+<div class="row"><input id="plBV" type="number" placeholder="BV - Only Rank Point - Misal 45"><input id="plPV" type="number" placeholder="PV - 1 PV = 100 PKR - Misal 1"></div>
+<label>Plan % / Product %</label>
+<div class="row"><input id="plPlanPerc" type="number" placeholder="Plan % - Misal 10 - 0 Mat Likho"><input id="plProdPerc" type="number" placeholder="Product % - Misal 5 - 0 Mat Likho"></div>
+<label>Team % - L1 / L2 / L3</label>
+<div class="row"><input id="plL1" type="number" placeholder="L1 Team % - Misal 20"><input id="plL2" type="number" placeholder="L2 Team % - Misal 12"></div>
+<input id="plL3" type="number" placeholder="L3 Team % - Misal 7">
+<label>PV Team Levels - L1 / L2 / L3</label>
+<div class="row"><input id="plPvL1" type="number" placeholder="PV Team L1 %"><input id="plPvL2" type="number" placeholder="PV Team L2 %"></div>
+<input id="plPvL3" type="number" placeholder="PV Team L3 %">
+<label>BV Team Levels - L1 / L2 / L3</label>
+<div class="row"><input id="plBvL1" type="number" placeholder="BV Team L1 %"><input id="plBvL2" type="number" placeholder="BV Team L2 %"></div>
+<input id="plBvL3" type="number" placeholder="BV Team L3 %">
+<label>Product Team Levels - L1 / L2 / L3</label>
+<div class="row"><input id="plProdL1" type="number" placeholder="Product Team L1 %"><input id="plProdL2" type="number" placeholder="Product Team L2 %"></div>
+<input id="plProdL3" type="number" placeholder="Product Team L3 %">
+<label>Plan Team Levels - L1 / L2 / L3</label>
+<div class="row"><input id="plPlanL1" type="number" placeholder="Plan Team L1 %"><input id="plPlanL2" type="number" placeholder="Plan Team L2 %"></div>
+<input id="plPlanL3" type="number" placeholder="Plan Team L3 %">
+<input type="hidden" id="editPlanIdx" value="-1">
+<button class="btn" onclick="savePlan()">💾 Plan Save Karo - Full Details Ke Saath</button></div>
+<div class="card"><h3>📦 Sab Plans - BV + PV + Plan % + Product % + Team</h3><div id="planList"></div></div>
 </div>
 
 <div class="page" id="tabOrders">
@@ -722,37 +745,101 @@ function renderPlans(){
   }
   document.getElementById('planList').innerHTML = h || 'No Plans';
 }
+function renderPlans(){
+  var h = '';
+  for(var i=0;i<D.plans.length;i++){
+    var p = D.plans[i];
+    h += '<div class="item"><div class="txt"><b>' + esc(p.name) + '</b><br>PKR ' + p.price + ' | BV ' + (p.bv||0) + ' | PV ' + (p.pv||0) + '<br>Plan % ' + (p.planPerc||0) + '% | Product % ' + (p.prodPerc||0) + '%<br>L1 ' + (p.l1||0) + '% | L2 ' + (p.l2||0) + '% | L3 ' + (p.l3||0) + '%<br>' + (p.detail||'') + '<br><span class="pill ' + (p.active==='active'?'green':'red') + '">' + (p.active==='active'?'ACTIVE':'INACTIVE') + '</span></div><div class="acts"><button class="btnBlue" onclick="editPlan(' + i + ')">Edit</button><button class="btn2" onclick="togglePlan(' + i + ')">Toggle</button><button class="btnRed" onclick="delPlan(' + i + ')">Delete</button></div></div>';
+  }
+  document.getElementById('planList').innerHTML = h || 'No Plans';
+}
 function editPlan(i){
   var p = D.plans[i];
   document.getElementById('editPlanIdx').value = i;
   document.getElementById('planFormTitle').innerText = 'Edit Plan - ' + p.name;
-  document.getElementById('plName').value = p.name;
-  document.getElementById('plPrice').value = p.price;
-  document.getElementById('plPerc').value = p.perc || 0;
+  document.getElementById('plName').value = p.name || '';
+  document.getElementById('plPrice').value = p.price || '';
   document.getElementById('plDetail').value = p.detail || '';
+  document.getElementById('plBV').value = p.bv || '';
+  document.getElementById('plPV').value = p.pv || '';
+  document.getElementById('plPlanPerc').value = p.planPerc || '';
+  document.getElementById('plProdPerc').value = p.prodPerc || '';
+  document.getElementById('plL1').value = p.l1 || '';
+  document.getElementById('plL2').value = p.l2 || '';
+  document.getElementById('plL3').value = p.l3 || '';
+  document.getElementById('plPvL1').value = p.pvL1 || '';
+  document.getElementById('plPvL2').value = p.pvL2 || '';
+  document.getElementById('plPvL3').value = p.pvL3 || '';
+  document.getElementById('plBvL1').value = p.bvL1 || '';
+  document.getElementById('plBvL2').value = p.bvL2 || '';
+  document.getElementById('plBvL3').value = p.bvL3 || '';
+  document.getElementById('plProdL1').value = p.prodL1 || '';
+  document.getElementById('plProdL2').value = p.prodL2 || '';
+  document.getElementById('plProdL3').value = p.prodL3 || '';
+  document.getElementById('plPlanL1').value = p.planL1 || '';
+  document.getElementById('plPlanL2').value = p.planL2 || '';
+  document.getElementById('plPlanL3').value = p.planL3 || '';
   window.scrollTo(0,0);
 }
 function savePlan(){
   var n = document.getElementById('plName').value.trim();
   var pr = Number(document.getElementById('plPrice').value || 0);
-  if(!n || !pr){ alert('Naam + Price'); return; }
-  var obj = {name:n,price:pr,perc:Number(document.getElementById('plPerc').value||0),detail:document.getElementById('plDetail').value||'',active:'active'};
+  if(!n){ alert('Naam likho'); return; }
+  var obj = {
+    name: n,
+    price: pr,
+    detail: document.getElementById('plDetail').value || '',
+    bv: Number(document.getElementById('plBV').value || 0),
+    pv: Number(document.getElementById('plPV').value || 0),
+    planPerc: Number(document.getElementById('plPlanPerc').value || 0),
+    prodPerc: Number(document.getElementById('plProdPerc').value || 0),
+    l1: Number(document.getElementById('plL1').value || 0),
+    l2: Number(document.getElementById('plL2').value || 0),
+    l3: Number(document.getElementById('plL3').value || 0),
+    pvL1: Number(document.getElementById('plPvL1').value || 0),
+    pvL2: Number(document.getElementById('plPvL2').value || 0),
+    pvL3: Number(document.getElementById('plPvL3').value || 0),
+    bvL1: Number(document.getElementById('plBvL1').value || 0),
+    bvL2: Number(document.getElementById('plBvL2').value || 0),
+    bvL3: Number(document.getElementById('plBvL3').value || 0),
+    prodL1: Number(document.getElementById('plProdL1').value || 0),
+    prodL2: Number(document.getElementById('plProdL2').value || 0),
+    prodL3: Number(document.getElementById('plProdL3').value || 0),
+    planL1: Number(document.getElementById('plPlanL1').value || 0),
+    planL2: Number(document.getElementById('plPlanL2').value || 0),
+    planL3: Number(document.getElementById('plPlanL3').value || 0),
+    perc: Number(document.getElementById('plPlanPerc').value || 0),
+    active: 'active'
+  };
   var idx = Number(document.getElementById('editPlanIdx').value);
-  if(idx >= 0){ obj.active = D.plans[idx].active; D.plans[idx] = obj; }
-  else D.plans.unshift(obj);
+  if(idx >= 0){
+    obj.active = D.plans[idx].active;
+    D.plans[idx] = obj;
+  } else {
+    D.plans.unshift(obj);
+  }
   document.getElementById('editPlanIdx').value = '-1';
-  ['plName','plPrice','plPerc','plDetail'].forEach(function(id){ document.getElementById(id).value = ''; });
+  var ids = ['plName','plPrice','plDetail','plBV','plPV','plPlanPerc','plProdPerc','plL1','plL2','plL3','plPvL1','plPvL2','plPvL3','plBvL1','plBvL2','plBvL3','plProdL1','plProdL2','plProdL3','plPlanL1','plPlanL2','plPlanL3'];
+  ids.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.value = '';
+  });
   saveAllToCloud(false);
   renderAll();
-  alert('Plan Save Ho Gaya');
+  alert('Plan Save Ho Gaya - ' + n);
 }
-function togglePlan(i){ D.plans[i].active = D.plans[i].active === 'active' ? 'inactive' : 'active'; saveAllToCloud(false); renderAll(); }
+function togglePlan(i){
+  D.plans[i].active = D.plans[i].active === 'active' ? 'inactive' : 'active';
+  saveAllToCloud(false);
+  renderAll();
+}
 function delPlan(i){
   if(!confirm('Plan Delete?')) return;
   D.plans.splice(i,1);
   saveAllToCloud(false);
   renderAll();
-}
+  }
+
 function renderOrders(){
   var h = '';
   for(var i=0;i<D.orders.length;i++){
