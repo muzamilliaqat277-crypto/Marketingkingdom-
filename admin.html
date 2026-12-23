@@ -129,6 +129,7 @@ label{font-size:13px;font-weight:800;color:#FFC700;display:block;margin-top:8px}
 <div class="page" id="tabPlans">
 <div class="card"><h3 id="planFormTitle">➕ Naya Plan Add Karo - Full Details</h3>
 <input id="plName" placeholder="Plan Name * - FREE / STANDARD / PREMIUM">
+<input id="plPic" placeholder="Plan Pic URL - Pic Lagane Ka Link - https://...">
 <div class="row"><input id="plPrice" type="number" placeholder="Plan Price PKR * - 0 / 7000 / 15000"><input id="plDetail" placeholder="Plan Detail - Start Karo / Super Hit / Boss Level"></div>
 <label>BV / PV</label>
 <div class="row"><input id="plBV" type="number" placeholder="BV - Only Rank Point - Misal 45"><input id="plPV" type="number" placeholder="PV - 1 PV = 100 PKR - Misal 1"></div>
@@ -759,7 +760,8 @@ function editPlan(i){
   document.getElementById('planFormTitle').innerText = 'Edit Plan - ' + p.name;
   document.getElementById('plName').value = p.name || '';
   document.getElementById('plPrice').value = p.price || '';
-  document.getElementById('plDetail').value = p.detail || '';
+document.getElementById('plDetail').value = p.detail || '';
+ document.getElementById('plPic').value = p.pic || '';
   document.getElementById('plBV').value = p.bv || '';
   document.getElementById('plPV').value = p.pv || '';
   document.getElementById('plPlanPerc').value = p.planPerc || '';
@@ -789,6 +791,7 @@ function savePlan(){
     name: n,
     price: pr,
     detail: document.getElementById('plDetail').value || '',
+    pic: document.getElementById('plPic').value || '',
     bv: Number(document.getElementById('plBV').value || 0),
     pv: Number(document.getElementById('plPV').value || 0),
     planPerc: Number(document.getElementById('plPlanPerc').value || 0),
