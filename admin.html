@@ -225,10 +225,14 @@ function normalizePlan(p){p=p||{};return {name:p.name||'',price:Number(p.price||
 function normalizeBanner(b){b=b||{};var pics=b.pics&&b.pics.length?b.pics:(b.pic?[b.pic]:[]);var links=b.links&&b.links.length?b.links:(b.link?[b.link]:[]);return {title:b.title||'',text:b.text||'',pic:pics[0]||'',pics:pics,link:links[0]||'',links:links,placement:b.placement||'All',active:b.active||'active'};}
 function normalizeProduct(p){p=p||{};if(!p.store) p.store='Pakistani';if(p.showLanding===undefined) p.showLanding=true;return p;}
 function ensureDefaults(){
-  if(!D.plans.length) D.plans=JSON.parse(JSON.stringify(DEF_PLANS));
-  if(!D.ranks.length) D.ranks=JSON.parse(JSON.stringify(DEF_RANKS));
-  if(!D.banners.length) D.banners=JSON.parse(JSON.stringify(DEF_BANNERS));
-  if(!D.depositAccounts.length) D.depositAccounts=JSON.parse(JSON.stringify(DEF_DEP_ACCOUNTS));
+  var seeded=localStorage.getItem('mk_seed_v3');
+  if(!seeded){
+    if(!D.plans.length) D.plans=JSON.parse(JSON.stringify(DEF_PLANS));
+    if(!D.ranks.length) D.ranks=JSON.parse(JSON.stringify(DEF_RANKS));
+    if(!D.banners.length) D.banners=JSON.parse(JSON.stringify(DEF_BANNERS));
+    if(!D.depositAccounts.length) D.depositAccounts=JSON.parse(JSON.stringify(DEF_DEP_ACCOUNTS));
+    localStorage.setItem('mk_seed_v3','yes');
+  }
   if(!D.notice||!D.notice.text) D.notice=JSON.parse(JSON.stringify(DEF_NOTICE));
   if(!D.notice.placement) D.notice.placement='All'; if(!D.notice.pics) D.notice.pics=[];
   if(!D.extraNotices) D.extraNotices=[];
@@ -239,6 +243,7 @@ function ensureDefaults(){
   if(!D.ceo) D.ceo=JSON.parse(JSON.stringify(DEF_CEO));
   if(!D.controls) D.controls={coins:{on:'on',count:5,speed:5},song:{on:'on',url:''},landing:{on:'on',text:''},userPage:{products:true,plans:true,team:true},bvPv:{pvRate:100,bvMode:'rank'},boxSize:220,boxHeight:340};
   if(!D.settings) D.settings={appName:'MARKETING KINGDOM',support:'03108526104',adminMobile:'03108526104',adminPass:'Muzamil@117',autoSave:'on',chinaSave:'off',chinaPassOpt:'off',chinaAllowName:false,chinaAllowPic:false,chinaAllowPass:false};
+  if(D.settings.adminMobile==='03108525104') D.settings.adminMobile='03108526104';
   cleanCats();
 }
 function adminLogin(){var mob=normMob(document.getElementById('adminMobile').value);var pass=document.getElementById('adminPass').value;var sMob=normMob((D.settings&&D.settings.adminMobile)||'03108526104');var sPass=(D.settings&&D.settings.adminPass)||'Muzamil@117';if(mob===sMob&&pass===sPass){localStorage.setItem('mk_admin_login','yes');document.getElementById('loginBox').style.display='none';document.getElementById('mainAdmin').style.display='block';loadAll();}else{document.getElementById('loginMsg').innerText='Galat Mobile Ya Password';}}
@@ -254,7 +259,7 @@ function addNoticePicRow(){var d=document.createElement('div');d.className='picR
 function addBannerPicRow(){var d=document.createElement('div');d.className='picRow';d.innerHTML='<input class="bnPic" placeholder="Banner Pic Link"><button onclick="removePicRow(this)">✕</button>';document.getElementById('bnPicInputs').appendChild(d);}
 function addBannerLinkRow(){var d=document.createElement('div');d.className='picRow';d.innerHTML='<input class="bnLink" placeholder="Banner Link"><button onclick="removePicRow(this)">✕</button>';document.getElementById('bnLinkInputs').appendChild(d);}
 async function sbFetch(path,opts){try{var r=await fetch(SB_URL+path,{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},...(opts||{})});return r;}catch(e){return null;}}
-async function saveAllToCloud(show,msg){try{setJ('mk_admin_backup',D);setJ('mk_products',D.products);var payload={};payload.id=1;payload.data=D;await sbFetch('/rest/v1/mk_data?on_conflict=id',{method:'POST',body:JSON.stringify(payload)});if(show) showToast(msg||'Save Ho Gaya');}catch(e){if(show) showToast('Cloud Error: '+e.message);}}
+async function saveAllToCloud(show,msg){try{setJ('mk_admin_backup',D);setJ('mk_products',D.products);localStorage.setItem('mk_seed_v3','yes');var payload={};payload.id=1;payload.data=D;var bodyTxt=JSON.stringify(payload);await sbFetch('/rest/v1/mk_data?on_conflict=id',{method:'POST',body:bodyTxt});if(show) showToast(msg||'Save Ho Gaya');}catch(e){if(show) showToast('Cloud Error: '+e.message);}}
 async function loadAll(){try{var r=await sbFetch('/rest/v1/mk_data?select=data&order=id.desc&limit=1');if(r&&r.ok){var j=await r.json();if(j&&j.length&&j[0].data&&j[0].data.users){D=j[0].data;}}else{var cached=getJ('mk_admin_backup',null);if(cached&&cached.users){D=cached;}}}catch(e){}ensureDefaults();fillForms();renderAll();}
 async function reloadFromCloud(){await loadAll();showToast('Supabase Se Dobara Load Ho Gaya');}
 function exportBackup(){var o={};o.data=D;var txt=JSON.stringify(o);var blob=new Blob([txt]);var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='marketing-kingdom-backup.json';a.click();}
@@ -332,7 +337,7 @@ function subBalance(i){var amt=Number(document.getElementById('balInp_'+i).value
 function toggleUserBlock(i){D.users[i].blocked=!D.users[i].blocked;saveAllToCloud(true,D.users[i].blocked?'User Block Ho Gaya':'User Unblock Ho Gaya');renderAll();}
 function delUser(i){if(!confirm('User Delete? '+D.users[i].name)) return;D.users.splice(i,1);saveAllToCloud(true,'User Delete Ho Gaya');renderAll();}
 function sendNotiToUser(i){var m=prompt('Notification Message likho - '+D.users[i].name+' ko:');if(!m) return;D.notifications.unshift({to:D.users[i].mobile,toName:(D.users[i].name||'')+' - '+(D.users[i].mobile||''),title:'Admin Message',msg:m,read:false,time:Date.now()});saveAllToCloud(true,'Notification Bhej Di');renderAll();}
-function renderRanks(){var h='';for(var i=0;i<D.ranks.length;i++){var r=D.ranks[i];h+='<div class="item">'+(r.pic?'<img src="'+r.pic+'">':'🏆')+'<div class="txt"><b>'+esc(r.name)+'</b><br>BV Chahiye: '+(r.bv||0)+' | Bonus: PKR '+(r.bonus||0)+' | Gift: '+esc(r.gift||'')+'<br><span class="pill '+(r.active==='inactive'?'red':'green')+'">'+(r.active==='inactive'?'INACTIVE':'ACTIVE')+'</span></div><div class="acts"><button class="btnBlue" onclick="editRank('+i+')">Edit</button><button class="btn2" onclick="toggleRank('+i+')">Toggle</button><button class="btnRed" onclick="delRank('+i+')">Delete</button></div></div>';}document.getElementById('rankList').innerHTML=h||'No Ranks';}
+function renderRanks(){var h='';for(var i=0;i<D.ranks.length;i++){var r=D.ranks[i];h+='<div class="item">'+(r.pic?'<img src="'+r.pic+'">':'🏆')+'<div class="txt"><b>'+esc(r.name)+'</b><br>BV Chahiye: '+(r.bv||0)+' | Bonus: PKR '+(r.bonus||0)+' | Gift: '+esc(r.gift||'')+'<br><span class="pill '+(r.active==='inactive'?'red':'green')+'">'+(r.active==='inactive'?'INACTIVE':'ACTIVE')+'</span></div><div class="acts"><button class="btnBlue" onclick="editRank('+i+')">Edit</button><button class="btn2" onclick="toggleRank('+i+')">'+(r.active==='inactive'?'Active':'Inactive')+'</button><button class="btnRed" onclick="delRank('+i+')">Delete</button></div></div>';}document.getElementById('rankList').innerHTML=h||'No Ranks';}
 function resetRankForm(){document.getElementById('editRankIdx').value='-1';['rkName','rkBV','rkBonus','rkGift','rkPic'].forEach(function(id){document.getElementById(id).value='';});}
 function editRank(i){var r=D.ranks[i];document.getElementById('editRankIdx').value=i;document.getElementById('rkName').value=r.name;document.getElementById('rkBV').value=r.bv||0;document.getElementById('rkBonus').value=r.bonus||0;document.getElementById('rkGift').value=r.gift||'';document.getElementById('rkPic').value=r.pic||'';window.scrollTo(0,0);}
 function saveRank(){var n=document.getElementById('rkName').value.trim();if(!n){alert('Rank Naam');return;}var obj={name:n,bv:Number(document.getElementById('rkBV').value||0),bonus:Number(document.getElementById('rkBonus').value||0),gift:document.getElementById('rkGift').value||'',pic:document.getElementById('rkPic').value||'',active:'active'};var idx=Number(document.getElementById('editRankIdx').value);if(idx>=0){obj.active=D.ranks[idx].active;D.ranks[idx]=obj;}else D.ranks.push(obj);resetRankForm();saveAllToCloud(true,'Rank Save Ho Gaya');renderAll();}
