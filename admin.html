@@ -297,11 +297,22 @@ function addNoticePicRow(){ var d=document.createElement('div'); d.className='pi
 function addBannerPicRow(){ var d=document.createElement('div'); d.className='picRow'; d.innerHTML='<input class="bnPic" placeholder="Banner Pic Link"><button onclick="removePicRow(this)">✕</button>'; document.getElementById('bnPicInputs').appendChild(d); }
 function addBannerLinkRow(){ var d=document.createElement('div'); d.className='picRow'; d.innerHTML='<input class="bnLink" placeholder="Banner Link"><button onclick="removePicRow(this)">✕</button>'; document.getElementById('bnLinkInputs').appendChild(d); }
 async function sbFetch(path,opts){ try{ var r=await fetch(SB_URL+path,{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},...(opts||{})}); return r; }catch(e){ return null; } }
-async function saveAllToCloud(show,msg){ try{ var payload={id:1,data:D}; await sbFetch('/rest/v1/mk_data?on_conflict=id',{method:'POST',body:JSON.stringify(payload)}); setJ('mk_admin_backup',D); setJ('mk_products',D.products); if(show) showToast(msg||'✅ Save Ho Gaya - Mobile Pe Update Ho Jayega'); }catch(e){ if(show) showToast('❌ Cloud Error: '+e.message); } }
-async function loadAll(){ try{ var cached=getJ('mk_admin_backup',null); if(cached&&cached.users){ D=cached; } var r=await sbFetch('/rest/v1/mk_data?select=data&order=id.desc&limit=1'); if(r&&r.ok){ var j=await r.json(); if(j&&j.length&&j[0].data){ D=j[0].data; } } }catch(e){} ensureDefaults(); fillForms(); renderAll(); }
-async function reloadFromCloud(){ await loadAll(); showToast('🔄 Supabase Se Dobara Load Ho Gaya'); }
-function exportBackup(){ var blob=new Blob([JSON.stringify({data:D})],{type:'application/json'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='marketing-kingdom-backup.json'; a.click(); }
-function restoreBackup(){ var f=document.getElementById('restoreFile').files[0]; if(!f){ alert('Pehle File Select Karo'); return; } var r=new FileReader(); r.onload=function(e){ try{ var parsed=JSON.parse(e.target.result); var d=parsed.data||parsed.D||parsed; if(!d||!d.users){ alert('File Sahi Nahi Hai'); return; } if(!confirm('Restore kar dun? Users: '+d.users.length+' | Products: '+(d.products||[]).length+' | Plans: '+(d.plans||[]).length)) return; D=d; ensureDefaults(); setJ('mk_admin_backup',D); fillForms(); renderAll(); saveAllToCloud(false); showToast('✅ Data Wapis Aa Gaya'); setTimeout(function(){ location.reload(); },600); }catch(err){ alert('File Sahi Nahi Hai - ERROR: '+err.message); } }; r.readAsText(f); }
+async function saveAllToCloud(show,msg){
+  setJ('mk_admin_backup',D);
+  setJ('mk_products',D.products);
+  if(show) showToast(msg||'Save Ho Gaya');
+  }async function loadAll(){
+  var cached=getJ('mk_admin_backup',null);
+  if(cached&&cached.users){ D=cached; }
+  ensureDefaults(); fillForms(); renderAll();
+  }async function reloadFromCloud(){ await loadAll(); showToast('🔄 Supabase Se Dobara Load Ho Gaya'); }
+function exportBackup(){
+  var blob=new Blob([JSON.stringify(D)]);
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='backup.json';
+  a.click();
+  }function restoreBackup(){ var f=document.getElementById('restoreFile').files[0]; if(!f){ alert('Pehle File Select Karo'); return; } var r=new FileReader(); r.onload=function(e){ try{ var parsed=JSON.parse(e.target.result); var d=parsed.data||parsed.D||parsed; if(!d||!d.users){ alert('File Sahi Nahi Hai'); return; } if(!confirm('Restore kar dun? Users: '+d.users.length+' | Products: '+(d.products||[]).length+' | Plans: '+(d.plans||[]).length)) return; D=d; ensureDefaults(); setJ('mk_admin_backup',D); fillForms(); renderAll(); saveAllToCloud(false); showToast('✅ Data Wapis Aa Gaya'); setTimeout(function(){ location.reload(); },600); }catch(err){ alert('File Sahi Nahi Hai - ERROR: '+err.message); } }; r.readAsText(f); }
 function toLocalInput(ts){ if(!ts) return ''; try{ return new Date(ts).toISOString().slice(0,16); }catch(e){ return ''; } }
 function fillForms(){
   document.getElementById('noticeText').value=D.notice.text||''; document.getElementById('noticeOn').value=D.notice.on||'on'; document.getElementById('noticePlacement').value=D.notice.placement||'All';
