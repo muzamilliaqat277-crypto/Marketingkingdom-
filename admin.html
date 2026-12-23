@@ -474,6 +474,19 @@ function saveBoxSize(){ D.controls.boxSize=Number(document.getElementById('boxSi
 function saveSettings(){ D.settings.appName=document.getElementById('setAppName').value; D.settings.support=document.getElementById('setSupport').value; D.settings.adminMobile=document.getElementById('setAdminMobile').value; var np=document.getElementById('setAdminPass').value; if(np) D.settings.adminPass=np; D.settings.autoSave=document.getElementById('setAutoSave').value; document.getElementById('setAdminPass').value=''; saveAllToCloud(true,'✅ Settings Save Ho Gayi'); }
 function saveChinaControl(){ D.settings.chinaSave=document.getElementById('setChinaSave').value; D.settings.chinaPassOpt=document.getElementById('setChinaPassOpt').value; D.settings.chinaAllowName=document.getElementById('chinaAllowName').checked; D.settings.chinaAllowPic=document.getElementById('chinaAllowPic').checked; D.settings.chinaAllowPass=document.getElementById('chinaAllowPass').checked; document.getElementById('chinaControlStatus').innerText='China Store Control Save Ho Gaya'; saveAllToCloud(true,'✅ China Store Control Save Ho Gaya'); }
 ensureDefaults(); fillForms(); renderAll();
+<script>
+function adminLogin(){
+  var mob=document.getElementById('adminMobile').value.replace(/[^0-9]/g,'');
+  var pass=document.getElementById('adminPass').value;
+  if(mob==='03108525104' && pass==='Muzamil@117'){
+    localStorage.setItem('mk_admin_login','yes');
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('mainAdmin').style.display='block';
+    try{ loadAll(); }catch(e){}
+  } else {
+    document.getElementById('loginMsg').innerText='Galat Mobile Ya Password';
+  }
+}
 </script>
 </body>
 </html>
