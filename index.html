@@ -341,6 +341,13 @@ window.renderBanner = function(){
     if(t && (b.title||b.t1)) t.innerText = b.title||b.t1;
     var x = document.getElementById('banner'+(k+1)+'Text');
     if(x && (b.text||b.x1)) x.innerText = b.text||b.x1;
-  }
+var el2 = document.querySelectorAll('#mallTrack .banner')[k];
+if(el2 && pic){
+  el2.style.setProperty('background-image','url('+pic+')','important');
+  el2.style.setProperty('background-size','cover','important');
+  el2.style.setProperty('background-position','center','important');
+}
+}
+
 };
 </script></body></html>
