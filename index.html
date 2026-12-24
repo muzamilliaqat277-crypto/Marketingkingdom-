@@ -253,27 +253,31 @@ function renderTopLogo(){applyLogo(EAGLE_LOGO)}
 function renderBanner(){
   var bans=getJ('mk_banners',[]);
   if(MK_CLOUD.banners&&MK_CLOUD.banners.length) bans=MK_CLOUD.banners;
-  if(MK_CLOUD.banner) bans=[MK_CLOUD.banner];
+  var single=getJ('mk_banner',null);
+  if(MK_CLOUD.banner) single=MK_CLOUD.banner;
   function setTxt(id,v){var e=document.getElementById(id);if(e)e.innerText=v||'';}
-  setTxt('banner1Title', bans[0]?(bans[0].title||bans[0].t1||''):'');
-  setTxt('banner1Text', bans[0]?(bans[0].text||bans[0].x1||''):'');
-  setTxt('banner2Title', bans[1]?(bans[1].title||bans[1].t1||''):'');
-  setTxt('banner2Text', bans[1]?(bans[1].text||bans[1].x1||''):'');
-  setTxt('banner3Title', bans[2]?(bans[2].title||bans[2].t1||''):'');
-  setTxt('banner3Text', bans[2]?(bans[2].text||bans[2].x1||''):'');
-  setTxt('mallBanner1Title', bans[0]?(bans[0].title||bans[0].t1||''):'PRODUCTS SALE');
-  setTxt('banner1Text', bans[0]?(bans[0].text||bans[0].x1||''):'');
-  setTxt('banner2Title', bans[1]?(bans[1].title||bans[1].t1||''):'');
-  setTxt('banner2Text', bans[1]?(bans[1].text||bans[1].x1||''):'');
-  setTxt('banner3Title', bans[2]?(bans[2].title||bans[2].t1||''):'');
-  setTxt('banner3Text', bans[2]?(bans[2].text||bans[2].x1||''):'');
-  setTxt('mallBanner1Title', bans[0]?(bans[0].title||bans[0].t1||''):'PRODUCTS SALE');
-  setTxt('mallBanner1Text', bans[0]?(bans[0].text||bans[0].x1||''):'Best Quality Products');
-  setTxt('mallBanner2Title', bans[1]?(bans[1].title||bans[1].t1||''):'NEW ARRIVAL');
-  setTxt('mallBanner2Text', bans[1]?(bans[1].text||bans[1].x1||''):'Eagle Collection');
-  setTxt('mallBanner3Title', bans[2]?(bans[2].title||bans[2].t1||''):'FREE DELIVERY');
-  setTxt('mallBanner3Text', bans[2]?(bans[2].text||bans[2].x1||''):'Advance Payment');
-}
+  if(bans&&bans.length>0){
+    setTxt('banner1Title',bans[0].title||bans[0].t1||'');
+    setTxt('banner1Text',bans[0].text||bans[0].x1||'');
+    setTxt('banner2Title',bans[1]?(bans[1].title||bans[1].t1||''):'');
+    setTxt('banner2Text',bans[1]?(bans[1].text||bans[1].x1||''):'');
+    setTxt('banner3Title',bans[2]?(bans[2].title||bans[2].t1||''):'');
+    setTxt('banner3Text',bans[2]?(bans[2].text||bans[2].x1||''):'');
+    return;
+  }
+  if(single){
+    setTxt('banner1Title',single.t1||single.title||'');
+    setTxt('banner1Text',single.x1||single.text||'');
+    setTxt('banner2Title',single.t2||'');
+    setTxt('banner2Text',single.x2||'');
+    setTxt('banner3Title',single.t3||'');
+    setTxt('banner3Text',single.x3||'');
+    return;
+  }
+  setTxt('banner1Title','');setTxt('banner1Text','');
+  setTxt('banner2Title','');setTxt('banner2Text','');
+  setTxt('banner3Title','');setTxt('banner3Text','');
+  }
 function productCardHTML(p){var imgs=getProductImages(p);var imgSrc=imgs[0]||'';var h='<div class="prod">';if(imgSrc){h+='<img src="'+imgSrc+'" loading="lazy" onclick="openPage(\'registerPage\')">'}else{h+='<div style="height:110px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7A00FF,#FF0080);font-size:12px;padding:6px;color:#fff">'+cleanName(p.name)+'</div>'}h+='<b>'+cleanName(p.name)+'</b><span class="pr">PKR '+p.price+'</span><span style="font-size:12px;color:#E8D5FF">BV '+(p.bv||0)+' | PV '+(p.pv||0)+'<br>Base PKR '+(p.base||0)+'</span><span style="font-size:12px;color:#FFC700;font-weight:900;margin-top:auto;padding-bottom:4px" onclick="openPage(\'registerPage\')">▼ Register Kar Ke Order Karo</span></div>';return h}
 function searchMallProducts(q){mallSearchQuery=(q||'').toLowerCase().trim();renderMallProducts()}
 function renderMallProducts(){var all=getLandingProducts();var prods=[];for(var i=0;i<all.length;i++){if(mallSearchQuery&&(cleanName(all[i].name)||'').toLowerCase().indexOf(mallSearchQuery)<0)continue;if(mallTab&&mallTab!=='all'){if(mallTab==='bags'&&!isBagProd(all[i]))continue;if(mallTab==='dress'&&!isDressProd(all[i]))continue;if(mallTab!=='bags'&&mallTab!=='dress'){var cs=((all[i].category||all[i].cat||'')+'').toLowerCase();if(cs&&cs!=='all'&&cs.indexOf(mallTab)<0)continue}}prods.push(all[i])}var html='';for(var j=0;j<prods.length;j++)html+=productCardHTML(prods[j]);var el=document.getElementById('mallProducts');if(el)el.innerHTML=html;var emp=document.getElementById('mallEmpty');if(emp)emp.style.display=prods.length?'none':'block';var homeEl=document.getElementById('homeProducts');if(homeEl)homeEl.innerHTML=html;var he=document.getElementById('homeEmpty');if(he)he.style.display=prods.length?'none':'block'}
