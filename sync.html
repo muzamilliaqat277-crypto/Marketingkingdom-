@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SYNC</title></head>
+<body style="font-family:sans-serif;text-align:center;padding:30px">
+<h2>SYNC TO CLOUD</h2>
+<p>Ye button tumhare mobile ka sara data Cloud par bhej dega.</p>
+<button id="btn" style="padding:15px 30px;font-size:18px;background:#000;color:#fff;border-radius:10px">SYNC NOW</button>
+<p id="msg"></p>
+<script>
+const URL="https://zagobebzfbzmyxwhstie.supabase.co";
+const KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InphZ29iZWJ6ZmJ6bXl4d2hzdGllIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODA3NzIsImV4cCI6MjExMjg1Njc3Mn0.FpGnM4eyXj4kpX9A9hWjIBpml7_8FeTJheK-NSOckLE";
+function get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
+document.getElementById('btn').onclick=async()=>{
+ document.getElementById('msg').innerText="Sync ho raha hai, ruko...";
+ let data={
+  users:get('mk_users',[]),
+  products:get('mk_products',[]),
+  orders:get('mk_orders',[]),
+  categories:get('mk_categories',[]),
+  ranks:get('mk_ranks',[]),
+  deposits:get('mk_deposits',[]),
+  withdraws:get('mk_withdraws',[]),
+  msgs:get('mk_msgs',[]),
+  notifications:get('mk_notifications',[]),
+  banners:get('mk_banners',[]),
+  plans:get('mk_plans',[]),
+  pay_methods:get('mk_pay_methods',[]),
+ };
+ let res=await fetch(URL+"/rest/v1/mk_data?id=eq.1",{method:"PATCH",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=representation"},body:JSON.stringify({data:[STRIPPED]
+ document.getElementById('msg').innerText=res.ok?"HO GAYA! Ab dusre mobile par Login karo":"Fail ho gaya: "+res.status;
+};
+</script>
+</body></html>
