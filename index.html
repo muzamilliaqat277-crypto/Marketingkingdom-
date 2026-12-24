@@ -146,13 +146,15 @@ footer{background:linear-gradient(90deg,#2A0A5E,#4A00A8);border-top:2px solid #F
 </div>
 <div class="countBox" id="homeCountBox"><b id="offerCountText">🔥 Offer</b><br><span style="font-size:12px" id="deliveryCountText">Delivery Offer</span><div class="countTimerRow"><div class="countTimerBox"><b id="cdDays">00</b><span>DAYS</span></div><div class="countTimerBox"><b id="cdHours">00</b><span>HOURS</span></div><div class="countTimerBox"><b id="cdMins">00</b><span>MINUTES</span></div><div class="countTimerBox"><b id="cdSecs">00</b><span>SECONDS</span></div></div><p id="countTimerText" style="font-size:11px;color:#FFE082;margin-top:6px">⏳ Baqi Waqt</p></div>
 <div class="card" style="padding:0;overflow:hidden"><div style="background:linear-gradient(90deg,#2A0A5E,#FF0080);padding:18px;color:#fff"><div style="display:flex;align-items:center;gap:12px"><img id="dashLogoImg" src="https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893" loading="lazy" style="width:56px;height:56px;border-radius:50%;border:2px solid #fff;object-fit:cover"><div><h2 style="color:#fff">Welcome To</h2><p style="color:#fff;font-size:13px">MARKETING KINGDOM</p></div></div></div><div style="padding:14px;text-align:center"><p style="font-size:14px;color:#E8D5FF">New Ho? Pehle Register Karo, Phir Login Karo</p><button class="btnGold" style="margin-top:10px" onclick="openPage('registerPage')">📝 Register - Yahan Website Par</button><button class="btnWhite" onclick="openPage('loginPage')">🔑 Login</button><button class="btnWhite" onclick="openPage('mallPage','d-mall')">🛒 Products Dekho</button></div></div>
+<div class="earnHero"><h2 style="color:#fff;margin:6px 0">EARNING</h2><p style="color:#fff;font-size:13px">After Delivery Only | 1 PV = 100 PKR | BV = Only Rank Point</p><p style="font-size:14px;margin-top:8px">Product PV + Plan PV + Base x Plan % = Total Earning</p><button class="btnWhite" style="width:auto;padding:10px 20px" onclick="openPage('mallPage','d-mall')">Products Dekho</button></div>
+<div style="padding:0 12px"><h3 style="font-size:16px">Products</h3></div>
 <div class="tabs" id="homeTabs"></div>
 <div class="prodGrid" id="homeProducts"></div><p id="homeEmpty" style="display:none;padding:16px;text-align:center">No Products</p>
 <div class="card presidentCard"><h3>👑 CEO / President</h3><img id="homePresidentImg" src="" style="display:none"><div id="homePresidentNoPic" style="width:120px;height:120px;border-radius:50%;border:3px solid #FFC700;background:#222;display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:40px">👑</div><h3 id="homePresidentName">Muhammad Muzamil Liaqat</h3><p id="homePresidentMsg" style="color:#E8D5FF"></p><p>WhatsApp: <b id="homePresidentWhats">03108526104</b></p><a id="homePresidentWA" class="btnWA" href="https://wa.me/923108526104" target="_blank">💬 WhatsApp Par Contact Karein</a></div>
 <div class="bottomLine"></div>
 </div>
 <div class="page" id="mallPage">
-<div class="banner-box"><div class="banner-track" id="mallTrack"><div class="banner b1"><h2>PRODUCTS SALE</h2><p>Best Quality Products</p><button>SHOP NOW</button></div><div class="banner b2"><h2>NEW ARRIVAL</h2><p>Eagle Collection</p><button>SHOP NOW</button></div><div class="banner b3"><h2>FREE DELIVERY</h2><p>Advance Payment</p><button>SHOP NOW</button></div></div><button class="bannerBtn" style="left:8px" onclick="moveMallBanner(-1)">‹</button><button class="bannerBtn" style="right:8px" onclick="moveMallBanner(1)">›</button><div class="count" id="mallCount">1 / 3</div></div>
+<div class="banner-box"><div class="banner-track" id="mallTrack"><div class="banner b1"><h2 id="mallBanner1Title">PRODUCTS SALE</h2><p id="mallBanner1Text">Best Quality Products</p><button>SHOP NOW</button></div><div class="banner b2"><h2 id="mallBanner2Title">NEW ARRIVAL</h2><p id="mallBanner2Text">Eagle Collection</p><button>SHOP NOW</button></div><div class="banner b3"><h2 id="mallBanner3Title">FREE DELIVERY</h2><p id="mallBanner3Text">Advance Payment</p><button>SHOP NOW</button></div></div><button class="bannerBtn" style="left:8px" onclick="moveMallBanner(-1)">‹</button><button class="bannerBtn" style="right:8px" onclick="moveMallBanner(1)">›</button><div class="count" id="mallCount">1 / 3</div></div>
 <div class="dots" id="mallDots"><span class="active"></span><span></span><span></span></div>
 <div style="padding:10px 12px"><h3>Products</h3><input id="mallSearchInput" placeholder="Search Products..." oninput="searchMallProducts(this.value)" style="width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1px solid #ccc;color:#000"></div>
 <div class="catRow" id="catCirclesMall"></div>
@@ -252,22 +254,25 @@ function renderBanner(){
   var bans=getJ('mk_banners',[]);
   if(MK_CLOUD.banners&&MK_CLOUD.banners.length) bans=MK_CLOUD.banners;
   if(MK_CLOUD.banner) bans=[MK_CLOUD.banner];
-  // FIX: All wala har page par, aur default banner bilkul nahi
-  function pick(i){
-    if(!bans||!bans[i]) return {title:'',text:''};
-    var b=bans[i]||{};
-    var place=String(b.page||b.place||b.location||'all').toLowerCase();
-    if(place==='all'||place===''||place==='home'||place==='landing'||place==='main'||place==='mall'||place==='product') return b;
-    return b;
-  }
-  var b0=pick(0),b1=pick(1),b2=pick(2);
   function setTxt(id,v){var e=document.getElementById(id);if(e)e.innerText=v||'';}
-  setTxt('banner1Title', b0.title||b0.t1||'');
-  setTxt('banner1Text', b0.text||b0.x1||'');
-  setTxt('banner2Title', b1.title||b1.t1||'');
-  setTxt('banner2Text', b1.text||b1.x1||'');
-  setTxt('banner3Title', b2.title||b2.t1||'');
-  setTxt('banner3Text', b2.text||b2.x1||'');
+  setTxt('banner1Title', bans[0]?(bans[0].title||bans[0].t1||''):'');
+  setTxt('banner1Text', bans[0]?(bans[0].text||bans[0].x1||''):'');
+  setTxt('banner2Title', bans[1]?(bans[1].title||bans[1].t1||''):'');
+  setTxt('banner2Text', bans[1]?(bans[1].text||bans[1].x1||''):'');
+  setTxt('banner3Title', bans[2]?(bans[2].title||bans[2].t1||''):'');
+  setTxt('banner3Text', bans[2]?(bans[2].text||bans[2].x1||''):'');
+  setTxt('mallBanner1Title', bans[0]?(bans[0].title||bans[0].t1||''):'PRODUCTS SALE');
+  setTxt('banner1Text', bans[0]?(bans[0].text||bans[0].x1||''):'');
+  setTxt('banner2Title', bans[1]?(bans[1].title||bans[1].t1||''):'');
+  setTxt('banner2Text', bans[1]?(bans[1].text||bans[1].x1||''):'');
+  setTxt('banner3Title', bans[2]?(bans[2].title||bans[2].t1||''):'');
+  setTxt('banner3Text', bans[2]?(bans[2].text||bans[2].x1||''):'');
+  setTxt('mallBanner1Title', bans[0]?(bans[0].title||bans[0].t1||''):'PRODUCTS SALE');
+  setTxt('mallBanner1Text', bans[0]?(bans[0].text||bans[0].x1||''):'Best Quality Products');
+  setTxt('mallBanner2Title', bans[1]?(bans[1].title||bans[1].t1||''):'NEW ARRIVAL');
+  setTxt('mallBanner2Text', bans[1]?(bans[1].text||bans[1].x1||''):'Eagle Collection');
+  setTxt('mallBanner3Title', bans[2]?(bans[2].title||bans[2].t1||''):'FREE DELIVERY');
+  setTxt('mallBanner3Text', bans[2]?(bans[2].text||bans[2].x1||''):'Advance Payment');
 }
 function productCardHTML(p){var imgs=getProductImages(p);var imgSrc=imgs[0]||'';var h='<div class="prod">';if(imgSrc){h+='<img src="'+imgSrc+'" loading="lazy" onclick="openPage(\'registerPage\')">'}else{h+='<div style="height:110px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7A00FF,#FF0080);font-size:12px;padding:6px;color:#fff">'+cleanName(p.name)+'</div>'}h+='<b>'+cleanName(p.name)+'</b><span class="pr">PKR '+p.price+'</span><span style="font-size:12px;color:#E8D5FF">BV '+(p.bv||0)+' | PV '+(p.pv||0)+'<br>Base PKR '+(p.base||0)+'</span><span style="font-size:12px;color:#FFC700;font-weight:900;margin-top:auto;padding-bottom:4px" onclick="openPage(\'registerPage\')">▼ Register Kar Ke Order Karo</span></div>';return h}
 function searchMallProducts(q){mallSearchQuery=(q||'').toLowerCase().trim();renderMallProducts()}
@@ -310,4 +315,4 @@ window.addEventListener('load',function(){var ref=new URLSearchParams(location.s
 document.addEventListener('click',autoSong,{passive:true});
 document.addEventListener('touchstart',autoSong,{passive:true});
 window.addEventListener('popstate',function(e){if(e.state&&e.state.page&&document.getElementById(e.state.page))openPage(e.state.page,null,true)});
-  </script></body></html>
+</script></body></html>
