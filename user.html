@@ -187,7 +187,16 @@ function renderLastStatusOnly(){try{var deps=getJ('mk_deposits',[]);var mine=[];
 function pad2(n){return n<10?'0'+n:''+n}
 function renderCounting(){try{var c=getJ('mk_counting',null);if(MK_CLOUD.counting)c=MK_CLOUD.counting;if(MK_CLOUD.timers&&MK_CLOUD.timers.All)c=MK_CLOUD.timers.All;if(!c||!c.offer){var hb=document.getElementById('homeCountBox');if(hb)hb.style.display='none';var mb=document.getElementById('mallCountBox');if(mb)mb.style.display='none';return}var hb2=document.getElementById('homeCountBox');if(hb2){hb2.style.display='block';setTxt('offerCountText','🔥 '+(c.offer||''));setTxt('deliveryCountText',c.delivery||'')}var mb2=document.getElementById('mallCountBox');if(mb2){mb2.style.display='block';setTxt('mallOfferText','🔥 '+(c.offer||''));setTxt('mallDeliveryText',c.delivery||'')}}catch(e){}}
 function updateCountdown(){try{var c=getJ('mk_counting',null);if(MK_CLOUD.counting)c=MK_CLOUD.counting;if(MK_CLOUD.timers&&MK_CLOUD.timers.All)c=MK_CLOUD.timers.All;if(!c||!c.endTime)return;var left=c.endTime-Date.now();var d=0,h=0,m=0,s=0;if(left>0){d=Math.floor(left/(24*60*60*1000));h=Math.floor((left%(24*60*60*1000))/(60*60*1000));m=Math.floor((left%(60*60*1000))/60000);s=Math.floor((left%60000)/1000)}function set(id,val){var e=document.getElementById(id);if(e)e.innerText=pad2(val)}set('cdDays',d);set('cdHours',h);set('cdMins',m);set('cdSecs',s);set('cdDays2',d);set('cdHours2',h);set('cdMins2',m);set('cdSecs2',s)}catch(e){}}
-setInterval(updateCountdown,1000);updateCountdown();
+</script>
+  <style>
+.prod img{height:120px !important}
+.planCardPro img{height:120px !important}
+.planCardPro h3{font-size:14px !important}
+.prod b{font-size:12px !important}
+#mallProducts{grid-template-columns:1fr 1fr !important;gap:8px !important}
+</style>
+<script>
+  setInterval(updateCountdown,1000);updateCountdown();
 function getPlanProductPct(){try{var mp=null;try{mp=getMyPlan()}catch(e){mp=null}if(!mp){var pls=getPlans();var ap=(currentUser&&(currentUser.activePlan||currentUser.plan||currentUser.planName))||'';for(var i=0;i<pls.length;i++){if(pls[i].name===ap){mp=pls[i];break}}}if(mp)return Number(mp.productPct||mp.pct||mp.product||0);return 0}catch(e){return 0}}
 function renderAdminAccts(){try{var m=getPaymentMethods();var h='';for(var i=0;i<m.length;i++){h+='<div class="acctBox">🏦 <b>'+m[i].name+'</b><br>Title: '+m[i].title+'<br>Number: <b>'+m[i].number+'</b> <button class="btnWhite" style="width:auto;padding:6px 12px;margin-top:6px" onclick="copyText(\''+m[i].number+'\')">Copy</button></div>'}var el=document.getElementById('adminAcctList');if(el)el.innerHTML=h;var el2=document.getElementById('orderAdminAccts');if(el2)el2.innerHTML=h;var sel=document.getElementById('depMethod');if(sel){var o='';for(var j=0;j<m.length;j++)o+='<option>'+m[j].name+' - '+m[j].number+'</option>';sel.innerHTML=o}}catch(e){}}
 function searchMallProducts(q){mallSearchQuery=(q||'').toLowerCase().trim();renderMallProducts()}
