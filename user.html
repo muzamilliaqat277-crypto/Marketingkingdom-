@@ -245,8 +245,28 @@ function bulbOn(){if(!bookOpened){openBook();return}if(bulbDone)return;bulbDone=
 function goOpening(){var bf=document.getElementById('bookFirst');if(bf){bf.classList.add('hide');bf.style.display='none'}var op=document.getElementById('opening');if(op)op.classList.add('show');startSmooth();var pct=0;var bar=document.getElementById('loadBar2');var pctEl=document.getElementById('loadPct2');var t=setInterval(function(){pct+=Math.floor(Math.random()*10)+6;if(pct>=100)pct=100;if(bar)bar.style.width=pct+'%';if(pctEl)pctEl.innerText=pct+'%';if(pct>=100){clearInterval(t);setTimeout(function(){if(op)op.style.display='none';var ma=document.getElementById('mainApp');if(ma)ma.style.display='block';startSmooth()},500)}},110)}
 document.addEventListener('click',function(e){var btn=e.target.closest('button,a');if(btn&&!btn.closest('#bookFirst')&&!btn.closest('#opening')){playSound('click');doFlash()}startSmooth()},{passive:true});
 (function(){var bg=document.getElementById('stars');if(!bg)return;for(var i=0;i<80;i++){var s=document.createElement('div');s.className='star';var sz=2+Math.random()*3;s.style.width=sz+'px';s.style.height=sz+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';bg.appendChild(s)}for(var k=0;k<5;k++){var sh=document.createElement('div');sh.className='shoot';sh.style.left=(20+Math.random()*70)+'%';sh.style.top=(2+Math.random()*25)+'%';sh.style.animationDelay=(k*0.6)+'s';bg.appendChild(sh)}})();
-window.addEventListener('load',function(){var cur=null;try{cur=localStorage.getItem('mk_current')}catch(e){}if(cur){try{currentUser=JSON.parse(cur);}catch(e){currentUser=null}}if(currentUser){initApp()}else{showLogin()}cloudLoad().then(function(){if(currentUser){var u=getUsers();for(var i=0;i<u.length;i++){if(u[i].mobile===currentUser.mobile){currentUser=u[i];try{localStorage.setItem('mk_current',JSON.stringify(currentUser))}catch(e){}}}if(currentUser){initApp();}else if(cur){try{currentUser=JSON.parse(cur);initApp();}catch(e){}}});selectPayMethod('Advance')});
-window.addEventListener('popstate',function(e){if(e.state&&e.state.page)openPage(e.state.page,null,true)});
+window.addEventListener('load', function(){
+  var cur = null;
+  try{ cur = localStorage.getItem('mk_current'); }catch(e){}
+  if(cur){
+    try{ currentUser = JSON.parse(cur); }catch(e){ currentUser = null; }
+  }
+  if(currentUser){ initApp(); } else { showLogin(); }
+  cloudLoad().then(function(){
+    if(currentUser){
+      var u = getUsers();
+      for(var i=0;i<u.length;i++){
+        if(u[i].mobile===currentUser.mobile){
+          currentUser = u[i];
+          try{ localStorage.setItem('mk_current', JSON.stringify(currentUser)); }catch(e){}
+        }
+      }
+    }
+    if(currentUser){ initApp(); }
+    else if(cur){ try{ currentUser = JSON.parse(cur); initApp(); }catch(e){} }
+  });
+  selectPayMethod('Advance');
+});window.addEventListener('popstate',function(e){if(e.state&&e.state.page)openPage(e.state.page,null,true)});
 </script>
 <script>
 function fixBannersNow(){
