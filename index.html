@@ -319,4 +319,28 @@ window.addEventListener('load',function(){var ref=new URLSearchParams(location.s
 document.addEventListener('click',autoSong,{passive:true});
 document.addEventListener('touchstart',autoSong,{passive:true});
 window.addEventListener('popstate',function(e){if(e.state&&e.state.page&&document.getElementById(e.state.page))openPage(e.state.page,null,true)});
+</script><script>
+// Banner Pic Fix - Purani wali ko Overwrite karega
+var _oldBanner = window.renderBanner;
+window.renderBanner = function(){
+  var bans = [];
+  try{ bans = JSON.parse(localStorage.getItem('mk_banners')||'[]'); }catch(e){}
+  if(window.MK_CLOUD && MK_CLOUD.banners && MK_CLOUD.banners.length) bans = MK_CLOUD.banners;
+  var list = bans || [];
+  for(var k=0;k<3;k++){
+    var b = list[k]||{};
+    var pic = b.pic || b.image || b.img || (b.pics && b.pics[0]) || (b.images && b.images[0]) || '';
+    if(typeof pic==='object') pic = pic.url || pic.src || pic.img || pic.link || pic.href || pic.image || '';
+    var el = document.querySelectorAll('#homeTrack .banner')[k];
+    if(el && pic){
+      el.style.setProperty('background-image','url('+pic+')','important');
+      el.style.setProperty('background-size','cover','important');
+      el.style.setProperty('background-position','center','important');
+    }
+    var t = document.getElementById('banner'+(k+1)+'Title');
+    if(t && (b.title||b.t1)) t.innerText = b.title||b.t1;
+    var x = document.getElementById('banner'+(k+1)+'Text');
+    if(x && (b.text||b.x1)) x.innerText = b.text||b.x1;
+  }
+};
 </script></body></html>
