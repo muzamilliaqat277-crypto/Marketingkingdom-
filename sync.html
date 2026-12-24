@@ -25,7 +25,7 @@ document.getElementById('btn').onclick=async()=>{
   plans:get('mk_plans',[]),
   pay_methods:get('mk_pay_methods',[]),
  };
- let res=await fetch(URL+"/rest/v1/mk_data?id=eq.1",{method:"PATCH",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=representation"},body:JSON.stringify({data:[STRIPPED]
+ let res=await fetch(URL+"/rest/v1/mk_data?id=eq.1",{method:"PATCH",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=representation"},body:JSON.stringify({data:data})});
  document.getElementById('msg').innerText=res.ok?"HO GAYA! Ab dusre mobile par Login karo":"Fail ho gaya: "+res.status;
 };
 </script>
