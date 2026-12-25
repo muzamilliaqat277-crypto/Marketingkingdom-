@@ -313,5 +313,79 @@ function fixBannersNow(){
 }
 setInterval(fixBannersNow,1999);
 fixBannersNow();
+
+// BOOK FIX - FINAL
+(function(){
+  function forceShowMain(){
+    var bf=document.getElementById('bookFirst');
+    if(bf){bf.style.display='none';bf.style.visibility='hidden';}
+    var op=document.getElementById('opening');
+    if(op){op.style.display='none';}
+    var ma=document.getElementById('mainApp');
+    if(ma){ma.style.display='block';ma.style.visibility='visible';}
+  }
+  window.skipBook = forceShowMain;
+  window.openBook = function(){
+    var b=document.getElementById('book');
+    if(!b){forceShowMain();return;}
+    b.classList.add('open');
+    b.style.transform='rotateY(-140deg)';
+    window.bookOpened=true;
+    var h2=document.getElementById('bookHint2');
+    if(h2) h2.innerHTML='Book Open Ho Gayi<br>Ab Bulb Par Click Karo';
+    setTimeout(function(){
+      var pd=document.getElementById('pageDark');
+      if(pd) pd.classList.add('hide');
+    },300);
+  };
+  window.bulbOn = function(){
+    if(!window.bookOpened){ window.openBook(); return; }
+    var bt=document.getElementById('bulbTop');
+    if(bt){bt.classList.add('on'); bt.style.background='#FFD700'; bt.style.boxShadow='0 0 40px #FFD700';}
+    var pd=document.getElementById('pageDark');
+    if(pd){pd.style.display='none';}
+    var h2=document.getElementById('bookHint2');
+    if(h2) h2.innerHTML='Light On Ho Gayi...';
+    setTimeout(function(){
+      var el=document.getElementById('writeText');
+      if(el) el.innerHTML='<span>MARKETING</span><br>KINGDOM';
+      setTimeout(function(){
+        var bf=document.getElementById('bookFirst');
+        if(bf) bf.style.display='none';
+        var op=document.getElementById('opening');
+        if(op) op.style.display='none';
+        var ma=document.getElementById('mainApp');
+        if(ma) ma.style.display='block';
+      },900);
+    },500);
+  };
+  // Book par har tarah se click pakro
+  setTimeout(function(){
+    var book=document.getElementById('book');
+    if(book){
+      book.style.pointerEvents='auto';
+      book.style.cursor='pointer';
+      book.style.zIndex='9999';
+      book.onclick=function(e){e.stopPropagation();window.openBook();};
+      book.addEventListener('touchstart',function(e){e.stopPropagation();window.openBook();},{passive:true});
+    }
+    var bulb=document.getElementById('bulbTop');
+    if(bulb){
+      bulb.style.pointerEvents='auto';
+      bulb.style.cursor='pointer';
+      bulb.style.zIndex='10000';
+      bulb.onclick=function(e){e.stopPropagation();window.bulbOn();};
+    }
+    // Agar 5 second me bhi book na khule to Skip button dikhao
+    var bf2=document.getElementById('bookFirst');
+    if(bf2 && bf2.style.display!=='none'){
+      var btn=document.createElement('button');
+      btn.innerText='SKIP >>';
+      btn.style.cssText='position:fixed;bottom:20px;right:20px;z-index:20000;background:#FFD700;color:#000;padding:12px 20px;border:none;border-radius:20px;font-weight:900;';
+      btn.onclick=forceShowMain;
+      document.body.appendChild(btn);
+    }
+  },500);
+})();
 </script>
 </body></html>
