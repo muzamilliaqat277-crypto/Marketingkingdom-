@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>MARKETING KINGDOM - User</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:linear-gradient(180deg,#2A0A5E,#4A00A8 35%,#7A00FF 60%,#FF0080);background-attachment:fixed;color:#fff;min-height:100vh;max-width:480px;margin:0 auto;overflow-x:hidden}
+header{background:#0F0C29;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.15);position:fixed;top:0;left:0;right:0;z-index:1000;height:62px;max-width:480px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px}.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #A78BFA;background:#fff}.brandTxt b{font-size:15px;color:#FFC700}
+.hamburger,.iconBtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:8px 11px;border-radius:10px;cursor:pointer;position:relative}
+#mainApp{padding-top:62px;padding-bottom:74px;display:none}
+#authBox{margin-top:80px}
+.card{margin:14px;padding:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;line-height:1.65}
+.card input,.card select{width:100%;padding:11px;margin:7px 0;border-radius:10px;border:1px solid #ccc;background:#fff;color:#000}
+.btnGold{background:linear-gradient(90deg,#7C3AED,#EC4899);color:#fff;padding:12px;border:none;border-radius:12px;font-weight:900;width:100%;cursor:pointer;margin-top:6px}
+.page{display:none}.page.active{display:block}
+.prodGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 12px}
+.prod{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;overflow:hidden;text-align:center;padding-bottom:8px}
+.prod img{width:100%;height:115px;object-fit:cover;cursor:pointer}
+.dashBox{background:rgba(255,255,255,.1);border-radius:12px;padding:12px;text-align:center}
+.drawer{position:fixed;top:0;left:-270px;width:270px;height:100%;background:#1A1A40;z-index:2001;transition:.3s;padding:18px;overflow:auto}.drawer.open{left:0}
+.drawer a{display:block;background:rgba(255,255,255,.1);border-radius:10px;padding:11px;margin:7px 0;color:#fff;text-decoration:none;cursor:pointer}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1500;display:none}.overlay.show{display:block}
+.bottomBannerNav{position:fixed;bottom:0;left:0;right:0;background:#0F0C29;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-top:1px solid rgba(255,255,255,.15);z-index:1000;max-width:480px;margin:0 auto}
+.bottomBannerNav>div{padding:10px 4px;text-align:center;cursor:pointer;font-size:11px}
+</style></head><body>
+<audio id="smoothMusic" loop preload="auto" playsinline webkit-playsinline><source src="https://files.catbox.moe/3t3toh.mp3" type="audio/mpeg"></audio>
+<header>
+  <button class="hamburger" onclick="toggleDrawer()">☰</button>
+  <div class="brand"><img src="https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893"><div class="brandTxt"><b>MARKETING KINGDOM</b></div></div>
+  <button class="iconBtn" onclick="toggleSmooth()">🎵</button>
+</header>
+<div id="overlay" class="overlay" onclick="closeDrawer()"></div>
+<div id="drawer" class="drawer">
+  <a onclick="openPage('homePage')">🏠 Home</a>
+  <a onclick="openPage('mallPage')">🛒 Products</a>
+  <a onclick="openPage('ordersPage')">📦 My Orders</a>
+  <a onclick="openPage('depositPage')">💰 Deposit</a>
+  <a onclick="openPage('walletPage')">💸 Withdrawal</a>
+  <a onclick="doLogout()">🚪 Logout</a>
+</div>
+<div id="authBox" class="card">
+  <h2>User Login</h2>
+  <input id="loginMobile" placeholder="0310xxxxxxx">
+  <input id="loginPass" type="password" placeholder="Password">
+  <button class="btnGold" onclick="doLogin()">Login</button>
+  <p id="loginMsg" style="color:#FFC700;margin-top:8px"></p>
+</div>
+<div id="mainApp">
+  <div class="page active" id="homePage">
+    <div class="card"><h2 id="welcomeUser">Welcome</h2><p id="myIcode"></p></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px">
+      <div class="dashBox">Balance<br><b id="uBalance">PKR 0</b></div>
+      <div class="dashBox">Rank<br><b id="uRank">-</b></div>
+      <div class="dashBox">Product Earning<br><b id="earnProduct">PKR 0</b></div>
+      <div class="dashBox">BV / PV<br><b id="uBVPV">0 BV / 0 PV</b></div>
+    </div>
+  </div>
+  <div class="page" id="mallPage"><div class="prodGrid" id="mallProducts"></div></div>
+  <div class="page" id="ordersPage"><div class="card" id="ordersList">No Orders</div></div>
+  <div class="page" id="depositPage"><div class="card"><h2>Deposit</h2><input id="depAmount2" type="number" placeholder="Amount"><input id="depTx2" placeholder="TID"><button class="btnGold" onclick="doDeposit2()">Send Deposit</button></div></div>
+  <div class="page" id="walletPage"><div class="card"><h2>Withdraw</h2><input id="withAmount" type="number" placeholder="Amount"><input id="withAccount" placeholder="Account Number"><button class="btnGold" onclick="doWithdraw()">Send Withdraw</button></div></div>
+</div>
+<div class="bottomBannerNav">
+  <div onclick="openPage('homePage')">🏠<br>Home</div>
+  <div onclick="openPage('mallPage')">🛒<br>Products</div>
+  <div onclick="openPage('depositPage')">💰<br>Deposit</div>
+  <div onclick="openPage('walletPage')">💸<br>Withdraw</div>
+</div>
+<script>
+var SB_URL='https://zagobebzfbzmyxwhstie.supabase.co';
+var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InphZ29iZWJ6ZmJ6bXl4d2hzdGllIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODA3NzIsImV4cCI6MjExMjg1Njc3Mn0.FpGnM4eyXj4kpX9A9hWjIBpml7_8FeTJheK-NSOckLE';
+var SONG_URL='https://files.catbox.moe/3t3toh.mp3', BASE_VOL=0.80, DUCK_VOL=0.28, _duckTimer=null, _audioCtx=null, _userPaused=false, _songUnlocked=false;
+var currentUser=null, _syncing=false;
+function getJ(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function setJ(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function normMob(m){return String(m||'').replace(/[^0-9]/g,'')}
+function toggleDrawer(){var d=document.getElementById('drawer');d.classList.toggle('open');document.getElementById('overlay').classList.toggle('show',d.classList.contains('open'))}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
+function openPage(id){document.querySelectorAll('#mainApp .page').forEach(function(p){p.classList.remove('active')});var el=document.getElementById(id);if(el)el.classList.add('active');closeDrawer()}
+function doLogout(){localStorage.removeItem('mk_current');location.reload()}
+function doLogin(){var mo=normMob(loginMobile.value),ps=loginPass.value,us=getJ('mk_users',[]);var f=us.find(function(u){return normMob(u.mobile)===mo&&(u.pass===ps||u.password===ps)});if(!f){loginMsg.innerText='Wrong credentials';return}currentUser=f;setJ('mk_current',f);initApp()}
+function initApp(){authBox.style.display='none';mainApp.style.display='block';renderAll()}
+function renderAll(){if(!currentUser)return;var fresh=getJ('mk_users',[]).find(function(u){return normMob(u.mobile)===normMob(currentUser.mobile)});if(fresh)currentUser=fresh;welcomeUser.innerText='Welcome, '+currentUser.name;myIcode.innerText='Code: '+(currentUser.icode||'-');uBalance.innerText='PKR '+(currentUser.balance||0);uRank.innerText=currentUser.rank||'-';earnProduct.innerText='PKR '+(currentUser.productEarning||0);uBVPV.innerText=(currentUser.totalBV||0)+' BV / '+(currentUser.totalPV||0)+' PV';var ps=getJ('mk_products',[]).filter(function(p){return (p.active||'active')==='active'});mallProducts.innerHTML=ps.map(function(p){return '<div class="prod"><img src="'+(p.img||'https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893')+'"><div style="padding:6px;font-size:12px"><b>'+p.name+'</b><br><span style="color:#FFC700">PKR '+p.price+'</span></div></div>'}).join('');var os=getJ('mk_orders',[]).filter(function(o){return normMob(o.mobile)===normMob(currentUser.mobile)});ordersList.innerHTML=os.map(function(o){return '<div><b>'+(o.product||'')+'</b> - '+(o.status||'pending')+'</div>'}).join('')||'No Orders'}
+function doDeposit2(){var ds=getJ('mk_deposits',[]);ds.push({mobile:currentUser.mobile,amount:Number(depAmount2.value||0),tx:depTx2.value,status:'pending',time:Date.now()});setJ('mk_deposits',ds);cloudSave();alert('Deposit sent')}
+function doWithdraw(){var ws=getJ('mk_withdraws',[]);ws.push({mobile:currentUser.mobile,amount:Number(withAmount.value||0),account:withAccount.value,status:'pending',time:Date.now()});setJ('mk_withdraws',ws);cloudSave();alert('Withdraw sent')}
+function cloudSave(){if(_syncing)return;_syncing=true;fetch(SB_URL+'/rest/v1/mk_data?id=eq.1&select=data',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}}).then(function(r){return r.json()}).then(function(j){var old={};try{if(j&&j[0]&&j[0].data)old=typeof j[0].data==='string'?JSON.parse(j[0].data):j[0].data}catch(e){};['users','products','orders','deposits','withdraws','msgs','banners','counting','ceo','our_team'].forEach(function(k){var v=getJ('mk_'+k,null);if(v)old[k]=v});return fetch(SB_URL+'/rest/v1/mk_data?id=eq.1',{method:'PATCH',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({data:JSON.stringify(old)})})}).catch(function(){}).finally(function(){setTimeout(function(){_syncing=false},600)})}
+function cloudLoad(){fetch(SB_URL+'/rest/v1/mk_data?id=eq.1&select=data',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}}).then(function(r){return r.json()}).then(function(j){if(!j||!j[0]||!j[0].data)return;var d=typeof j[0].data==='string'?JSON.parse(j[0].data):j[0].data;['users','products','orders','deposits','withdraws','msgs','banners','counting','ceo','our_team'].forEach(function(k){if(d[k])setJ('mk_'+k,d[k])});if(currentUser)renderAll()}).catch(function(){})}
+function getAudioEl(){var m=document.getElementById('smoothMusic');if(m&&(!m.src||m.src.indexOf('3t3toh.mp3')===-1))m.src=SONG_URL;return m}
+function ensureAudioCtx(){try{var Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return null;if(!_audioCtx)_audioCtx=new Ctx();if(_audioCtx.state==='suspended')_audioCtx.resume().catch(function(){});return _audioCtx}catch(e){return null}}
+function duckSong(ms){var m=getAudioEl();if(!m||_userPaused||m.paused)return;clearTimeout(_duckTimer);m.volume=DUCK_VOL;_duckTimer=setTimeout(function(){if(!_userPaused&&!m.paused){var v=DUCK_VOL;var iv=setInterval(function(){v=Math.min(BASE_VOL,v+0.08);m.volume=Number(v.toFixed(2));if(v>=BASE_VOL)clearInterval(iv)},45)}},ms||480)}
+function playClick(kind){duckSong(480);try{var ctx=ensureAudioCtx();if(!ctx)return;var now=ctx.currentTime;var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(kind==='nav'?640:540,now);o.frequency.exponentialRampToValueAtTime(880,now+0.07);g.gain.setValueAtTime(0.001,now);g.gain.linearRampToValueAtTime(0.11,now+0.01);g.gain.exponentialRampToValueAtTime(0.0008,now+0.12);o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+0.14)}catch(e){}}
+function autoSong(force){var m=getAudioEl();if(!m||(_userPaused&&!force))return;m.muted=false;if(m.volume<=DUCK_VOL+0.02)m.volume=BASE_VOL;var pr=m.play();if(pr&&pr.then)pr.then(function(){_songUnlocked=true}).catch(function(){})}
+function toggleSmooth(){var m=getAudioEl();ensureAudioCtx();if(m.paused||_userPaused){_userPaused=false;playClick('nav');autoSong(true)}else{_userPaused=true;m.pause()}}
+document.addEventListener('pointerdown',function(e){var t=e.target&&e.target.closest?e.target.closest('button,a,.iconBtn,.hamburger,.prod,.bottomBannerNav>div,.drawer a'):null;ensureAudioCtx();if(!_userPaused&&!_songUnlocked)autoSong(true);if(t)playClick(t.closest('.bottomBannerNav,.drawer,header')?'nav':'tap')},{passive:true,capture:true});
+document.addEventListener('visibilitychange',function(){var m=getAudioEl();if(!m)return;if(document.hidden){if(!m.paused)m.pause()}else if(!_userPaused&&_songUnlocked)autoSong(true)});
+window.addEventListener('load',function(){var p=getJ('mk_pending_login',null);if(p){localStorage.removeItem('mk_pending_login');loginMobile.value=p.mobile||'';loginPass.value=p.pass||'';doLogin()}else{var c=getJ('mk_current',null);if(c){currentUser=c;initApp()}}cloudLoad();setInterval(function(){if(currentUser)cloudLoad()},30000)});
+</script>
+</body></html>
