@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>MARKETING KINGDOM</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:linear-gradient(180deg,#2A0A5E,#4A00A8 35%,#7A00FF 60%,#FF0080);background-attachment:fixed;color:#fff;display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden}
+header{background:linear-gradient(90deg,#2A0A5E,#4A00A8);display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.15);position:fixed;top:0;left:0;right:0;z-index:1000;height:62px}
+.brand{display:flex;align-items:center;gap:8px}.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #A78BFA;background:#fff}
+.brandTxt b{font-size:17px;background:linear-gradient(90deg,#FFC700,#FF8C00,#fff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:block}
+.hamburger{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:10px 14px;border-radius:10px;cursor:pointer;font-size:20px}
+.topIcons{display:flex;gap:8px}.iconBtn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:8px 11px;border-radius:50%;cursor:pointer;font-size:18px}
+#mainApp{flex:1;overflow-y:auto;padding-top:62px;padding-bottom:70px}
+.card{margin:16px;padding:18px;background:linear-gradient(135deg,rgba(42,10,94,.85),rgba(122,0,255,.85));border:1px solid rgba(255,255,255,.25);border-radius:14px;line-height:1.7}
+.card input,.card textarea,.card select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ccc;background:#fff;color:#000}
+.card label{font-size:13px;font-weight:800;color:#E8D5FF;display:block;margin-top:6px}
+.btnGold{background:linear-gradient(90deg,#FFC700,#FF8C00);color:#000;padding:14px;border:none;border-radius:12px;font-weight:900;width:100%;cursor:pointer}
+.btnWhite{background:#fff;color:#000;padding:12px;border:none;border-radius:12px;font-weight:800;width:100%;cursor:pointer;margin-top:10px}
+.btnWA{background:#25D366;color:#fff;padding:10px 18px;border:none;border-radius:20px;font-weight:900;cursor:pointer;text-decoration:none;display:inline-block;margin-top:8px}
+.page{display:none;padding-bottom:20px}.page.active{display:block}
+.prodGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 12px;align-items:start}
+.prod{background:linear-gradient(180deg,#4A00A8,#7A00FF 60%,#FF0080);border:1px solid rgba(255,255,255,.35);border-radius:12px;overflow:hidden;text-align:center;padding-bottom:8px;position:relative;min-height:265px;display:flex;flex-direction:column;box-shadow:0 4px 15px rgba(0,0,0,.35)}
+.prod img{width:100%;height:110px;object-fit:cover;background:#2A0A5E;cursor:pointer;flex-shrink:0}
+.prod b{font-size:11px;line-height:14px;display:block;padding:6px 4px 2px;font-weight:800;white-space:normal;word-break:break-word;min-height:42px;color:#fff}
+.prod .pr{font-size:16px;color:#FFC700;font-weight:900}
+.progress{height:12px;background:rgba(255,255,255,.25);border-radius:10px;overflow:hidden;margin:8px 0}.progress div{height:100%;background:linear-gradient(90deg,#FFC700,#FF0080)}
+.drawer{position:fixed;top:0;right:-280px;width:280px;height:100%;background:linear-gradient(180deg,#2A0A5E,#4A00A8 50%,#7A00FF);border-left:1px solid rgba(255,255,255,.2);z-index:2000;transition:.3s;padding:20px;overflow:auto}.drawer.open{right:0}.drawer a{display:block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px;margin:8px 0;color:#fff;text-decoration:none;cursor:pointer}.drawer a.active{background:linear-gradient(90deg,#FFC700,#FF8C00);color:#000;font-weight:900}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1500;display:none}.overlay.show{display:block}
+.presidentCard{text-align:center}.presidentCard img{width:120px;height:120px;border-radius:50%;border:3px solid #FFC700;object-fit:cover;background:#222}
+.banner-box{margin:5px 12px;height:165px;overflow:hidden;border-radius:16px;position:relative}.banner-track{display:flex;transition:transform .5s ease;width:300%;height:100%}.banner{width:33.33%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 16px}.b1{background:linear-gradient(135deg,#2A0A5E,#4A00A8,#7A00FF)}.b2{background:linear-gradient(135deg,#4A00A8,#7A00FF,#FF0080)}.b3{background:linear-gradient(135deg,#2A0A5E,#7A00FF,#FF0080)}.banner h2{font-size:21px}.banner p{font-size:13px;margin-top:5px;opacity:.85}.banner button{background:#fff;color:#000;border:none;padding:8px 16px;border-radius:20px;margin-top:10px;width:110px;font-weight:bold}
+.bannerBtn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.6);color:#fff;border:none;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;z-index:2}
+.count{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);padding:4px 10px;border-radius:15px;font-size:12px}.dots{text-align:center;margin:7px 0}.dots span{display:inline-block;width:6px;height:6px;background:rgba(255,255,255,.4);border-radius:50%;margin:0 3px}.dots span.active{background:#fff;width:16px;border-radius:10px}
+.countBox{background:linear-gradient(90deg,#2A0A5E,#7A00FF);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:12px;margin:10px 16px;text-align:center}
+.countTimerRow{display:flex;gap:6px;justify-content:center;margin-top:8px}.countTimerBox{background:#000;border:1px solid rgba(255,255,255,.3);border-radius:10px;min-width:62px;padding:8px 4px;text-align:center}.countTimerBox b{font-size:20px;display:block;color:#FFE082}.countTimerBox span{font-size:10px;color:#ccc}
+.catRow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px 12px 4px}.catItem{text-align:center;cursor:pointer}.catItem img{width:100%;aspect-ratio:1/1;max-width:64px;height:auto;border-radius:50%;object-fit:cover;border:2px solid #FFC700;background:#222}.catItem div{font-size:11px;margin-top:4px;color:#fff;font-weight:800;line-height:13px}.catItem.active img{border-color:#FFC700;box-shadow:0 0 0 3px rgba(255,199,0,.4)}
+.tabs{display:flex;gap:8px;padding:5px 12px;overflow-x:auto}.tabs button{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);color:#fff;padding:7px 15px;border-radius:20px;white-space:nowrap;cursor:pointer}.tabs button.active{background:linear-gradient(90deg,#FFC700,#FF8C00);border:none;color:#000}
+.earnHero{background:linear-gradient(135deg,#2A0A5E,#7A00FF,#FF0080);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:16px;margin:16px;text-align:center}
+.bottomLine{height:3px;background:linear-gradient(90deg,#FFC700,#FF0080,#fff);margin:20px 16px 0 16px;border-radius:10px}
+.teamCircle{width:92px;height:92px;border-radius:50%;border:3px solid #FFC700;object-fit:cover;background:#222;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:32px;overflow:hidden}.teamCircle img{width:100%;height:100%;object-fit:cover}
+.teamChainCard{background:linear-gradient(135deg,#4A00A8,#7A00FF);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px;margin:10px 16px;text-align:center}
+.bottomBannerNav{background:linear-gradient(90deg,#2A0A5E,#4A00A8);border-top:1px solid rgba(255,255,255,.2);display:flex;justify-content:space-around;padding:12px 8px;position:fixed;bottom:0;left:0;right:0;z-index:1000;height:62px}
+.bottomBannerNav div{text-align:center;cursor:pointer;flex:1}.bottomBannerNav .navIcon{font-size:24px;display:block}.bottomBannerNav .navLbl{font-size:11px;color:#fff;margin-top:4px;display:block}
+footer{background:linear-gradient(90deg,#2A0A5E,#4A00A8);border-top:2px solid #FFC700;padding:14px 16px 10px;text-align:center}
+.opening{position:fixed;inset:0;background:linear-gradient(180deg,#12002E,#2A0A5E 40%,#7A00FF 75%,#FF0080);z-index:5000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center}
+.opening.hide{display:none !important}
+.opening.blast{animation:shakeBlast .6s ease}
+@keyframes shakeBlast{0%,100%{transform:scale(1)}20%{transform:scale(1.03) rotate(-1deg)}40%{transform:scale(0.98) rotate(1deg)}60%{transform:scale(1.04)}80%{transform:scale(1)}}
+.blast-flash{position:absolute;inset:0;background:radial-gradient(circle,#fff,#FFC700 40%,transparent 70%);opacity:0;pointer-events:none;z-index:5}
+.blast-flash.go{animation:flashBlast .7s ease forwards}
+@keyframes flashBlast{0%{opacity:0}20%{opacity:.9}100%{opacity:0}}
+.firework{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:4}
+.open-logo{width:128px;height:128px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;z-index:10;box-shadow:0 0 45px #FFC700,0 0 80px #FF0080;animation:logoDance 1s ease-in-out infinite}
+.open-logo img{width:100%;height:100%;object-fit:cover}
+@keyframes logoDance{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.08) rotate(3deg)}}
+.open-mk-big{margin-top:14px;font-size:48px;font-weight:900;line-height:1;font-family:Georgia,serif;position:relative;z-index:10}
+.open-mk-big span{color:#FFC700}
+.open-tag{margin-top:10px;background:#FFC700;color:#000;font-weight:900;font-size:13px;padding:9px 20px;border-radius:20px;box-shadow:0 0 25px #FFC700;position:relative;z-index:10}
+.load-big-pct{margin-top:16px;font-size:52px;font-weight:900;color:#FFC700;text-shadow:0 0 25px #FFC700;position:relative;z-index:10;line-height:1}
+.load-fun-line{margin-top:6px;font-size:14px;color:#fff;font-weight:700;min-height:20px;position:relative;z-index:10}
+.load-wrap{width:260px;height:12px;background:rgba(255,255,255,.22);border-radius:20px;margin-top:12px;overflow:hidden;position:relative;z-index:10}
+.load-bar{height:100%;width:0%;background:linear-gradient(90deg,#FFE55A,#FFC700,#FF8C00);border-radius:20px;box-shadow:0 0 18px #FFC700}
+.load-dots{margin-top:10px;font-size:13px;color:#E8D5FF;position:relative;z-index:10}
+.open-tap-hint{margin-top:12px;background:rgba(0,0,0,.55);padding:9px 16px;border-radius:20px;font-size:12px;position:relative;z-index:10;animation:tapPulse 1.2s ease-in-out infinite}
+@keyframes tapPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:2}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 1.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.1}50%{opacity:1}}
+.shoot{position:absolute;width:120px;height:2px;background:linear-gradient(90deg,#fff,#FFD700,transparent);border-radius:3px;transform:rotate(-28deg);animation:shoot2 2.8s linear infinite;box-shadow:0 0 10px #fff;pointer-events:none;z-index:1}
+@keyframes shoot2{0%{opacity:0;transform:translate(120px,-20px) rotate(-28deg)}8%{opacity:1}25%{opacity:0;transform:translate(-320px,190px) rotate(-28deg)}100%{opacity:0}}
+.coin2{position:absolute;top:-40px;animation:fall2 5s linear infinite;opacity:.55;pointer-events:none;z-index:1}
+@keyframes fall2{to{transform:translateY(110vh)}}
+.coin2-in{border-radius:50%;background:radial-gradient(circle at 30% 25%,#FFEC8B,#D4A017 35%,#8B6500 65%,#B8860B 85%,#6B4E00);display:flex;align-items:center;justify-content:center;font-weight:900;color:#5C4400;width:28px;height:28px;font-size:8px}
+.music-note{position:fixed;top:70px;right:10px;left:auto;transform:none;background:rgba(0,0,0,.9);border-radius:20px;padding:11px 15px;font-size:11px;color:#fff;display:none;z-index:4000;white-space:nowrap}
+.music-note.show{display:flex}
+.landing-hero{text-align:center;padding:14px 12px 0}
+.landing-hero .profile-circle{width:130px;height:130px;border-radius:50%;margin:8px auto 0;overflow:hidden;background:#000}
+.landing-hero .profile-circle img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
+.landing-hero h2{font-size:22px;line-height:1.3;margin-top:10px}
+.landing-hero .phone{margin-top:6px;font-size:14px;color:#ddd}
+.offer-details{display:flex;align-items:center;max-width:880px;margin:14px auto 0}
+.offer-left{width:42%;padding:10px 12px;text-align:left}
+.offer-left .small{color:#FFC700;font-size:11px;letter-spacing:3px;font-weight:800}
+.offer-left h2{font-size:32px;line-height:1.05;margin:8px 0 6px}
+.offer-left h2 span{color:#FFC700}
+.offer-left p{color:#E8D5FF;font-size:13px;line-height:1.5}
+.offer-list{list-style:none;margin:12px 0}
+.offer-list li{padding:8px 0 8px 26px;position:relative;font-size:13px}
+.offer-list li:before{content:"✓";position:absolute;left:0;top:8px;width:20px;height:20px;background:#FFC700;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}
+.btn-row{display:flex;gap:8px;margin-top:14px}
+.btn-reg{flex:1;padding:15px 4px;border-radius:12px;background:#FFC700;color:#000;font-weight:900;font-size:13px;box-shadow:0 0 18px rgba(255,199,0,.7);border:none}
+.btn-log{flex:1;padding:15px 4px;border-radius:12px;background:#000;color:#FFC700;font-weight:900;font-size:13px;border:none}
+.offer-right{width:58%;min-height:430px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:16px}
+.offer-right img{width:100%;height:430px;object-fit:cover;object-position:center 18%;display:block;cursor:pointer}
+.offer-right img.swing{animation:swingRightLeft 0.9s ease}
+@keyframes swingRightLeft{0%{transform:rotate(0deg)}20%{transform:rotate(-12deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}100%{transform:rotate(0deg)}}
+</style></head><body>
+<div class="music-note" id="musicNote" onclick="toggleSmooth()">Music • Tap To Pause</div>
+<div class="stars" id="stars"></div>
+<div class="opening" id="opening" onclick="startSmooth()">
+  <div class="blast-flash" id="blastFlash"></div>
+  <div id="fireBox"></div>
+  <div class="open-logo"><img src="https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893"></div>
+  <div class="open-mk-big">MARKETING<br><span>KINGDOM</span></div>
+  <div class="open-tag">WELCOME TO THE KINGDOM</div>
+  <div class="load-big-pct" id="loadBigPct">0%</div>
+  <div class="load-fun-line" id="loadFunLine">Kingdom Khul Raha Hai...</div>
+  <div class="load-wrap"><div class="load-bar" id="loadBar"></div></div>
+  <div class="load-dots" id="loadDots">● ○ ○</div>
+  <div class="open-tap-hint">🔊 Tap Anywhere - Song AUTO ON Ho Jayega</div>
+</div>
+<audio id="smoothMusic" loop preload="auto" playsinline><source src="https://files.catbox.moe/3t3toh.mp3" type="audio/mpeg"></audio>
+<header><div class="brand"><img id="topLogoImg" src="https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893" loading="lazy"><div class="brandTxt"><b>MARKETING KINGDOM</b></div></div><div class="topIcons"><button class="iconBtn" onclick="openPage('contactPage')">💬</button><button class="hamburger" onclick="toggleDrawer()">☰</button></div></header>
+<div id="overlay" class="overlay" onclick="closeAllPopups()"></div>
+<div id="drawer" class="drawer">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><img id="menuLogoImg" src="https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893" loading="lazy" style="width:50px;height:50px;border-radius:50%;border:2px solid #FFC700;object-fit:cover"><div><b style="background:linear-gradient(90deg,#FFC700,#FF8C00,#fff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:17px">MARKETING KINGDOM</b></div></div>
+<p style="font-size:12px;color:#E8D5FF">marketingkingdom.online</p>
+<a id="d-home" class="active" onclick="openPage('homePage','d-home')">🏠 Home</a>
+<a id="d-mall" onclick="openPage('mallPage','d-mall')">🛒 Products</a>
+<a id="d-team" onclick="openPage('teamPage','d-team')">👥 Our Team</a>
+<a id="d-ceo" onclick="openPage('ceoPage','d-ceo')">👑 President</a>
+<a id="d-contact" onclick="openPage('contactPage','d-contact')">📞 Contact / Help</a>
+<a href="https://wa.me/923108526104" target="_blank">💬 WhatsApp - 03108526104</a>
+<a onclick="openPage('registerPage')">📝 Register</a>
+<a onclick="openPage('loginPage')">🔑 Login</a></div>
+<div id="mainApp">
+<div class="page active" id="homePage">
+<div class="banner-box"><div class="banner-track" id="homeTrack"><div class="banner b1"><h2 id="banner1Title"></h2><p id="banner1Text"></p><button onclick="openPage('mallPage','d-mall')">SHOP NOW</button></div><div class="banner b2"><h2 id="banner2Title"></h2><p id="banner2Text"></p><button onclick="openPage('mallPage','d-mall')">SHOP NOW</button></div><div class="banner b3"><h2 id="banner3Title"></h2><p id="banner3Text"></p><button onclick="openPage('mallPage','d-mall')">SHOP NOW</button></div></div><button class="bannerBtn" style="left:8px" onclick="moveHomeBanner(-1)">‹</button><button class="bannerBtn" style="right:8px" onclick="moveHomeBanner(1)">›</button><div class="count" id="homeCount">1 / 3</div></div>
+<div class="dots" id="homeDots"><span class="active"></span><span></span><span></span></div>
+<div class="offer-details" id="detailsBox">
+  <div class="offer-left">
+    <div class="small">WELCOME TO</div>
+    <h2>Welcome<br><span>Marketing<br>Kingdom</span></h2>
+    <p>Learn, Earn and Grow - Complete Training, Team Support and Daily Growth Plan in One Place.</p>
+    <ul class="offer-list">
+      <li>Complete Training - Beginner to Pro</li>
+      <li>Daily Live Support + Team</li>
+      <li>Instant Joining - No Waiting</li>
+      <li>100% Trusted Platform</li>
+    </ul>
+    <div class="btn-row">
+      <button type="button" class="btn-reg" onclick="openPage('registerPage')">REGISTER</button>
+      <button type="button" class="btn-log" onclick="openPage('loginPage')">LOGIN</button>
+    </div>
+    <div style="text-align:center;font-size:11px;color:#E8D5FF;margin-top:9px">Register Now To Confirm Your Seat</div>
+  </div>
+  <div class="offer-right">
+    <img id="offerPic" src="https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047455" onclick="swingPic()">
+  </div>
+</div>
+<div class="countBox" id="homeCountBox"><b id="offerCountText">🔥 Offer</b><br><span style="font-size:12px" id="deliveryCountText">Delivery Offer</span><div class="countTimerRow"><div class="countTimerBox"><b id="cdDays">00</b><span>DAYS</span></div><div class="countTimerBox"><b id="cdHours">00</b><span>HOURS</span></div><div class="countTimerBox"><b id="cdMins">00</b><span>MINUTES</span></div><div class="countTimerBox"><b id="cdSecs">00</b><span>SECONDS</span></div></div><p id="countTimerText" style="font-size:11px;color:#FFE082;margin-top:6px">⏳ Baqi Waqt</p></div>
+<div class="card" style="padding:0;overflow:hidden"><div style="background:linear-gradient(90deg,#2A0A5E,#FF0080);padding:18px;color:#fff"><div style="display:flex;align-items:center;gap:12px"><img id="dashLogoImg" src="https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893" loading="lazy" style="width:56px;height:56px;border-radius:50%;border:2px solid #fff;object-fit:cover"><div><h2 style="color:#fff">Welcome To</h2><p style="color:#fff;font-size:13px">MARKETING KINGDOM</p></div></div></div><div style="padding:14px;text-align:center"><p style="font-size:14px;color:#E8D5FF">New Ho? Pehle Register Karo, Phir Login Karo</p><button class="btnGold" style="margin-top:10px" onclick="openPage('registerPage')">📝 Register - Yahan Website Par</button><button class="btnWhite" onclick="openPage('loginPage')">🔑 Login</button><button class="btnWhite" onclick="openPage('mallPage','d-mall')">🛒 Products Dekho</button></div></div>
+<div class="earnHero"><h2 style="color:#fff;margin:6px 0">EARNING</h2><p style="color:#fff;font-size:13px">After Delivery Only | 1 PV = 100 PKR | BV = Only Rank Point</p><p style="font-size:14px;margin-top:8px">Product PV + Plan PV + Base x Plan % = Total Earning</p><button class="btnWhite" style="width:auto;padding:10px 20px" onclick="openPage('mallPage','d-mall')">Products Dekho</button></div>
+<div style="padding:0 12px"><h3 style="font-size:16px">Products</h3></div>
+<div class="tabs" id="homeTabs"></div>
+<div class="prodGrid" id="homeProducts"></div><p id="homeEmpty" style="display:none;padding:16px;text-align:center">No Products</p>
+<div class="card presidentCard"><h3>👑 CEO / President</h3><img id="homePresidentImg" src="" style="display:none"><div id="homePresidentNoPic" style="width:120px;height:120px;border-radius:50%;border:3px solid #FFC700;background:#222;display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:40px">👑</div><h3 id="homePresidentName">Muhammad Muzamil Liaqat</h3><p id="homePresidentMsg" style="color:#E8D5FF"></p><p>WhatsApp: <b id="homePresidentWhats">03108526104</b></p><a id="homePresidentWA" class="btnWA" href="https://wa.me/923108526104" target="_blank">💬 WhatsApp Par Contact Karein</a></div>
+<div class="bottomLine"></div>
+</div>
+<div class="page" id="mallPage">
+<div class="banner-box"><div class="banner-track" id="mallTrack"><div class="banner b1"><h2 id="mallBanner1Title">PRODUCTS SALE</h2><p id="mallBanner1Text">Best Quality Products</p><button>SHOP NOW</button></div><div class="banner b2"><h2 id="mallBanner2Title">NEW ARRIVAL</h2><p id="mallBanner2Text">Eagle Collection</p><button>SHOP NOW</button></div><div class="banner b3"><h2 id="mallBanner3Title">FREE DELIVERY</h2><p id="mallBanner3Text">Advance Payment</p><button>SHOP NOW</button></div></div><button class="bannerBtn" style="left:8px" onclick="moveMallBanner(-1)">‹</button><button class="bannerBtn" style="right:8px" onclick="moveMallBanner(1)">›</button><div class="count" id="mallCount">1 / 3</div></div>
+<div class="dots" id="mallDots"><span class="active"></span><span></span><span></span></div>
+<div style="padding:10px 12px"><h3>Products</h3><input id="mallSearchInput" placeholder="Search Products..." oninput="searchMallProducts(this.value)" style="width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1px solid #ccc;color:#000"></div>
+<div class="catRow" id="catCirclesMall"></div>
+<div class="tabs" id="mallTabs"></div>
+<div class="prodGrid" id="mallProducts"></div><p id="mallEmpty" style="display:none;padding:16px">No Products Found</p>
+</div>
+<div class="page" id="teamPage"><div class="card"><h2>👥 Our Team</h2><p style="font-size:13px">MARKETING KINGDOM Team</p></div><div id="myTeamList"></div></div>
+<div class="page" id="ceoPage"><div class="card presidentCard"><h2>👑 President</h2><img id="presidentImg" src="" style="display:none"><div id="presidentNoPic" style="width:120px;height:120px;border-radius:50%;border:3px solid #FFC700;background:#222;display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:40px">👑</div><h3 id="presidentName">Muhammad Muzamil Liaqat</h3><p id="presidentMsg"></p><p>WhatsApp: <b id="presidentWhats">03108526104</b></p><p>Name: <b>Muhammad Muzamil Liaqat</b></p><a id="presidentWA" class="btnWA" href="https://wa.me/923108526104" target="_blank">💬 WhatsApp Par Contact Karein</a></div></div>
+<div class="page" id="contactPage"><div class="card"><h2>📞 Contact / Help</h2><p>Name: <b>Muhammad Muzamil Liaqat</b></p><p>WhatsApp: <b>03108526104</b></p><p>Website: <b>marketingkingdom.online</b></p><a class="btnWA" href="https://wa.me/923108526104?text=Assalam-o-Alaikum, Help Chahiye" target="_blank">💬 WhatsApp Par Message Karo</a><h3 style="margin-top:16px">✉️ Message Bhejo</h3><input id="contactName" placeholder="Apna Naam"><input id="contactMobile" placeholder="Apna Mobile"><textarea id="contactMsg" placeholder="Apna Message Likho..." rows="4"></textarea><button class="btnGold" onclick="sendContactMsg()">Send Message</button><p id="contactMsgStatus" style="color:#25D366;font-weight:900"></p></div></div>
+<div class="page" id="registerPage">
+<div class="card" style="text-align:center;padding:14px"><img src="https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893" style="width:60px;height:60px;border-radius:50%;border:2px solid #FFC700"><h3 style="margin-top:6px">MARKETING KINGDOM</h3><p style="font-size:13px;color:#E8D5FF">CEO: Muhammad Muzamil Liaqat</p><p style="font-size:13px;color:#E8D5FF">WhatsApp: 03108526104</p><p style="font-size:12px;color:#E8D5FF">marketingkingdom.online</p></div>
+<div class="card"><h2>📝 Register - Website Par Hi</h2><p style="font-size:13px;color:#E8D5FF">Basic Information Sari Yahan Bharo</p>
+<label>Full Name *</label><input id="regName" placeholder="Apna Pura Naam">
+<label>Mobile Number *</label><input id="regMobile" placeholder="0310xxxxxxx">
+<label>Address *</label><input id="regAddress" placeholder="Apna Mukamal Address Likho">
+<label>City *</label><input id="regCity" placeholder="Apna Shehar - Lahore, Karachi, Multan...">
+<label>Living - Rehte Kahan Ho? *</label>
+<select id="regLiving">
+<option value="">Select Karo - Hostel Ya Home?</option>
+<option>Home - Apne Ghar Me</option>
+<option>Hostel - Hostel Me Rehta Hoon</option>
+<option>Rent House - Kiraye Ke Ghar Me</option>
+<option>Relative Ke Ghar - Rishtedar Ke Ghar</option>
+<option>Shop / Dukan Par</option>
+<option>Other</option>
+</select>
+<label>Profession / Job *</label>
+<select id="regJob" onchange="toggleJobOther()">
+<option value="">Apni Job / Kaam Select Karo</option>
+<option>Student</option>
+<option>Teacher</option>
+<option>Shopkeeper / Dukan</option>
+<option>Businessman / Karobar</option>
+<option>Government Job</option>
+<option>Private Job</option>
+<option>Driver</option>
+<option>Labour / Mazdoor</option>
+<option>Farmer / Kisan</option>
+<option>Housewife / Ghar Ka Kaam</option>
+<option>Doctor / Nurse</option>
+<option>Engineer</option>
+<option>Police / Army / Forces</option>
+<option>Online Work / Freelancing</option>
+<option>Shop / Stall</option>
+<option>Tailor / Darzi</option>
+<option>Electrician</option>
+<option>Plumber</option>
+<option>Mechanic</option>
+<option>Jobless / Kaam Dhoond Raha Hoon</option>
+<option value="other">Other - Khud Likhna Hai</option>
+</select>
+<input id="regJobOther" placeholder="Apni Job Khud Likho - Misal: Tailor, Electrician..." style="display:none">
+<label>Password *</label><input id="regPass" type="password" placeholder="Password - Min 4 Characters">
+<label>Confirm Password *</label><input id="regPass2" type="password" placeholder="Dobara Password">
+<label>Referral / Invite Code *</label><input id="regRef" placeholder="Referral Code - Jis Ne Invite Kiya">
+<p id="refCheckMsg" style="font-size:13px;color:#25D366;font-weight:900"></p>
+<button class="btnGold" onclick="checkReferralCode()">Referral Code Check Karo</button>
+<button class="btnGold" style="margin-top:10px" onclick="doRegister()">Register Karo</button>
+<p id="regMsg" style="color:#ff9800;font-weight:900"></p>
+<p style="font-size:12px;color:#E8D5FF;margin-top:8px">Pehle Se Account Hai? <b style="color:#FFC700;cursor:pointer" onclick="openPage('loginPage')">Login Karo</b></p>
+</div></div>
+<div class="page" id="loginPage"><div class="card"><h2>🔑 Login</h2><p style="font-size:13px;color:#E8D5FF">Register Ke Baad Yahan Se Login Karo</p><input id="loginMobile" placeholder="0310xxxxxxx"><input id="loginPass" type="password" placeholder="Password"><button class="btnGold" onclick="goToUserLogin()">Login - User Page Par Jao</button><p style="font-size:12px;color:#E8D5FF;margin-top:10px">Account Nahi Hai? <b style="color:#FFC700;cursor:pointer" onclick="openPage('registerPage')">Yahan Register Karo</b></p></div></div>
+<footer><p>© MARKETING KINGDOM | CEO: Muhammad Muzamil Liaqat | WhatsApp: 03108526104</p></footer>
+</div>
+<div class="bottomBannerNav"><div onclick="openPage('homePage','d-home')"><span class="navIcon">🏠</span><span class="navLbl">Home</span></div><div onclick="openPage('mallPage','d-mall')"><span class="navIcon">🛒</span><span class="navLbl">Products</span></div><div onclick="openPage('teamPage','d-team')"><span class="navIcon">👥</span><span class="navLbl">Team</span></div><div onclick="openPage('registerPage')"><span class="navIcon">📝</span><span class="navLbl">Register</span></div></div>
+<script>
+var EAGLE_LOGO='https://res.cloudinary.com/ilh4v8xz/image/upload/f_auto,q_auto/1000047893';
+var SB_URL='https://zagobebzfbzmyxwhstie.supabase.co';
+var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InphZ29iZWJ6ZmJ6bXl4d2hzdGllIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODA3NzIsImV4cCI6MjExMjg1Njc3Mn0.FpGnM4eyXj4kpX9A9hWjIBpml7_8FeTJheK-NSOckLE';
+var MK_CLOUD={};var mallSearchQuery='';var mallTab='all';var hbIdx=0;var mbIdx=0;var pageStack=['homePage'];var _cloudBusy=false;
+function getJ(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function setJ(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function getUsers(){return getJ('mk_users',[])}
+function normMob(m){return String(m||'').replace(/[^0-9]/g,'')}
+function cleanName(n){var s=String(n||'').trim();s=s.replace(/^\*+Product Name\*+:\s*/i,'').replace(/^\*+Product Name\*+/i,'').replace(/^\*+/,'').replace(/\*+$/,'').trim();return s}
+function applyLogo(url){['topLogoImg','menuLogoImg','dashLogoImg'].forEach(function(id){var im=document.getElementById(id);if(im)im.src=EAGLE_LOGO})}
+function getProductImages(p){if(p.images&&p.images.length)return p.images;if(p.gallery&&p.gallery.length)return p.gallery;if(p.img)return [p.img];return []}
+function getLandingProducts(){var p=[];if(MK_CLOUD.products&&MK_CLOUD.products.length){p=MK_CLOUD.products}else{var lp=getJ('mk_products',[]);if(lp&&lp.length)p=lp}var seen={};var out=[];for(var i=0;i<p.length;i++){if(!p[i]||!p[i].name)continue;var origin=String(p[i].origin||'').toLowerCase().trim();if(origin==='china'||origin.indexOf('china')>=0)continue;if((p[i].active||'active')==='active'){var key=String(p[i].name).toLowerCase().trim()+'|'+p[i].price;if(seen[key])continue;seen[key]=1;out.push(p[i])}}return out}
+function getCategories(){var c=getJ('mk_categories',[]);if(c&&c.length)return c;if(MK_CLOUD.categories&&MK_CLOUD.categories.length)return MK_CLOUD.categories;return []}
+function catName(c){if(typeof c==='string')return c;return c.name||c.title||''}
+function catPic(c){if(typeof c==='object'&&c){return c.pic||c.img||c.image||c.photo||''}return ''}
+function isBagProd(p){var t=((p.name||'')+' '+(p.category||p.cat||'')+' '+(p.detail||'')).toLowerCase();return t.indexOf('bag')>=0}
+function isDressProd(p){var t=((p.name||'')+' '+(p.category||p.cat||'')+' '+(p.detail||'')).toLowerCase();return t.indexOf('dress')>=0||t.indexOf('shalwar')>=0||t.indexOf('kameez')>=0||t.indexOf('suit')>=0||t.indexOf('lawn')>=0||t.indexOf('frock')>=0||t.indexOf('abaya')>=0}
+function toggleDrawer(){var d=document.getElementById('drawer');if(d.classList.contains('open')){d.classList.remove('open');document.getElementById('overlay').classList.remove('show')}else{d.classList.add('open');document.getElementById('overlay').classList.add('show')}}
+function closeAllPopups(){var d=document.getElementById('drawer');if(d)d.classList.remove('open');var ov=document.getElementById('overlay');if(ov)ov.classList.remove('show')}
+function openPage(id,linkId,fromBack){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});var el=document.getElementById(id);if(el)el.classList.add('active');document.querySelectorAll('.drawer a').forEach(function(a){a.classList.remove('active')});if(linkId&&document.getElementById(linkId))document.getElementById(linkId).classList.add('active');document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show');if(!fromBack){pageStack.push(id);try{history.pushState({page:id},'','#'+id)}catch(e){}}var ma=document.getElementById('mainApp');if(ma)ma.scrollTop=0}
+function pad2(n){return n<10?'0'+n:''+n}
+function renderCategoryTabs(){var cats=getCategories();var baseTabs=['all','bags','dress'];var allTabs=[];for(var b=0;b<baseTabs.length;b++){if(allTabs.indexOf(baseTabs[b])<0)allTabs.push(baseTabs[b])}for(var c=0;c<cats.length;c++){var k=catName(cats[c]).toLowerCase().trim();if(k&&k!=='all'&&allTabs.indexOf(k)<0)allTabs.push(k)}var label={all:'All Products',bags:'Bags',dress:'Dressing'};function btnHTML(t){var txt=label[t]||(t.charAt(0).toUpperCase()+t.slice(1));return '<button class="'+(mallTab===t?'active':'')+'" onclick="setMallTab(\''+t+'\')">'+txt+'</button>'}var h='';for(var i=0;i<allTabs.length;i++)h+=btnHTML(allTabs[i]);var mt=document.getElementById('mallTabs');if(mt)mt.innerHTML=h;var ht=document.getElementById('homeTabs');if(ht)ht.innerHTML=h;renderCatCircles()}
+function setMallTab(t){mallTab=t;renderCategoryTabs();renderMallProducts();var mp=document.getElementById('mallPage');if(mp&&!mp.classList.contains('active')){openPage('mallPage','d-mall')}}
+function renderCatCircles(){var cats=getCategories();var html='';for(var i=0;i<cats.length;i++){var n=catName(cats[i]);var pic=catPic(cats[i]);var img=pic?pic:'https://via.placeholder.com/100x80/7C3AED/fff?text='+encodeURIComponent(n.substring(0,1));var k=n.toLowerCase();html+='<div class="catItem '+(mallTab===k?'active':'')+'" onclick="setMallTab(\''+k+'\')"><img src="'+img+'" loading="lazy"><div>'+n+'</div></div>'}var h=document.getElementById('catCirclesHome');if(h)h.innerHTML=html;var m=document.getElementById('catCirclesMall');if(m)m.innerHTML=html}
+function renderCounting(){var c=getJ('mk_counting',null);if(MK_CLOUD.counting)c=MK_CLOUD.counting;if(MK_CLOUD.timers&&MK_CLOUD.timers.All)c=MK_CLOUD.timers.All;if(!c)return;var o=document.getElementById('offerCountText');if(o)o.innerText='🔥 '+(c.offer||'Offer');var d=document.getElementById('deliveryCountText');if(d)d.innerText=c.delivery||'Delivery Offer'}
+function updateCountdown(){var c=getJ('mk_counting',null);if(MK_CLOUD.counting)c=MK_CLOUD.counting;if(MK_CLOUD.timers&&MK_CLOUD.timers.All)c=MK_CLOUD.timers.All;if(!c||!c.endTime)return;var left=c.endTime-Date.now();var dd=0,h=0,m=0,s=0,ended=false;if(left<=0)ended=true;else{dd=Math.floor(left/(24*60*60*1000));h=Math.floor((left%(24*60*60*1000))/(60*60*1000));m=Math.floor((left%(60*60*1000))/60000);s=Math.floor((left%60000)/1000)}function set(id,val){var e=document.getElementById(id);if(e)e.innerText=pad2(val)}set('cdDays',dd);set('cdHours',h);set('cdMins',m);set('cdSecs',s);var t=document.getElementById('countTimerText');if(t)t.innerText=ended?'⏳ Offer Khatam Ho Gayi':'⏳ Offer Khatam Hone Me Baqi Waqt'}
+setInterval(updateCountdown,1000);updateCountdown();
+function renderPresident(){var ceo=getJ('mk_ceo',null);if(MK_CLOUD.ceo)ceo=MK_CLOUD.ceo;var name=(ceo&&ceo.name)||'Muhammad Muzamil Liaqat';var msg=(ceo&&ceo.msg)||'';var pic=(ceo&&ceo.pic)||'';var whats=(ceo&&ceo.whats)||'03108526104';document.getElementById('presidentName').innerText=name;document.getElementById('presidentMsg').innerText=msg;document.getElementById('presidentWhats').innerText=whats;document.getElementById('homePresidentName').innerText=name;document.getElementById('homePresidentMsg').innerText=msg;document.getElementById('homePresidentWhats').innerText=whats;var waNum=String(whats).replace(/[^0-9]/g,'');if(waNum.indexOf('92')!==0&&waNum.length===11)waNum='92'+waNum.substring(1);var hpWA=document.getElementById('homePresidentWA');if(hpWA)hpWA.href='https://wa.me/'+waNum;var pWA=document.getElementById('presidentWA');if(pWA)pWA.href='https://wa.me/'+waNum;var hp=document.getElementById('homePresidentImg');var hnp=document.getElementById('homePresidentNoPic');var pp=document.getElementById('presidentImg');var pnp=document.getElementById('presidentNoPic');if(pic){if(hp){hp.src=pic;hp.style.display='block'}if(hnp)hnp.style.display='none';if(pp){pp.src=pic;pp.style.display='block'}if(pnp)pnp.style.display='none'}else{if(hp)hp.style.display='none';if(hnp)hnp.style.display='flex';if(pp)pp.style.display='none';if(pnp)pnp.style.display='flex'}}
+function renderTopLogo(){applyLogo(EAGLE_LOGO)}
+function renderBanner(){
+  var bans=getJ('mk_banners',[]);
+  if(MK_CLOUD.banners&&MK_CLOUD.banners.length) bans=MK_CLOUD.banners;
+  var single=getJ('mk_banner',null);
+  if(MK_CLOUD.banner) single=MK_CLOUD.banner;
+  function setTxt(id,v){var e=document.getElementById(id);if(e)e.innerText=v||'';}
+  if(bans&&bans.length>0){
+    setTxt('banner1Title',bans[0].title||bans[0].t1||'');
+    setTxt('banner1Text',bans[0].text||bans[0].x1||'');
+    setTxt('banner2Title',bans[1]?(bans[1].title||bans[1].t1||''):'');
+    setTxt('banner2Text',bans[1]?(bans[1].text||bans[1].x1||''):'');
+    setTxt('banner3Title',bans[2]?(bans[2].title||bans[2].t1||''):'');
+    setTxt('banner3Text',bans[2]?(bans[2].text||bans[2].x1||''):'');
+    return;
+  }
+  if(single){
+    setTxt('banner1Title',single.t1||single.title||'');
+    setTxt('banner1Text',single.x1||single.text||'');
+    setTxt('banner2Title',single.t2||'');
+    setTxt('banner2Text',single.x2||'');
+    setTxt('banner3Title',single.t3||'');
+    setTxt('banner3Text',single.x3||'');
+    return;
+  }
+  setTxt('banner1Title','');setTxt('banner1Text','');
+  setTxt('banner2Title','');setTxt('banner2Text','');
+  setTxt('banner3Title','');setTxt('banner3Text','');
+  }
+function productCardHTML(p){var imgs=getProductImages(p);var imgSrc=imgs[0]||'';var h='<div class="prod">';if(imgSrc){h+='<img src="'+imgSrc+'" loading="lazy" onclick="openPage(\'registerPage\')">'}else{h+='<div style="height:110px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7A00FF,#FF0080);font-size:12px;padding:6px;color:#fff">'+cleanName(p.name)+'</div>'}h+='<b>'+cleanName(p.name)+'</b><span class="pr">PKR '+p.price+'</span><span style="font-size:12px;color:#E8D5FF">BV '+(p.bv||0)+' | PV '+(p.pv||0)+'<br>Base PKR '+(p.base||0)+'</span><span style="font-size:12px;color:#FFC700;font-weight:900;margin-top:auto;padding-bottom:4px" onclick="openPage(\'registerPage\')">▼ Register Kar Ke Order Karo</span></div>';return h}
+function searchMallProducts(q){mallSearchQuery=(q||'').toLowerCase().trim();renderMallProducts()}
+function renderMallProducts(){var all=getLandingProducts();var prods=[];for(var i=0;i<all.length;i++){if(mallSearchQuery&&(cleanName(all[i].name)||'').toLowerCase().indexOf(mallSearchQuery)<0)continue;if(mallTab&&mallTab!=='all'){if(mallTab==='bags'&&!isBagProd(all[i]))continue;if(mallTab==='dress'&&!isDressProd(all[i]))continue;if(mallTab!=='bags'&&mallTab!=='dress'){var cs=((all[i].category||all[i].cat||'')+'').toLowerCase();if(cs&&cs!=='all'&&cs.indexOf(mallTab)<0)continue}}prods.push(all[i])}var html='';for(var j=0;j<prods.length;j++)html+=productCardHTML(prods[j]);var el=document.getElementById('mallProducts');if(el)el.innerHTML=html;var emp=document.getElementById('mallEmpty');if(emp)emp.style.display=prods.length?'none':'block';var homeEl=document.getElementById('homeProducts');if(homeEl)homeEl.innerHTML=html;var he=document.getElementById('homeEmpty');if(he)he.style.display=prods.length?'none':'block'}
+function renderOurTeam(){var team=getJ('mk_our_team',[]);if(MK_CLOUD.our_team)team=MK_CLOUD.our_team;var html='';for(var i=0;i<team.length;i++){var t=team[i];html+='<div class="teamChainCard"><div class="teamCircle">'+(t.pic?'<img src="'+t.pic+'">':'👤')+'</div><h3 style="margin-top:8px">'+t.name+'</h3><p style="color:#FFC700;font-weight:900">'+(t.post||'')+'</p><p style="font-size:13px;color:#E8D5FF">'+(t.detail||'')+'</p></div>';}var el=document.getElementById('myTeamList');if(el)el.innerHTML=html||'<p style="padding:16px;text-align:center">Team Jaldi Update Hogi</p>'}
+function findUserByIcode(code){var u=getUsers();for(var i=0;i<u.length;i++){if(String(u[i].icode||'').toUpperCase()===String(code||'').toUpperCase().trim())return u[i]}return null}
+function toggleJobOther(){var j=document.getElementById('regJob').value;var o=document.getElementById('regJobOther');if(j==='other'){o.style.display='block'}else{o.style.display='none'}}
+function checkReferralCode(){var code=document.getElementById('regRef').value.trim();var msg=document.getElementById('refCheckMsg');if(!code){msg.style.color='#ff9800';msg.innerText='Referral Code Likho';return false}var u=findUserByIcode(code);if(!u){msg.style.color='#ff5252';msg.innerText='❌ Galat Referral Code - Kisi Sahi Code Se Register Karo';return false}msg.style.color='#25D366';msg.innerText='✅ Sahi Hai - Referrer: '+u.name;return true}
+function doRegister(){var name=document.getElementById('regName').value.trim();var mob=document.getElementById('regMobile').value.trim();var address=document.getElementById('regAddress').value.trim();var city=document.getElementById('regCity').value.trim();var living=document.getElementById('regLiving').value;var jobSel=document.getElementById('regJob').value;var jobOther=document.getElementById('regJobOther').value.trim();var job=jobSel==='other'?jobOther:jobSel;var pass=document.getElementById('regPass').value;var pass2=document.getElementById('regPass2').value;var ref=document.getElementById('regRef').value.trim();var msg=document.getElementById('regMsg');if(!name||!mob||!address||!city||!living||!job||!pass||!pass2||!ref){msg.innerText='Sari Information Bharo - Naam, Mobile, Address, City, Living, Job, Password, Referral Code';return}if(pass.length<4){msg.innerText='Password Min 4 Characters Hona Chahiye';return}if(pass!==pass2){msg.innerText='Password Match Nahi Ho Raha';return}if(normMob(mob).length<10){msg.innerText='Sahi Mobile Number Likho';return}var users=getUsers();for(var i=0;i<users.length;i++){if(normMob(users[i].mobile)===normMob(mob)){msg.innerText='❌ Ye Number Pehle Se Register Hai - Login Karo, Dobara Register Nahi Hoga';return}}var refUser=findUserByIcode(ref);if(!refUser){msg.innerText='❌ Referral Code Galat Hai - Sahi Code Lagao';return}var icode='MK'+Math.floor(1000+Math.random()*9000);while(findUserByIcode(icode)){icode='MK'+Math.floor(1000+Math.random()*9000)}var newUser={name:name,mobile:mob,address:address,city:city,living:living,job:job,pass:pass,icode:icode,referrer:ref.toUpperCase(),balance:0,totalBV:0,totalPV:0,teamEarning:0,productEarning:0,rankEarning:0,pvEarning:0,rank:'-',activePlan:'',dp:'',bg:''};users.push(newUser);setJ('mk_users',users);localStorage.setItem('mk_current',JSON.stringify(newUser));cloudSaveUsers(users);msg.style.color='#25D366';msg.innerText='✅ Register Ho Gaya - Apna Code: '+icode+' - Ab Login Karo';alert('Register Ho Gaya - Apna Code: '+icode);openPage('loginPage');document.getElementById('loginMobile').value=mob;document.getElementById('loginPass').value=pass}
+function goToUserLogin(){var mob=document.getElementById('loginMobile').value.trim();var pass=document.getElementById('loginPass').value;if(!mob||!pass){alert('Mobile + Password Likho');return}localStorage.setItem('mk_pending_login',JSON.stringify({mobile:mob,pass:pass}));window.location.href='user.html'}
+function sendContactMsg(){var n=document.getElementById('contactName').value.trim();var mo=document.getElementById('contactMobile').value.trim();var t=document.getElementById('contactMsg').value.trim();if(!n||!mo||!t){alert('Naam, Mobile, Message Sab Likho');return}var all=getJ('mk_msgs',[]);all.push({mobile:mo,from:'Landing Visitor',name:n,text:t,time:new Date().toLocaleString(),read:false});setJ('mk_msgs',all);cloudSaveMsgs(all);document.getElementById('contactMsgStatus').innerText='✅ Message Send Ho Gaya';document.getElementById('contactName').value='';document.getElementById('contactMobile').value='';document.getElementById('contactMsg').value=''}
+function moveHomeBanner(dir){hbIdx+=dir;if(hbIdx<0)hbIdx=2;if(hbIdx>2)hbIdx=0;document.getElementById('homeTrack').style.transform='translateX(-'+(hbIdx*33.333)+'%)';document.getElementById('homeCount').innerText=(hbIdx+1)+' / 3';var dots=document.querySelectorAll('#homeDots span');dots.forEach(function(d,i){d.className=i===hbIdx?'active':''})}
+function moveMallBanner(dir){mbIdx+=dir;if(mbIdx<0)mbIdx=2;if(mbIdx>2)mbIdx=0;document.getElementById('mallTrack').style.transform='translateX(-'+(mbIdx*33.333)+'%)';document.getElementById('mallCount').innerText=(mbIdx+1)+' / 3';var dots=document.querySelectorAll('#mallDots span');dots.forEach(function(d,i){d.className=i===mbIdx?'active':''})}
+function renderAll(){renderCounting();renderPresident();renderTopLogo();renderBanner();renderCategoryTabs();renderMallProducts();renderOurTeam()}
+function cloudSaveMerge(patch){if(_cloudBusy)return;_cloudBusy=true;fetch(SB_URL+'/rest/v1/mk_data?id=eq.1&select=data',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}}).then(function(r){return r.json()}).then(function(j){var old={};try{if(j&&j[0]&&j[0].data)old=typeof j[0].data==='string'?JSON.parse(j[0].data):j[0].data}catch(e){}for(var k in patch)old[k]=patch[k];return fetch(SB_URL+'/rest/v1/mk_data?id=eq.1',{method:'PATCH',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({data:JSON.stringify(old)})})}).catch(function(){}).finally(function(){setTimeout(function(){_cloudBusy=false},500);});}
+function cloudSaveUsers(users){cloudSaveMerge({users:users})}
+function cloudSaveMsgs(msgs){cloudSaveMerge({msgs:msgs})}
+function cloudLoad(){return fetch(SB_URL+'/rest/v1/mk_data?id=eq.1&select=data',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}}).then(function(r){return r.json()}).then(function(j){if(j&&j[0]&&j[0].data){var d=typeof j[0].data==='string'?JSON.parse(j[0].data):j[0].data;MK_CLOUD=d;if(d.users)setJ('mk_users',d.users);if(d.products)setJ('mk_products',d.products);if(d.orders)setJ('mk_orders',d.orders);if(d.deposits)setJ('mk_deposits',d.deposits);if(d.withdraws)setJ('mk_withdraws',d.withdraws);if(d.withdrawals)setJ('mk_withdraws',d.withdrawals);if(d.plans)setJ('mk_plans',d.plans);if(d.categories)setJ('mk_categories',d.categories);if(d.ranks)setJ('mk_ranks',d.ranks);if(d.counting)setJ('mk_counting',d.counting);if(d.timers){setJ('mk_timers',d.timers);if(d.timers.All)setJ('mk_counting',d.timers.All);}if(d.msgs)setJ('mk_msgs',d.msgs);if(d.notifications)setJ('mk_notifications',d.notifications);if(d.ceo)setJ('mk_ceo',d.ceo);if(d.president)setJ('mk_ceo',d.president);if(d.banner)setJ('mk_banner',d.banner);if(d.banners){setJ('mk_banner',d.banners[0]||d.banner);setJ('mk_banners',d.banners);}if(d.our_team)setJ('mk_our_team',d.our_team);if(d.logo)setJ('mk_logo',d.logo);if(d.notices)setJ('mk_notices',d.notices);if(d.notice)setJ('mk_notice',d.notice);if(d.extraNotices)setJ('mk_extraNotices',d.extraNotices);if(d.customBlocks){setJ('mk_customBlocks',d.customBlocks);setJ('mk_blocks',d.customBlocks);}if(d.controls)setJ('mk_controls',d.controls);if(d.settings)setJ('mk_settings',d.settings);if(d.miniPages)setJ('mk_miniPages',d.miniPages);if(d.depositAccounts)setJ('mk_depositAccounts',d.depositAccounts);if(d.pay_methods){setJ('mk_depositAccounts',d.pay_methods);setJ('mk_pay_methods',d.pay_methods);}var _cs=d.song||d.music||d.audio||(d.settings&&(d.settings.song||d.settings.music));if(_cs){try{localStorage.setItem('mk_song',typeof _cs==='string'?_cs:(_cs.url||_cs.src||''))}catch(e){}}applyCloudSong();renderAll();return true}return false}).catch(function(){return false})}setInterval(function(){cloudLoad()},15000);
+var musicOn=false, audioCtx=null, _userPausedSong=false, _activeSongSrc='';
+function getCloudSongUrl(){try{var c=window.MK_CLOUD||{};var raw=c.song||c.music||c.audio||(c.settings&&(c.settings.song||c.settings.music))||localStorage.getItem('mk_song')||'';if(typeof raw==='object'&&raw)raw=raw.url||raw.src||raw.link||'';raw=String(raw||'').trim();if(raw&&(raw.indexOf('http')===0||raw.indexOf('/')===0||raw.indexOf('data:audio')===0))return raw;}catch(e){}return 'https://files.catbox.moe/3t3toh.mp3';}
+function applyCloudSong(){var m=document.getElementById('smoothMusic');if(!m)return;var url=getCloudSongUrl();if(!url||url===_activeSongSrc)return;_activeSongSrc=url;var wasPlaying=!m.paused&&musicOn;var s=m.querySelector('source');if(s){s.src=url;}m.src=url;try{m.load();}catch(e){}if(wasPlaying&&!_userPausedSong){autoSong(true);}}
+function playClick(){try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();var t=audioCtx.currentTime;var o1=audioCtx.createOscillator();var g1=audioCtx.createGain();o1.connect(g1);g1.connect(audioCtx.destination);o1.type='sine';o1.frequency.setValueAtTime(180,t);o1.frequency.exponentialRampToValueAtTime(50,t+0.18);g1.gain.setValueAtTime(0.5,t);g1.gain.exponentialRampToValueAtTime(0.001,t+0.2);o1.start(t);o1.stop(t+0.21);}catch(e){}}
+function fireworkBlast(){var box=document.getElementById('fireBox');if(!box)return;var colors=['#FFC700','#FF0080','#fff','#00E5FF','#FF8C00'];for(var i=0;i<24;i++){var f=document.createElement('div');f.className='firework';f.style.background=colors[i%5];f.style.left=(30+Math.random()*40)+'%';f.style.top=(20+Math.random()*30)+'%';f.style.transition='all 0.8s ease-out';box.appendChild(f);(function(el){setTimeout(function(){var ang=Math.random()*Math.PI*2;var dist=60+Math.random()*90;el.style.transform='translate('+Math.cos(ang)*dist+'px,'+Math.sin(ang)*dist+'px) scale(0)';el.style.opacity='0';},30);setTimeout(function(){el.remove();},900);})(f);}}
+function swingPic(){playClick();var p=document.getElementById('offerPic');if(!p)return;p.classList.remove('swing');void p.offsetWidth;p.classList.add('swing');}
+function autoSong(force){var m=document.getElementById('smoothMusic');if(!m)return;if(_userPausedSong&&!force)return;applyCloudSong();m.volume=0.8;m.muted=false;var pr=m.play();if(pr)pr.then(function(){musicOn=true;var mn=document.getElementById('musicNote');if(mn){mn.innerText='Music • Tap To Pause';mn.classList.add('show');}}).catch(function(){musicOn=false;});}
+function startSmooth(){_userPausedSong=false;autoSong(true);}
+function toggleSmooth(){playClick();var m=document.getElementById('smoothMusic');if(!musicOn||m.paused){_userPausedSong=false;autoSong(true);}else{_userPausedSong=true;m.pause();musicOn=false;var mn=document.getElementById('musicNote');if(mn)mn.innerText='Music • Tap To Play';}}
+function startLandingLoading(){
+  var pct=0;var bar=document.getElementById('loadBar');var bigPct=document.getElementById('loadBigPct');var funLine=document.getElementById('loadFunLine');var dots=document.getElementById('loadDots');
+  var funLines=['Kingdom Khul Raha Hai...','Coins Gir Rahe Hain...','Crown Polish Ho Raha Hai...','Members Aa Rahe Hain...','BOOM! Ready Hai!'];
+  var loadTimer=setInterval(function(){
+    pct+=5;if(pct>=100)pct=100;
+    bar.style.width=pct+'%';bigPct.innerText=pct+'%';
+    var idx=Math.floor(pct/20);if(idx>4)idx=4;funLine.innerText=funLines[idx];
+    if(pct<33)dots.innerText='● ○ ○';else if(pct<66)dots.innerText='● ● ○';else dots.innerText='● ● ●';
+    if(pct===50){fireworkBlast();}
+    if(pct>=100){clearInterval(loadTimer);setTimeout(function(){var op=document.getElementById('opening');op.classList.add('blast');var fl=document.getElementById('blastFlash');fl.classList.add('go');fireworkBlast();playClick();funLine.innerText='BOOM! Welcome!';setTimeout(function(){op.classList.add('hide');document.getElementById('musicNote').classList.add('show');autoSong();},650);},300);}
+  },65);
+}
+(function(){var bg=document.getElementById('stars');for(var i=0;i<30;i++){var s=document.createElement('div');s.className='star';var sz=1.5+Math.random()*2;s.style.width=sz+'px';s.style.height=sz+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*1.5)+'s';bg.appendChild(s);}for(var k=0;k<4;k++){var sh=document.createElement('div');sh.className='shoot';sh.style.left=(20+Math.random()*70)+'%';sh.style.top=(2+Math.random()*20)+'%';sh.style.animationDelay=(k*0.7)+'s';bg.appendChild(sh);}for(var j=0;j<5;j++){var c=document.createElement('div');c.className='coin2';c.style.left=(Math.random()*100)+'%';c.style.animationDuration=(4+Math.random()*2)+'s';c.style.animationDelay=(Math.random()*2)+'s';var u=document.createElement('div');u.className='coin2-in';u.innerText=(j%2?'PKR':'MK');c.appendChild(u);bg.appendChild(c);}})();
+window.addEventListener('load',function(){var ref=new URLSearchParams(location.search).get('ref');if(ref){var r=document.getElementById('regRef');if(r)r.value=ref;openPage('registerPage')}renderAll();cloudLoad().then(function(){renderAll()});applyCloudSong();startLandingLoading();autoSong();setTimeout(autoSong,100);setTimeout(autoSong,500);setTimeout(autoSong,1200);setInterval(function(){var m=document.getElementById('smoothMusic');if(m&&m.paused&&!_userPausedSong)autoSong();},1000);});
+document.addEventListener('click',function(e){if(!e.target.closest('#musicNote')&&!_userPausedSong)autoSong();},{passive:true});
+document.addEventListener('touchstart',function(e){if(!e.target.closest('#musicNote')&&!_userPausedSong)autoSong();},{passive:true});
+window.addEventListener('popstate',function(e){if(e.state&&e.state.page&&document.getElementById(e.state.page))openPage(e.state.page,null,true)});
+
+window.renderBanner = function(){
+  var bans = [];
+  try{ bans = JSON.parse(localStorage.getItem('mk_banners')||'[]'); }catch(e){}
+  if(window.MK_CLOUD && MK_CLOUD.banners && MK_CLOUD.banners.length) bans = MK_CLOUD.banners;
+  for(var k=0;k<3;k++){
+    var b = bans[k]||{};
+    var pic = b.pic || b.image || (b.pics && b.pics[0]) || '';
+    if(typeof pic==='object') pic = pic.url || pic.src || pic.link || '';
+    var place = (b.placement||b.place||'all')+'';
+    place = place.toLowerCase();
+    var showHome = true, showMall = true;
+    if(place.indexOf('landing')>=0){ showHome=true; showMall=false; }
+    if(place.indexOf('product')>=0 || place.indexOf('mall')>=0){ showHome=false; showMall=true; }
+    if(place.indexOf('all')>=0 || place.indexOf('both')>=0){ showHome=true; showMall=true; }
+    if(showHome){
+      var el = document.querySelectorAll('#homeTrack .banner')[k];
+      if(el && pic){
+        el.style.setProperty('background-image','url('+pic+')','important');
+        el.style.setProperty('background-size','cover','important');
+        el.style.setProperty('background-position','center','important');
+      }
+    }
+    if(showMall){
+      var el2 = document.querySelectorAll('#mallTrack .banner')[k];
+      if(el2 && pic){
+        el2.style.setProperty('background-image','url('+pic+')','important');
+        el2.style.setProperty('background-size','cover','important');
+        el2.style.setProperty('background-position','center','important');
+      }
+    }
+  }
+};
+
+</script></body></html>
