@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MARKETING KINGDOM — Admin Control Panel</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:linear-gradient(180deg,#160536,#2A0A5E 40%,#4A00A8);color:#fff;min-height:100vh;padding-bottom:40px}
+header{position:sticky;top:0;z-index:100;background:rgba(22,5,54,.95);border-bottom:1px solid rgba(255,199,0,.35);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:17px;color:#FFC700}
+.statusPill{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.wrap{max-width:1100px;margin:16px auto;padding:0 12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}
+.tabs button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;padding:9px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;font-weight:700}
+.tabs button.active{background:linear-gradient(90deg,#FFC700,#FF8C00);color:#000;border-color:transparent}
+.panel{display:none}.panel.active{display:block}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;color:#FFC700;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+label{display:block;font-size:12px;color:#E8D5FF;margin:8px 0 4px;font-weight:700}
+input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#12032b;color:#fff}
+button.btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:800}
+.btnGold{background:linear-gradient(90deg,#FFC700,#FF8C00);color:#000}
+.btnGreen{background:#25D366;color:#000}
+.btnRed{background:#ff4d6d;color:#fff}
+.btnGhost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.rowActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{border-bottom:1px solid rgba(255,255,255,.14);padding:8px;text-align:left;vertical-align:top}
+th{color:#FFC700}
+.lockBox{max-width:420px;margin:60px auto}
+.muted{font-size:12px;color:#d9c7ff;line-height:1.5}
+.toast{position:fixed;bottom:16px;right:16px;background:#111;color:#FFC700;border:1px solid #FFC700;padding:10px 14px;border-radius:10px;z-index:9999;display:none;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <h1>👑 MARKETING KINGDOM — ADMIN</h1>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <span class="statusPill" id="cloudStatus">Cloud: Idle</span>
+    <button class="btn btnGhost" onclick="pullFromCloud(true)">↻ Sync Cloud</button>
+    <button class="btn btnGold" onclick="pushToCloud(true)">☁ Save & Publish</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="card lockBox" id="lockCard">
+    <h2>Admin Unlock</h2>
+    <p class="muted">Apna Admin PIN enter karein (default: <b>1234</b> — Settings tab mein change kar sakte hain).</p>
+    <label>Admin PIN</label>
+    <input type="password" id="adminPinInput" placeholder="Enter PIN">
+    <div class="rowActions">
+      <button class="btn btnGold" onclick="unlockAdmin()">Unlock Panel</button>
+    </div>
+  </div>
+
+  <div id="adminApp" style="display:none">
+    <div class="tabs" id="adminTabs">
+      <button class="active" onclick="switchTab('indexTab',this)">🏠 Index / Landing</button>
+      <button onclick="switchTab('productsTab',this)">🛒 Products & Cats</button>
+      <button onclick="switchTab('usersTab',this)">👥 Users & Balances</button>
+      <button onclick="switchTab('ordersTab',this)">📦 Orders / Deposits / Withdraws</button>
+      <button onclick="switchTab('teamTab',this)">👑 CEO & Team</button>
+      <button onclick="switchTab('msgsTab',this)">✉️ Messages</button>
+      <button onclick="switchTab('cloudTab',this)">⚙ Cloud & Backup</button>
+    </div>
+
+    <!-- INDEX / LANDING -->
+    <div class="panel active" id="indexTab">
+      <div class="card">
+        <h2>Banners (Home & Mall)</h2>
+        <div class="grid2">
+          <div>
+            <label>Banner 1 Title</label><input id="b1t">
+            <label>Banner 1 Text</label><input id="b1x">
+            <label>Banner 1 Image URL</label><input id="b1p">
+          </div>
+          <div>
+            <label>Banner 2 Title</label><input id="b2t">
+            <label>Banner 2 Text</label><input id="b2x">
+            <label>Banner 2 Image URL</label><input id="b2p">
+          </div>
+          <div>
+            <label>Banner 3 Title</label><input id="b3t">
+            <label>Banner 3 Text</label><input id="b3x">
+            <label>Banner 3 Image URL</label><input id="b3p">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Offer Countdown Timer</h2>
+        <div class="grid2">
+          <div><label>Offer Label</label><input id="cntOffer" placeholder="Offer"></div>
+          <div><label>Delivery Label</label><input id="cntDelivery" placeholder="Delivery Offer"></div>
+          <div><label>End Date & Time</label><input type="datetime-local" id="cntEnd"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS & CATEGORIES -->
+    <div class="panel" id="productsTab">
+      <div class="card">
+        <h2>Add / Update Product</h2>
+        <div class="grid2">
+          <div><label>Product Name</label><input id="pName"></div>
+          <div><label>Price (PKR)</label><input type="number" id="pPrice"></div>
+          <div><label>Category</label><input id="pCat" placeholder="Bags, Dressing..."></div>
+          <div><label>Image URL</label><input id="pImg" placeholder="https://..."></div>
+          <div><label>BV</label><input type="number" id="pBv" value="0"></div>
+          <div><label>PV</label><input type="number" id="pPv" value="0"></div>
+          <div><label>Base (PKR)</label><input type="number" id="pBase" value="0"></div>
+          <div><label>Status</label><select id="pActive"><option value="active">active</option><option value="inactive">inactive</option></select></div>
+        </div>
+        <div class="rowActions">
+          <button class="btn btnGold" onclick="addProduct()">+ Add Product</button>
+        </div>
+        <div style="overflow-x:auto"><table id="prodTable"></table></div>
+      </div>
+
+      <div class="card">
+        <h2>Categories</h2>
+        <div class="grid2">
+          <div><label>Category Name</label><input id="cName"></div>
+          <div><label>Category Image URL</label><input id="cPic"></div>
+        </div>
+        <div class="rowActions"><button class="btn btnGold" onclick="addCategory()">+ Add Category</button></div>
+        <div style="overflow-x:auto"><table id="catTable"></table></div>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div class="panel" id="usersTab">
+      <div class="card">
+        <h2>Users Control (Balance, Rank, Plan, Referral Code)</h2>
+        <input id="userSearch" placeholder="Search by name, mobile, code..." oninput="renderUsersTable()">
+        <div style="overflow-x:auto"><table id="usersTable"></table></div>
+      </div>
+    </div>
+
+    <!-- ORDERS / DEPOSITS / WITHDRAWS -->
+    <div class="panel" id="ordersTab">
+      <div class="card">
+        <h2>Orders</h2>
+        <div style="overflow-x:auto"><table id="ordersTable"></table></div>
+      </div>
+      <div class="card">
+        <h2>Deposits</h2>
+        <div style="overflow-x:auto"><table id="depositsTable"></table></div>
+      </div>
+      <div class="card">
+        <h2>Withdrawals</h2>
+        <div style="overflow-x:auto"><table id="withdrawsTable"></table></div>
+      </div>
+    </div>
+
+    <!-- CEO & TEAM -->
+    <div class="panel" id="teamTab">
+      <div class="card">
+        <h2>CEO / President Settings</h2>
+        <div class="grid2">
+          <div><label>Name</label><input id="ceoName"></div>
+          <div><label>WhatsApp</label><input id="ceoWhats"></div>
+          <div><label>Photo URL</label><input id="ceoPic"></div>
+          <div><label>Message</label><input id="ceoMsg"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Our Team Members</h2>
+        <div class="grid2">
+          <div><label>Name</label><input id="tName"></div>
+          <div><label>Post</label><input id="tPost"></div>
+          <div><label>Photo URL</label><input id="tPic"></div>
+          <div><label>Detail</label><input id="tDetail"></div>
+        </div>
+        <div class="rowActions"><button class="btn btnGold" onclick="addTeamMember()">+ Add Member</button></div>
+        <div style="overflow-x:auto"><table id="teamTable"></table></div>
+      </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="panel" id="msgsTab">
+      <div class="card">
+        <h2>Visitor & User Messages</h2>
+        <div style="overflow-x:auto"><table id="msgsTable"></table></div>
+      </div>
+    </div>
+
+    <!-- CLOUD & BACKUP -->
+    <div class="panel" id="cloudTab">
+      <div class="card">
+        <h2>Supabase Connection & Admin PIN</h2>
+        <label>Supabase URL</label><input id="sbUrl">
+        <label>Supabase Anon Key</label><input id="sbKey">
+        <label>New Admin PIN</label><input id="newAdminPin" placeholder="Leave blank to keep">
+        <div class="rowActions">
+          <button class="btn btnGold" onclick="saveConfig()">Save Config</button>
+          <button class="btn btnGhost" onclick="exportJson()">Export JSON Backup</button>
+          <button class="btn btnGhost" onclick="document.getElementById('importFile').click()">Import JSON</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJson(event)">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_SB_URL = 'https://zagobebzfbzmyxwhstie.supabase.co';
+const DEFAULT_SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InphZ29iZWJ6ZmJ6bXl4d2hzdGllIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODA3NzIsImV4cCI6MjExMjg1Njc3Mn0.FpGnM4eyXj4kpX9A9hWjIBpml7_8FeTJheK-NSOckLE';
+
+let DB = {
+  users: [], products: [], categories: [], orders: [], deposits: [], withdraws: [],
+  banners: [{},{},{}], counting: {offer:'Offer',delivery:'Delivery Offer',endTime:0},
+  ceo: {name:'Muhammad Muzamil Liaqat',whats:'03108526104',pic:'',msg:''},
+  our_team: [], msgs: []
+};
+
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window._tt);
+  window._tt = setTimeout(()=>el.style.display='none', 2400);
+}
+
+function getPin(){ return localStorage.getItem('mk_admin_pin') || '1234'; }
+function getSbUrl(){ return localStorage.getItem('mk_sb_url') || DEFAULT_SB_URL; }
+function getSbKey(){ return localStorage.getItem('mk_sb_key') || DEFAULT_SB_KEY; }
+
+function unlockAdmin(){
+  const v = document.getElementById('adminPinInput').value.trim();
+  if(v !== getPin()){ toast('Wrong PIN'); return; }
+  document.getElementById('lockCard').style.display = 'none';
+  document.getElementById('adminApp').style.display = 'block';
+  document.getElementById('sbUrl').value = getSbUrl();
+  document.getElementById('sbKey').value = getSbKey();
+  pullFromCloud(false);
+}
+
+function switchTab(id, btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+function collectFormIntoDB(){
+  DB.banners = [
+    {title:b1t.value, text:b1x.value, pic:b1p.value},
+    {title:b2t.value, text:b2x.value, pic:b2p.value},
+    {title:b3t.value, text:b3x.value, pic:b3p.value}
+  ];
+  const endVal = cntEnd.value ? new Date(cntEnd.value).getTime() : (DB.counting?.endTime || 0);
+  DB.counting = {offer:cntOffer.value||'Offer', delivery:cntDelivery.value||'Delivery Offer', endTime:endVal};
+  DB.ceo = {name:ceoName.value, whats:ceoWhats.value, pic:ceoPic.value, msg:ceoMsg.value};
+}
+
+function fillFormFromDB(){
+  const bs = DB.banners || [];
+  b1t.value = bs[0]?.title||''; b1x.value = bs[0]?.text||''; b1p.value = bs[0]?.pic||'';
+  b2t.value = bs[1]?.title||''; b2x.value = bs[1]?.text||''; b2p.value = bs[1]?.pic||'';
+  b3t.value = bs[2]?.title||''; b3x.value = bs[2]?.text||''; b3p.value = bs[2]?.pic||'';
+  const c = DB.counting || {};
+  cntOffer.value = c.offer||'Offer'; cntDelivery.value = c.delivery||'Delivery Offer';
+  if(c.endTime){
+    const d = new Date(c.endTime);
+    const pad = n => String(n).padStart(2,'0');
+    cntEnd.value = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+  const ceo = DB.ceo || {};
+  ceoName.value = ceo.name||'Muhammad Muzamil Liaqat';
+  ceoWhats.value = ceo.whats||'03108526104';
+  ceoPic.value = ceo.pic||'';
+  ceoMsg.value = ceo.msg||'';
+}
+
+function syncLocalCache(){
+  localStorage.setItem('mk_users', JSON.stringify(DB.users||[]));
+  localStorage.setItem('mk_products', JSON.stringify(DB.products||[]));
+  localStorage.setItem('mk_categories', JSON.stringify(DB.categories||[]));
+  localStorage.setItem('mk_orders', JSON.stringify(DB.orders||[]));
+  localStorage.setItem('mk_deposits', JSON.stringify(DB.deposits||[]));
+  localStorage.setItem('mk_withdraws', JSON.stringify(DB.withdraws||[]));
+  localStorage.setItem('mk_banners', JSON.stringify(DB.banners||[]));
+  localStorage.setItem('mk_counting', JSON.stringify(DB.counting||{}));
+  localStorage.setItem('mk_ceo', JSON.stringify(DB.ceo||{}));
+  localStorage.setItem('mk_our_team', JSON.stringify(DB.our_team||[]));
+  localStorage.setItem('mk_msgs', JSON.stringify(DB.msgs||[]));
+}
+
+async function pullFromCloud(showMsg){
+  const st = document.getElementById('cloudStatus');
+  st.textContent = 'Cloud: Loading...';
+  try{
+    const res = await fetch(`${getSbUrl()}/rest/v1/mk_data?id=eq.1&select=data`, {
+      headers: { apikey: getSbKey(), Authorization: `Bearer ${getSbKey()}` }
+    });
+    const rows = await res.json();
+    if(rows && rows[0] && rows[0].data){
+      const parsed = typeof rows[0].data === 'string' ? JSON.parse(rows[0].data) : rows[0].data;
+      DB = Object.assign(DB, parsed);
+    }
+    syncLocalCache();
+    fillFormFromDB();
+    renderAllTables();
+    st.textContent = 'Cloud: Connected';
+    if(showMsg) toast('Synced from Cloud');
+  }catch(e){
+    st.textContent = 'Cloud: Offline (Local)';
+    fillFormFromDB();
+    renderAllTables();
+    if(showMsg) toast('Cloud error — using local cache');
+  }
+}
+
+async function pushToCloud(showMsg){
+  collectFormIntoDB();
+  syncLocalCache();
+  const st = document.getElementById('cloudStatus');
+  st.textContent = 'Cloud: Saving...';
+  try{
+    const res = await fetch(`${getSbUrl()}/rest/v1/mk_data?id=eq.1`, {
+      method: 'PATCH',
+      headers: {
+        apikey: getSbKey(),
+        Authorization: `Bearer ${getSbKey()}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal'
+      },
+      body: JSON.stringify({ data: JSON.stringify(DB) })
+    });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    st.textContent = 'Cloud: Published';
+    if(showMsg) toast('Saved & Published to Index + User');
+  }catch(e){
+    st.textContent = 'Cloud: Save Failed';
+    toast('Cloud save failed: ' + e.message);
+  }
+}
+
+function addProduct(){
+  if(!pName.value.trim() || !pPrice.value){ toast('Name & Price required'); return; }
+  DB.products.push({
+    id: Date.now(), name: pName.value.trim(), price: Number(pPrice.value),
+    category: pCat.value.trim() || 'General', img: pImg.value.trim(),
+    bv: Number(pBv.value||0), pv: Number(pPv.value||0), base: Number(pBase.value||0),
+    active: pActive.value
+  });
+  pName.value=''; pPrice.value=''; pImg.value='';
+  renderProductsTable(); toast('Product added (Click Save & Publish)');
+}
+function delProduct(i){ DB.products.splice(i,1); renderProductsTable(); }
+function toggleProd(i){ DB.products[i].active = DB.products[i].active === 'active' ? 'inactive' : 'active'; renderProductsTable(); }
+
+function addCategory(){
+  if(!cName.value.trim()){ toast('Category name required'); return; }
+  DB.categories.push({name:cName.value.trim(), pic:cPic.value.trim()});
+  cName.value=''; cPic.value='';
+  renderCatsTable(); toast('Category added');
+}
+function delCat(i){ DB.categories.splice(i,1); renderCatsTable(); }
+
+function addTeamMember(){
+  if(!tName.value.trim()){ toast('Name required'); return; }
+  DB.our_team.push({name:tName.value.trim(), post:tPost.value.trim(), pic:tPic.value.trim(), detail:tDetail.value.trim()});
+  tName.value=''; tPost.value=''; tPic.value=''; tDetail.value='';
+  renderTeamTable(); toast('Team member added');
+}
+function delTeam(i){ DB.our_team.splice(i,1); renderTeamTable(); }
+
+function adjustUserBal(i, delta){
+  const u = DB.users[i]; if(!u) return;
+  u.balance = Number(u.balance||0) + delta;
+  renderUsersTable();
+}
+function setUserRank(i, rank){
+  if(DB.users[i]){ DB.users[i].rank = rank; renderUsersTable(); }
+}
+
+function setStatus(listName, idx, status){
+  if(DB[listName] && DB[listName][idx]){
+    DB[listName][idx].status = status;
+    renderOrdersTables();
+  }
+}
+
+function renderProductsTable(){
+  const rows = (DB.products||[]).map((p,i)=>`<tr>
+    <td>${p.name}</td><td>PKR ${p.price}</td><td>${p.category||''}</td><td>${p.active||'active'}</td>
+    <td>
+      <button class="btn btnGhost" onclick="toggleProd(${i})">Toggle</button>
+      <button class="btn btnRed" onclick="delProduct(${i})">Delete</button>
+    </td>
+  </tr>`).join('');
+  prodTable.innerHTML = `<tr><th>Name</th><th>Price</th><th>Cat</th><th>Status</th><th>Action</th></tr>${rows}`;
+}
+
+function renderCatsTable(){
+  const rows = (DB.categories||[]).map((c,i)=>`<tr>
+    <td>${c.name||c}</td><td>${c.pic||''}</td>
+    <td><button class="btn btnRed" onclick="delCat(${i})">Delete</button></td>
+  </tr>`).join('');
+  catTable.innerHTML = `<tr><th>Category</th><th>Image</th><th>Action</th></tr>${rows}`;
+}
+
+function renderUsersTable(){
+  const q = (userSearch.value||'').toLowerCase().trim();
+  const rows = (DB.users||[]).map((u,i)=>{
+    const hay = `${u.name||''} ${u.mobile||''} ${u.icode||''}`.toLowerCase();
+    if(q && !hay.includes(q)) return '';
+    return `<tr>
+      <td><b>${u.name||''}</b><br><span class="muted">${u.mobile||''}</span></td>
+      <td>${u.icode||''}</td>
+      <td>PKR ${Number(u.balance||0)}</td>
+      <td><input value="${u.rank||'-'}" onchange="setUserRank(${i},this.value)" style="width:90px"></td>
+      <td>
+        <button class="btn btnGreen" onclick="adjustUserBal(${i},500)">+500</button>
+        <button class="btn btnRed" onclick="adjustUserBal(${i},-500)">-500</button>
+      </td>
+    </tr>`;
+  }).join('');
+  usersTable.innerHTML = `<tr><th>User</th><th>Code</th><th>Balance</th><th>Rank</th><th>Adjust</th></tr>${rows}`;
+}
+
+function renderOrdersTables(){
+  const mapList = (arr, name) => (arr||[]).map((x,i)=>`<tr>
+    <td>${x.mobile||x.user||''}</td><td>${x.amount||x.total||''}</td><td>${x.status||'pending'}</td>
+    <td>
+      <button class="btn btnGreen" onclick="setStatus('${name}',${i},'approved')">Approve</button>
+      <button class="btn btnRed" onclick="setStatus('${name}',${i},'rejected')">Reject</button>
+    </td>
+  </tr>`).join('');
+  const hdr = '<tr><th>User</th><th>Amount</th><th>Status</th><th>Action</th></tr>';
+  ordersTable.innerHTML = hdr + mapList(DB.orders,'orders');
+  depositsTable.innerHTML = hdr + mapList(DB.deposits,'deposits');
+  withdrawsTable.innerHTML = hdr + mapList(DB.withdraws,'withdraws');
+}
+
+function renderTeamTable(){
+  const rows = (DB.our_team||[]).map((t,i)=>`<tr>
+    <td>${t.name}</td><td>${t.post||''}</td><td>${t.detail||''}</td>
+    <td><button class="btn btnRed" onclick="delTeam(${i})">Delete</button></td>
+  </tr>`).join('');
+  teamTable.innerHTML = `<tr><th>Name</th><th>Post</th><th>Detail</th><th>Action</th></tr>${rows}`;
+}
+
+function renderMsgsTable(){
+  const rows = (DB.msgs||[]).map(m=>`<tr>
+    <td>${m.name||''} (${m.mobile||''})</td><td>${m.text||''}</td><td>${m.time||''}</td>
+  </tr>`).join('');
+  msgsTable.innerHTML = `<tr><th>From</th><th>Message</th><th>Time</th></tr>${rows}`;
+}
+
+function renderAllTables(){
+  renderProductsTable(); renderCatsTable(); renderUsersTable();
+  renderOrdersTables(); renderTeamTable(); renderMsgsTable();
+}
+
+function saveConfig(){
+  if(sbUrl.value.trim()) localStorage.setItem('mk_sb_url', sbUrl.value.trim());
+  if(sbKey.value.trim()) localStorage.setItem('mk_sb_key', sbKey.value.trim());
+  if(newAdminPin.value.trim()){ localStorage.setItem('mk_admin_pin', newAdminPin.value.trim()); newAdminPin.value=''; }
+  toast('Config saved');
+}
+
+function exportJson(){
+  collectFormIntoDB();
+  const blob = new Blob([JSON.stringify(DB,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'marketing-kingdom-backup.json';
+  a.click();
+}
+
+function importJson(e){
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      DB = Object.assign(DB, JSON.parse(r.result));
+      syncLocalCache(); fillFormFromDB(); renderAllTables();
+      toast('JSON imported');
+    }catch(err){ toast('Invalid JSON'); }
+  };
+  r.readAsText(f);
+}
+</script>
+</body>
+</html>
