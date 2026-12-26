@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Kingdom - User</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#14072b; color:#fff; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:#0b0418; }
+    .wrap { max-width:980px; margin:18px auto; padding:0 14px; }
+    .card { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); border-radius:12px; padding:14px; margin-bottom:14px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+    .pill { background:#ffc700; color:#000; padding:4px 10px; border-radius:999px; font-weight:800; font-size:12px; }
+    button { padding:8px 12px; border:0; border-radius:8px; cursor:pointer; font-weight:700; }
+    .btn-logout { background:#ef4444; color:#fff; }
+    .btn-sync { background:#38bdf8; color:#000; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>Marketing Kingdom</strong> <span id="userBadge" class="pill">Guest</span></div>
+    <div>
+      <button class="btn-sync" onclick="syncAndRender()">Sync Data</button>
+      <button class="btn-logout" onclick="logoutUser()">Logout</button>
+    </div>
+  </header>
+
+  <div id="loginBox" class="wrap" style="display:none;">
+    <div class="card">
+      <h3>Sign In</h3>
+      <input id="uMob" placeholder="Mobile" style="padding:9px;border-radius:8px;border:0;width:100%;box-sizing:border-box;margin-bottom:8px;" />
+      <input id="uPass" type="password" placeholder="Password" style="padding:9px;border-radius:8px;border:0;width:100%;box-sizing:border-box;margin-bottom:8px;" />
+      <button onclick="manualLogin()" style="background:#22c55e;color:#000;width:100%;padding:10px;">Login</button>
+    </div>
+  </div>
+
+  <div id="appBox" class="wrap" style="display:none;">
+    <div class="card">
+      <h3>China / Store Access</h3>
+      <p id="storeAccessInfo">Checking store code...</p>
+      <input id="storeUnlockInput" placeholder="Enter Store Password / China Code" style="padding:8px;border-radius:8px;border:0;" />
+      <button onclick="unlockChinaStore2()" style="background:#ffc700;color:#000;">Unlock Store</button>
+    </div>
+    <div class="card">
+      <h3>Products (Synced on Own Device)</h3>
+      <div id="mallProducts" class="grid"></div>
+    </div>
+    <div class="card">
+      <h3>Plans</h3>
+      <div id="plansList" class="grid"></div>
+    </div>
+    <div class="card">
+      <h3>Ranks</h3>
+      <div id="ranksList" class="grid"></div>
+    </div>
+  </div>
+
+  <script>
+    var currentUser = null;
+    var MK_DATA = { users: [], products: [], plans: [], ranks: [] };
+
+    function normMob(m) { return String(m || '').replace(/\D/g, ''); }
+
+    function loadLocalData() {
+      try {
+        var raw = localStorage.getItem('mk_data');
+        if (raw) {
+          var p = JSON.parse(raw);
+          MK_DATA = {
+            users: Array.isArray(p.users) ? p.users : [],
+            products: Array.isArray(p.products) ? p.products : [],
+            plans: Array.isArray(p.plans) ? p.plans : [],
+            ranks: Array.isArray(p.ranks) ? p.ranks : []
+          };
+        }
+      } catch (e) {}
+      if (!MK_DATA.plans.length) MK_DATA.plans = [{ name: 'STARTER', price: 1000, bv: 5 }];
+      if (!MK_DATA.ranks.length) MK_DATA.ranks = [{ name: 'STARTER', bv: 2000, bonus: 500 }, { name: 'BRONZE', bv: 6000, bonus: 2000 }];
+    }
+
+    async function cloudLoad() {
+      loadLocalData();
+      if (window.MK_CLOUD && typeof window.MK_CLOUD.load === 'function') {
+        try {
+          var remote = await window.MK_CLOUD.load();
+          if (remote && typeof remote === 'object') {
+            MK_DATA.users = Array.isArray(remote.users) && remote.users.length ? remote.users : MK_DATA.users;
+            MK_DATA.products = Array.isArray(remote.products) && remote.products.length ? remote.products : MK_DATA.products;
+            MK_DATA.plans = Array.isArray(remote.plans) && remote.plans.length ? remote.plans : MK_DATA.plans;
+            MK_DATA.ranks = Array.isArray(remote.ranks) && remote.ranks.length ? remote.ranks : MK_DATA.ranks;
+            localStorage.setItem('mk_data', JSON.stringify(MK_DATA));
+          }
+        } catch (e) {}
+      }
+    }
+
+    function consumePendingLogin() {
+      if (currentUser) return true;
+      try {
+        var cur = JSON.parse(localStorage.getItem('mk_current') || 'null');
+        if (cur && cur.mobile) { currentUser = cur; return true; }
+      } catch (e) {}
+      try {
+        var pending = JSON.parse(localStorage.getItem('mk_pending_login') || 'null');
+        if (pending && pending.mobile) {
+          var match = MK_DATA.users.find(function(u) {
+            return normMob(u.mobile) === normMob(pending.mobile) && (u.pass === pending.pass || u.password === pending.pass);
+          });
+          if (match) {
+            currentUser = match;
+            localStorage.setItem('mk_current', JSON.stringify(match));
+            localStorage.removeItem('mk_pending_login');
+            return true;
+          }
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function manualLogin() {
+      var m = document.getElementById('uMob').value.trim();
+      var p = document.getElementById('uPass').value;
+      var match = MK_DATA.users.find(function(u) {
+        return normMob(u.mobile) === normMob(m) && (u.pass === p || u.password === p);
+      });
+      if (!match) { alert('Invalid credentials'); return; }
+      currentUser = match;
+      localStorage.setItem('mk_current', JSON.stringify(match));
+      renderAll();
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem('mk_current');
+      localStorage.removeItem('mk_skip_login_once');
+      renderAll();
+    }
+
+    function unlockChinaStore2() {
+      var code = document.getElementById('storeUnlockInput').value.trim();
+      var expected = (currentUser && (currentUser.storePassword || currentUser.chinaCode)) || '';
+      if (expected && code !== expected) { alert('Wrong store password / code'); return; }
+      localStorage.setItem('mk_china_unlocked', '1');
+      renderAll();
+    }
+
+    function renderAll() {
+      var loggedIn = consumePendingLogin();
+      document.getElementById('loginBox').style.display = loggedIn ? 'none' : 'block';
+      document.getElementById('appBox').style.display = loggedIn ? 'block' : 'none';
+      document.getElementById('userBadge').textContent = loggedIn ? (currentUser.name || currentUser.mobile) : 'Guest';
+
+      var unlocked = localStorage.getItem('mk_china_unlocked') === '1';
+      document.getElementById('storeAccessInfo').textContent = unlocked
+        ? 'Store unlocked ✅'
+        : 'Store locked — enter password/code set in Admin.';
+
+      document.getElementById('mallProducts').innerHTML = (MK_DATA.products || []).map(function(p) {
+        return '<div class="card"><strong>' + (p.name || 'Product') + '</strong><br>PKR ' + (p.price || 0) + '</div>';
+      }).join('') || '<p>No products yet.</p>';
+
+      document.getElementById('plansList').innerHTML = (MK_DATA.plans || []).map(function(pl) {
+        return '<div class="card"><strong>' + (pl.name || 'Plan') + '</strong><br>PKR ' + (pl.price || 0) + ' | ' + (pl.bv || 0) + ' BV</div>';
+      }).join('');
+
+      document.getElementById('ranksList').innerHTML = (MK_DATA.ranks || []).map(function(r) {
+        return '<div class="card"><strong>' + (r.name || 'Rank') + '</strong><br>' + (r.bv || 0) + ' BV | Bonus PKR ' + (r.bonus || 0) + '</div>';
+      }).join('');
+    }
+
+    async function syncAndRender() {
+      await cloudLoad();
+      renderAll();
+    }
+
+    window.addEventListener('load', syncAndRender);
+  </script>
+</body>
+</html>
