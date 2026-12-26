@@ -1,0 +1,108 @@
+// 1) user.html: strict placement + horizontal banner lock
+function fixBannersNow(){
+  var bans=[];
+  try{bans=JSON.parse(localStorage.getItem('mk_banners')||'[]')}catch(e){}
+  if(window.MK_CLOUD&&Array.isArray(MK_CLOUD.banners)&&MK_CLOUD.banners.length)bans=MK_CLOUD.banners;
+  if(!bans.length)return;
+  function applyTrack(trackSel,mode){
+    var track=document.querySelector(trackSel);if(!track)return;
+    track.style.display='flex';track.style.flexDirection='row';track.style.width='300%';
+    var slides=track.querySelectorAll('.banner');
+    var list=bans.filter(function(b){
+      if(!b||b.active==='inactive'||b.active===false)return false;
+      var pl=String(b.placement||'All').toLowerCase();
+      if(pl==='all')return true;
+      if(mode==='home')return pl.indexOf('landing')>=0||pl.indexOf('dashboard')>=0;
+      return pl.indexOf('product')>=0||pl.indexOf('mall')>=0;
+    });
+    if(!list.length)return;
+    for(var k=0;k<slides.length;k++){
+      var el=slides[k],b=list[k%list.length];
+      el.style.flex='0 0 33.3333%';el.style.width='33.3333%';el.style.minWidth='33.3333%';el.style.maxWidth='33.3333%';
+      var pic=b.pic||b.image||(b.pics&&b.pics[0])||'';
+      if(typeof pic==='object')pic=pic.url||pic.src||'';
+      var h=el.querySelector('h2');if(h&&b.title)h.innerText=b.title;
+      var p=el.querySelector('p');if(p&&b.text)p.innerText=b.text;
+      if(pic){el.style.backgroundImage='url("'+pic+'")';el.style.backgroundSize='cover';el.style.backgroundPosition='center';}
+    }
+  }
+  applyTrack('#homeTrack','home');
+  applyTrack('#mallTrack','mall');
+}
+
+// 2) user.html: click audio listener without restarting song conflict
+document.addEventListener('click',function(e){
+  var btn=e.target.closest('button,a,.bottomBannerNav>div,.miniBox');
+  if(e.target.closest('.music'))return;
+  if(btn&&!btn.closest('#bookFirst')&&!btn.closest('#opening')){duckSmooth();playSound('click');doFlash()}
+},{passive:true});
+
+// 3) user.html: variant button size, price, and stock display
+var v=variants[vi];
+var sizeTxt=(v.size&&String(v.size).trim())?String(v.size).trim():('Size '+(vi+1));
+var stockTxt=(v.stock!==null&&v.stock!==undefined&&v.stock!==''&&!isNaN(v.stock))?('Stock: '+v.stock):'Stock: N/A';
+var priceTxt='PKR '+(v.price!==null&&v.price!==undefined?v.price:(p.price||0));
+vHtml+='<button type="button" class="varBtn" onclick="selectVariant('+vi+')" id="varBtn'+vi+'">'+sizeTxt+' | '+priceTxt+' | '+stockTxt+'</button>';
+
+// 4) user.html: earning formula with plan % + combined PV/BV
+function updateOrderCharges(){
+  if(!currentModalProduct)return;
+  var p=currentModalProduct;
+  var qty=Math.max(1,Number(currentQty||1));
+  var resale=Number(document.getElementById('resalePriceInput').value||0);
+  var basePrice=(selectedVariant&&selectedVariant.price!=null&&selectedVariant.price!=='')?Number(selectedVariant.price):Number(p.price||0);
+  var base=basePrice*qty;
+
+  var del=getDeliveryObj();
+  var delFee=selectedPayMethod==='COD'?50:0;
+  var ship=(base>=(Number(del.freeAbove||5000))&&del.freeOn==='on')?0:(Number(del.pk||250)+delFee);
+  var total=base+ship;
+
+  var basePKR=Number(p.basePKR!=null?p.basePKR:(p.base!=null?p.base:(p.basePrice!=null?p.basePrice:basePrice)));
+  var productBV=Number(p.bv||0);
+  var productPV=Number(p.pv||0);
+
+  var myPlan=getMyPlan();
+  var planBV=myPlan?Number(myPlan.bv||0):0;
+  var planPV=myPlan?Number(myPlan.pv||0):0;
+
+  var pvRate=Number((MK_CLOUD&&MK_CLOUD.controls&&MK_CLOUD.controls.bvPv&&MK_CLOUD.controls.bvPv.pvRate)||100);
+  var productPVEarn=productPV*pvRate*qty;
+  var planPVEarn=planPV*pvRate*qty;
+
+  var planProdPct=myPlan?Number(myPlan.productDirectSelfPct!=null?myPlan.productDirectSelfPct:(myPlan.productPct!=null?myPlan.productPct:(myPlan.perc!=null?myPlan.perc:0))):0;
+  var prodPctVal=planProdPct||Number(p.productPct!=null?p.productPct:(p.pct!=null?p.pct:0));
+
+  var prodPctEarn=Math.round((basePKR*(prodPctVal/100))*qty);
+  var resaleEarn=resale>basePrice?(resale-basePrice)*qty:0;
+
+  var totalBV=(productBV+planBV)*qty;
+  var totalPV=(productPV+planPV)*qty;
+  var grand=productPVEarn+planPVEarn+prodPctEarn+resaleEarn;
+
+  setTxt('pmBV','Product BV: '+productBV+' | Plan BV: '+planBV+' | Combined BV: '+totalBV);
+  setTxt('pmPlanInfo','Plan PV: '+planPV+' | Product PV: '+productPV+' ('+(myPlan?myPlan.name:'No Plan')+')');
+  setTxt('pmTotalPV','Combined BV: '+totalBV+' BV | Combined PV: '+totalPV+' PV = PKR '+(totalPV*pvRate));
+
+  var ed=document.getElementById('pmEarnDetail');
+  if(ed){
+    ed.innerHTML='<b>Earning Breakdown</b><br>'
+      +'Base PKR: PKR '+basePKR+' | Price: PKR '+basePrice+'<br>'
+      +'Product %: '+prodPctVal+'%<br>'
+      +'Product PV Earning: PKR '+productPVEarn+'<br>'
+      +'Plan PV Earning: PKR '+planPVEarn+'<br>'
+      +'Combined BV: '+totalBV+' | Combined PV: '+totalPV+'<br>'
+      +'Base PKR % Earning: PKR '+prodPctEarn+'<br>'
+      +'Resale Earning: PKR '+resaleEarn+'<br>'
+      +'<b>Total Earning (Sirf Delivered par): PKR '+grand+'</b>';
+  }
+  setTxt('resaleEarnLine',resaleEarn?('Resale Earning: PKR '+resaleEarn):'');
+  var cb=document.getElementById('orderChargesBox');
+  if(cb){
+    cb.innerHTML='<b>Order Charges</b><br>'
+      +'Product: PKR '+base+'<br>'
+      +'Delivery: PKR '+ship+'<br>'
+      +'<b>Total Payable: PKR '+total+'</b><br>'
+      +'<b>Total Earning: PKR '+grand+'</b>';
+  }
+}
