@@ -12,6 +12,9 @@
     input, select, button { padding:9px 11px; border-radius:8px; border:0; margin-top:4px; }
     input, select { width:100%; box-sizing:border-box; }
     .btn2 { background:#ffc700; color:#000; font-weight:800; cursor:pointer; }
+    .btnDel { background:#ff5252; color:#fff; font-weight:800; cursor:pointer; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .row button { width:auto; flex:1; min-width:160px; }
     .small { font-size:13px; opacity:0.9; }
   </style>
 </head>
@@ -23,10 +26,14 @@
       <h3>🏪 China Store Control</h3>
       <p id="chinaControlStatus" class="small">Ready</p>
       <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.2)">
-        <label>User Store Password / China Code Set Karo</label>
-        <select id="chinaUserSel"></select>
+        <label>User Store Password / China Code Add, Change ya Delete Karo</label>
+        <select id="chinaUserSel" onchange="syncChinaUserPassField()"></select>
+        <p id="chinaCurrentPassInfo" class="small" style="margin-top:6px">Current Store Password: -</p>
         <input id="chinaUserPassInput" placeholder="Naya Store Password / Code Likho" />
-        <button type="button" class="btn2" onclick="saveUserStorePassword()">💾 Save User Store Password</button>
+        <div class="row">
+          <button type="button" class="btn2" onclick="saveUserStorePassword()">💾 Save / Change Password</button>
+          <button type="button" class="btnDel" onclick="deleteUserStorePassword()">🗑️ Delete Password</button>
+        </div>
         <p id="chinaUserPassStatus" class="small" style="margin-top:6px"></p>
       </div>
     </div>
@@ -83,6 +90,23 @@
         return '<option value="' + i + '">' + esc(u.name || 'User') + ' (' + esc(u.mobile || '') + ')</option>';
       }).join('');
       if (prev !== '' && sel.querySelector('option[value="' + prev + '"]')) sel.value = prev;
+      syncChinaUserPassField();
+    }
+
+    function syncChinaUserPassField() {
+      var sel = document.getElementById('chinaUserSel');
+      var inp = document.getElementById('chinaUserPassInput');
+      var info = document.getElementById('chinaCurrentPassInfo');
+      if (!sel || !info) return;
+      var u = (D.users || [])[Number(sel.value)];
+      if (!u) {
+        info.innerText = 'Current Store Password: -';
+        if (inp) inp.value = '';
+        return;
+      }
+      var cur = u.storePassword || u.chinaCode || '';
+      info.innerText = 'Current Store Password: ' + (cur ? cur : 'Not Set');
+      if (inp) inp.value = cur;
     }
 
     function saveUserStorePassword() {
@@ -99,6 +123,23 @@
       saveAllToCloud(true);
       renderAll();
       if (st) st.innerText = 'Saved for ' + (D.users[idx].mobile || '') + ' ✅';
+    }
+
+    function deleteUserStorePassword() {
+      var sel = document.getElementById('chinaUserSel');
+      var inp = document.getElementById('chinaUserPassInput');
+      var st = document.getElementById('chinaUserPassStatus');
+      if (!sel || !inp || !D.users || !D.users.length) { alert('No users found'); return; }
+      var idx = Number(sel.value);
+      var u = D.users[idx];
+      if (!u) return;
+      delete u.storePassword;
+      delete u.chinaCode;
+      u.chinaApproved = false;
+      if (inp) inp.value = '';
+      saveAllToCloud(true);
+      renderAll();
+      if (st) st.innerText = 'Deleted store password for ' + (u.mobile || '') + ' ✅';
     }
 
     function addProduct() {
