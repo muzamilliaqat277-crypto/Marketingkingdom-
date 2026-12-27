@@ -248,7 +248,6 @@ async function saveAllToCloud(silent){
   return result;
 }
 
-
     merged.products = mergeById(prevD.products, curD.products, ["id"]);
     merged.plans = mergeById(prevD.plans, curD.plans, ["id", "name"]);
     merged.categories = mergeById(prevD.categories, curD.categories, ["id", "name"]);
