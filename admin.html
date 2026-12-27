@@ -131,44 +131,123 @@ function addBannerLinkRow(){var d=document.createElement('div');d.className='pic
 
 // FIXED saveAllToCloud - SB_URL / SB_KEY / D ke sath
 async function saveAllToCloud(silent){
-  try{
-    let prevD = {};
-    let cloudVersion = 0;
+  var result = false;
+  if(typeof window._mkSaveQueue === "undefined") window._mkSaveQueue = Promise.resolve();
+  if(typeof window._mkSavingFlag === "undefined") window._mkSavingFlag = false;
+
+  function parseBlob(raw){
+    if(!raw) return {};
+    if(typeof raw === "string"){ try{ return JSON.parse(raw) || {}; }catch(e){ return {}; } }
+    return raw || {};
+  }
+
+  function mergeList(prevArr, curArr, keyFn, keepEmpty){
+    prevArr = Array.isArray(prevArr) ? prevArr : [];
+    curArr = Array.isArray(curArr) ? curArr : [];
+    if(keepEmpty && curArr.length === 0) return [];
+    var map = new Map(), order = [];
+    prevArr.forEach(function(item, i){ var k = keyFn(item, i); map.set(k, item); order.push(k); });
+    curArr.forEach(function(item, i){ var k = keyFn(item, i); if(!map.has(k)) order.push(k); map.set(k, item); });
+    return order.map(function(k){ return map.get(k); });
+  }
+
+  window._mkSaveQueue = window._mkSaveQueue.then(async function(){
+    if(window._mkSavingFlag) return;
+    window._mkSavingFlag = true;
     try{
-      const r = await fetch(SB_URL + "/rest/v1/mk_data?id=eq.1&select=data", {
-        headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY }
+      setJ("mk_admin_backup", D);
+
+      var ud = {};
+      ud.users = D.users || [];
+      ud.products = (D.products || []).map(function(p, idx){
+        var media = Array.isArray(p.media) ? p.media : [];
+        var imgs = (p.images && p.images.length) ? p.images : (media.map(function(m){ return m && m.url; }).filter(Boolean));
+        if(!imgs.length && p.img) imgs = [p.img];
+        var st = p.store || "Pakistani";
+        var org = (st === "China") ? "china" : (st === "Both" ? "both" : "pakistan");
+        var firstStock = (media.length && media[0].stock !== null && media[0].stock !== undefined) ? media[0].stock : (p.stock !== undefined ? p.stock : null);
+        return { id: p.id || ("prod_" + idx + "_" + normMob(p.name) + "_" + (p.price || 0)), name: p.name, price: Number(p.price || 0), base: Number(p.base || 0), basePKR: Number(p.base || 0), pv: Number(p.pv || 0), bv: Number(p.bv || 0), stock: firstStock, category: p.category || "All", store: st, origin: org, showLanding: p.showLanding !== false, media: media, images: imgs, img: imgs[0] || p.img || "", detail: p.detail || "", pinned: !!p.pinned, active: p.active || "active" };
       });
-      const j = await r.json();
-      if(j && j[0] && j[0].data){
-        let raw = j[0].data;
-        if(typeof raw === "string"){ try{ raw = JSON.parse(raw); }catch(e){} }
-        prevD = raw || {};
-        cloudVersion = Number(prevD.syncVersion || 0);
+      ud.plans = (D.plans || []).map(function(p, idx){
+        var n = normalizePlan(p);
+        return { id: p.id || ("plan_" + idx + "_" + String(n.name || "").toLowerCase().replace(/\s+/g, "_") + "_" + n.price), name: n.name, price: n.price, bv: n.bv, pv: n.pv, planDirectPct: n.perc, planIndirectPct: n.l2, planLevel3Pct: n.l3, productDirectSelfPct: n.prodPerc, productIndirectPct: n.prodInd, productLevel3Pct: n.l1, pct: n.perc, productPct: n.prodPerc, productIndirect: n.prodInd, team: [n.l1, n.l2, n.l3], media: n.media || [], images: n.images || [], img: n.img || "", detail: n.detail, active: n.active };
+      });
+      ud.ranks = (D.ranks || []).map(function(r){ return { name: r.name, bv: Number(r.bv || 0), bonus: Number(r.bonus || 0), gift: r.gift || "", pic: r.pic || "", active: r.active || "active" }; });
+      ud.categories = (D.categories || []).map(function(c){ return { name: (typeof c === "string" ? c : c.name), pic: (typeof c === "object" ? c.pic || "" : ""), active: (typeof c === "object" ? c.active || "active" : "active") }; });
+      ud.orders = D.orders || [];
+      ud.deposits = D.deposits || [];
+      ud.withdrawals = D.withdrawals || [];
+      ud.withdraws = D.withdrawals || [];
+      ud.msgs = D.msgs || [];
+      ud.notifications = D.notifications || [];
+      ud.customBlocks = Array.isArray(D.customBlocks) ? D.customBlocks : [];
+      ud.notices = [];
+      if(D.notice && D.notice.text) ud.notices.push({ title: "Notice Board", text: D.notice.text, msg: D.notice.text, pics: D.notice.pics || [] });
+      (D.extraNotices || []).forEach(function(n){ ud.notices.push({ title: "Notice", text: n.text, msg: n.text, pic: n.pic || "", link: n.link || "" }); });
+      ud.banners = (D.banners || []).map(normalizeBanner);
+      ud.logo = D.logo || "";
+      ud.president = { name: (D.ceo && D.ceo.name) || "", msg: (D.ceo && D.ceo.msg) || "", pic: (D.ceo && D.ceo.pic) || "", topPics: (D.ceo && D.ceo.topPics) || [] };
+      ud.counting = { offer: (D.timers && D.timers.All && D.timers.All.offer) || "NEW YEAR OFFER", delivery: (D.timers && D.timers.All && D.timers.All.delivery) || "Free Delivery Above 5000", endTime: (D.timers && D.timers.All && D.timers.All.endTime) || DEF_END };
+      ud.pay_methods = JSON.parse(JSON.stringify(MY_ACCOUNTS));
+      if(D.depositAccounts && D.depositAccounts.length && !D.depositAccounts.some(function(a){ return (a.name || "").indexOf("Shop Owner") >= 0; })){
+        ud.pay_methods = D.depositAccounts.map(function(a){ return { name: a.title || "", title: a.name || "", number: a.number || "", pic: a.pic || "", note: a.note || "" }; });
       }
-    }catch(e){}
+      ud.controls = D.controls; ud.settings = D.settings; ud.miniPages = D.miniPages;
+      ud.our_team = D.our_team; ud.timers = D.timers; ud.pageBackups = D.pageBackups || { user: "", index: "" };
 
-    let myVersion = Number((typeof D !== "undefined" && D.syncVersion) || 0);
-    if(!silent && cloudVersion > myVersion){
-      alert("Naya data cloud pe aa gaya hai. Latest load ho raha hai, dobara Save dabao.");
-      if(typeof loadFromCloud === "function") await loadFromCloud();
-      return false;
-    }
+      var prevD = {};
+      var gr = await fetch(SB_URL + "/rest/v1/mk_data?id=eq.1&select=data", { headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY } });
+      if(gr && gr.ok){ var gj = await gr.json(); if(gj && gj[0] && gj[0].data) prevD = parseBlob(gj[0].data); }
 
-    let curD = (typeof D !== "undefined" ? D : {});
-    let merged = Object.assign({}, prevD, curD);
+      var merged = Object.assign({}, prevD, ud);
+      merged.products = mergeList(prevD.products, ud.products, function(x,i){ return x.id || x.name || i; }, D.products.length === 0);
+      merged.plans = mergeList(prevD.plans, ud.plans, function(x,i){ return x.id || x.name || i; }, D.plans.length === 0);
+      merged.categories = mergeList(prevD.categories, ud.categories, function(x,i){ return x.name || i; }, D.categories.length === 0);
+      merged.banners = mergeList(prevD.banners, ud.banners, function(x,i){ return x.title || i; }, D.banners.length === 0);
+      merged.customBlocks = mergeList(prevD.customBlocks, ud.customBlocks, function(x,i){ return x.title || i; }, D.customBlocks.length === 0);
+      merged.users = mergeList(prevD.users, ud.users, function(x,i){ return normMob(x.mobile) || x.icode || i; }, D.users.length === 0);
+      merged.orders = mergeList(prevD.orders, ud.orders, function(x,i){ return x.id || ((x.mobile||"") + "_" + (x.time||x.createdAt||i)); }, D.orders.length === 0);
+      merged.deposits = mergeList(prevD.deposits, ud.deposits, function(x,i){ return x.id || ((x.mobile||"") + "_" + (x.amount||0) + "_" + (x.time||x.createdAt||i)); }, D.deposits.length === 0);
+      var prevWd = prevD.withdrawals || prevD.withdraws || [];
+      var curWd = ud.withdrawals || [];
+      merged.withdrawals = mergeList(prevWd, curWd, function(x,i){ return x.id || ((x.mobile||"") + "_" + (x.amount||0) + "_" + (x.time||x.createdAt||i)); }, curWd.length === 0);
+      merged.withdraws = merged.withdrawals;
 
-    function mergeById(prevArr, curArr, keys){
-      let map = {};
-      (prevArr || []).forEach(it => {
-        let k = keys.map(k => it && it[k]).join("|");
-        if(k) map[k] = it;
+      merged.syncVersion = Math.max(Date.now(), Number(prevD.syncVersion || 0) + 1);
+      merged.updatedAt = new Date().toISOString();
+
+      var payloadStr = JSON.stringify(merged);
+      var res = await fetch(SB_URL + "/rest/v1/mk_data?id=eq.1", {
+        method: "PATCH",
+        headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: JSON.stringify({ data: payloadStr })
       });
-      (curArr || []).forEach(it => {
-        let k = keys.map(k => it && it[k]).join("|");
-        if(k) map[k] = it; else map["new_" + Math.random()] = it;
-      });
-      return Object.values(map);
+      if(!res.ok){
+        var pr = await fetch(SB_URL + "/rest/v1/mk_data?on_conflict=id", {
+          method: "POST",
+          headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ id: 1, data: payloadStr })
+        });
+        if(!pr.ok) throw new Error("Save failed " + pr.status);
+      }
+
+      setJ("mk_users", merged.users);
+      if(!D.plans.length) localStorage.setItem("mk_no_default_plans", "yes");
+      if(!D.ranks.length) localStorage.setItem("mk_no_default_ranks", "yes");
+      if(!D.banners.length) localStorage.setItem("mk_no_default_banners", "yes");
+      result = true;
+    }catch(err){
+      console.error("saveAllToCloud error:", err);
+      if(!silent) alert("Save me masla: " + err.message);
+      result = false;
+    }finally{
+      window._mkSavingFlag = false;
     }
+  });
+  await window._mkSaveQueue;
+  return result;
+}
+
 
     merged.products = mergeById(prevD.products, curD.products, ["id"]);
     merged.plans = mergeById(prevD.plans, curD.plans, ["id", "name"]);
