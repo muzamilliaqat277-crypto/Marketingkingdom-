@@ -129,9 +129,75 @@ function addNoticePicRow(item){document.getElementById('noticePicInputs').append
 function addBannerPicRow(item){document.getElementById('bnPicInputs').appendChild(makeMediaRow('bnPic','Banner Pic Link',item))}
 function addBannerLinkRow(){var d=document.createElement('div');d.className='picRow';d.innerHTML='<input class="bnLink" placeholder="Banner Link"><button onclick="removePicRow(this)">✕</button>';document.getElementById('bnLinkInputs').appendChild(d)}
 
-async function saveAllToCloud(silent){try{setJ('mk_admin_backup',D);var ud={};ud.users=D.users||[];ud.products=(D.products||[]).map(function(p){var media=Array.isArray(p.media)?p.media:[];var imgs=(p.images&&p.images.length)?p.images:(media.map(function(m){return m&&m.url}).filter(Boolean));if(!imgs.length&&p.img)imgs=[p.img];var st=p.store||'Pakistani';var org=(st==='China')?'china':(st==='Both'?'both':'pakistan');var firstStock=(media.length&&media[0].stock!==null&&media[0].stock!==undefined)?media[0].stock:(p.stock!==undefined?p.stock:null);return {name:p.name,price:Number(p.price||0),base:Number(p.base||0),basePKR:Number(p.base||0),pv:Number(p.pv||0),bv:Number(p.bv||0),stock:firstStock,category:p.category||'All',store:st,origin:org,showLanding:p.showLanding!==false,media:media,images:imgs,img:imgs[0]||p.img||'',detail:p.detail||'',pinned:!!p.pinned,active:p.active||'active'}});ud.plans=(D.plans||[]).map(function(p){var n=normalizePlan(p);return {name:n.name,price:n.price,bv:n.bv,pv:n.pv,planDirectPct:n.perc,planIndirectPct:n.l2,planLevel3Pct:n.l3,productDirectSelfPct:n.prodPerc,productIndirectPct:n.prodInd,productLevel3Pct:n.l1,pct:n.perc,productPct:n.prodPerc,productIndirect:n.prodInd,team:[n.l1,n.l2,n.l3],media:n.media||[],images:n.images||[],img:n.img||'',detail:n.detail,active:n.active}});ud.ranks=(D.ranks||[]).map(function(r){return {name:r.name,bv:Number(r.bv||0),bonus:Number(r.bonus||0),gift:r.gift||'',pic:r.pic||'',active:r.active||'active'}});ud.categories=(D.categories||[]).map(function(c){return {name:(typeof c==='string'?c:c.name),pic:(typeof c==='object'?c.pic||'':''),active:(typeof c==='object'?c.active||'active':'active')}});ud.orders=D.orders||[];ud.deposits=D.deposits||[];ud.withdraws=D.withdrawals||[];ud.withdrawals=D.withdrawals||[];ud.msgs=D.msgs||[];ud.notifications=D.notifications||[];ud.customBlocks=D.customBlocks||[];ud.notices=[];if(D.notice&&D.notice.text)ud.notices.push({title:'Notice Board',text:D.notice.text,msg:D.notice.text,pics:D.notice.pics||[]});(D.extraNotices||[]).forEach(function(n){ud.notices.push({title:'Notice',text:n.text,msg:n.text,pic:n.pic||'',link:n.link||''})});ud.banners=(D.banners||[]).map(normalizeBanner);ud.logo=D.logo||'';ud.president={name:(D.ceo&&D.ceo.name)||'',msg:(D.ceo&&D.ceo.msg)||'',pic:(D.ceo&&D.ceo.pic)||'',topPics:(D.ceo&&D.ceo.topPics)||[]};ud.counting={offer:(D.timers&&D.timers.All&&D.timers.All.offer)||'NEW YEAR OFFER',delivery:(D.timers&&D.timers.All&&D.timers.All.delivery)||'Free Delivery Above 5000',endTime:(D.timers&&D.timers.All&&D.timers.All.endTime)||DEF_END};ud.pay_methods=JSON.parse(JSON.stringify(MY_ACCOUNTS));if(D.depositAccounts&&D.depositAccounts.length&&!D.depositAccounts.some(function(a){return (a.name||'').indexOf('Shop Owner')>=0}))ud.pay_methods=D.depositAccounts.map(function(a){return {name:a.title||'',title:a.name||'',number:a.number||'',pic:a.pic||'',note:a.note||''}});ud.controls=D.controls;ud.settings=D.settings;ud.miniPages=D.miniPages;ud.our_team=D.our_team;ud.timers=D.timers;ud.pageBackups=D.pageBackups||{user:'',index:''};ud.syncVersion=Date.now();setJ('mk_users',ud.users);localStorage.setItem('mk_seed_v3','yes');if(!D.plans.length)localStorage.setItem('mk_no_default_plans','yes');if(!D.ranks.length)localStorage.setItem('mk_no_default_ranks','yes');if(!D.banners.length)localStorage.setItem('mk_no_default_banners','yes');var payload={id:1,data:JSON.stringify(ud)};try{var gr=await fetch(SB_URL+'/rest/v1/mk_data?id=eq.1&select=data',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});if(gr&&gr.ok){var gj=await gr.json();if(gj&&gj[0]&&gj[0].data){var prevD=typeof gj[0].data==='string'?JSON.parse(gj[0].data):gj[0].data;var curD=JSON.parse(payload.data);var merged=Object.assign({},prevD,curD);merged.products=curD.products;merged.categories=curD.categories;merged.banners=curD.banners;merged.plans=curD.plans;merged.orders=curD.orders;merged.deposits=curD.deposits;merged.withdrawals=curD.withdrawals;merged.withdraws=curD.withdraws;merged.users=curD.users;merged.customBlocks=curD.customBlocks;payload.data=JSON.stringify(merged);}}}catch(_e){}
-var r=await fetch(SB_URL+'/rest/v1/mk_data?id=eq.1',{method:'PATCH',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({data:payload.data})});if(!r.ok){var pr=await fetch(SB_URL+'/rest/v1/mk_data?on_conflict=id',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!pr.ok){throw new Error('HTTP '+pr.status);}}}catch(e){console.error('saveAllToCloud error:',e);if(!silent)alert('Cloud save error: '+e.message);}}
-async function loadAll(){try{var r=await fetch(SB_URL+'/rest/v1/mk_data?select=data&order=id.desc&limit=1',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});if(r&&r.ok){var j=await r.json();if(j&&j.length&&j[0].data){var raw=j[0].data;var d=(typeof raw==='string')?JSON.parse(raw):raw;if(d.users){D.users=d.users;D.products=d.products||[];D.orders=d.orders||[];D.deposits=d.deposits||[];D.withdrawals=d.withdraws||d.withdrawals||[];D.msgs=d.msgs||[];D.notifications=d.notifications||[];D.customBlocks=d.customBlocks||[];D.plans=(d.plans||[]).map(function(p){return normalizePlan(p)});D.ranks=d.ranks||[];D.categories=d.categories||[];if(d.logo)D.logo=d.logo;if(d.counting){D.counting=d.counting;if(D.timers&&D.timers.All){D.timers.All.offer=d.counting.offer;D.timers.All.delivery=d.counting.delivery;D.timers.All.endTime=d.counting.endTime}}if(d.president){D.ceo={name:d.president.name||'',whats:'03108526104',pic:d.president.pic||'',msg:d.president.msg||'',topPics:d.president.topPics||[]}}if(d.notices&&d.notices.length){D.notice={text:d.notices[0].text||d.notices[0].msg||'',pics:[],placement:'All',on:'on'};D.extraNotices=d.notices.slice(1).map(function(n){return {text:n.text||n.msg||'',pic:n.pic||'',link:n.link||'',placement:'All',on:'on'}})}if(d.banners)D.banners=d.banners;if(d.controls)D.controls=d.controls;if(d.settings)D.settings=d.settings;if(d.miniPages)D.miniPages=d.miniPages;if(d.our_team)D.our_team=d.our_team;if(d.timers)D.timers=d.timers;if(d.pageBackups)D.pageBackups=d.pageBackups;if(d.pay_methods&&d.pay_methods.length&&!d.pay_methods.some(function(a){return (a.title||'').indexOf('Shop Owner')>=0})){D.depositAccounts=d.pay_methods.map(function(a){return {title:a.name||a.title||'',name:a.title||'',number:a.number||'',pic:a.pic||'',note:a.note||'',active:'active'}})}else{D.depositAccounts=JSON.parse(JSON.stringify(MY_ACCOUNTS))}}}}else{var cached=getJ('mk_admin_backup',null);if(cached&&cached.users){D=cached}}}catch(e){}ensureDefaults();fillForms();renderAll()}
+// FIXED saveAllToCloud - SB_URL / SB_KEY / D ke sath
+async function saveAllToCloud(silent){
+  try{
+    let prevD = {};
+    let cloudVersion = 0;
+    try{
+      const r = await fetch(SB_URL + "/rest/v1/mk_data?id=eq.1&select=data", {
+        headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY }
+      });
+      const j = await r.json();
+      if(j && j[0] && j[0].data){
+        let raw = j[0].data;
+        if(typeof raw === "string"){ try{ raw = JSON.parse(raw); }catch(e){} }
+        prevD = raw || {};
+        cloudVersion = Number(prevD.syncVersion || 0);
+      }
+    }catch(e){}
+
+    let myVersion = Number((typeof D !== "undefined" && D.syncVersion) || 0);
+    if(!silent && cloudVersion > myVersion){
+      alert("Naya data cloud pe aa gaya hai. Latest load ho raha hai, dobara Save dabao.");
+      if(typeof loadFromCloud === "function") await loadFromCloud();
+      return false;
+    }
+
+    let curD = (typeof D !== "undefined" ? D : {});
+    let merged = Object.assign({}, prevD, curD);
+
+    function mergeById(prevArr, curArr, keys){
+      let map = {};
+      (prevArr || []).forEach(it => {
+        let k = keys.map(k => it && it[k]).join("|");
+        if(k) map[k] = it;
+      });
+      (curArr || []).forEach(it => {
+        let k = keys.map(k => it && it[k]).join("|");
+        if(k) map[k] = it; else map["new_" + Math.random()] = it;
+      });
+      return Object.values(map);
+    }
+
+    merged.products = mergeById(prevD.products, curD.products, ["id"]);
+    merged.plans = mergeById(prevD.plans, curD.plans, ["id", "name"]);
+    merged.categories = mergeById(prevD.categories, curD.categories, ["id", "name"]);
+    merged.banners = mergeById(prevD.banners, curD.banners, ["id"]);
+    merged.orders = mergeById(prevD.orders, curD.orders, ["id"]);
+    merged.deposits = mergeById(prevD.deposits, curD.deposits, ["id"]);
+    merged.withdrawals = mergeById(prevD.withdrawals, curD.withdrawals, ["id"]);
+    merged.withdraws = mergeById(prevD.withdraws, curD.withdraws, ["id"]);
+    merged.users = mergeById(prevD.users, curD.users, ["id", "mobile", "phone"]);
+    merged.customBlocks = Object.assign({}, prevD.customBlocks || {}, curD.customBlocks || {});
+
+    merged.syncVersion = Date.now();
+    merged.updatedAt = new Date().toISOString();
+    if(typeof D !== "undefined") D = merged;
+
+    const res = await fetch(SB_URL + "/rest/v1/mk_data?id=eq.1", {
+      method: "PATCH",
+      headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
+      body: JSON.stringify({ data: JSON.stringify(merged) })
+    });
+    if(!res.ok) throw new Error("Save failed " + res.status);
+    return true;
+  }catch(err){
+    console.error(err);
+    if(!silent) alert("Save me masla: " + err.message);
+    return false;
+  }
+      }async function loadAll(){try{var r=await fetch(SB_URL+'/rest/v1/mk_data?select=data&order=id.desc&limit=1',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});if(r&&r.ok){var j=await r.json();if(j&&j.length&&j[0].data){var raw=j[0].data;var d=(typeof raw==='string')?JSON.parse(raw):raw;if(d.users){D.users=d.users;D.products=d.products||[];D.orders=d.orders||[];D.deposits=d.deposits||[];D.withdrawals=d.withdraws||d.withdrawals||[];D.msgs=d.msgs||[];D.notifications=d.notifications||[];D.customBlocks=d.customBlocks||[];D.plans=(d.plans||[]).map(function(p){return normalizePlan(p)});D.ranks=d.ranks||[];D.categories=d.categories||[];if(d.logo)D.logo=d.logo;if(d.counting){D.counting=d.counting;if(D.timers&&D.timers.All){D.timers.All.offer=d.counting.offer;D.timers.All.delivery=d.counting.delivery;D.timers.All.endTime=d.counting.endTime}}if(d.president){D.ceo={name:d.president.name||'',whats:'03108526104',pic:d.president.pic||'',msg:d.president.msg||'',topPics:d.president.topPics||[]}}if(d.notices&&d.notices.length){D.notice={text:d.notices[0].text||d.notices[0].msg||'',pics:[],placement:'All',on:'on'};D.extraNotices=d.notices.slice(1).map(function(n){return {text:n.text||n.msg||'',pic:n.pic||'',link:n.link||'',placement:'All',on:'on'}})}if(d.banners)D.banners=d.banners;if(d.controls)D.controls=d.controls;if(d.settings)D.settings=d.settings;if(d.miniPages)D.miniPages=d.miniPages;if(d.our_team)D.our_team=d.our_team;if(d.timers)D.timers=d.timers;if(d.pageBackups)D.pageBackups=d.pageBackups;if(d.pay_methods&&d.pay_methods.length&&!d.pay_methods.some(function(a){return (a.title||'').indexOf('Shop Owner')>=0})){D.depositAccounts=d.pay_methods.map(function(a){return {title:a.name||a.title||'',name:a.title||'',number:a.number||'',pic:a.pic||'',note:a.note||'',active:'active'}})}else{D.depositAccounts=JSON.parse(JSON.stringify(MY_ACCOUNTS))}}}}else{var cached=getJ('mk_admin_backup',null);if(cached&&cached.users){D=cached}}}catch(e){}ensureDefaults();fillForms();renderAll()}
 async function reloadFromCloud(){await loadAll()}
 function exportBackup(){var o={data:D};var blob=new Blob([JSON.stringify(o)]);var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='marketing-kingdom-backup.json';a.click()}
 function restoreBackup(){var f=document.getElementById('restoreFile').files[0];if(!f){alert('Pehle File Select Karo');return}var r=new FileReader();r.onload=function(e){try{var parsed=JSON.parse(e.target.result);var d=parsed.data||parsed.D||parsed;if(!d||!d.users){alert('File Sahi Nahi Hai');return}D=d;ensureDefaults();setJ('mk_admin_backup',D);fillForms();renderAll();saveAllToCloud(true);setTimeout(function(){location.reload()},600)}catch(err){alert('File Sahi Nahi Hai')}};r.readAsText(f)}
