@@ -1,231 +1,319 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Portal — Marketing Kingdom</title>
-  <style>
-    :root { --bg:#0b1020; --card:#131b33; --text:#eef2ff; --muted:#9aa6c8; --accent:#4f7cff; --danger:#ef4444; }
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
-    header { display:flex; justify-content:space-between; align-items:center; padding:16px 24px; border-bottom:1px solid rgba(255,255,255,.08); }
-    main { max-width:980px; margin:32px auto; padding:0 20px; }
-    .card { background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:22px; margin-bottom:20px; }
-    label { display:block; margin-top:12px; font-size:.9rem; color:var(--muted); }
-    input { width:100%; box-sizing:border-box; margin-top:6px; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,.14); background:#0c1326; color:var(--text); }
-    button { cursor:pointer; border:0; border-radius:8px; padding:10px 16px; font-weight:600; background:var(--accent); color:#fff; margin-top:14px; }
-    button.danger { background:var(--danger); }
-    button.secondary { background:rgba(255,255,255,.12); }
-    .err { color:#fca5a5; margin-top:10px; font-size:.92rem; }
-    .ok { color:#86efac; margin-top:10px; font-size:.92rem; }
-    table { width:100%; border-collapse:collapse; margin-top:12px; }
-    th, td { text-align:left; padding:10px; border-bottom:1px solid rgba(255,255,255,.08); font-size:.92rem; }
-    .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; }
-  </style>
-</head>
-<body>
-  <header>
-    <strong>Admin Portal</strong>
-    <div>
-      <a href="index.html" style="color:#eef2ff;margin-right:12px;">Home</a>
-      <a href="user.html" style="color:#eef2ff;">User View</a>
-    </div>
-  </header>
-  <main>
-    <section id="login-view" class="card" style="max-width:440px;margin:40px auto;">
-      <h2>Admin Login</h2>
-      <p style="color:#9aa6c8;font-size:.9rem;">Starter credentials: <code>admin@marketingkingdom.online</code> / <code>Admin@123</code> (replace before production).</p>
-      <form id="admin-login-form">
-        <label>Email</label>
-        <input id="admin-email" type="email" required value="admin@marketingkingdom.online" />
-        <label>Password</label>
-        <input id="admin-password" type="password" required value="Admin@123" />
-        <button type="submit" style="width:100%;">Sign In to Admin</button>
-        <div id="login-error" class="err"></div>
-      </form>
-    </section>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Cookie check</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
 
-    <section id="dashboard-view" style="display:none;">
-      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-        <div>
-          <h2 style="margin:0;">Plans & Inventory Control</h2>
-          <div id="admin-session-info" style="color:#9aa6c8;font-size:.9rem;"></div>
+      body {
+        font-family: 'Inter', Helvetica, Arial, sans-serif;
+        background: light-dark(#F8F8F7, #191919);
+        color: light-dark(#1f1f1f, #e3e3e3);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .container {
+        background: light-dark(#FFFFFF, #1F1F1F);
+        padding: 32px;
+        border-radius: 16px;
+        border: 1px solid light-dark(#E2E3E4, #3E3E3E);
+        max-width: min(80%, 500px);
+        width: 100%;
+        color: light-dark(#2B2D31, #D4D4D4);
+      }
+
+      h1 {
+        font-size: 20px;
+        font-weight: 500;
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+        color: light-dark(#2B2D31, #D4D4D4);
+      }
+
+      p {
+        font-size: 14px;
+        color: light-dark(#2B2D31, #D4D4D4);
+        line-height: 21px;
+        margin: 0 0 1.5rem 0;
+      }
+
+      .icon {
+        margin-bottom: 1rem;
+        line-height: 0;
+      }
+
+      .button-container {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 2rem;
+      }
+
+      button {
+        background-color: light-dark(#fff, #323232);
+        color: light-dark(#2B2D31, #FCFCFC);
+        border: 1px solid light-dark(#E2E3E4, #3E3E3E);
+        border-radius: 12px;
+        padding: 8px 12px;
+        font-size: 14px;
+        line-height: 21px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        font-weight: 400;
+        font-family: 'Inter', Helvetica, Arial, sans-serif;
+        width: 100%;
+      }
+
+      button:hover {
+        background-color: light-dark(#EAEAEB, #424242);
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      /* Loading Spinner Animation */
+      .spinner {
+        margin: 0 auto 1.5rem auto;
+        width: 40px;
+        height: 40px;
+        border: 4px solid light-dark(#f0f0f0, #262626);
+        border-top: 4px solid light-dark(#076eff, #87a9ff); /* Blue color */
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      .logo {
+        border-radius: 10px;
+        display: block;
+        margin: 0 auto 2rem auto;
+      }
+
+      .logo.hidden {
+        display: none;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <img
+        class="logo"
+        src="https://www.gstatic.com/images/branding/productlogos/ai_studio/v1/web-512dp/logo_ai_studio_color_1x_web_512dp.png"
+        alt="AI Studio Logo"
+        width="256"
+        height="256"
+      />
+      <div class="spinner"></div>
+      <div id="error-ui" class="hidden">
+        <div class="icon">
+          <svg
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            width="48px"
+            height="48px"
+            fill="#D73A49"
+          >
+            <path
+              d="M12,2C6.486,2,2,6.486,2,12s4.486,10,10,10s10-4.486,10-10S17.514,2,12,2z M13,17h-2v-2h2V17z M13,13h-2V7h2V13z"
+            />
+          </svg>
         </div>
-        <button class="danger" onclick="logoutAdmin()">Logout</button>
-      </div>
-
-      <div class="card">
-        <h3 id="plan-form-title">Add Plan</h3>
-        <form id="plan-form">
-          <div class="row">
-            <div><label>Plan Name</label><input id="p-name" required placeholder="VIP Pack" /></div>
-            <div><label>Price (PKR)</label><input id="p-price" type="number" required value="3000" /></div>
-            <div><label>Daily Ads</label><input id="p-ads" type="number" required value="10" /></div>
-            <div><label>Reward/Ad</label><input id="p-reward" type="number" required value="35" /></div>
-            <div><label>Days</label><input id="p-days" type="number" required value="30" /></div>
-            <div><label>Stock</label><input id="p-stock" type="number" required value="50" /></div>
+        <div id="stepOne" class="text-container">
+          <h1>Action required to load your app</h1>
+          <p>
+            It looks like your browser is blocking a required security cookie, which is common on
+            older versions of iOS and Safari.
+          </p>
+          <div class="button-container">
+            <button id="authInSeparateWindowButton" onclick="redirectToReturnUrl(true)">Authenticate in new window</button>
           </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="submit" id="plan-submit-btn">Save Plan</button>
-            <button type="button" class="secondary" id="plan-cancel-btn" style="display:none;" onclick="cancelEditPlan()">Cancel Edit</button>
+        </div>
+        <div id="stepTwo" class="text-container hidden">
+          <h1>Action required to load your app</h1>
+          <p>
+            It looks like your browser is blocking a required security cookie, which is common on
+            older versions of iOS and Safari.
+          </p>
+          <div class="button-container">
+            <button id="interactButton" onclick="redirectToReturnUrl(false)">Close and continue</button>
           </div>
-          <div id="plan-feedback" class="ok"></div>
-        </form>
+        </div>
+        <div id="stepThree" class="text-container hidden">
+          <h1>Almost there!</h1>
+          <p>
+            Grant permission for the required security cookie below.
+          </p>
+          <div class="button-container">
+            <button id="grantPermissionButton" onclick="grantStorageAccess()">Grant permission</button>
+          </div>
+        </div>
       </div>
+    </div>
+    <script>
+      const AUTH_FLOW_TEST_COOKIE_NAME = '__SECURE-aistudio_auth_flow_may_set_cookies';
+      const COOKIE_VALUE = 'true';
 
-      <div class="card">
-        <h3>All Plans (Synced with user.html)</h3>
-        <table>
-          <thead><tr><th>Name</th><th>Price</th><th>Ads/Day</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
-          <tbody id="admin-plans-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
-  <script src="assets/mk-store.js"></script>
-  <script>
-    const ADMIN_EMAIL = 'admin@marketingkingdom.online';
-    const ADMIN_PASS = 'Admin@123';
-    let editingPlanId = null;
-
-    function checkAuth() {
-      const session = getSession();
-      const isAdmin = session && session.role === 'admin';
-      document.getElementById('login-view').style.display = isAdmin ? 'none' : 'block';
-      document.getElementById('dashboard-view').style.display = isAdmin ? 'block' : 'none';
-      if (isAdmin) {
-        document.getElementById('admin-session-info').textContent = `Signed in as ${session.email}`;
-        renderAdminPlans();
-      }
-    }
-
-    document.getElementById('admin-login-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const email = document.getElementById('admin-email').value.trim().toLowerCase();
-      const pass = document.getElementById('admin-password').value;
-      const errEl = document.getElementById('login-error');
-
-      if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
-        errEl.textContent = '';
-        setSession({ email, role: 'admin', name: 'Administrator', balance: 0 });
-        checkAuth();
-      } else {
-        errEl.textContent = 'Invalid admin credentials. Check email/password.';
-      }
-    });
-
-    function logoutAdmin() {
-      editingPlanId = null;
-      clearSession();
-      checkAuth();
-    }
-
-    function startEditPlan(id) {
-      const plan = getPlans().find(p => p.id === id);
-      if (!plan) return;
-      editingPlanId = plan.id;
-      document.getElementById('p-name').value = plan.name;
-      document.getElementById('p-price').value = plan.price;
-      document.getElementById('p-ads').value = plan.dailyAds;
-      document.getElementById('p-reward').value = plan.rewardPerAd;
-      document.getElementById('p-days').value = plan.durationDays;
-      document.getElementById('p-stock').value = plan.stock;
-      document.getElementById('plan-form-title').textContent = 'Update Plan (' + plan.name + ')';
-      document.getElementById('plan-submit-btn').textContent = 'Update Plan';
-      document.getElementById('plan-cancel-btn').style.display = 'inline-block';
-      document.getElementById('plan-feedback').textContent = '';
-    }
-
-    function cancelEditPlan() {
-      editingPlanId = null;
-      document.getElementById('plan-form').reset();
-      document.getElementById('plan-form-title').textContent = 'Add Plan';
-      document.getElementById('plan-submit-btn').textContent = 'Save Plan';
-      document.getElementById('plan-cancel-btn').style.display = 'none';
-    }
-
-    document.getElementById('plan-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const plans = getPlans();
-      const name = document.getElementById('p-name').value.trim();
-      const price = Number(document.getElementById('p-price').value);
-      const dailyAds = Number(document.getElementById('p-ads').value);
-      const rewardPerAd = Number(document.getElementById('p-reward').value);
-      const durationDays = Number(document.getElementById('p-days').value);
-      const stock = Number(document.getElementById('p-stock').value);
-
-      if (!name || !Number.isFinite(price) || !Number.isFinite(stock)) {
-        document.getElementById('plan-feedback').textContent = 'Invalid plan fields.';
-        return;
+      function getCookie(name) {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+          let cookie = cookies[i].trim();
+          if (cookie.startsWith(name + '=')) {
+            return cookie.substring(name.length + 1);
+          }
+        }
+        return null;
       }
 
-      if (editingPlanId) {
-        const updated = plans.map(p => p.id === editingPlanId
-          ? { ...p, name, price, dailyAds, rewardPerAd, durationDays, stock }
-          : p
-        );
-        savePlans(updated);
-        document.getElementById('plan-feedback').textContent = 'Plan updated: ' + name;
-        cancelEditPlan();
-      } else {
-        const newPlan = {
-          id: 'plan-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-          name, price, dailyAds, rewardPerAd, durationDays, stock,
-          active: true,
-          refLevels: { l1: 10, l2: 5, l3: 2 }
-        };
-        savePlans([newPlan, ...plans]);
-        document.getElementById('plan-feedback').textContent = 'Plan added: ' + name;
-        e.target.reset();
+      function setAuthFlowTestCookie() {
+        // Set the cookie's TTL to 1 minute. This is a short lived cookie because it is only used
+        // when the user does not have an auth token or their auth token needs to be reset.
+        // Making this cookie too long-lived allows the user to get into a state where they can't
+        // mint a new auth token.
+        document.cookie = `${AUTH_FLOW_TEST_COOKIE_NAME}=${COOKIE_VALUE}; Path=/; Secure; SameSite=None; Domain=${window.location.hostname}; Partitioned; Max-Age=60;`;
       }
-      renderAdminPlans();
-    });
 
-    function togglePlan(id) {
-      const plans = getPlans().map(p => p.id === id ? { ...p, active: p.active === false ? true : false } : p);
-      savePlans(plans);
-      renderAdminPlans();
-    }
-
-    function deletePlan(id) {
-      if (editingPlanId === id) cancelEditPlan();
-      const plans = getPlans().filter(p => p.id !== id);
-      savePlans(plans);
-      renderAdminPlans();
-    }
-
-    function renderAdminPlans() {
-      const tbody = document.getElementById('admin-plans-tbody');
-      const plans = getPlans();
-      tbody.innerHTML = plans.map(p => `
-        <tr>
-          <td>${escapeHtml(p.name)}</td>
-          <td>PKR ${Number(p.price).toLocaleString()}</td>
-          <td>${p.dailyAds}</td>
-          <td>${p.stock}</td>
-          <td>${p.active === false ? 'Inactive' : 'Active'}</td>
-          <td>
-            <button class="secondary" style="margin:0 6px 0 0;padding:6px 10px;" onclick="startEditPlan('${escapeAttr(p.id)}')">Edit</button>
-            <button class="secondary" style="margin:0 6px 0 0;padding:6px 10px;" onclick="togglePlan('${escapeAttr(p.id)}')">Toggle</button>
-            <button class="danger" style="margin:0;padding:6px 10px;" onclick="deletePlan('${escapeAttr(p.id)}')">Delete</button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-    }
-    function escapeAttr(str) {
-      return String(str).replace(/['"\]/g, '');
-    }
-
-    window.addEventListener('storage', (e) => {
-      if (e.key === MK_STORAGE_KEYS.PLANS || e.key === MK_STORAGE_KEYS.PLANS_UPDATED_AT) {
-        renderAdminPlans();
+      /**
+       * Returns true if the test cookie is set, false otherwise.
+       */
+      function authFlowTestCookieIsSet() {
+        return getCookie(AUTH_FLOW_TEST_COOKIE_NAME) === COOKIE_VALUE;
       }
-    });
-    document.addEventListener('DOMContentLoaded', checkAuth);
-  </script>
-</body>
+
+      /**
+       * Returns the return_url query param as a URL if it has the same scheme and origin as this
+       * page, or null otherwise. The auth script only sends users here with a return url on the
+       * applet's own origin, so any other url (another site, or a scheme such as javascript:,
+       * data: or blob:) is rejected.
+       */
+      function getSameOriginReturnUrl() {
+        const returnUrlStr = new URLSearchParams(window.location.search).get('return_url');
+        if (!returnUrlStr) {
+          return null;
+        }
+        let returnUrl;
+        try {
+          returnUrl = new URL(returnUrlStr);
+        } catch (err) {
+          return null;
+        }
+        if (
+          returnUrl.protocol !== window.location.protocol ||
+          returnUrl.origin !== window.location.origin
+        ) {
+          return null;
+        }
+        return returnUrl;
+      }
+
+      /**
+       * Redirects to the return url. If autoClose is true, then the return url will be opened in a
+       * new window, and it will be closed automatically when the page loads.
+       * Options:
+       *   storageAccessGranted: if true, appends __storage_access_granted=1 to
+       *   the return url so the Lua auth script can set the test cookie
+       *   server-side (needed for Safari/iOS where document.cookie is blocked).
+       */
+      async function redirectToReturnUrl(autoClose, storageAccessGranted = false) {
+        const returnUrl = getSameOriginReturnUrl();
+        if (!returnUrl) {
+          console.error('Return URL blocked: it must be on the same origin as this page');
+          return;
+        }
+
+        if (storageAccessGranted) {
+          returnUrl.searchParams.set('__storage_access_granted', '1');
+        }
+
+        if (autoClose) {
+          returnUrl.searchParams.set('__auto_close', '1');
+          const url = new URL(window.location.href);
+          url.searchParams.set('return_url', returnUrl.toString());
+          // Land on the cookie check page first, so the user can interact with it before proceeding
+          // to the return url where cookies can be set.
+          window.open(url.toString(), '_blank');
+          const hasAccess = await document.hasStorageAccess();
+          document.querySelector('#stepOne').classList.add('hidden');
+          if (!hasAccess) {
+            document.querySelector('#stepThree').classList.remove('hidden');
+          } else {
+            window.location.reload();
+          }
+        } else {
+          window.location.href = returnUrl.toString();
+        }
+      }
+
+      /**
+       * Grants the browser permission to set cookies. If successful, then it redirects to the
+       * return url.
+       */
+      async function grantStorageAccess() {
+        try {
+          await document.requestStorageAccess();
+          // Recent Safari/iOS versions block document.cookie entirely in
+          // cross-site iframes, even after requestStorageAccess(). Only
+          // server-side Set-Cookie headers work. Signal to the Lua auth script
+          // via query param so it can set the test cookie server-side.
+          redirectToReturnUrl(false, /* storageAccessGranted= */ true);
+        } catch (err) {
+          console.log('error after button click: ', err);
+        }
+      }
+
+      /**
+       * Verifies that the browser can set cookies. If it can, then it redirects to the return url.
+       * If it can't, then it shows the error UI.
+       */
+      function verifyCanSetCookies() {
+        setAuthFlowTestCookie();
+        if (authFlowTestCookieIsSet()) {
+          // Check if we are on the auto-close flow, and if so show the interact button.
+          const returnUrl = getSameOriginReturnUrl();
+          const autoClose = returnUrl !== null && returnUrl.searchParams.has('__auto_close');
+          if (autoClose) {
+            document.querySelector('#stepOne').classList.add('hidden');
+            document.querySelector('#stepTwo').classList.remove('hidden');
+          } else {
+            redirectToReturnUrl(false);
+            return;
+          }
+        }
+        // The cookie could not be set, so initiate the recovery flow.
+        document.querySelector('.logo').classList.add('hidden');
+        document.querySelector('.spinner').classList.add('hidden');
+        document.querySelector('#error-ui').classList.remove('hidden');
+      }
+
+      // Start the cookie verification process.
+      verifyCanSetCookies();
+    </script>
+  </body>
 </html>
