@@ -158,7 +158,7 @@ async function saveAllToCloud(silent){
     if(window._mkSavingFlag) return;
     window._mkSavingFlag = true;
     try{
-      if(!D||typeof D!=="object")return false;if(typeof ensureDefaults==="function")ensureDefaults();setJ("mk_admin_backup", D);
+      setJ("mk_admin_backup", D);
 
       var ud = {};
       ud.users = D.users || [];
